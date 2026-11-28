@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,118 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-11-29",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng phục hồi trên mức 3.650 USD/oz khi thị trường chứng khoán bật tăng mạnh",
+   "summary": "Giá vàng giao ngay kết thúc tuần ở mức ngay trên 3.650 USD/oz, tăng nhẹ trong tuần dù đã có nhịp lao dốc mạnh xuống mức thấp nhất trong 15 tháng là 3.426,35 USD/oz vào giữa tuần sau các dữ liệu kinh tế mạnh và lạm phát dai dẳng. Sự hồi phục cuối tuần đến từ lực mua bắt đáy, nhu cầu vật chất từ Trung Quốc và đà tăng của Phố Wall.",
+   "reason": "Ngắn hạn, việc vàng hồi phục từ vùng quá bán và đi lên theo nhịp hồi của chứng khoán giúp giảm bớt áp lực giải chấp ký quỹ. Dài hạn, vàng vẫn đối mặt với rủi ro từ lập trường thắt chặt của Fed và lợi suất trái phiếu duy trì ở mức cao.",
+   "source": {
+    "name": "Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck | Kitc",
+    "name_en": "Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck | Kitc",
+    "url": "https://www.kitco.com/news/article/2026-11-27/wall-streets-bullish-bets-tick-higher-after-gold-bounces-back-above-3600"
+   },
+   "time_vn": "Chủ Nhật 29/11/2026 00:13 giờ VN",
+   "title_en": "Gold climbs above $3,650, silver surges as Wall Street rebounds sharply",
+   "summary_en": "Spot gold eased into the weekend trading just above $3,650 per ounce Friday afternoon, leaving the metal in positive territory on the holiday-shortened week after falling to a 15-month low midweek.",
+   "reason_en": "In the short term, gold's bounce from oversold conditions and correlation with equities eased liquidation pressure. Over the long term, downside risks persist due to potential Federal Reserve tightening and elevated yields.",
+   "time_en": "Saturday, November 28, 2026, 12:13 EST",
+   "source2": {
+    "name": "The Fed is fighting the wrong inflation battle | Kitco News",
+    "name_en": "The Fed is fighting the wrong inflation battle | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-27/fed-fighting-wrong-inflation-battle"
+   },
+   "slot": "dem",
+   "published_vn": "2026-11-29 00:13",
+   "slug": "2026-11-29-vang-phuc-hoi-tren-muc-3-650-usd-oz-khi-thi-truong-chung",
+   "slug_en": "2026-11-29-gold-climbs-above-3-650-silver-surges-as-wall-street"
+  },
+  {
+   "date": "2026-11-29",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lạm phát PCE tháng 10 tăng 3,8% theo năm và GDP quý III điều chỉnh lên 4,3% củng cố kỳ vọng Fed tăng lãi suất",
+   "summary": "Chỉ số giá chi tiêu tiêu dùng cá nhân tháng 10 tăng 0,3% theo tháng và 3,8% theo năm, trong khi lạm phát lõi hàng năm tăng lên 3,3%. Ước tính thứ hai về GDP quý III cho thấy kinh tế Mỹ tăng trưởng ở mức hằng năm hóa 4,3%.",
+   "reason": "Ngắn hạn, dữ liệu kinh tế vững chắc và lạm phát cao hơn mục tiêu củng cố khả năng Fed tiếp tục tăng lãi suất trong cuộc họp tháng 12, gây áp lực đè nặng lên tài sản không sinh lời như vàng. Dài hạn, rủi ro chính sách tiền tệ thắt chặt quá mức có thể làm gia tăng rủi ro suy thoái.",
+   "source": {
+    "name": "Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck | Kitc",
+    "name_en": "Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck | Kitc",
+    "url": "https://www.kitco.com/news/article/2026-11-27/wall-streets-bullish-bets-tick-higher-after-gold-bounces-back-above-3600"
+   },
+   "time_vn": "Chủ Nhật 29/11/2026 00:13 giờ VN",
+   "title_en": "October PCE inflation rose 3.8% annually and Q3 GDP growth revised to 4.3%",
+   "summary_en": "October personal consumption expenditures price index increased 0.3% on the month and 3.8% from a year earlier, while annual core inflation accelerated to 3.3% and Q3 GDP expanded at an annualized 4.3%.",
+   "reason_en": "Short-term strong economic data and persistent inflation reinforce expectations for a Fed rate hike in December, pressuring non-yielding gold. Long-term, overly tight monetary policy risks economic downturns.",
+   "time_en": "Saturday, November 28, 2026, 12:13 EST",
+   "source2": {
+    "name": "The Fed is fighting the wrong inflation battle | Kitco News",
+    "name_en": "The Fed is fighting the wrong inflation battle | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-27/fed-fighting-wrong-inflation-battle"
+   },
+   "slot": "dem",
+   "published_vn": "2026-11-29 00:13",
+   "slug": "2026-11-29-lam-phat-pce-thang-10-tang-3-8-theo-nam-va-gdp-quy-iii-dieu",
+   "slug_en": "2026-11-29-october-pce-inflation-rose-3-8-annually-and-q3-gdp-growth"
+  },
+  {
+   "date": "2026-11-29",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất trái phiếu tăng và USD vững chắc trong bối cảnh Phố Wall phục hồi",
+   "summary": "Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm hướng về mức 4,93% so với mức đóng cửa 4,845% hôm thứ Tư, trong khi lợi suất kỳ hạn 2 năm vượt 4,69%. Đồng USD cũng mạnh lên so với các đồng tiền chủ chốt.",
+   "reason": "Ngắn hạn, lợi suất trái phiếu tăng và đồng USD mạnh lên tạo ra sức ép lớn đối với kim loại quý. Dài hạn, xu hướng nợ công gia tăng vẫn là yếu tố hỗ trợ cơ bản cho vàng.",
+   "source": {
+    "name": "Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck | Kitc",
+    "name_en": "Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck | Kitc",
+    "url": "https://www.kitco.com/news/article/2026-11-27/wall-streets-bullish-bets-tick-higher-after-gold-bounces-back-above-3600"
+   },
+   "time_vn": "Chủ Nhật 29/11/2026 00:13 giờ VN",
+   "title_en": "Treasury yields rise and dollar strengthens amid Wall Street recovery",
+   "summary_en": "The benchmark 10-year yield moved toward 4.93% from Wednesday's 4.845% close, the two-year yield climbed above 4.69%, and the dollar strengthened against major currencies.",
+   "reason_en": "Short-term rising yields and a firmer dollar create headwinds for precious metals. Long-term, growing global debt continues to support gold structurally.",
+   "time_en": "Saturday, November 28, 2026, 12:13 EST",
+   "source2": {
+    "name": "The Fed is fighting the wrong inflation battle | Kitco News",
+    "name_en": "The Fed is fighting the wrong inflation battle | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-27/fed-fighting-wrong-inflation-battle"
+   },
+   "slot": "dem",
+   "published_vn": "2026-11-29 00:13",
+   "slug": "2026-11-29-loi-suat-trai-phieu-tang-va-usd-vung-chac-trong-boi-canh",
+   "slug_en": "2026-11-29-treasury-yields-rise-and-dollar-strengthens-amid-wall"
+  },
+  {
+   "date": "2026-11-29",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Giá dầu biến động với Brent tăng 3,1% trong tuần dù giảm nhẹ cuối phiên",
+   "summary": "Hợp đồng tương lai dầu thô WTI tháng 1 giảm khoảng 0,7% xuống 83,08 USD/thùng và dầu Brent giảm 1,2% xuống 95,44 USD/thùng. Tuy nhiên, tính chung cả tuần, dầu Brent vẫn ghi nhận mức tăng khoảng 3,1%, chấm dứt chuỗi 3 tuần giảm liên tiếp.",
+   "reason": "Ngắn hạn, rủi ro địa chính trị tại Trung Đông và eo biển Hormuz tiếp tục duy trì mức phí rủi ro năng lượng. Dài hạn, biến động giá dầu ảnh hưởng trực tiếp đến kỳ vọng lạm phát toàn cầu và lộ trình chính sách của Fed.",
+   "source": {
+    "name": "Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck | Kitc",
+    "name_en": "Wall Street’s bullish bets tick higher after gold bounces back above $3,600, Main Street maintains bearish bias with payrolls on deck | Kitc",
+    "url": "https://www.kitco.com/news/article/2026-11-27/wall-streets-bullish-bets-tick-higher-after-gold-bounces-back-above-3600"
+   },
+   "time_vn": "Chủ Nhật 29/11/2026 00:13 giờ VN",
+   "title_en": "Crude oil prices post weekly gain despite Friday decline",
+   "summary_en": "January Nymex WTI crude futures fell approximately 0.7% to settle at $83.08 a barrel, while January Brent crude declined 1.2% to finish at $95.44, though Brent gained approximately 3.1% for the week.",
+   "reason_en": "Short-term Middle East geopolitical risks maintain the energy risk premium. Long-term, oil price fluctuations directly influence global inflation expectations and central bank policies.",
+   "time_en": "Saturday, November 28, 2026, 12:13 EST",
+   "source2": {
+    "name": "The Fed is fighting the wrong inflation battle | Kitco News",
+    "name_en": "The Fed is fighting the wrong inflation battle | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-27/fed-fighting-wrong-inflation-battle"
+   },
+   "slot": "dem",
+   "published_vn": "2026-11-29 00:13",
+   "slug": "2026-11-29-gia-dau-bien-dong-voi-brent-tang-3-1-trong-tuan-du-giam-nhe",
+   "slug_en": "2026-11-29-crude-oil-prices-post-weekly-gain-despite-friday-decline"
+  },
   {
    "date": "2026-11-28",
    "category": "Vàng",
