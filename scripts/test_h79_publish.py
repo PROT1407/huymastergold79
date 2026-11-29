@@ -483,6 +483,65 @@ class PostRetryTests(unittest.TestCase):
         self.assertIn('after 5 tries', str(gave_up.exception))
         self.assertEqual(slept, [60, 90, 150, 180])
 
+    def test_422_no_articles_exits_zero_signal_without_retry(self):
+        import io
+        import urllib.error
+        from contextlib import redirect_stdout
+        body = json.dumps({
+            'ok': False,
+            'error': 'Không có bài báo cùng ngày hoặc gần đây.',
+            'debug': {'detail': 'no articles', 'failedNumbers': []},
+        }).encode()
+        calls = []
+
+        def reject(req, timeout=0):
+            calls.append(req.full_url)
+            raise urllib.error.HTTPError(req.full_url, 422, 'no', {}, io.BytesIO(body))
+
+        buf = io.StringIO()
+        token = os.environ.get('H79_RUN_TOKEN')
+        os.environ['H79_RUN_TOKEN'] = 'test-token'
+        try:
+            with redirect_stdout(buf), self.assertRaises(SystemExit) as skipped:
+                pub.post_board('https://h79.example', 'macro', '2026-11-29 21:06', opener=reject, sleep=lambda seconds: (_ for _ in ()).throw(AssertionError(seconds)))
+        finally:
+            if token is None:
+                os.environ.pop('H79_RUN_TOKEN', None)
+            else:
+                os.environ['H79_RUN_TOKEN'] = token
+        self.assertEqual(skipped.exception.code, 'no articles')
+        self.assertEqual(len(calls), 1)
+        self.assertIn('generator HTTP 422', buf.getvalue())
+        self.assertIn('no articles', buf.getvalue())
+
+    def test_other_422_still_fails_immediately(self):
+        import io
+        import urllib.error
+        from contextlib import redirect_stdout
+        body = json.dumps({
+            'ok': False,
+            'error': 'Bản nháp không đạt.',
+            'debug': {'detail': 'qa_failed', 'failedNumbers': [3]},
+        }).encode()
+
+        def reject(req, timeout=0):
+            raise urllib.error.HTTPError(req.full_url, 422, 'no', {}, io.BytesIO(body))
+
+        buf = io.StringIO()
+        token = os.environ.get('H79_RUN_TOKEN')
+        os.environ['H79_RUN_TOKEN'] = 'test-token'
+        try:
+            with redirect_stdout(buf), self.assertRaises(SystemExit) as early:
+                pub.post_board('https://h79.example', 'macro', '2026-11-29 21:06', opener=reject, sleep=lambda seconds: (_ for _ in ()).throw(AssertionError(seconds)))
+        finally:
+            if token is None:
+                os.environ.pop('H79_RUN_TOKEN', None)
+            else:
+                os.environ['H79_RUN_TOKEN'] = token
+        self.assertIn('422', str(early.exception))
+        self.assertNotEqual(early.exception.code, 'no articles')
+        self.assertIn('qa_failed', buf.getvalue())
+
 
 class FixedNow:
     """Stand-in for h79_publish.datetime with a fixed VN clock."""
@@ -639,6 +698,47 @@ class MacroSlotTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(calls, ['wake', 'post'])
             self.assertIn('no new stories', log)
+            self.assertEqual((root / 'data' / 'macro-news.json').read_text(encoding='utf-8'), before)
+            self.assertFalse((root / 'data' / 'latest-share.json').exists())
+
+    def test_main_skips_cleanly_when_generator_returns_no_articles(self):
+        import io
+        from contextlib import redirect_stdout
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_macro(root, [])
+            before = (root / 'data' / 'macro-news.json').read_text(encoding='utf-8')
+            saved = (pub.ROOT, pub.wake, pub.post_board, pub.datetime, pub.scan_macro_candidates, pub.scan_domestic_prices, os.environ.get('GITHUB_EVENT_SCHEDULE'), os.environ.get('H79_TASK'))
+            calls = []
+            pub.ROOT = root
+            pub.wake = lambda *a, **k: calls.append('wake')
+
+            def reject(*a, **k):
+                calls.append('post')
+                raise SystemExit('no articles')
+
+            pub.post_board = reject
+            pub.scan_macro_candidates = lambda *a, **k: (['https://example.com/a'], 'new')
+            pub.scan_domestic_prices = lambda *a, **k: (False, 'none')
+            pub.datetime = FixedNow('2026-11-29 21:06')
+            os.environ['GITHUB_EVENT_SCHEDULE'] = '33 19 * * *'
+            os.environ.pop('H79_TASK', None)
+            buf = io.StringIO()
+            try:
+                with redirect_stdout(buf):
+                    code = pub.main([])
+            finally:
+                pub.ROOT, pub.wake, pub.post_board, pub.datetime, pub.scan_macro_candidates, pub.scan_domestic_prices = saved[:6]
+                for key, value in (('GITHUB_EVENT_SCHEDULE', saved[6]), ('H79_TASK', saved[7])):
+                    if value is None:
+                        os.environ.pop(key, None)
+                    else:
+                        os.environ[key] = value
+            log = buf.getvalue()
+            self.assertEqual(code, 0)
+            self.assertEqual(calls, ['wake', 'post'])
+            self.assertIn('no articles, skip', log)
+            self.assertNotIn('macro generator failed', log)
             self.assertEqual((root / 'data' / 'macro-news.json').read_text(encoding='utf-8'), before)
             self.assertFalse((root / 'data' / 'latest-share.json').exists())
 

@@ -261,6 +261,8 @@ def post_board(base, task, datetime_vn, opener=None, previous=None, sleep=time.s
                 print(redact(f'generator HTTP {exc.code}: {reason}'))
                 continue
             print(redact(f'generator HTTP {exc.code}: {reason}'))
+            if exc.code == 422 and 'no articles' in reason:
+                raise SystemExit('no articles')
             raise SystemExit(f'generator HTTP {exc.code}')
         except (urllib.error.URLError, TimeoutError, OSError):
             last = 'timeout'
@@ -1122,6 +1124,9 @@ def publish_macro(now, datetime_vn, date):
     try:
         payload = post_board(api_base(), 'macro', datetime_vn)
     except SystemExit as exc:
+        if exc.code == 'no articles':
+            print(f'macro {date} {slot}: no articles, skip')
+            return 0
         print('macro generator failed')
         code = exc.code if isinstance(exc.code, int) else 1
         return 1 if code is None else code
@@ -1142,6 +1147,9 @@ def publish_domestic(datetime_vn, date, fetch_rows=None):
     try:
         payload = post_board(api_base(), 'domestic', datetime_vn, previous=previous)
     except SystemExit as exc:
+        if exc.code == 'no articles':
+            print(f'domestic {date}: no articles, skip')
+            return 0
         print('domestic generator failed')
         code = exc.code if isinstance(exc.code, int) else 1
         return 1 if code is None else code
@@ -1161,6 +1169,9 @@ def publish_weekly(datetime_vn, date):
     try:
         payload = post_board(api_base(), 'weekly', datetime_vn)
     except SystemExit as exc:
+        if exc.code == 'no articles':
+            print(f'weekly {date}: no articles, skip')
+            return 0
         print('weekly generator failed')
         code = exc.code if isinstance(exc.code, int) else 1
         return 1 if code is None else code
