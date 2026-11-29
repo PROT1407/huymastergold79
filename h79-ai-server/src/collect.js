@@ -12,6 +12,7 @@ const ARTICLE_HOSTS = new Set([
   'investing.com', 'www.investing.com',
   'federalreserve.gov', 'www.federalreserve.gov',
   'fxstreet.com', 'www.fxstreet.com',
+  'finance.yahoo.com', 'www.finance.yahoo.com',
 ]);
 
 const NEWS_INDEXES = [
@@ -24,6 +25,8 @@ const NEWS_INDEXES = [
   { name: 'FXStreet', url: 'https://www.fxstreet.com/news/latest' },
   { name: 'FXStreet RSS', url: 'https://www.fxstreet.com/rss/news' },
   { name: 'Fed press', url: 'https://www.federalreserve.gov/feeds/press_all.xml' },
+  { name: 'Yahoo Finance S&P', url: 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US' },
+  { name: 'Yahoo Finance Gold', url: 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F&region=US&lang=en-US' },
 ];
 
 const WORLD_SPOT = { name: 'Gold API', url: 'https://api.gold-api.com/price/XAU' };
@@ -98,6 +101,7 @@ function isArticleUrl(urlStr) {
   if (host.endsWith('reuters.com') && path.split('/').filter(Boolean).length >= 3) return true;
   if (host.endsWith('federalreserve.gov') && /\/newsevents\/pressreleases\//i.test(path)) return true;
   if (host.endsWith('fxstreet.com') && /\/news\/[^/]+/i.test(path) && !/\/news\/latest\/?$/i.test(path)) return true;
+  if (host.endsWith('finance.yahoo.com') && /\/(news|markets)\/.+\.html$/i.test(path)) return true;
   return false;
 }
 

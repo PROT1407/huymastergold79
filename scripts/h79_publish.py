@@ -406,6 +406,8 @@ NEWS_INDEXES = (
     ('FXStreet', 'https://www.fxstreet.com/news/latest'),
     ('FXStreet RSS', 'https://www.fxstreet.com/rss/news'),
     ('Fed press', 'https://www.federalreserve.gov/feeds/press_all.xml'),
+    ('Yahoo Finance S&P', 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US'),
+    ('Yahoo Finance Gold', 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F&region=US&lang=en-US'),
 )
 ARTICLE_HOSTS = {
     'cnbc.com', 'www.cnbc.com',
@@ -414,6 +416,7 @@ ARTICLE_HOSTS = {
     'investing.com', 'www.investing.com',
     'federalreserve.gov', 'www.federalreserve.gov',
     'fxstreet.com', 'www.fxstreet.com',
+    'finance.yahoo.com', 'www.finance.yahoo.com',
 }
 HOMEPAGE_PATHS = {
     '/gold', '/markets', '/news', '/news/commodities-news', '/news/latest', '/news/rss',
@@ -474,6 +477,8 @@ def is_article_url(url):
     if host.endswith('federalreserve.gov') and re.search(r'/newsevents/pressreleases/', path, re.I):
         return True
     if host.endswith('fxstreet.com') and re.search(r'/news/[^/]+', path, re.I) and not re.search(r'/news/latest/?$', path, re.I):
+        return True
+    if host.endswith('finance.yahoo.com') and re.search(r'/(news|markets)/.+\.html$', path, re.I):
         return True
     return False
 
