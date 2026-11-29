@@ -30,6 +30,9 @@ test('article URLs are not homepages', () => {
   assert.equal(isArticleUrl('https://www.reuters.com/markets/commodities/gold-holds-2026-11-09/'), true);
   assert.equal(isArticleUrl('https://www.fxstreet.com/news/gold-price-holds-after-payrolls-202611101200'), true);
   assert.equal(isArticleUrl('https://www.federalreserve.gov/newsevents/pressreleases/monetary20261107a.htm'), true);
+  assert.equal(isArticleUrl('https://finance.yahoo.com/markets/commodities/articles/lundin-gold-heads-3-top-011037153.html'), true);
+  assert.equal(isArticleUrl('https://finance.yahoo.com/markets/article/why-the-6040-portfolio-feels-broken-in-the-ai-age-chart-of-the-day-132431758.html'), true);
+  assert.equal(isArticleUrl('https://finance.yahoo.com/news/'), false);
   assert.equal(isHomepageUrl('https://www.fxstreet.com/news/latest'), true);
   assert.equal(isArticleUrl('http://169.254.169.254/latest/meta-data'), false);
 });
