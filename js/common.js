@@ -205,6 +205,24 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
   })();
 
+  /* ---- Trình duyệt trong app (Facebook/Instagram/Zalo/Messenger): Myfxbook hay không tải được ở đây -> nhắc mở bằng trình duyệt ngoài. Lỗi gì cũng bỏ qua, trang vẫn chạy. ---- */
+  try {
+    if (/FBAN|FBAV|FB_IAB|Instagram|Zalo|Messenger/i.test(navigator.userAgent || '')) {
+      document.addEventListener('click', ev => {
+        try {
+          const a = ev.target.closest && ev.target.closest('a[href*="myfxbook.com"]'); if (!a || document.getElementById('iab-hint')) return;
+          ev.preventDefault();
+          const b = document.createElement('div'); b.id = 'iab-hint';
+          b.style.cssText = 'position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#161b22;color:#e6edf3;border:1px solid #f0b90b;border-radius:14px;padding:12px 14px;font:600 .88rem/1.4 sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)';
+          b.innerHTML = (EN ? 'Myfxbook may not load inside this app. Tap ⋯ (menu) → “Open in browser”, then tap the button again.' : 'Myfxbook thường không tải được trong app này. Bấm ⋯ (menu) → “Mở bằng trình duyệt”, rồi bấm lại nút.')
+            + '<div style="display:flex;gap:8px;margin-top:10px"><a href="' + a.href + '" target="_blank" rel="noopener" style="flex:1;text-align:center;padding:8px;border-radius:10px;background:#f0b90b;color:#1a1405;text-decoration:none;font-weight:800">' + (EN ? 'Try anyway' : 'Vẫn thử mở') + '</a><button type="button" style="flex:0 0 auto;padding:8px 14px;border-radius:10px;border:1px solid #30363d;background:transparent;color:inherit;font-weight:700">' + (EN ? 'Close' : 'Đóng') + '</button></div>';
+          b.querySelector('button').onclick = () => b.remove();
+          document.body.appendChild(b);
+        } catch (e) { }
+      }, true);
+    }
+  } catch (e) { }
+
   /* ---- Mục menu "Bot Vàng H79": chỉ thêm khi công tắc botVang bật (hoặc ?h79preview=1). Chỉ bản tiếng Việt. ---- */
   if (!EN) {
     const addBot = () => H.feature('botVang').then(on => {
