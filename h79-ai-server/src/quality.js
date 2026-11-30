@@ -408,14 +408,49 @@ function missingCore(blob, facts, pricePath) {
   return coreTokens(facts, pricePath).filter((token) => !have.has(token));
 }
 
+function numericToken(value) {
+  const n = Number(String(value).replace(/%/g, '').replace(/,/g, ''));
+  return Number.isFinite(n) ? n : null;
+}
+
+function approxPercent(value, allowed) {
+  const n = numericToken(value);
+  if (n == null) return false;
+  for (const item of allowed.percents) {
+    const m = numericToken(item);
+    if (m == null) continue;
+    if (Math.abs(n - m) <= 0.6 || Math.round(n) === Math.round(m)) return true;
+  }
+  return false;
+}
+
+function approxAmount(value, allowed) {
+  const n = numericToken(value);
+  if (n == null || isYearToken(value)) return false;
+  const pool = [...allowed.exact, ...allowed.ints];
+  for (const item of pool) {
+    const m = numericToken(item);
+    if (m == null || m <= 0) continue;
+    if (n === m) return true;
+    if (Math.floor(m) === n || Math.round(m) === n) return true;
+    const step = m >= 1000 ? 10 : (m >= 100 ? 5 : 1);
+    if (Math.round(m / step) * step === n) return true;
+    if (m >= 1000 && Math.round(m / 100) * 100 === n) return true;
+    const rel = Math.abs(n - m) / m;
+    const cap = m >= 1000 ? 20 : 5;
+    if (rel <= 0.01 && Math.abs(n - m) <= cap) return true;
+  }
+  return false;
+}
+
 function failedNumbers(draft, allowed) {
   const failed = [];
   for (const value of draft.percents) {
-    if (!allowed.percents.has(value)) failed.push(`${value}%`);
+    if (!allowed.percents.has(value) && !approxPercent(value, allowed)) failed.push(`${value}%`);
   }
   for (const value of draft.exact) {
     if (isYearToken(value)) continue;
-    if (!allowed.exact.has(value) && !allowed.ints.has(value)) failed.push(value);
+    if (!allowed.exact.has(value) && !allowed.ints.has(value) && !approxAmount(value, allowed)) failed.push(value);
   }
   return [...new Set(failed)].slice(0, 30);
 }
@@ -960,8 +995,9 @@ function gate(input) {
   const text = fixClockText(input.text, clock);
   const board = parseBoard(text);
   if (!board) return reject('Bản tin không có số liệu cụ thể để đăng.', { failedNumbers: [], missingFacts: [], detail: 'no structured draft' }, true);
+  const figureSources = (input.sources || []).filter((src) => !src.contextOnly);
   const allowed = extractNumbers([
-    ...(input.sources || []).map((src) => src.normalized || src.excerpt || ''),
+    ...figureSources.map((src) => src.normalized || src.excerpt || ''),
     ...((input.fedwatch && input.fedwatch.items) || []).map((item) => item.sentence || ''),
     ...(input.priceLines || []),
     ...((input.facts || []).map((fact) => fact.sentence)),
@@ -1003,7 +1039,7 @@ function gate(input) {
       if (contradictsClock(blob, clock)) return reject('Bản tin sai thứ hoặc gọi nhầm tuần mới.', { failedNumbers: [], missingFacts: [], detail: 'wrong weekday' }, !input.final);
       const tokens = extractNumbers(blob);
       const bad = failedNumbers(tokens, allowed);
-      if (!concrete(tokens, clock.year) || bad.length) {
+      if (bad.length || (!concrete(tokens, clock.year) && !input.allowMissingFigures)) {
         return reject('Bản tin thiếu số liệu lấy từ bài báo, hoặc có số không có trong nguồn.', {
           failedNumbers: bad,
           missingFacts: [],
@@ -1014,9 +1050,9 @@ function gate(input) {
       const fedClaims = fedwatchPercents(fedText);
       if (fedClaims.length) {
         const fedAllowed = extractNumbers((input.fedwatch && input.fedwatch.items || []).map((item) => item.sentence).join(' '));
-        if (!input.fedwatch || !input.fedwatch.stated || fedClaims.some((value) => !fedAllowed.percents.has(value))) {
+        if (!input.fedwatch || !input.fedwatch.stated || fedClaims.some((value) => !fedAllowed.percents.has(value) && !approxPercent(value, fedAllowed))) {
           return reject('Xác suất FedWatch không có trong bài báo đã thu thập.', {
-            failedNumbers: fedClaims.filter((value) => !fedAllowed.percents.has(value)).map((value) => `${value}%`),
+            failedNumbers: fedClaims.filter((value) => !fedAllowed.percents.has(value) && !approxPercent(value, fedAllowed)).map((value) => `${value}%`),
             missingFacts: [],
             detail: 'fedwatch percent not in article',
           }, !input.final);
@@ -1065,7 +1101,7 @@ function gate(input) {
         bad = failedNumbers(tokens, allowed);
         missing = missingCore(blob, input.facts, input.pricePath);
       }
-      if (!concrete(tokens, clock.year) || bad.length || missing.length) {
+      if (bad.length || ((missing.length || !concrete(tokens, clock.year)) && !input.allowMissingFigures)) {
         return reject('Bản tin tuần thiếu số liệu lấy từ bài báo, hoặc có số không có trong nguồn.', {
           failedNumbers: bad,
           missingFacts: missing,
@@ -1240,6 +1276,66 @@ function sanitizePrevious(value) {
   return { bar, sjcRing, pnjRing, ring };
 }
 
+function isFigureGateFailure(result) {
+  const detail = result && result.debug && result.debug.detail;
+  return Boolean(result && !result.ok && (
+    detail === 'sourced figure missing from draft'
+    || detail === 'number not in sources'
+    || detail === 'weekly figures incomplete'
+  ));
+}
+
+const FIGURE_FIELDS = ['title', 'summary', 'reason', 'title_en', 'summary_en', 'reason_en', 'share_fb', 'share_zalo', 'share_lead', 'fedwatch_note'];
+
+function sentenceHasFailed(sentence, allowed) {
+  return failedNumbers(extractNumbers(sentence), allowed).length > 0;
+}
+
+function stripUnsourcedText(text, allowed) {
+  const raw = String(text || '');
+  if (!raw) return '';
+  const parts = sentencesOf(raw);
+  if (!parts.length) return sentenceHasFailed(raw, allowed) ? '' : raw;
+  return parts.filter((part) => !sentenceHasFailed(part, allowed)).join(' ').trim();
+}
+
+function stripUnsourcedFigures(board, allowed) {
+  if (!board || typeof board !== 'object') return null;
+  const next = JSON.parse(JSON.stringify(board));
+  if (Array.isArray(next.items)) {
+    next.items = next.items.map((item) => {
+      const copy = { ...item };
+      for (const field of FIGURE_FIELDS) {
+        if (typeof copy[field] === 'string') copy[field] = stripUnsourcedText(copy[field], allowed);
+      }
+      return copy;
+    }).filter((item) => String(item.title || item.summary || item.title_en || item.summary_en || '').trim());
+  }
+  for (const key of ['sections', 'sections_en']) {
+    if (!Array.isArray(next[key])) continue;
+    next[key] = next[key].map((section) => ({ ...section, p: stripUnsourcedText(section.p || '', allowed) })).filter((section) => String(section.p || '').trim());
+  }
+  for (const field of ['title', 'title_en', 'share_fb', 'share_zalo', 'share_lead', 'fedwatch_note']) {
+    if (typeof next[field] === 'string') next[field] = stripUnsourcedText(next[field], allowed);
+  }
+  if (next.items && !next.items.length) return null;
+  return next;
+}
+
+function salvageFigureBoard(input) {
+  const board = input && input.board ? JSON.parse(JSON.stringify(input.board)) : parseBoard(input && input.text);
+  if (!board) return { ok: false };
+  const stripped = stripUnsourcedFigures(board, extractNumbers([
+    ...((input.sources || []).filter((src) => !src.contextOnly).map((src) => src.normalized || src.excerpt || '')),
+    ...((input.fedwatch && input.fedwatch.items) || []).map((item) => item.sentence || ''),
+    ...(input.priceLines || []),
+    ...((input.facts || []).map((fact) => fact.sentence)),
+    String(input.clock && input.clock.year || ''),
+  ].join('\n')));
+  if (!stripped) return { ok: false };
+  return gate({ ...input, text: JSON.stringify(stripped), board: undefined, final: true, allowMissingFigures: true });
+}
+
 function replaceFlagged(board, from, to) {
   if (typeof board.title === 'string' && board.title.includes(from)) board.title = board.title.replace(from, to);
   for (const section of board.sections || []) {
@@ -1254,6 +1350,9 @@ module.exports = {
   extractNumbers,
   failedNumbers,
   gate,
+  isFigureGateFailure,
+  salvageFigureBoard,
+  stripUnsourcedFigures,
   learnNumberRoles,
   lockDomesticBoard,
   movesMatchProducts,

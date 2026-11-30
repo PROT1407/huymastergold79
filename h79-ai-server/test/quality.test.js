@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { dateWindow, weekRange, fedwatchSentences, htmlToText, isArticleUrl, isHomepageUrl, payrollFact, preferNewest, pricePathFromFacts, renderPriceLines } = require('../src/collect');
-const { contradictsClock, dedupeSentences, extractNumbers, failedNumbers, gate, learnNumberRoles, lintBoard, lockDomesticBoard, missingCore, movesMatchProducts, polishVn, repeatedWord, stripUnsourcedHedge, styleVnFields } = require('../src/quality');
+const { contradictsClock, dedupeSentences, extractNumbers, failedNumbers, gate, learnNumberRoles, lintBoard, lockDomesticBoard, missingCore, movesMatchProducts, polishVn, repeatedWord, salvageFigureBoard, stripUnsourcedHedge, styleVnFields } = require('../src/quality');
 const { clockFromVnString } = require('../src/time');
 
 const tuesday = clockFromVnString('2026-11-10 06:37');
@@ -976,4 +976,123 @@ test('weekly recap rejects BÁN/MUA, SL and TP but keeps plain buying news', () 
   }
   const ok = base('Vàng về 3.625 USD/oz. Ngân hàng trung ương vẫn mua vàng.');
   assert.notEqual(ok.debug && ok.debug.detail, 'trade plan');
+});
+
+
+test('approximate figures matching a source are accepted, invented ones are not', () => {
+  const sources = [{
+    name: 'CNBC',
+    url: 'https://www.cnbc.com/2026/11/09/gold-holds-near-4087.html',
+    excerpt: 'Spot gold steadied near $4,087.26. CME FedWatch showed a 60.3% chance of a December hike.',
+  }];
+  const fedwatch = { stated: true, items: [{ sentence: 'CME FedWatch showed a 60.3% chance of a December hike.' }] };
+  const approx = gate({
+    task: 'macro',
+    final: true,
+    clock: tuesday,
+    sources,
+    fedwatch,
+    prices: [],
+    text: JSON.stringify({
+      items: [{ title: 'Vàng quanh 4.090', summary: 'Vàng giao ngay giữ gần 4.090 USD. FedWatch khoảng 60% cửa tăng tháng 12.', reason: 'Lợi suất dịu, vàng gần 4.087.', title_en: 'Gold near 4,090', summary_en: 'Spot gold held near $4,090. FedWatch about 60%.', reason_en: 'Yields eased near $4,087.' }],
+      fedwatch_note: 'FedWatch khoảng 60%.',
+    }),
+  });
+  assert.equal(approx.ok, true, JSON.stringify(approx.debug || approx.error));
+  const invented = gate({
+    task: 'macro',
+    final: true,
+    clock: tuesday,
+    sources,
+    fedwatch,
+    prices: [],
+    text: JSON.stringify({
+      items: [{ title: 'Vàng 9.999', summary: 'Giá 9.999 USD, FedWatch 80%.', reason: 'Không có trong nguồn.', title_en: 'Gold 9,999', summary_en: 'Price 9,999. FedWatch 80%.', reason_en: 'Not in sources.' }],
+      fedwatch_note: 'FedWatch 80%.',
+    }),
+  });
+  assert.equal(invented.ok, false);
+});
+
+test('yahoo contextOnly numbers are not figure sources and salvage drops unsourced figures', () => {
+  const kitco = {
+    name: 'Kitco',
+    url: 'https://www.kitco.com/news/article/2026-11-09/gold-holds',
+    excerpt: 'Spot gold steadied near $4,087.',
+    normalized: 'Spot gold steadied near $4,087 as yields eased.',
+  };
+  const yahoo = {
+    name: 'Yahoo',
+    url: 'https://finance.yahoo.com/markets/commodities/articles/gold-jumps-011037153.html',
+    excerpt: 'Gold jumped toward $5,432 in a short recap.',
+    normalized: 'Gold jumped toward $5,432 in a short recap.',
+    contextOnly: true,
+  };
+  const mixed = {
+    items: [{
+      title: 'Vàng giữ 4.087',
+      summary: 'Vàng giao ngay giữ quanh 4.087 USD. Có ý kiến nêu 5.432 USD.',
+      reason: 'Lợi suất dịu.',
+      title_en: 'Gold holds 4,087',
+      summary_en: 'Spot gold held near $4,087. Some notes cited $5,432.',
+      reason_en: 'Yields eased.',
+    }],
+    fedwatch_note: 'Chưa có xác suất FedWatch trong nguồn.',
+  };
+  const blocked = gate({
+    task: 'macro',
+    final: true,
+    clock: tuesday,
+    sources: [kitco, yahoo],
+    fedwatch: { stated: false, items: [] },
+    prices: [],
+    text: JSON.stringify(mixed),
+  });
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.debug.detail, 'number not in sources');
+  const saved = salvageFigureBoard({
+    task: 'macro',
+    clock: tuesday,
+    sources: [kitco, yahoo],
+    fedwatch: { stated: false, items: [] },
+    prices: [],
+    board: mixed,
+  });
+  assert.equal(saved.ok, true, JSON.stringify(saved.debug || saved.error));
+  const blob = JSON.stringify(saved.board);
+  assert.match(blob, /4\.087|4,087/);
+  assert.equal(blob.includes('5.432') || blob.includes('5,432') || blob.includes('5432'), false);
+
+  const qualitative = {
+    items: [{
+      title: 'Phố Wall thận trọng phiên đầu tuần',
+      summary: 'Thị trường Mỹ mở cửa trở lại, vàng được theo sát cùng cổ phiếu, chưa nêu mốc cụ thể trong bản tin.',
+      reason: 'Nguồn tin nêu diễn biến chung sau cuối tuần.',
+      title_en: 'Wall Street cautious at the open',
+      summary_en: 'US markets reopened and gold was watched with stocks, without a specific print in this brief.',
+      reason_en: 'The sources described a general reopen after the weekend.',
+    }],
+    fedwatch_note: 'Chưa có xác suất FedWatch trong nguồn.',
+  };
+  const missing = gate({
+    task: 'macro',
+    final: true,
+    clock: tuesday,
+    sources: [kitco],
+    fedwatch: { stated: false, items: [] },
+    prices: [],
+    text: JSON.stringify(qualitative),
+  });
+  assert.equal(missing.ok, false);
+  assert.equal(missing.debug.detail, 'sourced figure missing from draft');
+  const published = salvageFigureBoard({
+    task: 'macro',
+    clock: tuesday,
+    sources: [kitco],
+    fedwatch: { stated: false, items: [] },
+    prices: [],
+    board: qualitative,
+  });
+  assert.equal(published.ok, true, JSON.stringify(published.debug || published.error));
+  assert.match(published.board.items[0].title, /Phố Wall/);
 });
