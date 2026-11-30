@@ -58,6 +58,62 @@
  "items": [
   {
    "date": "2026-11-30",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng lùi sâu dưới 3.650 USD/oz khi kỳ vọng Fed thắt chặt tiền tệ tiếp tục đè nặng",
+   "summary": "Giá vàng giao ngay giao dịch quanh mức 3.634,50 USD/oz, giảm 18,50 USD tương đương 0,51% khi đồng USD mạnh lên và thị trường dự báo Fed tiếp tục tăng lãi suất. Theo Kitco (09:00 EST 30/11), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 99,6%.",
+   "reason": "Áp lực từ đồng USD và chính sách thắt chặt của Fed gây sức ép giảm giá trong ngắn hạn đối với vàng, trong khi về dài hạn lực mua tích lũy từ Ngân hàng Trung ương Trung Quốc vẫn mang lại yếu tố hỗ trợ.",
+   "source": {
+    "name": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report | Kitco News",
+    "name_en": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-slips-below-3650-silver-weakens-fed-tightening-expectations-persist"
+   },
+   "time_vn": "Thứ Hai 30/11/2026 23:47 giờ VN",
+   "title_en": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist",
+   "summary_en": "Spot gold was trading near $3,634.50 an ounce, down $18.50, or 0.51%, while silver was trading near $43.050 an ounce, down $0.570, or 1.31%.",
+   "reason_en": "Persistent underlying inflation and resilient economic growth have reinforced expectations that policymakers will maintain a restrictive monetary stance, although the recent volatility in equities and signs of softer industrial demand complicate the broader outlook.",
+   "time_en": "Monday, November 30, 2026, 11:47 EST",
+   "source2": {
+    "name": "Gold and silver prices may gain on this week’s AI headlines, payrolls data – Saxo Bank | Kitco News",
+    "name_en": "Gold and silver prices may gain on this week’s AI headlines, payrolls data – Saxo Bank | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-and-silver-prices-may-gain-weeks-ai-headlines-payrolls-data-saxo-bank"
+   },
+   "slot": "toi",
+   "published_vn": "2026-11-30 23:47",
+   "slug": "2026-11-30-vang-lui-sau-duoi-3-650-usd-oz-khi-ky-vong-fed-that-chat",
+   "slug_en": "2026-11-30-gold-slips-below-3-650-silver-weakens-as-fed-tightening"
+  },
+  {
+   "date": "2026-11-30",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Chuyên gia cảnh báo Fed đối mặt rủi ro chính sách khi lạm phát cơ bản hạ nhiệt",
+   "summary": "Chiến lược gia trưởng Jay Hatfield từ Infrastructure Capital Advisors nhận định Fed có thể đang sai lầm khi duy trì chính sách diều hâu trong bối cảnh lạm phát cơ bản đã hạ nhiệt đáng kể.",
+   "reason": "Trong ngắn hạn, lập trường thắt chặt của Fed khiến vàng đối mặt áp lực bán; tuy nhiên về dài hạn, việc Fed buộc phải đảo chiều hạ lãi suất khi kinh tế chậm lại sẽ là động lực phục hồi mạnh mẽ cho kim loại quý.",
+   "source": {
+    "name": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield | Kitco News",
+    "name_en": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-further-downside-fed-makes-major-policy-mistake-jay-hatfield"
+   },
+   "time_vn": "Thứ Hai 30/11/2026 23:47 giờ VN",
+   "title_en": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield",
+   "summary_en": "Jay Hatfield, founder of Infrastructure Capital Advisors, said that although he expects the Federal Reserve to eventually reverse course and cut interest rates next year, investors should remain cautious on gold until there is a clear shift in monetary policy.",
+   "reason_en": "He expects increasing oil supplies from the Middle East, combined with growing production from non-OPEC countries, to push oil prices to $75 a barrel next year.",
+   "time_en": "Monday, November 30, 2026, 11:47 EST",
+   "source2": {
+    "name": "Gold and silver prices may gain on this week’s AI headlines, payrolls data – Saxo Bank | Kitco News",
+    "name_en": "Gold and silver prices may gain on this week’s AI headlines, payrolls data – Saxo Bank | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-and-silver-prices-may-gain-weeks-ai-headlines-payrolls-data-saxo-bank"
+   },
+   "slot": "toi",
+   "published_vn": "2026-11-30 23:47",
+   "slug": "2026-11-30-chuyen-gia-canh-bao-fed-doi-mat-rui-ro-chinh-sach-khi-lam",
+   "slug_en": "2026-11-30-gold-faces-further-downside-as-the-fed-makes-a-major-policy"
+  },
+  {
+   "date": "2026-11-30",
    "category": "Ngân hàng TW",
    "priority": 1,
    "impact": "tăng",
