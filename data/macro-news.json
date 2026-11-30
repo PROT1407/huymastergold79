@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,141 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-01",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng chịu áp lực điều chỉnh ngắn hạn, chốt phiên ở 3.634,50 USD/oz",
+   "summary": "Giá vàng giao ngay (vàng giao ngay) chốt phiên đầu tuần quanh mức 3.634,50 USD/oz, giảm 18,50 USD tương đương 0,51% do đồng USD mạnh lên và kỳ vọng Fed tiếp tục thắt chặt chính sách tiền tệ. Trong phiên, giá vàng dao động trong biên độ từ 3.632,40 đến 3.703,70 USD/oz. Theo Kitco (09:00 EST 30/11), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 99,6%.",
+   "reason": "Ngắn hạn: Đồng USD mạnh lên hướng mốc 104,2 và kỳ vọng Fed giữ nguyên chính sách thắt chặt tạo áp lực đè giá vàng. Dài hạn: Hoạt động mua ròng của Ngân hàng Trung ương Trung Quốc (26 tấn trong tháng 10) cùng rủi ro địa chính trị tiếp tục là bệ đỡ vững chắc cho vàng.",
+   "source": {
+    "name": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report | Kitco News",
+    "name_en": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-slips-below-3650-silver-weakens-fed-tightening-expectations-persist"
+   },
+   "time_vn": "Thứ Ba 01/12/2026 04:42 giờ VN",
+   "title_en": "Gold slips below $3,650, silver weakens as Fed tightening expectations persist",
+   "summary_en": "Spot gold was trading near $3,634.50 an ounce, down $18.50, or 0.51%, while silver was trading near $43.050 an ounce, down $0.570, or 1.31%. Gold had traded between $3,632.40 and $3,703.70 during the session.",
+   "reason_en": "Unresolved geopolitical tensions maintain underlying defensive demand, although expectations for restrictive Federal Reserve policy and dollar strength continue to limit the metal's immediate response.",
+   "time_en": "Monday, November 30, 2026, 16:42 EST",
+   "source2": {
+    "name": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "name_en": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-near-term-pressure-strong-us-data-and-equity-rebound-fiscal"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-01 04:42",
+   "slug": "2026-12-01-vang-chiu-ap-luc-dieu-chinh-ngan-han-chot-phien-o-3-634-50",
+   "slug_en": "2026-12-01-gold-slips-below-3-650-silver-weakens-as-fed-tightening"
+  },
+  {
+   "date": "2026-12-01",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Mô hình định giá của WisdomTree cho thấy giá trị hợp lý của vàng ở trên mức 4.000 USD/oz",
+   "summary": "Nitesh Shah, Trưởng bộ phận Nghiên cứu Hàng hóa và Kinh tế Vĩ mô tại WisdomTree, cho biết mô hình định giá vàng dựa trên các giả định sơ bộ đặt giá trị hợp lý của kim loại quý này ngay trên mức 4.000 USD/oz, dù áp lực bán gần đây đã đẩy giá vàng xuống mức thấp nhất 15 tháng.",
+   "reason": "Ngắn hạn: Thị trường chịu biến động và định giá có thể sụt giảm thêm trước mắt. Dài hạn: Rủi ro nghiêng về chiều tăng, vàng vẫn là công cụ đa dạng hóa danh mục quan trọng và hấp dẫn khi giao dịch dưới giá trị cơ bản.",
+   "source": {
+    "name": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah | Kitco News",
+    "name_en": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-30/golds-fair-value-remains-above-4000-risks-skewed-upside-wisdomtrees-nitesh"
+   },
+   "time_vn": "Thứ Ba 01/12/2026 04:42 giờ VN",
+   "title_en": "Gold’s fair value remains above $4,000, with risks skewed to the upside - WisdomTree’s Nitesh Shah",
+   "summary_en": "Despite the recent volatility, he said that his gold valuation model, based on preliminary assumptions, puts the precious metal’s fair value just above $4,000 an ounce.",
+   "reason_en": "Although prices could fall another couple of hundred dollars in the near term, he said that the potential upside could exceed $1,000 an ounce.",
+   "time_en": "Monday, November 30, 2026, 16:42 EST",
+   "source2": {
+    "name": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "name_en": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-near-term-pressure-strong-us-data-and-equity-rebound-fiscal"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-01 04:42",
+   "slug": "2026-12-01-mo-hinh-dinh-gia-cua-wisdomtree-cho-thay-gia-tri-hop-ly-cua",
+   "slug_en": "2026-12-01-golds-fair-value-remains-above-4-000-with-risks-skewed-to"
+  },
+  {
+   "date": "2026-12-01",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Standard Chartered hạ vàng xuống trung lập nhưng nhìn nhận dài hạn vẫn được hỗ trợ bởi ngân hàng trung ương",
+   "summary": "Các chiến lược gia tại Standard Chartered đã hạ dự báo vàng xuống phân bổ Trung lập với tỷ trọng 5% trong danh mục cân bằng, do áp lực từ đồng USD kiên cường và kỳ vọng Fed diều hâu, tuy nhiên nhu cầu từ các ngân hàng trung ương và lo ngại tài khóa sẽ hỗ trợ giá dài hạn.",
+   "reason": "Ngắn hạn: Dữ liệu kinh tế Mỹ tích cực và sự phục hồi của thị trường chứng khoán tạo áp lực bán giải chấp lên vàng. Dài hạn: Vấn đề tài khóa và nhu cầu mua từ các NHTG thị trường mới nổi giữ vững sức hấp dẫn của vàng.",
+   "source": {
+    "name": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "name_en": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-near-term-pressure-strong-us-data-and-equity-rebound-fiscal"
+   },
+   "time_vn": "Thứ Ba 01/12/2026 04:42 giờ VN",
+   "title_en": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard Chartered",
+   "summary_en": "We retain gold as a Neutral allocation, with a 5% weight in our balanced portfolio, maintaining exposure to its recovery while favouring equities on a relative basis.",
+   "reason_en": "Near-term headwinds drive our decision to downgrade gold to Neutral, as the metal has faced pressure from a resilient USD, hawkish Fed expectations and liquidation to meet margin calls during the equity drawdown.",
+   "time_en": "Monday, November 30, 2026, 16:42 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-01 04:42",
+   "slug": "2026-12-01-standard-chartered-ha-vang-xuong-trung-lap-nhung-nhin-nhan",
+   "slug_en": "2026-12-01-gold-faces-near-term-pressure-from-strong-us-data-and"
+  },
+  {
+   "date": "2026-12-01",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Jay Hatfield cảnh báo chính sách của Fed có nguy cơ đẩy kinh tế Mỹ vào suy thoái",
+   "summary": "Jay Hatfield, nhà sáng lập Infrastructure Capital Advisors, nhận định rằng Fed đang duy trì lập trường thắt chặt tiền tệ diều hâu quá mức và có thể tạo ra sai lầm chính sách đáng kể, mặc dù lạm phát lõi thực tế đã hạ nhiệt đáng kể khi loại trừ chi phí năng lượng và thuế quan.",
+   "reason": "Ngắn hạn: Chính sách thắt chặt tiếp tục đè nặng lên giá vàng. Dài hạn: Fed cuối cùng sẽ phải đảo chiều cắt giảm lãi suất khi dữ liệu kinh tế suy yếu, tạo đà bứt phá cho vàng.",
+   "source": {
+    "name": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield | Kitco News",
+    "name_en": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-further-downside-fed-makes-major-policy-mistake-jay-hatfield"
+   },
+   "time_vn": "Thứ Ba 01/12/2026 04:42 giờ VN",
+   "title_en": "Gold faces further downside as the Fed makes a major policy mistake – Jay Hatfield",
+   "summary_en": "Gold prices continue to hold critical support above $3,600 an ounce, but the market could face further selling pressure as the Federal Reserve doubles down on its hawkish monetary policy.",
+   "reason_en": "Although he expects the Federal Reserve to eventually reverse course and cut interest rates next year, investors should remain cautious on gold until there is a clear shift in monetary policy.",
+   "time_en": "Monday, November 30, 2026, 16:42 EST",
+   "source2": {
+    "name": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "name_en": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-near-term-pressure-strong-us-data-and-equity-rebound-fiscal"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-01 04:42",
+   "slug": "2026-12-01-jay-hatfield-canh-bao-chinh-sach-cua-fed-co-nguy-co-day",
+   "slug_en": "2026-12-01-gold-faces-further-downside-as-the-fed-makes-a-major-policy"
+  },
+  {
+   "date": "2026-12-01",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Saxo Bank: Báo cáo việc làm và biến động AI là yếu tố định hình đà phục hồi của vàng và bạc",
+   "summary": "Các nhà phân tích kim loại quý tại Saxo Bank cho biết vàng và bạc đang lấy lại đà tăng, lần lượt cao hơn 7% và 15% so với mức đáy tháng 11 nhờ lợi suất trái phiếu giảm, đồng thời báo cáo việc làm phi nông nghiệp NFP sắp tới sẽ là thử thách cốt lõi.",
+   "reason": "Ngắn hạn: Dữ liệu việc làm yếu vừa phải có thể làm giảm kỳ vọng thắt chặt của Fed mà không gây ra nỗi sợ suy thoái, tạo điểm ngọt cho kim loại quý. Dài hạn: Xu hướng giảm lợi suất thực và nhu cầu đa dạng hóa là trụ cột dài hạn.",
+   "source": {
+    "name": "Gold and silver prices may gain on this week’s AI headlines, payrolls data – Saxo Bank | Kitco News",
+    "name_en": "Gold and silver prices may gain on this week’s AI headlines, payrolls data – Saxo Bank | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-and-silver-prices-may-gain-weeks-ai-headlines-payrolls-data-saxo-bank"
+   },
+   "time_vn": "Thứ Ba 01/12/2026 04:42 giờ VN",
+   "title_en": "Gold and silver prices may gain on this week’s AI headlines, payrolls data – Saxo Bank",
+   "summary_en": "Gold and silver are regaining momentum, with the precious metals up 7% and 15% respectively from their November lows amid declining Treasury yields, and AI-led equity volatility and Friday’s employment report could provide a catalyst for further gains.",
+   "reason_en": "Central-bank buying, fiscal sustainability concerns and diversification away from US assets remain longer-term pillars of support for gold.",
+   "time_en": "Monday, November 30, 2026, 16:42 EST",
+   "source2": {
+    "name": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "name_en": "Gold faces near-term pressure from strong US data and equity rebound, but fiscal concerns and sovereign demand support long-term – Standard ",
+    "url": "https://www.kitco.com/news/article/2026-11-30/gold-faces-near-term-pressure-strong-us-data-and-equity-rebound-fiscal"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-01 04:42",
+   "slug": "2026-12-01-saxo-bank-bao-cao-viec-lam-va-bien-dong-ai-la-yeu-to-dinh",
+   "slug_en": "2026-12-01-gold-and-silver-prices-may-gain-on-this-weeks-ai-headlines"
+  },
   {
    "date": "2026-11-30",
    "category": "Vàng",
