@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,29 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-11-30",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "United Fidelity Bank đóng cửa trong vụ ngân hàng Mỹ phá sản lớn nhất hơn 2 năm",
+   "summary": "Cơ quan quản lý Mỹ đã đóng cửa United Fidelity Bank vào ngày thứ Sáu trong vụ ngân hàng phá sản lớn nhất nước Mỹ trong hơn hai năm, với First Citizens Bank mua lại tài sản của nhà băng này.",
+   "reason": "Sự cố sụp đổ ngân hàng lớn làm dấy lên rủi ro hệ thống tài chính, thường tạo lực cầu trú ẩn an toàn hỗ trợ cho vàng trong ngắn hạn.",
+   "source": {
+    "name": "United Fidelity Bank shut in biggest US bank failure in 2 years, First Citizens buys assets | Kitco News",
+    "name_en": "United Fidelity Bank shut in biggest US bank failure in 2 years, First Citizens buys assets | Kitco News",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-11-29/united-fidelity-bank-shut-biggest-us-bank-failure-2-years-first"
+   },
+   "time_vn": "Thứ Hai 30/11/2026 10:45 giờ VN",
+   "title_en": "United Fidelity Bank shut in biggest US bank failure in 2 years, First Citizens buys assets",
+   "summary_en": "United Fidelity Bank was closed by US regulators on Friday in the nation's biggest bank failure in more than two years, with First Citizens Bank buying the lender's assets.",
+   "reason_en": "Banking sector stress and systemic risks tend to boost safe-haven demand for gold in the short term.",
+   "time_en": "Sunday, November 29, 2026, 22:45 EST",
+   "slot": "sang",
+   "published_vn": "2026-11-30 10:45",
+   "slug": "2026-11-30-united-fidelity-bank-dong-cua-trong-vu-ngan-hang-my-pha-san",
+   "slug_en": "2026-11-30-united-fidelity-bank-shut-in-biggest-us-bank-failure-in-2"
+  },
   {
    "date": "2026-11-29",
    "category": "Vàng",
