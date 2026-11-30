@@ -64,6 +64,7 @@ function feedbackText(debug) {
   if (debug.failedNumbers && debug.failedNumbers.length) lines.push(`Số không có trong nguồn: ${debug.failedNumbers.join(', ')}.`);
   if (debug.missingFacts && debug.missingFacts.length) lines.push(`Số liệu nguồn chưa có trong bản tin: ${debug.missingFacts.join(', ')}.`);
   lines.push('Viết lại và chỉ dùng danh sách số liệu đã thu thập.');
+  lines.push('Nếu số không đối chiếu được chính xác, được phép làm tròn hoặc viết khoảng/gần, hoặc bỏ số và viết định tính. Không viết số không có trong nguồn. Nguồn contextOnly chỉ dùng làm tiêu đề/ngữ cảnh.');
   return lines.join('\n');
 }
 
@@ -72,6 +73,7 @@ function buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pr
     taskInstruction(task, clock, { fedwatch, week }),
     'Chỉ dùng các dữ kiện và URL đã thu thập bên dưới.',
     'Không bịa số liệu hoặc nguồn.',
+    'Số gần đúng hoặc làm tròn từ nguồn thì được. Nguồn contextOnly chỉ dùng làm tiêu đề/ngữ cảnh, không lấy số liệu từ đó.',
     '',
   ];
   const note = feedbackText(feedback);
@@ -103,6 +105,7 @@ function buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pr
     lines.push(`${index + 1}. name: ${src.name}`);
     lines.push(`url: ${src.url}`);
     if (src.published) lines.push(`published: ${src.published}`);
+    if (src.contextOnly) lines.push('contextOnly: yes (chỉ tiêu đề/ngữ cảnh, không lấy số liệu).');
     lines.push(`excerpt: ${src.excerpt}`);
   });
   return lines.join('\n');

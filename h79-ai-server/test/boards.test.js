@@ -731,3 +731,36 @@ test('start listens on 0.0.0.0', async () => {
     });
   }
 });
+
+test('figure-check salvage still publishes after stripping unsourced numbers', async () => {
+  let calls = 0;
+  const fetchImpl = async (url, init) => {
+    const target = String(url);
+    if (target.includes('generativelanguage')) {
+      calls += 1;
+      const payload = JSON.parse(init.body);
+      if (payload.generationConfig && payload.generationConfig.temperature === 0) {
+        return geminiResponse(JSON.parse(init.body).contents[0].parts[0].text);
+      }
+      return geminiResponse(`\`\`\`json\n${JSON.stringify({
+        items: [{ title: 'Vàng giữ 4.087', summary: 'Vàng giao ngay giữ quanh 4.087 USD. Có ý kiến nêu 9.999 USD.', reason: 'Lợi suất dịu, vàng 4.087.', title_en: 'Gold holds', summary_en: 'Spot gold steadied near $4,087. Some notes cited 9,999.', reason_en: 'Yields eased near $4,087.', category: 'Vàng', impact: 'tăng', source_url: ARTICLE }],
+        fedwatch_note: 'Chưa có xác suất FedWatch trong nguồn.',
+      })}\n\`\`\``);
+    }
+    if (target === ARTICLE) return articlePage();
+    if (target.includes('cnbc.com') || target.includes('investing.com')) return indexPage([ARTICLE]);
+    return new Response('down', { status: 404, headers: { 'content-type': 'text/html' } });
+  };
+  await withServer({ env: env(), fetchImpl }, async (port) => {
+    const res = await request(port, {
+      method: 'POST',
+      path: '/api/boards',
+      headers: authHeaders(),
+      body: JSON.stringify({ task: 'macro', datetime_vn: '2026-11-10 06:37' }),
+    });
+    assert.equal(res.status, 200, JSON.stringify(res.json && res.json.debug || res.json));
+    assert.match(res.json.text, /4\.087/);
+    assert.equal(res.json.text.includes('9.999') || res.json.text.includes('9,999') || res.json.text.includes('9999'), false);
+    assert.ok(calls >= 1);
+  });
+});

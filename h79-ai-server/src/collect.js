@@ -608,16 +608,18 @@ async function collectNews(task, fetchImpl, clock) {
     if (!inWindow(day, window)) continue;
     const plain = htmlToText(page.raw.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, ' '));
     const name = extractTitle(page.raw) || new URL(page.url).hostname;
-    const facts = preferNewest(extractFacts(plain, page.url, name).map((fact) => {
+    let contextOnly = false;
+    try { contextOnly = new URL(page.url).hostname.toLowerCase().endsWith('finance.yahoo.com'); } catch { contextOnly = false; }
+    const facts = contextOnly ? [] : preferNewest(extractFacts(plain, page.url, name).map((fact) => {
       const spots = spotValues(fact.sentence);
       const extra = payrollFact(fact.sentence) || forecastFact(fact.sentence) || { kind: 'market' };
       return { ...fact, published, ...extra };
     }));
     const excerpt = (plain || keySentences(plain)).slice(0, 20000);
     if (!excerpt || !/\d/.test(excerpt)) continue;
-    const hits = fedwatchSentences(plain);
+    const hits = contextOnly ? [] : fedwatchSentences(plain);
     for (const sentence of hits) fedItems.push({ sentence, name, url: page.url, published });
-    sources.push({ name, url: page.url, published, excerpt, normalized: plain.slice(0, 20000), facts, fedwatch: hits });
+    sources.push({ name, url: page.url, published, excerpt, normalized: plain.slice(0, 20000), facts, fedwatch: hits, contextOnly });
   }
   const facts = preferNewest(sources.flatMap((src) => src.facts || []));
   return {

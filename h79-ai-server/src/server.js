@@ -4,7 +4,7 @@ const http = require('node:http');
 const { readBearer, tokensMatch } = require('./auth');
 const { collect } = require('./collect');
 const { digitSignature, generateBoard, proofreadBoard, rewriteSentences } = require('./gemini');
-const { gate, parseBoard, quotesBefore, renderText, replaceFlagged, sanitizePrevious } = require('./quality');
+const { gate, isFigureGateFailure, parseBoard, quotesBefore, renderText, replaceFlagged, salvageFigureBoard, sanitizePrevious } = require('./quality');
 const { resolveClock } = require('./time');
 
 const BODY_LIMIT = 256 * 1024;
@@ -299,6 +299,10 @@ function createServer(options = {}) {
       checked = gate(gateInput(text, true));
     }
     checked = await rewritePhrases(checked);
+    if (!checked.ok && isFigureGateFailure(checked)) {
+      const salvaged = salvageFigureBoard({ ...gateInput(text, true), board: checked.board });
+      if (salvaged && salvaged.ok) checked = salvaged;
+    }
     if (!checked.ok) {
       send(res, checked.status || 422, { ok: false, error: checked.error, debug: checked.debug || { failedNumbers: [], missingFacts: [] } });
       return;
