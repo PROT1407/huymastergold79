@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { dateWindow, weekRange, fedwatchSentences, htmlToText, isArticleUrl, isHomepageUrl, payrollFact, preferNewest, pricePathFromFacts, renderPriceLines } = require('../src/collect');
-const { contradictsClock, dedupeSentences, extractNumbers, failedNumbers, gate, learnNumberRoles, lintBoard, lockDomesticBoard, missingCore, movesMatchProducts, polishVn, repeatedWord, salvageFigureBoard, stripUnsourcedHedge, styleVnFields } = require('../src/quality');
+const { applySpdr, contradictsClock, dedupeSentences, extractNumbers, failedNumbers, gate, learnNumberRoles, lintBoard, lockDomesticBoard, missingCore, movesMatchProducts, polishVn, repeatedWord, salvageFigureBoard, stripUnsourcedHedge, styleVnFields } = require('../src/quality');
 const { clockFromVnString } = require('../src/time');
 
 const tuesday = clockFromVnString('2026-11-10 06:37');
@@ -1095,4 +1095,105 @@ test('yahoo contextOnly numbers are not figure sources and salvage drops unsourc
   });
   assert.equal(published.ok, true, JSON.stringify(published.debug || published.error));
   assert.match(published.board.items[0].title, /Phố Wall/);
+});
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { parseSpdrArchive, fetchSpdrHoldings, SPDR_ARCHIVE_URL } = require('../src/spdr');
+
+const spdrFixture = fs.readFileSync(path.join(__dirname, 'fixtures/spdr-gld-archive.xlsx'));
+
+test('parses official SPDR Gold Trust archive tonnes, daily change and date', () => {
+  const spdr = parseSpdrArchive(spdrFixture);
+  assert.equal(spdr.date, '2026-11-30');
+  assert.equal(spdr.tonnes, 1032.44);
+  assert.equal(spdr.change, 4.56);
+  assert.equal(spdr.prevDate, '2026-11-27');
+  assert.match(spdr.sentence, /1\.032,44 tấn vàng tính đến ngày 30\/11\/2026/);
+  assert.match(spdr.sentence, /tăng 4,56 tấn so với phiên trước \(27\/11\/2026\)/);
+  assert.match(spdr.sentenceEn, /1,032\.44 tonnes of gold as of 30\/11\/2026/);
+});
+
+test('SPDR holdings fetch returns null on failure and never throws', async () => {
+  assert.equal(await fetchSpdrHoldings(async () => { throw new Error('down'); }), null);
+  assert.equal(await fetchSpdrHoldings(async () => ({ ok: false, status: 500 })), null);
+  assert.equal(await fetchSpdrHoldings(async () => ({
+    ok: true,
+    status: 200,
+    url: 'https://example.com/not-spdr',
+    headers: { get: () => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    arrayBuffer: async () => spdrFixture,
+  })), null);
+});
+
+test('SPDR holdings fetch parses a successful official archive response', async () => {
+  const spdr = await fetchSpdrHoldings(async () => ({
+    ok: true,
+    status: 200,
+    url: SPDR_ARCHIVE_URL,
+    headers: { get: () => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    arrayBuffer: async () => spdrFixture,
+  }));
+  assert.equal(spdr.tonnes, 1032.44);
+  assert.equal(spdr.change, 4.56);
+  assert.equal(spdr.date, '2026-11-30');
+});
+
+test('macro board adds a sourced SPDR holdings line, and still publishes if SPDR is missing', () => {
+  const source = {
+    name: 'Kitco',
+    url: 'https://www.kitco.com/news/article/2026-11-09/gold-holds',
+    published: '2026-11-09',
+    excerpt: 'Spot gold held near 4,087.26 dollars.',
+    normalized: 'Spot gold held near 4,087.26 dollars.',
+    facts: [],
+    contextOnly: false,
+  };
+  const draft = {
+    items: [{
+      title: 'Vàng giữ gần 4.087',
+      title_en: 'Gold near 4,087',
+      summary: 'Vàng giao ngay quanh 4.087 USD/oz.',
+      summary_en: 'Spot gold near 4,087 an ounce.',
+      reason: 'Theo Kitco.',
+      reason_en: 'Per Kitco.',
+      category: 'Vàng',
+      impact: 'trung lập',
+      source_url: source.url,
+    }],
+    fedwatch_note: 'Chưa có xác suất FedWatch trong nguồn.',
+  };
+  const spdr = parseSpdrArchive(spdrFixture);
+  const withSpdr = gate({
+    task: 'macro',
+    final: true,
+    clock: tuesday,
+    sources: [source],
+    fedwatch: { stated: false, items: [] },
+    prices: [],
+    facts: [],
+    priceLines: [],
+    spdr,
+    text: JSON.stringify(draft),
+  });
+  assert.equal(withSpdr.ok, true, JSON.stringify(withSpdr.debug || withSpdr.error));
+  assert.match(withSpdr.board.items[0].summary, /1\.032,44 tấn vàng tính đến ngày 30\/11\/2026/);
+  assert.match(withSpdr.board.items[0].summary, /tăng 4,56 tấn/);
+  assert.match(withSpdr.board.spdr_note, /30\/11\/2026/);
+  const without = gate({
+    task: 'macro',
+    final: true,
+    clock: tuesday,
+    sources: [source],
+    fedwatch: { stated: false, items: [] },
+    prices: [],
+    facts: [],
+    priceLines: [],
+    text: JSON.stringify(draft),
+  });
+  assert.equal(without.ok, true, JSON.stringify(without.debug || without.error));
+  assert.equal(/SPDR Gold Trust/.test(without.board.items[0].summary), false);
+  const once = { items: [{ summary: `${draft.items[0].summary} ${spdr.sentence}`, summary_en: draft.items[0].summary_en }] };
+  applySpdr(once, spdr);
+  assert.equal(once.items[0].summary.split('SPDR Gold Trust').length - 1, 1);
 });

@@ -917,6 +917,36 @@ function applyFedwatch(board, fedwatch) {
   return true;
 }
 
+
+function mentionsSpdr(text) {
+  return /SPDR Gold Trust|\bGLD\b|quỹ SPDR/i.test(String(text || ''));
+}
+
+function applySpdr(board, spdr) {
+  if (!board || !spdr || !spdr.sentence) return false;
+  const line = String(spdr.sentence).trim();
+  const lineEn = String(spdr.sentenceEn || '').trim();
+  board.spdr_note = line;
+  if (Array.isArray(board.items) && board.items[0]) {
+    const first = board.items[0];
+    if (!mentionsSpdr(`${first.summary || ''} ${first.reason || ''}`)) {
+      first.summary = `${String(first.summary || '').trim()} ${line}`.trim();
+    }
+    if (lineEn && first.summary_en && !mentionsSpdr(first.summary_en)) {
+      first.summary_en = `${String(first.summary_en).trim()} ${lineEn}`.trim();
+    }
+  }
+  if (Array.isArray(board.sections) && board.sections.length && !board.sections.some((section) => mentionsSpdr(section && section.p))) {
+    const target = board.sections[0];
+    target.p = `${String(target.p || '').trim()} ${line}`.trim();
+  }
+  if (lineEn && Array.isArray(board.sections_en) && board.sections_en.length && !board.sections_en.some((section) => mentionsSpdr(section && section.p))) {
+    const target = board.sections_en[0];
+    target.p = `${String(target.p || '').trim()} ${lineEn}`.trim();
+  }
+  return true;
+}
+
 function postUrl(task, clock) {
   if (task === 'domestic') return 'https://h79gold.com/gia-vang.html';
   if (task === 'weekly') return `https://h79gold.com/bai/${clock.dateVn}-tong-hop-tin-vang-tuan-qua.html`;
@@ -1001,6 +1031,7 @@ function gate(input) {
     ...((input.fedwatch && input.fedwatch.items) || []).map((item) => item.sentence || ''),
     ...(input.priceLines || []),
     ...((input.facts || []).map((fact) => fact.sentence)),
+    ...((input.spdr && [input.spdr.sentence, input.spdr.sentenceEn]) || []).filter(Boolean),
   ].join('\n'));
   allowed.ints.add(String(clock.year));
   allowed.exact.add(String(clock.year));
@@ -1008,6 +1039,7 @@ function gate(input) {
     ...(input.sources || []).map((src) => src.normalized || src.excerpt || ''),
     ...((input.fedwatch && input.fedwatch.items) || []).map((item) => item.sentence || ''),
     ...((input.facts || []).map((fact) => fact.sentence)),
+    ...((input.spdr && [input.spdr.sentence, input.spdr.sentenceEn]) || []).filter(Boolean),
   ].join('\n');
   if (input.task === 'macro' || input.task === 'weekly') {
     for (const alias of learnNumberRoles(corpus).aliases) {
@@ -1033,6 +1065,7 @@ function gate(input) {
       stampItems(board.items, clock);
       const fedwatchRequired = Boolean(input.fedwatch && input.fedwatch.stated && (input.fedwatch.items || []).length);
       applyFedwatch(board, input.fedwatch);
+      applySpdr(board, input.spdr);
       styleVnFields(board, corpus);
       alignTitlePercents(board);
       const blob = board.items.map((item) => [item.title, item.title_en, item.summary, item.summary_en, item.reason, item.reason_en, item.time_vn, item.time_en].join('\n')).join('\n');
@@ -1070,6 +1103,7 @@ function gate(input) {
       styleVnFields(board, corpus);
       const sections = board.sections.length ? board.sections : [{ h: 'Tuần qua', p: 'Bản tin tuần ghép từ các mốc giá và số liệu đã đọc trong nguồn.' }];
       board.sections = sections;
+      applySpdr(board, input.spdr);
       const sectionsEn = Array.isArray(board.sections_en) ? board.sections_en : [];
       if (!board.title || !sections.length || !sectionsEn.length) {
         return reject('Bản tin tuần thiếu phần tiếng Việt hoặc tiếng Anh.', { failedNumbers: [], missingFacts: [], detail: 'missing weekly sections' }, true);
@@ -1315,7 +1349,7 @@ function stripUnsourcedFigures(board, allowed) {
     if (!Array.isArray(next[key])) continue;
     next[key] = next[key].map((section) => ({ ...section, p: stripUnsourcedText(section.p || '', allowed) })).filter((section) => String(section.p || '').trim());
   }
-  for (const field of ['title', 'title_en', 'share_fb', 'share_zalo', 'share_lead', 'fedwatch_note']) {
+  for (const field of ['title', 'title_en', 'share_fb', 'share_zalo', 'share_lead', 'fedwatch_note', 'spdr_note']) {
     if (typeof next[field] === 'string') next[field] = stripUnsourcedText(next[field], allowed);
   }
   if (next.items && !next.items.length) return null;
@@ -1330,6 +1364,7 @@ function salvageFigureBoard(input) {
     ...((input.fedwatch && input.fedwatch.items) || []).map((item) => item.sentence || ''),
     ...(input.priceLines || []),
     ...((input.facts || []).map((fact) => fact.sentence)),
+    ...((input.spdr && [input.spdr.sentence, input.spdr.sentenceEn]) || []).filter(Boolean),
     String(input.clock && input.clock.year || ''),
   ].join('\n')));
   if (!stripped) return { ok: false };
@@ -1350,6 +1385,7 @@ module.exports = {
   extractNumbers,
   failedNumbers,
   gate,
+  applySpdr,
   isFigureGateFailure,
   salvageFigureBoard,
   stripUnsourcedFigures,
