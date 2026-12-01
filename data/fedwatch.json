@@ -1,7 +1,7 @@
 {
  "_ghi_chu": "Xác suất lãi suất Fed theo CME FedWatch (suy ra từ giá hợp đồng tương lai Fed Funds 30 ngày). CME chặn truy cập tự động (403, điều khoản cấm scraping) nên số liệu được nhập TAY từ bài báo trích dẫn CME FedWatch – ghi rõ nguồn. Không tự bịa số. Để trống 'meetings' → web hiện trạng thái 'đang cập nhật'. Đơn vị: %, khoảng lãi suất theo điểm cơ bản (bps).",
- "updated_vn": "02:36 02/12/2026 (UTC+7)",
- "as_of_note": "8-9 meeting, with futures markets assigning a probability approaching 100% to a 25-basis point increase.",
+ "updated_vn": "06:42 02/12/2026 (UTC+7)",
+ "as_of_note": "8-9 policy meeting, with the latest published futures assessment indicating a 90.9% probability of a 25-basis point increase and a 9.1% probability of a larger 50-basis point move. 8-9 meeting, with futures markets assigning a probability approaching 100% to a 25-basis point increase.",
  "current_range": [
   375,
   400
@@ -12,9 +12,9 @@
   "name_en": "Federal Reserve – FOMC statement, Sep 16, 2026 (hike to 3.75%–4.00%)"
  },
  "source": {
-  "name": "Gold rises, silver rallies as dollar eases ahead of key U.S. jobs data - Kitco AM Report | Kitco News",
-  "url": "https://www.kitco.com/news/article/2026-12-01/gold-rises-silver-rallies-dollar-eases-ahead-key-us-jobs-data-kitco-am",
-  "name_en": "Gold rises, silver rallies as dollar eases ahead of key U.S. jobs data - Kitco AM Report | Kitco News"
+  "name": "Gold retreats toward $3,600 as yields rise, silver holds gains amid Wall Street rally - Kitco PM Report | Kitco News",
+  "url": "https://www.kitco.com/news/article/2026-12-01/gold-retreats-toward-3600-yields-rise-silver-holds-gains-amid-wall-street",
+  "name_en": "Gold retreats toward $3,600 as yields rise, silver holds gains amid Wall Street rally - Kitco PM Report | Kitco News"
  },
  "source_alt": {
   "name": "CNBC – Vàng cao nhất hơn 2 tuần; CME FedWatch ~66% cửa tăng tháng 12 (trong phiên)",
