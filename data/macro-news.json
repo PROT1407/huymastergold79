@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,141 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-02",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng đầu phiên nhờ USD hạ nhiệt và rủi ro địa chính trị",
+   "summary": "Giá vàng giao ngay có thời điểm phục hồi lên sát vùng 3.654 USD/oz, tăng 28,30 USD tương đương 0,78% khi đồng USD suy yếu từ các mức đỉnh gần đây, trong bối cảnh căng thẳng tại eo biển Hormuz gia tăng. Theo Kitco (08:36 EST 1/12), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 100%. Quỹ SPDR Gold Trust nắm 1.032,44 tấn vàng tính đến ngày 30/11/2026, tăng 4,56 tấn so với phiên trước (27/11/2026).",
+   "reason": "Ngắn hạn, việc đồng USD hạ nhiệt và nhu cầu trú ẩn trước rủi ro địa chính trị giúp vàng được hỗ trợ lực mua bắt đáy. Dài hạn, áp lực từ kỳ vọng thắt chặt tiền tệ của Fed vẫn duy trì xu hướng giằng co.",
+   "source": {
+    "name": "Gold rises, silver rallies as dollar eases ahead of key U.S. jobs data - Kitco AM Report | Kitco News",
+    "name_en": "Gold rises, silver rallies as dollar eases ahead of key U.S. jobs data - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/gold-rises-silver-rallies-dollar-eases-ahead-key-us-jobs-data-kitco-am"
+   },
+   "time_vn": "Thứ Tư 02/12/2026 02:36 giờ VN",
+   "title_en": "Gold Rises as Dollar Eases Ahead of Key U.S. Jobs Data",
+   "summary_en": "Spot gold traded near $3,654.10 an ounce, up $28.30 or 0.78%, supported by a softer dollar and renewed geopolitical concerns. SPDR Gold Trust (GLD) held 1,032.44 tonnes of gold as of 30/11/2026, up 4.56 tonnes from the previous session (27/11/2026).",
+   "reason_en": "In the short term, a softer dollar and geopolitical uncertainty provide defensive support for gold. Over the long term, ongoing Fed tightening expectations continue to pose headwinds.",
+   "time_en": "Tuesday, December 1, 2026, 14:36 EST",
+   "source2": {
+    "name": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "name_en": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-02 02:36",
+   "slug": "2026-12-02-vang-bat-tang-dau-phien-nho-usd-ha-nhiet-va-rui-ro-dia",
+   "slug_en": "2026-12-02-gold-rises-as-dollar-eases-ahead-of-key-u-s-jobs-data"
+  },
+  {
+   "date": "2026-12-02",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Số lượng việc làm trống JOLTS tăng mạnh hơn dự kiến củng cố kỳ vọng Fed tăng lãi suất",
+   "summary": "",
+   "reason": "Ngắn hạn, dữ liệu việc làm tích cực tạo thêm dư địa để Fed cân nhắc nâng lãi suất, qua đó đẩy lợi suất trái phiếu và USD tăng, gây sức ép đè nặng lên giá vàng. Dài hạn, sức khỏe thị trường lao động phản ánh nền kinh tế chưa suy yếu đáng kể.",
+   "source": {
+    "name": "Gold price hit with more selling pressure as rise in job openings support rate hikes | Kitco News",
+    "name_en": "Gold price hit with more selling pressure as rise in job openings support rate hikes | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/gold-price-hit-more-selling-pressure-rise-job-openings-support-rate-hikes"
+   },
+   "time_vn": "Thứ Tư 02/12/2026 02:36 giờ VN",
+   "title_en": "Job Openings Rise in October, Supporting Fed Rate Hike Expectations",
+   "summary_en": "October job openings rose to 7.74 million, significantly beating economists' expectations of 7.44 million.",
+   "reason_en": "Short-term resilience in the labor market gives the Fed room to consider rate hikes, supporting yields and the dollar, which pressures gold. Long-term, economic strength alters policy timelines.",
+   "time_en": "Tuesday, December 1, 2026, 14:36 EST",
+   "source2": {
+    "name": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "name_en": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-02 02:36",
+   "slug": "2026-12-02-so-luong-viec-lam-trong-jolts-tang-manh-hon-du-kien-cung-co",
+   "slug_en": "2026-12-02-job-openings-rise-in-october-supporting-fed-rate-hike"
+  },
+  {
+   "date": "2026-12-02",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "ISM Sản xuất tháng 11 giảm nhẹ xuống 55,4 nhưng vẫn duy trì trong vùng mở rộng",
+   "summary": "Viện Quản lý Cung ứng cho biết chỉ số PMI sản xuất tháng 11 giảm nhẹ xuống 55,4 từ mức 55,5 của tháng 10, dù vậy hoạt động sản xuất của Mỹ vẫn nằm trong vùng mở rộng.",
+   "reason": "Ngắn hạn, số liệu sản xuất vượt mong đợi ban đầu làm gia tăng áp lực bán tháo kỹ thuật trên thị trường kim loại quý sau các mốc kháng cự. Dài hạn, các yếu tố biến động giá cả và chi phí tiếp tục chi phối tâm lý nhà đầu tư.",
+   "source": {
+    "name": "Gold price turns negative after ISM Manufacturing PMI dips to 55.4, prices moderate | Kitco News",
+    "name_en": "Gold price turns negative after ISM Manufacturing PMI dips to 55.4, prices moderate | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/gold-price-turns-negative-after-ism-manufacturing-pmi-dips-554-prices"
+   },
+   "time_vn": "Thứ Tư 02/12/2026 02:36 giờ VN",
+   "title_en": "ISM Manufacturing PMI Dips to 55.4 in November",
+   "summary_en": "The ISM Manufacturing Purchasing Managers Index dipped slightly to 55.4 in November after posting 55.5 in October.",
+   "reason_en": "Short-term strong manufacturing data triggered sharp selling pressure on gold. Long-term, pricing volatility influences market sentiment.",
+   "time_en": "Tuesday, December 1, 2026, 14:36 EST",
+   "source2": {
+    "name": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "name_en": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-02 02:36",
+   "slug": "2026-12-02-ism-san-xuat-thang-11-giam-nhe-xuong-55-4-nhung-van-duy-tri",
+   "slug_en": "2026-12-02-ism-manufacturing-pmi-dips-to-55-4-in-november"
+  },
+  {
+   "date": "2026-12-02",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "UBS hạ dự báo giá vàng cuối năm 2026 xuống 4.250 USD/oz",
+   "summary": "Ngân hàng lớn của Thụy Sĩ UBS đã điều chỉnh hạ mục tiêu giá vàng cuối năm 2026 từ 4.500 USD xuống 4.250 USD/oz do hiệu suất kém kể từ tháng 2, đồng thời kỳ vọng xu hướng dài hạn vẫn mang tính xây dựng.",
+   "reason": "Ngắn hạn, việc điều chỉnh dự báo từ các tổ chức lớn phản ánh áp lực từ lãi suất thực cao và chi phí cơ hội của việc nắm giữ tài sản không sinh lời. Dài hạn, nhu cầu từ các ngân hàng trung ương và nhà đầu tư tổ chức vẫn làm bệ đỡ vững chắc.",
+   "source": {
+    "name": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "name_en": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz"
+   },
+   "time_vn": "Thứ Tư 02/12/2026 02:36 giờ VN",
+   "title_en": "UBS Lowers 2026 Year-End Gold Price Forecast to $4,250/oz",
+   "summary_en": "UBS lowered its 2026 year-end price target from $4,500 per ounce down to $4,250 while maintaining a constructive long-term outlook.",
+   "reason_en": "Short-term forecast cuts reflect high real rates and opportunity costs. Long-term, structural sovereign demand underpins valuations.",
+   "time_en": "Tuesday, December 1, 2026, 14:36 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-02 02:36",
+   "slug": "2026-12-02-ubs-ha-du-bao-gia-vang-cuoi-nam-2026-xuong-4-250-usd-oz",
+   "slug_en": "2026-12-02-ubs-lowers-2026-year-end-gold-price-forecast-to-4-250-oz"
+  },
+  {
+   "date": "2026-12-02",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Quỹ SPDR Gold Trust tăng nắm giữ thêm 4,56 tấn vàng",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust ghi nhận lượng vàng nắm giữ đạt 1.032,44 tấn tính đến ngày 30/11/2026, tăng 4,56 tấn so với phiên trước đó ngày 27/11/2026.",
+   "reason": "Ngắn hạn, việc dòng vốn ETF quay trở lại cho thấy lực mua gom tích lũy từ các nhà đầu tư lớn tại các vùng giá thấp. Dài hạn, động thái này củng cố niềm tin vào kênh nắm giữ vàng vật chất.",
+   "source": {
+    "name": "Gold tokenization is providing a lifeline to the precious metal as institutional demand builds – Gold Token CEO | Kitco News",
+    "name_en": "Gold tokenization is providing a lifeline to the precious metal as institutional demand builds – Gold Token CEO | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/gold-tokenization-providing-lifeline-precious-metal-institutional-demand"
+   },
+   "time_vn": "Thứ Tư 02/12/2026 02:36 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Increase by 4.56 Tonnes",
+   "summary_en": "SPDR Gold Trust held 1,032.44 tonnes of gold as of 30/11/2026, up 4.56 tonnes from the previous session on 27/11/2026.",
+   "reason_en": "Short-term inflows into gold ETFs indicate bargain hunting by institutional players at lower price tiers. Long-term, physical-backed demand reinforces market stability.",
+   "time_en": "Tuesday, December 1, 2026, 14:36 EST",
+   "source2": {
+    "name": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "name_en": "Gold’s ‘disappointing year’ prompts UBS to cut year-end price forecast to $4,250/oz | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-01/golds-disappointing-year-prompts-ubs-cut-year-end-price-forecast-4250oz"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-02 02:36",
+   "slug": "2026-12-02-quy-spdr-gold-trust-tang-nam-giu-them-4-56-tan-vang",
+   "slug_en": "2026-12-02-spdr-gold-trust-holdings-increase-by-4-56-tonnes"
+  },
   {
    "date": "2026-12-01",
    "category": "Vàng",
