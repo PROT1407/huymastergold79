@@ -23,6 +23,7 @@ function taskInstruction(task, clock, extra) {
       extra.fedwatch && extra.fedwatch.stated
         ? 'FedWatch: chỉ được dùng các câu đã đánh dấu, kèm nguồn và thời điểm của câu đó.'
         : 'FedWatch: không có câu nào nêu xác suất. Phải ghi rõ chưa có số FedWatch trong nguồn, không điền phần trăm.',
+      'Nếu có số liệu quỹ SPDR Gold Trust (GLD), thêm vào bản tin: số tấn đang nắm, thay đổi so với phiên trước, và ngày của số liệu. Chép đúng số từ nguồn quỹ.',
       'Trả về một khối ```json với khóa items (title, title_en, summary, summary_en, reason, reason_en, category, impact, source_url), fedwatch_note, share_fb, share_zalo.',
       'category: Vàng, Lợi suất, Dầu mỏ, Fed, Tương quan hoặc Ngân hàng TW. impact: tăng, giảm hoặc trung lập.',
     ].join('\n');
@@ -46,6 +47,7 @@ function taskInstruction(task, clock, extra) {
       'Không thêm nhận định địa chính trị. Không viết đàm phán với Iran là lực hỗ trợ giá, trừ khi một câu dữ kiện nói đúng điều đó.',
       'Không viết vùng vào lệnh và không viết kế hoạch mua hoặc bán.',
       'Phải đưa đủ diễn biến giá và mọi số liệu đã tách (lương, phần trăm, lộ trình các năm). Chép đúng câu nguồn. Không biến một mốc tương lai thành mức giá đang giữ.',
+      'Nếu có số liệu quỹ SPDR Gold Trust (GLD), thêm vào bản tin: số tấn đang nắm, thay đổi so với phiên trước, và ngày của số liệu. Chép đúng số từ nguồn quỹ.',
       'Trả về một khối ```json với khóa title, title_en, sections[{h,p}], sections_en[{h,p}], share_fb, share_zalo.',
     ].join('\n');
   }
@@ -68,7 +70,7 @@ function feedbackText(debug) {
   return lines.join('\n');
 }
 
-function buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, feedback }) {
+function buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback }) {
   const lines = [
     taskInstruction(task, clock, { fedwatch, week }),
     'Chỉ dùng các dữ kiện và URL đã thu thập bên dưới.',
@@ -97,6 +99,12 @@ function buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pr
   if (fedwatch && fedwatch.stated) {
     lines.push('Câu FedWatch trong bài báo:');
     for (const item of fedwatch.items) lines.push(`- ${item.published || ''} ${item.url}: ${item.sentence}`);
+    lines.push('');
+  }
+  if (spdr && spdr.sentence) {
+    lines.push('Số liệu quỹ SPDR Gold Trust (GLD) lấy trực tiếp từ nguồn chính thức, chép đúng số và ngày:');
+    lines.push(`- ${spdr.sentence}`);
+    if (spdr.sentenceEn) lines.push(`- ${spdr.sentenceEn}`);
     lines.push('');
   }
   lines.push('Dữ kiện và URL đã thu thập:');
@@ -179,10 +187,10 @@ function fail(status) {
   return error;
 }
 
-async function generateBoard({ fetchImpl, apiKey, model, systemPrompt, task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, feedback, sleep }) {
+async function generateBoard({ fetchImpl, apiKey, model, systemPrompt, task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback, sleep }) {
   const body = {
     systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: [{ role: 'user', parts: [{ text: buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, feedback }) }] }],
+    contents: [{ role: 'user', parts: [{ text: buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback }) }] }],
     generationConfig: { temperature: 0.3, maxOutputTokens: 8192 },
   };
   return callGemini({ fetchImpl, apiKey, model, body, sleep });

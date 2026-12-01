@@ -764,3 +764,64 @@ test('figure-check salvage still publishes after stripping unsourced numbers', a
     assert.ok(calls >= 1);
   });
 });
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { SPDR_ARCHIVE_URL } = require('../src/spdr');
+const spdrFixture = fs.readFileSync(path.join(__dirname, 'fixtures/spdr-gld-archive.xlsx'));
+
+function spdrArchiveResponse() {
+  return new Response(spdrFixture, {
+    status: 200,
+    headers: { 'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    url: SPDR_ARCHIVE_URL,
+  });
+}
+
+test('macro still skips when there are no articles even if SPDR data is available', async () => {
+  const fetchImpl = async (url) => {
+    if (String(url).includes('historical-archive')) return spdrArchiveResponse();
+    return new Response('down', { status: 404, headers: { 'content-type': 'text/html' } });
+  };
+  await withServer({ env: env(), fetchImpl }, async (port) => {
+    const res = await request(port, {
+      method: 'POST',
+      path: '/api/boards',
+      headers: authHeaders(),
+      body: JSON.stringify({ task: 'macro', datetime_vn: '2026-11-10 06:37' }),
+    });
+    assert.equal(res.status, 422);
+    assert.equal(res.json.debug && res.json.debug.detail, 'no articles');
+  });
+});
+
+test('macro board appends the official SPDR holdings line when the archive fetch works', async () => {
+  const fetchImpl = async (url, init) => {
+    const target = String(url);
+    if (target.includes('historical-archive')) return spdrArchiveResponse();
+    if (target.includes('generativelanguage')) {
+      if (init && init.body && JSON.parse(init.body).generationConfig && JSON.parse(init.body).generationConfig.temperature === 0) {
+        return geminiResponse(JSON.parse(init.body).contents[0].parts[0].text);
+      }
+      return geminiResponse(`\`\`\`json\n${JSON.stringify({
+        items: [{ title: 'Vàng giữ 4.087', summary: 'Vàng giao ngay giữ quanh 4.087 USD.', reason: 'Lợi suất dịu, vàng 4.087.', title_en: 'Gold holds', summary_en: 'Spot gold steadied near $4,087.', reason_en: 'Yields eased near $4,087.', category: 'Vàng', impact: 'tăng', source_url: ARTICLE }],
+        fedwatch_note: 'Chưa có xác suất FedWatch trong nguồn.',
+      })}\n\`\`\``);
+    }
+    if (target === ARTICLE) return articlePage();
+    if (target.includes('cnbc.com') || target.includes('investing.com')) return indexPage([ARTICLE]);
+    return new Response('down', { status: 404, headers: { 'content-type': 'text/html' } });
+  };
+  await withServer({ env: env(), fetchImpl }, async (port) => {
+    const res = await request(port, {
+      method: 'POST',
+      path: '/api/boards',
+      headers: authHeaders(),
+      body: JSON.stringify({ task: 'macro', datetime_vn: '2026-11-10 06:37' }),
+    });
+    assert.equal(res.status, 200, JSON.stringify(res.json && res.json.debug || res.json));
+    assert.match(res.json.board.items[0].summary, /1\.032,44 tấn vàng tính đến ngày 30\/11\/2026/);
+    assert.match(res.json.board.items[0].summary, /tăng 4,56 tấn/);
+    assert.match(res.json.board.spdr_note, /SPDR Gold Trust/);
+  });
+});

@@ -3,6 +3,7 @@
 const http = require('node:http');
 const { readBearer, tokensMatch } = require('./auth');
 const { collect } = require('./collect');
+const { spdrSource } = require('./spdr');
 const { digitSignature, generateBoard, proofreadBoard, rewriteSentences } = require('./gemini');
 const { gate, isFigureGateFailure, parseBoard, quotesBefore, renderText, replaceFlagged, salvageFigureBoard, sanitizePrevious } = require('./quality');
 const { resolveClock } = require('./time');
@@ -218,6 +219,9 @@ function createServer(options = {}) {
       send(res, 422, { ok: false, error: 'Không có bài báo cùng ngày hoặc gần đây. Không dùng trang chủ làm nguồn.', debug: { failedNumbers: [], missingFacts: [], detail: 'no articles' } });
       return;
     }
+    const spdr = collected.spdr || null;
+    const official = spdrSource(spdr);
+    if (official) collected.sources = [...collected.sources, official];
     if (body.task === 'domestic' && !collected.hasPrices) {
       send(res, 422, {
         ok: false,
@@ -240,6 +244,7 @@ function createServer(options = {}) {
       facts: collected.facts || [],
       pricePath: collected.pricePath || '',
       priceLines: collected.priceLines || [],
+      spdr,
       sleep: options.sleep,
     };
     let rewrotePhrases = false;
@@ -253,6 +258,7 @@ function createServer(options = {}) {
       facts: collected.facts || [],
       pricePath: collected.pricePath || '',
       priceLines: collected.priceLines || [],
+      spdr,
       sourceTime: collected.sourceTime || '',
       previous,
       week: collected.week,

@@ -1,5 +1,7 @@
 'use strict';
 
+const { fetchSpdrHoldings } = require('./spdr');
+
 const UA = 'Mozilla/5.0 (compatible; H79BoardBot/1.0; +https://h79gold.com/)';
 const MAX_BYTES = 400000;
 const TIMEOUT_MS = 8000;
@@ -574,11 +576,12 @@ async function collectDomestic(fetchImpl) {
     if (market.xau) sources.push({ name: WORLD_SPOT.name, url: WORLD_SPOT.url, published: '', excerpt: `Vàng thế giới ${market.xau} USD/oz.` });
   }
   const priceLines = renderPriceLines(prices, market.xau ? market : null);
-  return { sources, prices, priceLines, market, sourceTime, hasPrices: prices.length > 0, facts: [], pricePath: '', week: null, fedwatch: { stated: false, items: [], note: '' } };
+  return { sources, prices, priceLines, market, sourceTime, hasPrices: prices.length > 0, facts: [], pricePath: '', week: null, fedwatch: { stated: false, items: [], note: '' }, spdr: null };
 }
 
 async function collectNews(task, fetchImpl, clock) {
   const window = dateWindow(task, clock);
+  const spdrPromise = fetchSpdrHoldings(fetchImpl);
   const indexes = (await Promise.all(NEWS_INDEXES.map((src) => fetchDocument(src, fetchImpl, allowedHosts(src.url))))).filter(Boolean);
   const seen = new Set();
   const candidates = [];
@@ -622,6 +625,8 @@ async function collectNews(task, fetchImpl, clock) {
     sources.push({ name, url: page.url, published, excerpt, normalized: plain.slice(0, 20000), facts, fedwatch: hits, contextOnly });
   }
   const facts = preferNewest(sources.flatMap((src) => src.facts || []));
+  let spdr = null;
+  try { spdr = await spdrPromise; } catch { spdr = null; }
   return {
     sources,
     prices: [],
@@ -635,13 +640,14 @@ async function collectNews(task, fetchImpl, clock) {
       items: fedItems.slice(0, 6),
       note: fedItems.length ? '' : 'Không có bài nào nêu xác suất FedWatch. Phải nói rõ chưa có số, không được điền phần trăm.',
     },
+    spdr: spdr || null,
   };
 }
 
 async function collect(task, fetchImpl, clock) {
   if (task === 'domestic') return collectDomestic(fetchImpl);
   if (task === 'macro' || task === 'weekly') return collectNews(task, fetchImpl, clock);
-  return { sources: [], prices: [], hasPrices: false, week: null, fedwatch: { stated: false, items: [], note: '' } };
+  return { sources: [], prices: [], hasPrices: false, week: null, fedwatch: { stated: false, items: [], note: '' }, spdr: null };
 }
 
 module.exports = {
