@@ -83,6 +83,13 @@ function geminiResponse(text) {
   }), { status: 200, headers: { 'content-type': 'application/json' } });
 }
 
+function geminiStep(body) {
+  const text = String(((((body || {}).systemInstruction || {}).parts || [])[0] || {}).text || '');
+  if (text.startsWith('Viết lại chỉ các câu')) return 'rewrite';
+  if (text.startsWith('Sửa lỗi chính tả')) return 'proofread';
+  return 'generate';
+}
+
 test('port defaults to 10000', () => {
   assert.equal(portFrom(undefined), 10000);
   assert.equal(portFrom(''), 10000);
@@ -274,7 +281,11 @@ test('macro happy path returns an article source and fixes the ET year', async (
     assert.equal(gemini.init.signal.aborted, false);
     const payload = JSON.parse(gemini.init.body);
     assert.equal(payload.systemInstruction.parts[0].text, PROMPT);
-    assert.equal(payload.generationConfig.temperature, 0.3);
+    assert.equal(Object.hasOwn(payload.generationConfig, 'temperature'), false);
+    assert.equal(Object.hasOwn(payload.generationConfig, 'top_p'), false);
+    assert.equal(Object.hasOwn(payload.generationConfig, 'topP'), false);
+    assert.equal(Object.hasOwn(payload.generationConfig, 'top_k'), false);
+    assert.equal(Object.hasOwn(payload.generationConfig, 'topK'), false);
     assert.equal(payload.generationConfig.maxOutputTokens, 8192);
     assert.equal(Object.hasOwn(payload, 'tools'), false);
     assert.equal(JSON.stringify(payload).includes('google_search'), false);
@@ -411,6 +422,47 @@ test('Gemini HTTP errors return 502 and logs keep only the status', async () => 
   }
 });
 
+test('a Gemini 400 logs a sanitized message and never the key', async () => {
+  const lines = [];
+  const original = console.error;
+  console.error = (line) => { lines.push(String(line)); };
+  try {
+    const fetchImpl = async (url) => {
+      const target = String(url);
+      if (target.includes('generativelanguage.googleapis.com')) {
+        return new Response(JSON.stringify({
+          error: {
+            code: 400,
+            message: 'Request contains an invalid argument. key=AIzaSyFakeSecretValue1234567',
+            status: 'INVALID_ARGUMENT',
+          },
+        }), { status: 400, headers: { 'content-type': 'application/json' } });
+      }
+      if (target === ARTICLE) return articlePage();
+      if (target.includes('cnbc.com') || target.includes('investing.com')) return indexPage([ARTICLE]);
+      return new Response('down', { status: 404, headers: { 'content-type': 'text/html' } });
+    };
+    await withServer({ env: env(), fetchImpl }, async (port) => {
+      const res = await request(port, {
+        method: 'POST',
+        path: '/api/boards',
+        headers: authHeaders(),
+        body: JSON.stringify({ task: 'macro', datetime_vn: '2026-11-10 06:37' }),
+      });
+      assert.equal(res.status, 502);
+      const blob = lines.join('\n');
+      assert.match(blob, /"status":400/);
+      assert.match(blob, /INVALID_ARGUMENT/);
+      assert.match(blob, /invalid argument/i);
+      assert.equal(blob.includes('AIzaSyFakeSecretValue1234567'), false);
+      assert.equal(blob.includes(KEY), false);
+      assert.equal(blob.includes(TOKEN), false);
+    });
+  } finally {
+    console.error = original;
+  }
+});
+
 test('POST rate limit', async () => {
   let calls = 0;
   await withServer({
@@ -494,7 +546,7 @@ test('weekly digest uses the week\'s articles, weekend included, and no trade pl
       const body = JSON.parse(init.body);
       const user = body.contents[0].parts[0].text;
       const instruction = body.systemInstruction.parts[0].text;
-      if (body.generationConfig.temperature === 0) {
+      if (geminiStep(body) !== 'generate') {
         if (instruction.startsWith('Viết lại chỉ các câu')) {
           const asked = JSON.parse(user);
           return geminiResponse(JSON.stringify({
@@ -566,7 +618,7 @@ test('macro retries once and 422 debug lists numbers that were not sourced', asy
       calls += 1;
       const user = JSON.parse(init.body).contents[0].parts[0].text;
       const payload = JSON.parse(init.body);
-      if (payload.generationConfig && payload.generationConfig.temperature === 0) {
+      if (geminiStep(payload) !== 'generate') {
         return geminiResponse(user);
       }
       if (calls === 1) {
@@ -606,7 +658,7 @@ test('proofreading fixes a Vietnamese typo and a bad proofread is discarded', as
     if (target.includes('generativelanguage')) {
       const payload = JSON.parse(init.body);
       stage += 1;
-      if (payload.generationConfig.temperature === 0) {
+      if (geminiStep(payload) === 'proofread') {
         const draft = payload.contents[0].parts[0].text;
         if (stage === 2) return geminiResponse(draft.replace('hoàn tiếp', 'hoàn toàn'));
         return geminiResponse(draft.replace('4.087', '4.999'));
@@ -651,14 +703,14 @@ test('a banned weekly sentence is rewritten once', async () => {
       const body = JSON.parse(init.body);
       const user = body.contents[0].parts[0].text;
       const instruction = body.systemInstruction.parts[0].text;
-      if (body.generationConfig.temperature === 0 && instruction.startsWith('Viết lại chỉ các câu')) {
+      if (geminiStep(body) === 'rewrite') {
         rewrites += 1;
         const asked = JSON.parse(user);
         return geminiResponse(JSON.stringify({
           sentences: asked.sentences.map((sentence) => sentence.replace(/giao dịch đầy sóng gió/g, 'dao động mạnh')),
         }));
       }
-      if (body.generationConfig.temperature === 0) return geminiResponse(user);
+      if (geminiStep(body) === 'proofread') return geminiResponse(user);
       return geminiResponse(JSON.stringify({
         title: 'Mốc 4.000',
         title_en: 'Gold week',
@@ -739,7 +791,7 @@ test('figure-check salvage still publishes after stripping unsourced numbers', a
     if (target.includes('generativelanguage')) {
       calls += 1;
       const payload = JSON.parse(init.body);
-      if (payload.generationConfig && payload.generationConfig.temperature === 0) {
+      if (geminiStep(payload) !== 'generate') {
         return geminiResponse(JSON.parse(init.body).contents[0].parts[0].text);
       }
       return geminiResponse(`\`\`\`json\n${JSON.stringify({
@@ -800,7 +852,7 @@ test('macro board appends the official SPDR holdings line when the archive fetch
     const target = String(url);
     if (target.includes('historical-archive')) return spdrArchiveResponse();
     if (target.includes('generativelanguage')) {
-      if (init && init.body && JSON.parse(init.body).generationConfig && JSON.parse(init.body).generationConfig.temperature === 0) {
+      if (init && init.body && geminiStep(JSON.parse(init.body)) !== 'generate') {
         return geminiResponse(JSON.parse(init.body).contents[0].parts[0].text);
       }
       return geminiResponse(`\`\`\`json\n${JSON.stringify({
