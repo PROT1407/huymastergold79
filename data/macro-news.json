@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-03",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Báo cáo việc làm tư nhân ADP tháng 11 tăng 76.000 việc làm, thấp hơn dự báo",
+   "summary": "Bộ phận xử lý bảng lương tư nhân ADP công bố tháng 11 có 76.000 việc làm được tạo ra, thấp hơn mức kỳ vọng 80.000 việc làm, trong khi số liệu tháng 10 bị hạ xuống 67.000.",
+   "reason": "Ngắn hạn, thị trường lao động hạ nhiệt phần nào làm giảm bớt sức ép thắt chặt quá mức của Fed, hỗ trợ giá vàng tăng. Dài hạn, Fed vẫn duy trì sự tập trung vào lạm phát và dữ liệu việc làm tổng thể.",
+   "source": {
+    "name": "Gold prices trading near session highs as ADP says 76k jobs created in November | Kitco News",
+    "name_en": "Gold prices trading near session highs as ADP says 76k jobs created in November | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/gold-prices-trading-near-session-highs-adp-says-76k-jobs-created-november"
+   },
+   "time_vn": "Thứ Năm 03/12/2026 01:26 giờ VN",
+   "title_en": "Gold prices trading near session highs as ADP says 76k jobs created in November",
+   "summary_en": "Private payrolls processor ADP said Wednesday that 76,000 jobs were created in November, missing the expected 80,000.",
+   "reason_en": "Short term, cooling labor growth eases aggressive Fed tightening fears, supporting gold. Long term, the Fed remains focused on inflation.",
+   "time_en": "Wednesday, December 2, 2026, 13:26 EST",
+   "source2": {
+    "name": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report | Kitco News",
+    "name_en": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/gold-rallies-toward-3700-silver-surges-us-private-hiring-remains-subdued"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-03 01:26",
+   "slug": "2026-12-03-bao-cao-viec-lam-tu-nhan-adp-thang-11-tang-76-000-viec-lam",
+   "slug_en": "2026-12-03-gold-prices-trading-near-session-highs-as-adp-says-76k-jobs"
+  },
+  {
+   "date": "2026-12-03",
    "category": "Vàng",
    "priority": 1,
    "impact": "tăng",
