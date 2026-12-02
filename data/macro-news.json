@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,85 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-03",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng hướng sát mốc 3.700 USD/oz nhờ lực mua bắt đáy và rủi ro địa chính trị",
+   "summary": "Giá vàng giao ngay tăng mạnh lên sát 3.674,10 USD/oz, tăng 68,50 USD tương đương 1,90%, khi nhà đầu tư gom hàng trở lại sau nhịp giảm mạnh trong tháng 11. Cùng lúc, dầu Brent giao dịch gần 96,24 USD/thùng và WTI ở mức 87,67 USD/thùng sau vụ tàu chở dầu dính mìn ở eo biển Hormuz. Quỹ SPDR Gold Trust nắm 1.031,58 tấn vàng tính đến ngày 1/12/2026, giảm 0,86 tấn so với phiên trước (30/11/2026).",
+   "reason": "Trong ngắn hạn, nhu cầu trú ẩn trước căng thẳng địa chính trị Trung Đông và lực mua bắt đáy giúp vàng hồi phục bất chấp áp lực từ lợi suất trái phiếu và USD mạnh. Dài hạn, diễn biến này vẫn chịu sự chi phối lớn từ định hướng lãi suất của Fed.",
+   "source": {
+    "name": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report | Kitco News",
+    "name_en": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/gold-rallies-toward-3700-silver-surges-us-private-hiring-remains-subdued"
+   },
+   "time_vn": "Thứ Năm 03/12/2026 00:39 giờ VN",
+   "title_en": "Gold rallies toward $3,700 as bargain hunting and geopolitical tensions support prices",
+   "summary_en": "Spot gold traded near $3,674.10 an ounce, up $68.50, or 1.90%, as investors rebuilt positions following November's substantial losses. Meanwhile, Brent crude traded near $96.24 a barrel and WTI near $87.67 following tanker incidents in the Strait of Hormuz. SPDR Gold Trust (GLD) held 1,031.58 tonnes of gold as of 1/12/2026, down 0.86 tonnes from the previous session (30/11/2026).",
+   "reason_en": "In the short term, geopolitical safe-haven demand and bargain hunting supported the recovery despite headwinds from higher yields and a firm dollar. Over the long term, price trajectory remains tied to Federal Reserve monetary policy.",
+   "time_en": "Wednesday, December 2, 2026, 12:39 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-03 00:39",
+   "slug": "2026-12-03-vang-bat-tang-huong-sat-moc-3-700-usd-oz-nho-luc-mua-bat",
+   "slug_en": "2026-12-03-gold-rallies-toward-3-700-as-bargain-hunting-and"
+  },
+  {
+   "date": "2026-12-03",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Việc làm tư nhân Mỹ tháng 11 tăng thấp hơn kỳ vọng, củng cố kỳ vọng Fed chậm lại",
+   "summary": "Bộ phận xử lý bảng lương tư nhân ADP công bố khu vực tư nhân tạo ra 76.000 việc làm trong tháng 11, thấp hơn một chút so với mức dự báo 80.000 việc làm. Số liệu tháng 10 cũng bị điều chỉnh giảm xuống còn 67.000 từ mức 86.000 ban đầu.",
+   "reason": "Ngắn hạn, thị trường lao động có dấu hiệu hạ nhiệt giúp vàng được hỗ trợ vì giảm bớt áp lực thắt chặt quá mức. Dài hạn, Fed vẫn sẽ theo sát các dữ liệu việc làm và lạm phát tiếp theo trước các quyết định lãi suất.",
+   "source": {
+    "name": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge | Kitco News",
+    "name_en": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/payrolls-should-be-good-not-great-keeping-feds-focus-inflation-natixis"
+   },
+   "time_vn": "Thứ Năm 03/12/2026 00:39 giờ VN",
+   "title_en": "US private hiring rises 76k in November, slightly missing expectations",
+   "summary_en": "Private payrolls processor ADP reported 76,000 jobs created in November, missing consensus estimates of 80,000. October's data was revised down to 67,000 from 86,000.",
+   "reason_en": "Short-term cooling in labor market data offered relief to bullion by easing aggressive tightening pressures. Long-term, the Fed will continue tracking incoming employment and inflation reports.",
+   "time_en": "Wednesday, December 2, 2026, 12:39 EST",
+   "source2": {
+    "name": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report | Kitco News",
+    "name_en": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/gold-rallies-toward-3700-silver-surges-us-private-hiring-remains-subdued"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-03 00:39",
+   "slug": "2026-12-03-viec-lam-tu-nhan-my-thang-11-tang-thap-hon-ky-vong-cung-co",
+   "slug_en": "2026-12-03-us-private-hiring-rises-76k-in-november-slightly-missing"
+  },
+  {
+   "date": "2026-12-03",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Quỹ SPDR Gold Trust giảm nhẹ lượng nắm giữ vàng",
+   "summary": "Quỹ SPDR Gold Trust nắm giữ 1.031,58 tấn vàng tính đến ngày 1/12/2026, giảm 0,86 tấn so với phiên trước đó ngày 30/11/2026.",
+   "reason": "Ngắn hạn, việc quỹ lớn giảm nhẹ lượng nắm giữ cho thấy dòng vốn lớn vẫn đang trong giai đoạn củng cố vị thế. Dài hạn, xu hướng tích lũy của các quỹ ETF sẽ phụ thuộc vào hướng đi của lãi suất thực và đồng USD.",
+   "source": {
+    "name": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge | Kitco News",
+    "name_en": "Payrolls should be good but not great, keeping the Fed’s focus on inflation – Natixis’ Hodge | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/payrolls-should-be-good-not-great-keeping-feds-focus-inflation-natixis"
+   },
+   "time_vn": "Thứ Năm 03/12/2026 00:39 giờ VN",
+   "title_en": "SPDR Gold Trust holdings decrease slightly",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,031.58 tonnes of gold as of December 1, 2026, down 0.86 tonnes from the previous session on November 30, 2026.",
+   "reason_en": "In the short term, a slight reduction in holdings shows institutional flows remain in a consolidation phase. Over the long term, ETF accumulation depends on real yields and the US dollar trend.",
+   "time_en": "Wednesday, December 2, 2026, 12:39 EST",
+   "source2": {
+    "name": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report | Kitco News",
+    "name_en": "Gold rallies toward $3,700, silver surges as U.S. private hiring remains subdued - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/gold-rallies-toward-3700-silver-surges-us-private-hiring-remains-subdued"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-03 00:39",
+   "slug": "2026-12-03-quy-spdr-gold-trust-giam-nhe-luong-nam-giu-vang",
+   "slug_en": "2026-12-03-spdr-gold-trust-holdings-decrease-slightly"
+  },
   {
    "date": "2026-12-02",
    "category": "Vàng",
