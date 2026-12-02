@@ -88,7 +88,7 @@ def vn_now(now=None):
 
 
 def api_base():
-    base = (os.environ.get('H79_API_URL') or 'https://h79-ai-server.onrender.com').rstrip('/')
+    base = (os.environ.get('H79_API_URL') or 'https://h79-ai-server-oregon.onrender.com').rstrip('/')
     host = parse_host(base)
     if not base.startswith('https://') and host not in ('127.0.0.1', 'localhost'):
         raise SystemExit('H79_API_URL must be https')

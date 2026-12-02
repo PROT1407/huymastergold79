@@ -71,7 +71,7 @@ jobs:
         env:
           H79_RUN_TOKEN: ${{ secrets.H79_RUN_TOKEN }}
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
-          H79_API_URL: https://h79-ai-server.onrender.com
+          H79_API_URL: https://h79-ai-server-oregon.onrender.com
           H79_TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || '' }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: python3 scripts/h79_publish.py
