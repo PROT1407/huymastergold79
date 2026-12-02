@@ -8,7 +8,7 @@
   H.TG = 'https://t.me/HTFXGROUP';
   H.YT_LIVE = 'https://www.youtube.com/@tradinglivexauusd4647';
   H.YT_LIVE_ID = 'UC3wvszVefYJJ5S5V9t1kUtA';
-  H.EMAIL = 'Huydaigia1407@gmail.com';
+  H.EMAIL = 'h79gold.admin@gmail.com';
   H.LUONG = 37.5 / 31.1035; // 1,20565
   H.fmt = (n, d = 0) => (n == null || isNaN(n)) ? '—' : Number(n).toLocaleString(/^en/i.test(document.documentElement.lang) ? 'en-US' : 'vi-VN', { maximumFractionDigits: d, minimumFractionDigits: d });
   H.esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
