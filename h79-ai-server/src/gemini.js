@@ -144,10 +144,34 @@ function retryableGeminiStatus(status) {
   return status === 429 || (typeof status === 'number' && status >= 500);
 }
 
+function sanitizeGeminiErrorText(value) {
+  return String(value || '')
+    .replace(/key=[^\s&"'\\]+/gi, 'key=[redacted]')
+    .replace(/AIza[0-9A-Za-z_\-]{8,}/g, '[redacted]')
+    .replace(/x-goog-api-key["']?\s*[:=]\s*["']?[^,\s"']+/gi, 'x-goog-api-key=[redacted]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 300);
+}
+
+async function readGeminiError(res) {
+  const info = { status: res && typeof res.status === 'number' ? res.status : undefined, message: '', reason: '' };
+  try {
+    const data = res && typeof res.json === 'function' ? await res.json() : null;
+    const err = data && data.error;
+    if (err && typeof err === 'object') {
+      info.message = sanitizeGeminiErrorText(err.message);
+      info.reason = sanitizeGeminiErrorText(err.status || err.code);
+    }
+  } catch { /* keep status only */ }
+  return info;
+}
+
 async function callGemini({ fetchImpl, apiKey, model, body, sleep }) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const wait = sleep || ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
   let lastStatus;
+  let lastInfo;
   for (let attempt = 0; attempt < GEMINI_BACKOFF_MS.length; attempt += 1) {
     if (GEMINI_BACKOFF_MS[attempt]) await wait(GEMINI_BACKOFF_MS[attempt]);
     let res;
@@ -160,13 +184,14 @@ async function callGemini({ fetchImpl, apiKey, model, body, sleep }) {
       });
     } catch {
       lastStatus = undefined;
+      lastInfo = undefined;
       if (attempt === GEMINI_BACKOFF_MS.length - 1) throw fail(undefined);
       continue;
     }
     if (!res || !res.ok) {
-      try { await res?.body?.cancel?.(); } catch { /* ignore */ }
-      lastStatus = res && typeof res.status === 'number' ? res.status : undefined;
-      if (!retryableGeminiStatus(lastStatus) || attempt === GEMINI_BACKOFF_MS.length - 1) throw fail(lastStatus);
+      lastInfo = await readGeminiError(res);
+      lastStatus = lastInfo.status;
+      if (!retryableGeminiStatus(lastStatus) || attempt === GEMINI_BACKOFF_MS.length - 1) throw fail(lastStatus, lastInfo);
       continue;
     }
     let data;
@@ -175,12 +200,14 @@ async function callGemini({ fetchImpl, apiKey, model, body, sleep }) {
     if (!text) throw fail(res.status);
     return text;
   }
-  throw fail(lastStatus);
+  throw fail(lastStatus, lastInfo);
 }
 
-function fail(status) {
+function fail(status, extra) {
   const payload = { msg: 'gemini_http_error' };
   if (typeof status === 'number') payload.status = status;
+  if (extra && extra.reason) payload.reason = extra.reason;
+  if (extra && extra.message) payload.message = extra.message;
   console.error(JSON.stringify(payload));
   const error = new Error('gemini_failed');
   error.geminiStatus = status;
@@ -191,7 +218,7 @@ async function generateBoard({ fetchImpl, apiKey, model, systemPrompt, task, clo
   const body = {
     systemInstruction: { parts: [{ text: systemPrompt }] },
     contents: [{ role: 'user', parts: [{ text: buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback }) }] }],
-    generationConfig: { temperature: 0.3, maxOutputTokens: 8192 },
+    generationConfig: { maxOutputTokens: 8192 },
   };
   return callGemini({ fetchImpl, apiKey, model, body, sleep });
 }
@@ -201,7 +228,7 @@ async function proofreadBoard({ fetchImpl, apiKey, model, text, sleep }) {
   const body = {
     systemInstruction: { parts: [{ text: instruction }] },
     contents: [{ role: 'user', parts: [{ text: String(text || '') }] }],
-    generationConfig: { temperature: 0, maxOutputTokens: 8192 },
+    generationConfig: { maxOutputTokens: 8192 },
   };
   return callGemini({ fetchImpl, apiKey, model, body, sleep });
 }
@@ -215,9 +242,9 @@ async function rewriteSentences({ fetchImpl, apiKey, model, sentences, sleep }) 
   const body = {
     systemInstruction: { parts: [{ text: instruction }] },
     contents: [{ role: 'user', parts: [{ text: JSON.stringify({ sentences }) }] }],
-    generationConfig: { temperature: 0, maxOutputTokens: 2048 },
+    generationConfig: { maxOutputTokens: 2048 },
   };
   return callGemini({ fetchImpl, apiKey, model, body, sleep });
 }
 
-module.exports = { GEMINI_BACKOFF_MS, GEMINI_TIMEOUT_MS, buildUserText, digitSignature, extractText, generateBoard, proofreadBoard, rewriteSentences };
+module.exports = { GEMINI_BACKOFF_MS, GEMINI_TIMEOUT_MS, buildUserText, digitSignature, extractText, generateBoard, proofreadBoard, rewriteSentences, sanitizeGeminiErrorText };
