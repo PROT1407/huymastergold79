@@ -7,7 +7,7 @@
   "chartIndicators": false,
   "botVang": true,
   "autoEnAnalysis": true,
-  "shareAnalysis": false,
+  "shareAnalysis": true,
   "homeOrdersSource": "auto",
   "homeOrdersPin": ""
 }
