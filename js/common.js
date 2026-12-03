@@ -188,6 +188,77 @@
     if (nav) nav.before(block); else art.appendChild(block);
   });
 
+  /* ---- Nút chia sẻ gọn trên khung nhận định (BÁN/MUA). Cờ shareAnalysis; xem thử ?h79preview=1.
+        Facebook/Zalo chỉ gắn URL trần. Điện thoại: thêm nút mở tờ chia sẻ của máy. ---- */
+  H.absPostUrl = (path) => {
+    const raw = String(path || '').trim();
+    if (!raw) return '';
+    if (/^https?:\/\//i.test(raw)) return raw.split('#')[0];
+    const base = (H.ROOT && /^https?:\/\//i.test(H.ROOT)) ? H.ROOT : (location.origin + '/');
+    try { return new URL(raw.replace(/^\//, ''), base).href; } catch (e) { return raw; }
+  };
+  H.analysisShareHTML = (path, text) => {
+    const abs = H.absPostUrl(path);
+    if (!abs) return '';
+    const u = encodeURIComponent(abs), t = encodeURIComponent(String(text || '').trim());
+    const L = EN
+      ? { share: 'Share', fb: 'Facebook', za: 'Zalo', tg: 'Telegram', copy: 'Copy link', done: 'Link copied' }
+      : { share: 'Chia sẻ', fb: 'Facebook', za: 'Zalo', tg: 'Telegram', copy: 'Sao chép link', done: 'Đã chép link' };
+    return `<div class="h79share" hidden data-feature="shareAnalysis" data-url="${H.esc(abs)}" data-text="${H.esc(String(text || '').trim())}" data-copied="${H.esc(L.done)}">`
+      + `<button type="button" class="h79share-native" data-h79share="native" hidden aria-label="${H.esc(L.share)}">📤 ${L.share}</button>`
+      + `<div class="h79share-apps">`
+      + `<a class="h79share-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">${L.fb}</a>`
+      + `<a class="h79share-za" target="_blank" rel="noopener" href="https://zalo.me/share?u=${u}">${L.za}</a>`
+      + `<a class="h79share-tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&amp;text=${t}">${L.tg}</a>`
+      + `<button type="button" class="h79share-copy" data-h79share="copy">${L.copy}</button>`
+      + `</div></div>`;
+  };
+  const shareToast = (msg) => {
+    let el = document.getElementById('h79share-toast');
+    if (!el) { el = document.createElement('div'); el.id = 'h79share-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(shareToast._t);
+    shareToast._t = setTimeout(() => el.classList.remove('on'), 1800);
+  };
+  const copyText = (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      ta.remove();
+    });
+  };
+  document.addEventListener('click', ev => {
+    const btn = ev.target.closest('[data-h79share]'); if (!btn) return;
+    const box = btn.closest('.h79share'); if (!box) return;
+    const url = box.getAttribute('data-url') || '';
+    const text = box.getAttribute('data-text') || '';
+    if (btn.getAttribute('data-h79share') === 'native' && navigator.share) {
+      navigator.share({ title: text || document.title, text: text, url: url }).catch(() => {});
+      return;
+    }
+    if (btn.getAttribute('data-h79share') === 'copy' && url) {
+      copyText(url).then(() => shareToast(box.getAttribute('data-copied') || (EN ? 'Link copied' : 'Đã chép link'))).catch(() => {});
+    }
+  });
+  H.placeAnalysisShare = (root) => {
+    (root || document).querySelectorAll('.h79s').forEach(box => {
+      const next = box.nextElementSibling;
+      if (next && next.classList && next.classList.contains('h79share')) return;
+      if (box.parentElement && box.parentElement.querySelector(':scope > .h79share')) return;
+      const canon = (document.querySelector('link[rel="canonical"]') || {}).href
+        || (document.querySelector('meta[property="og:url"]') || {}).content
+        || location.href.split('#')[0];
+      const raw = (box.querySelector('.t') || {}).textContent || '';
+      const text = raw.replace(/^\s*(Xu hướng|Bias)\s*:\s*/, '').replace(/^[🔺🔻↔️]\s*/, '').trim();
+      const html = H.analysisShareHTML(canon, text);
+      if (html) box.insertAdjacentHTML('afterend', html);
+    });
+    if (H.revealFeatures) H.revealFeatures();
+  };
+
   /* ---- Công tắc mục (data/features.json): H.feature('khoá') -> Promise<boolean>.
      Xem thử riêng trên máy này: ?h79preview=1 (lưu localStorage), ?h79preview=0 xoá -> mọi mục đều bật. Không có cờ: chỉ mục true trong features.json.
      Phần tử có data-feature="khoá" (và hidden) tự hiện khi mục bật; trang không có phần tử đó thì không tải features.json. ---- */
@@ -201,9 +272,24 @@
     let P = null;
     H.feature = key => local() ? Promise.resolve(true)
       : (P || (P = H.getJSON(H.ROOT + 'data/features.json').catch(() => ({})))).then(j => !!j && j[key] === true);
-    const reveal = () => document.querySelectorAll('[data-feature]').forEach(el => H.feature(el.dataset.feature).then(on => { if (on) el.hidden = false; }));
+    const reveal = () => document.querySelectorAll('[data-feature]').forEach(el => H.feature(el.dataset.feature).then(on => {
+      if (on) {
+        el.hidden = false;
+        if (el.classList.contains('h79share') && navigator.share) {
+          const n = el.querySelector('.h79share-native'); if (n) n.hidden = false;
+        }
+      }
+    }));
+    H.revealFeatures = reveal;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
+    if ('MutationObserver' in window) {
+      let t = 0;
+      const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(reveal, 30); });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    }
   })();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => H.placeAnalysisShare && H.placeAnalysisShare());
+  else if (H.placeAnalysisShare) H.placeAnalysisShare();
 
   /* ---- Trình duyệt trong app (Facebook/Instagram/Zalo/Messenger): Myfxbook hay không tải được ở đây -> nhắc mở bằng trình duyệt ngoài. Lỗi gì cũng bỏ qua, trang vẫn chạy. ---- */
   try {

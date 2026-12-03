@@ -403,3 +403,14 @@ button.rb-claim:hover{transform:none}
   .rb-link{text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.rb-live{box-shadow:none}}
+
+/* Nút chia sẻ gọn dưới ô BÁN/MUA (cờ shareAnalysis) */
+.h79share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px}
+.h79share[hidden]{display:none!important}
+.h79share-native{font:800 .85rem inherit;padding:8px 14px;border:0;border-radius:999px;background:var(--gold);color:#1a1405;cursor:pointer}
+.h79share-native[hidden]{display:none!important}
+.h79share-apps{display:flex;flex-wrap:wrap;gap:6px}
+.h79share-apps a,.h79share-apps button{font:600 .78rem inherit;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);cursor:pointer;text-decoration:none}
+.h79share-apps a:hover,.h79share-apps button:hover{border-color:var(--gold);color:var(--gold)}
+#h79share-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;background:var(--gold);color:#1a1405;font:800 .85rem inherit;padding:8px 16px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}
+#h79share-toast.on{opacity:1}
