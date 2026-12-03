@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Xác suất lãi suất Fed theo CME FedWatch (suy ra từ giá hợp đồng tương lai Fed Funds 30 ngày). CME chặn truy cập tự động (403, điều khoản cấm scraping) nên số liệu được nhập TAY từ bài báo trích dẫn CME FedWatch – ghi rõ nguồn. Không tự bịa số. Để trống 'meetings' → web hiện trạng thái 'đang cập nhật'. Đơn vị: %, khoảng lãi suất theo điểm cơ bản (bps).",
- "updated_vn": "07:44 03/12/2026 (UTC+7)",
+ "updated_vn": "22:07 03/12/2026 (UTC+7)",
  "as_of_note": "The derivatives market puts the probability of four or more Fed rate hikes by November next year at 40%, according to the CME FedWatch Tool, and the odds would rise if US employment data for November beat expectations,” he said.",
  "current_range": [
   375,
