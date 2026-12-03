@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-03",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất trái phiếu 10 năm vượt mốc 5% và USD mạnh lên tạo áp lực",
+   "summary": "Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm vượt 5,00% và chỉ số USD Index duy trì ở mức cao trong bối cảnh Fed giữ lập trường diều hâu trước cuộc họp tháng 12.",
+   "reason": "Ngắn hạn, lợi suất cao và đồng USD mạnh tạo áp lực cản lớn đối với đà bứt phá của vàng. Dài hạn, chi phí nắm giữ tài sản phi lợi tức tăng cao gây sức ép điều chỉnh.",
+   "source": {
+    "name": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts | Kitco News",
+    "name_en": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/gold-risks-falling-low-3000s-hawkish-fed-fuels-us-dollar-rally-analysts"
+   },
+   "time_vn": "Thứ Năm 03/12/2026 07:44 giờ VN",
+   "title_en": "Gold risks falling into the low $3,000s as hawkish Fed fuels U.S. dollar rally - Analysts",
+   "summary_en": "Tuesday's stronger manufacturing and job openings data encouraged selling in Treasury securities, pushing the benchmark 10-year yield above 5.00% and reinforcing expectations for restrictive monetary conditions.",
+   "reason_en": "Higher yields and a strong dollar act as immediate headwinds for gold, increasing the opportunity cost of holding non-yielding bullion.",
+   "time_en": "Wednesday, December 2, 2026, 19:44 EST",
+   "source2": {
+    "name": "Gold slides as market liquidity evaporates, but U.S. and China currency debasement will supercharge it – Sprott’s Paul Wong | Kitco News",
+    "name_en": "Gold slides as market liquidity evaporates, but U.S. and China currency debasement will supercharge it – Sprott’s Paul Wong | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-02/gold-slides-market-liquidity-evaporates-us-and-china-currency-debasement"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-03 07:44",
+   "slug": "2026-12-03-loi-suat-trai-phieu-10-nam-vuot-moc-5-va-usd-manh-len-tao",
+   "slug_en": "2026-12-03-gold-risks-falling-into-the-low-3-000s-as-hawkish-fed-fuels"
+  },
+  {
+   "date": "2026-12-03",
    "category": "Fed",
    "priority": 1,
    "impact": "tăng",
