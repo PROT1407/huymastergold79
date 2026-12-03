@@ -4,7 +4,7 @@ const http = require('node:http');
 const { readBearer, tokensMatch } = require('./auth');
 const { collect } = require('./collect');
 const { spdrSource } = require('./spdr');
-const { digitSignature, generateBoard, proofreadBoard, rewriteSentences } = require('./gemini');
+const { digitSignature, forbiddenTranslate, generateBoard, parseTranslateJson, proofreadBoard, rewriteSentences, translateAnalysis } = require('./gemini');
 const { gate, isFigureGateFailure, parseBoard, quotesBefore, renderText, replaceFlagged, salvageFigureBoard, sanitizePrevious } = require('./quality');
 const { resolveClock } = require('./time');
 
@@ -137,6 +137,126 @@ function createServer(options = {}) {
   const now = options.now || (() => new Date());
   const limited = createRateLimiter(options.rateLimit || DEFAULT_RATE);
 
+  function numberValues(text) {
+    const out = [];
+    const str = String(text || '');
+    const re = /\d+(?:[.,]\d+)*/g;
+    let m;
+    while ((m = re.exec(str))) {
+      const raw = m[0];
+      if (/^\d{1,3}([.,]\d{3})+$/.test(raw)) out.push(raw.replace(/[.,]/g, ''));
+      else if (/^\d+[.,]\d{1,2}$/.test(raw)) out.push(raw.replace(',', '.'));
+      else out.push(raw.replace(/[.,]/g, ''));
+    }
+    const slang = str.match(/\d+k\d+/ig) || [];
+    slang.forEach((t) => out.push(t.toLowerCase()));
+    return out;
+  }
+
+  function missingNumbers(src, dst) {
+    const have = new Set(numberValues(dst));
+    const need = numberValues(src);
+    const missing = [];
+    need.forEach((n) => {
+      if (have.has(n)) return;
+      if (/^\d+k\d+$/i.test(n)) {
+        const exp = String(Number(n[0]) * 1000 + Number(n.slice(2)) * 100);
+        if (have.has(exp)) return;
+      }
+      if (n.length < 2) return;
+      if (!missing.includes(n)) missing.push(n);
+    });
+    return missing;
+  }
+
+  async function handleTranslate(req, res) {
+    if (req.method !== 'POST') {
+      if (req.method !== 'GET' && req.method !== 'HEAD') drain(req);
+      send(res, req.method === 'GET' || req.method === 'HEAD' ? 405 : 405, { ok: false, error: 'Method not allowed.' });
+      return;
+    }
+    if (limited(clientIp(req))) {
+      drain(req);
+      send(res, 429, { ok: false, error: 'Quá nhiều yêu cầu. Thử lại sau.' });
+      return;
+    }
+    const expected = typeof env.H79_RUN_TOKEN === 'string' ? env.H79_RUN_TOKEN.trim() : '';
+    if (!tokensMatch(readBearer(req.headers.authorization), expected)) {
+      drain(req);
+      send(res, 401, { ok: false, error: 'Unauthorized' });
+      return;
+    }
+    const apiKey = cleanKey(env.GEMINI_API_KEY);
+    const model = modelName(env.GEMINI_MODEL);
+    if (!apiKey || !model) {
+      drain(req);
+      send(res, 503, { ok: false, error: 'Dịch vụ tạm thời chưa sẵn sàng.' });
+      return;
+    }
+    let raw = '';
+    try { raw = await readBody(req, BODY_LIMIT); }
+    catch (error) {
+      send(res, error && error.code === 'TOO_LARGE' ? 413 : 400, { ok: false, error: error && error.code === 'TOO_LARGE' ? 'Nội dung quá lớn.' : 'Yêu cầu không hợp lệ.' });
+      return;
+    }
+    let body;
+    try { body = raw ? JSON.parse(raw) : {}; }
+    catch { send(res, 400, { ok: false, error: 'Yêu cầu không hợp lệ.' }); return; }
+    if (!body || typeof body !== 'object' || Array.isArray(body) || !body.post || typeof body.post !== 'object') {
+      send(res, 400, { ok: false, error: 'Cần trường post (bài tiếng Việt).' });
+      return;
+    }
+    const post = body.post;
+    const sections = ((post.article && post.article.sections) || []).map((x) => ({ h: String((x && x.h) || ''), p: String((x && x.p) || '') }));
+    const payload = {
+      title: String(post.title || post.headline || ''),
+      trendText: String((post.summary && post.summary.trendText) || post.trend || ''),
+      note: String((post.summary && post.summary.note) || ''),
+      physicalAdvice: String(post.physicalAdvice || ''),
+      image_alt: String(post.image_alt || ''),
+      sections,
+    };
+    let text;
+    try {
+      text = await translateAnalysis({ fetchImpl, apiKey, model, payload, sleep: options.sleep });
+    } catch (error) {
+      send(res, 502, { ok: false, error: 'Không dịch được lúc này. Vui lòng thử lại sau.', debug: { detail: 'gemini_failed', status: error && error.geminiStatus } });
+      return;
+    }
+    const parsed = parseTranslateJson(text);
+    if (!parsed || typeof parsed.title_en !== 'string' || !parsed.title_en.trim()) {
+      send(res, 422, { ok: false, error: 'Bản dịch không đúng định dạng.', debug: { detail: 'bad_json' } });
+      return;
+    }
+    const outSections = Array.isArray(parsed.sections) ? parsed.sections.map((x) => ({ h: String((x && x.h) || ''), p: String((x && x.p) || '') })) : [];
+    if (outSections.length !== sections.length) {
+      send(res, 422, { ok: false, error: 'Bản dịch lệch số mục. Không đăng bản Anh.', debug: { detail: 'section_count' } });
+      return;
+    }
+    const srcText = [payload.title, payload.trendText, payload.note, payload.physicalAdvice].concat(sections.map((x) => x.h + ' ' + x.p)).join('\n');
+    const dstText = [parsed.title_en, parsed.trendText_en, parsed.note_en, parsed.physicalAdvice_en].concat(outSections.map((x) => x.h + ' ' + x.p)).join('\n');
+    if (forbiddenTranslate(dstText)) {
+      send(res, 422, { ok: false, error: 'Bản dịch chứa nội dung không được phép. Không đăng bản Anh.', debug: { detail: 'forbidden' } });
+      return;
+    }
+    const missing = missingNumbers(srcText, dstText);
+    if (missing.length) {
+      send(res, 422, { ok: false, error: 'Bản dịch lệch số liệu. Không đăng bản Anh, bài Việt giữ nguyên.', debug: { detail: 'numbers', missing } });
+      return;
+    }
+    send(res, 200, {
+      ok: true,
+      translation: {
+        title_en: String(parsed.title_en || '').trim(),
+        trendText_en: String(parsed.trendText_en || '').trim(),
+        note_en: String(parsed.note_en || '').trim(),
+        physicalAdvice_en: String(parsed.physicalAdvice_en || '').trim(),
+        image_alt_en: String(parsed.image_alt_en || '').trim(),
+        sections: outSections,
+      },
+    });
+  }
+
   async function handle(req, res) {
     const pathname = pathnameOf(req.url);
     if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/health') {
@@ -146,6 +266,10 @@ function createServer(options = {}) {
         return;
       }
       send(res, 200, { ok: true });
+      return;
+    }
+    if (pathname === '/api/translate-analysis') {
+      await handleTranslate(req, res);
       return;
     }
     if (pathname !== '/api/boards') {
