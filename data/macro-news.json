@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,169 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-04",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng tăng vượt mốc 3.750 USD/oz nhờ dòng tiền tháo chạy khỏi Bitcoin và nhu cầu trú ẩn",
+   "summary": "Giá vàng giao ngay đứng ở mức 3.755,70 USD/oz, tăng 2,5% trong phiên nhờ lực kéo từ nhu cầu trú ẩn an toàn và dòng vốn dịch chuyển mạnh khỏi Bitcoin. Quỹ SPDR Gold Trust nắm 1.029,87 tấn vàng tính đến ngày 2/12/2026, giảm 1,71 tấn so với phiên trước (1/12/2026).",
+   "reason": "Ngắn hạn, việc Bitcoin sụt giảm hơn 10% do lo ngại về bảo mật mã hóa đã kích hoạt dòng tiền tìm đến vàng làm tài sản trú ẩn. Dài hạn, đà phục hồi này củng cố vùng hỗ trợ kỹ thuật nhưng vàng vẫn cần phá vỡ các kháng cự cao hơn để xác nhận xu hướng tăng bền vững.",
+   "source": {
+    "name": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "name_en": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-pushes-above-3750-bitcoin-drops-11-cybersecurity-threats"
+   },
+   "time_vn": "Thứ Sáu 04/12/2026 00:23 giờ VN",
+   "title_en": "Gold Surges Above $3,750 on Safe-Haven Demand and Bitcoin Capital Flight",
+   "summary_en": "Spot gold last traded at $3,755.70 an ounce, up 2.5% on the day, fueled by renewed safe-haven demand and a strong rotation out of Bitcoin. SPDR Gold Trust (GLD) held 1,029.87 tonnes of gold as of 2/12/2026, down 1.71 tonnes from the previous session (1/12/2026).",
+   "reason_en": "In the short term, Bitcoin's drop triggered a strong safe-haven rotation into gold. Over the long term, this recovery reinforces technical support, though gold needs to break higher resistance to confirm a sustained uptrend.",
+   "time_en": "Thursday, December 3, 2026, 12:23 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-04 00:23",
+   "slug": "2026-12-04-vang-tang-vuot-moc-3-750-usd-oz-nho-dong-tien-thao-chay",
+   "slug_en": "2026-12-04-gold-surges-above-3-750-on-safe-haven-demand-and-bitcoin"
+  },
+  {
+   "date": "2026-12-04",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Chỉ số ISM Dịch vụ tháng 11 tăng lên 55,8 điểm hỗ trợ đà đi lên của vàng",
+   "summary": "Viện Quản lý Cung ứng cho biết chỉ số Nhà quản trị Mua hàng lĩnh vực dịch vụ của Mỹ đã tăng lên 55,8 trong tháng 11, cao hơn mức 54,5 của tháng 10.",
+   "reason": "Ngắn hạn, dữ liệu kinh tế tích cực giúp vàng duy trì sắc xanh khi giao dịch gần cận trên của biên độ. Dài hạn, sức khỏe của khu vực dịch vụ tiếp tục phản ánh độ bền của nền kinh tế Mỹ, tác động đến lộ trình lãi suất của Fed.",
+   "source": {
+    "name": "Gold rises to $3,765/oz after ISM Services PMI improves to 55.8 in November | Kitco News",
+    "name_en": "Gold rises to $3,765/oz after ISM Services PMI improves to 55.8 in November | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-rises-3765oz-after-ism-services-pmi-improves-558-november"
+   },
+   "time_vn": "Thứ Sáu 04/12/2026 00:23 giờ VN",
+   "title_en": "ISM Services PMI Rises to 55.8 in November, Supporting Gold's Advance",
+   "summary_en": "The Institute for Supply Management (ISM) announced that its Services Purchasing Managers Index came in at 55.8 in November, up from 54.5 in October.",
+   "reason_en": "In the short term, positive economic data helps gold trade near the upper edge of its range. Long-term, the services sector's resilience continues to reflect US economic strength, influencing the Fed's rate path.",
+   "time_en": "Thursday, December 3, 2026, 12:23 EST",
+   "source2": {
+    "name": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "name_en": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-pushes-above-3750-bitcoin-drops-11-cybersecurity-threats"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-04 00:23",
+   "slug": "2026-12-04-chi-so-ism-dich-vu-thang-11-tang-len-55-8-diem-ho-tro-da-di",
+   "slug_en": "2026-12-04-ism-services-pmi-rises-to-55-8-in-november-supporting-gold"
+  },
+  {
+   "date": "2026-12-04",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Đơn xin trợ cấp thất nghiệp lần đầu của Mỹ giảm xuống 181.000",
+   "summary": "Bộ Lao động Mỹ thông báo số đơn xin trợ cấp thất nghiệp lần đầu trong tuần tính đến ngày 28/11 giảm 10.000 xuống còn 181.000, thấp hơn mức dự báo.",
+   "reason": "Ngắn hạn, thị trường lao động thắt chặt củng cố lập trường thắt chặt chính sách của Fed, gây áp lực kìm hãm đà tăng của vàng. Dài hạn, dữ liệu việc làm mạnh duy trì kỳ vọng lãi suất ở mức cao.",
+   "source": {
+    "name": "Gold prices holding gains above $3,700 even as U.S. jobless claims falls to fresh nearly 57-year low | Kitco News",
+    "name_en": "Gold prices holding gains above $3,700 even as U.S. jobless claims falls to fresh nearly 57-year low | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-prices-holding-gains-above-3700-even-us-jobless-claims-falls-fresh"
+   },
+   "time_vn": "Thứ Sáu 04/12/2026 00:23 giờ VN",
+   "title_en": "U.S. Weekly Jobless Claims Fall to 181,000",
+   "summary_en": "Initial claims for state unemployment benefits dropped by 10,000 to a seasonally adjusted 181,000 for the week ending November 28, the Labor Department announced.",
+   "reason_en": "In the short term, a tightening labor market reinforces the Fed's restrictive stance, capping gold's gains. Long-term, strong employment data keeps rate expectations elevated.",
+   "time_en": "Thursday, December 3, 2026, 12:23 EST",
+   "source2": {
+    "name": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "name_en": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-pushes-above-3750-bitcoin-drops-11-cybersecurity-threats"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-04 00:23",
+   "slug": "2026-12-04-don-xin-tro-cap-that-nghiep-lan-dau-cua-my-giam-xuong-181",
+   "slug_en": "2026-12-04-u-s-weekly-jobless-claims-fall-to-181-000"
+  },
+  {
+   "date": "2026-12-04",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Ngân hàng trung ương các nước tiếp tục mua ròng 40 tấn vàng trong tháng 10",
+   "summary": "Theo Hội đồng Vàng Thế giới (WGC), các ngân hàng trung ương đã mua ròng 40 tấn vàng trong tháng 10, đánh dấu tháng tích lũy thứ 7 liên tiếp trong năm nay.",
+   "reason": "Ngắn hạn và dài hạn, lực mua từ các ngân hàng trung ương tạo ra một vùng đệm vững chắc cho giá vàng trước các biến động vĩ mô.",
+   "source": {
+    "name": "Central banks buy net 40t of gold in October led by China and Poland, Russia and Kazakhstan top sellers | Kitco News",
+    "name_en": "Central banks buy net 40t of gold in October led by China and Poland, Russia and Kazakhstan top sellers | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/central-banks-buy-net-40t-gold-october-led-china-and-poland-russia-and"
+   },
+   "time_vn": "Thứ Sáu 04/12/2026 00:23 giờ VN",
+   "title_en": "Central Banks Buy Net 40 Tonnes of Gold in October, Led by China and Poland",
+   "summary_en": "According to the World Gold Council, central banks bought a net 40 tonnes of gold in October, extending the buying streak to the seventh consecutive month.",
+   "reason_en": "In both the short and long term, central bank purchases provide a solid structural floor for gold prices amid macroeconomic fluctuations.",
+   "time_en": "Thursday, December 3, 2026, 12:23 EST",
+   "source2": {
+    "name": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "name_en": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-pushes-above-3750-bitcoin-drops-11-cybersecurity-threats"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-04 00:23",
+   "slug": "2026-12-04-ngan-hang-trung-uong-cac-nuoc-tiep-tuc-mua-rong-40-tan-vang",
+   "slug_en": "2026-12-04-central-banks-buy-net-40-tonnes-of-gold-in-october-led-by"
+  },
+  {
+   "date": "2026-12-04",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Giá dầu thô giữ vững đà tăng quanh mốc 96,24 USD cho dầu Brent và 87,67 USD cho dầu WTI",
+   "summary": "Giá dầu Brent giao dịch quanh mức 96,24 USD/thùng và dầu WTI đạt khoảng 87,67 USD/thùng trong các giao dịch buổi sáng, kéo dài đà tăng từ phiên trước.",
+   "reason": "Ngắn hạn, giá dầu cao hơn có thể củng cố kỳ vọng lạm phát, qua đó phức tạp hóa triển vọng chính sách của Fed nhưng cũng đồng thời gia tăng nhu cầu nắm giữ vàng phòng thủ. Dài hạn, rủi ro năng lượng hỗ trợ tâm lý trú ẩn.",
+   "source": {
+    "name": "Gold surges above $3,750, silver rallies as U.S. jobless claims fall - Kitco AM Report | Kitco News",
+    "name_en": "Gold surges above $3,750, silver rallies as U.S. jobless claims fall - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-surges-above-3750-silver-rallies-us-jobless-claims-fall-kitco-am"
+   },
+   "time_vn": "Thứ Sáu 04/12/2026 00:23 giờ VN",
+   "title_en": "Crude Oil Prices Hold Gains Near $96.24 for Brent and $87.67 for WTI",
+   "summary_en": "Brent crude futures traded near $96.24 a barrel in morning dealings, while Nymex WTI crude was near $87.67, extending the previous session's advance.",
+   "reason_en": "In the short term, higher oil prices can reinforce inflation expectations and complicate the Fed's outlook while bolstering defensive demand for gold. Long-term, energy risks support safe-haven sentiment.",
+   "time_en": "Thursday, December 3, 2026, 12:23 EST",
+   "source2": {
+    "name": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "name_en": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-pushes-above-3750-bitcoin-drops-11-cybersecurity-threats"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-04 00:23",
+   "slug": "2026-12-04-gia-dau-tho-giu-vung-da-tang-quanh-moc-96-24-usd-cho-dau",
+   "slug_en": "2026-12-04-crude-oil-prices-hold-gains-near-96-24-for-brent-and-87-67"
+  },
+  {
+   "date": "2026-12-04",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Quỹ SPDR Gold Trust giảm 1,71 tấn vàng trong phiên giao dịch ngày 2/12/2026",
+   "summary": "Quỹ SPDR Gold Trust nắm giữ 1.029,87 tấn vàng tính đến ngày 2/12/2026, giảm 1,71 tấn so với phiên trước ngày 1/12/2026.",
+   "reason": "Ngắn hạn, động thái giảm nắm giữ của quỹ lớn phản ánh sự thận trọng nhất định từ dòng tiền tổ chức tại các vùng giá cao. Dài hạn, sự biến động của quỹ GLD là một chỉ báo quan trọng về dòng vốn đầu tư thể chế vào kim loại quý.",
+   "source": {
+    "name": "Central banks buy net 40t of gold in October led by China and Poland, Russia and Kazakhstan top sellers | Kitco News",
+    "name_en": "Central banks buy net 40t of gold in October led by China and Poland, Russia and Kazakhstan top sellers | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/central-banks-buy-net-40t-gold-october-led-china-and-poland-russia-and"
+   },
+   "time_vn": "Thứ Sáu 04/12/2026 00:23 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Decrease by 1.71 Tonnes as of December 2, 2026",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,029.87 tonnes of gold as of 2/12/2026, down 1.71 tonnes from the previous session (1/12/2026).",
+   "reason_en": "In the short term, the ETF's reduction reflects some institutional caution at higher price levels. Long-term, GLD holdings serve as a key indicator of institutional capital flows into precious metals.",
+   "time_en": "Thursday, December 3, 2026, 12:23 EST",
+   "source2": {
+    "name": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "name_en": "Gold pushes above $3,750 as Bitcoin drops 11% on cybersecurity threats | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-pushes-above-3750-bitcoin-drops-11-cybersecurity-threats"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-04 00:23",
+   "slug": "2026-12-04-quy-spdr-gold-trust-giam-1-71-tan-vang-trong-phien-giao",
+   "slug_en": "2026-12-04-spdr-gold-trust-holdings-decrease-by-1-71-tonnes-as-of"
+  },
   {
    "date": "2026-12-03",
    "category": "Vàng",
