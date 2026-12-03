@@ -247,4 +247,37 @@ async function rewriteSentences({ fetchImpl, apiKey, model, sentences, sleep }) 
   return callGemini({ fetchImpl, apiKey, model, body, sleep });
 }
 
-module.exports = { GEMINI_BACKOFF_MS, GEMINI_TIMEOUT_MS, buildUserText, digitSignature, extractText, generateBoard, proofreadBoard, rewriteSentences, sanitizeGeminiErrorText };
+const TRANSLATE_PROMPT = `You translate H79 gold (XAUUSD) analysis from Vietnamese into natural, concise English, as a market analyst would write it.
+Return ONLY JSON with keys: title_en, trendText_en, note_en, physicalAdvice_en, image_alt_en, sections (an array of {h, p}).
+Rules:
+- sections must have the same length and order as the input. Keep h empty when the source heading is empty.
+- Keep every number, price, zone, stop (SL) and target (TP) exactly. Do not add, drop, round or reorder figures. Keep forms like 3k8 if the source uses them. You may only change thousand or decimal separators to English style (3.677 → 3,677).
+- Keep every URL exactly as given.
+- Never mention BB90, MA34, MA89 or any similar private indicator names.
+- Never write "according to Huy's documents" or any equivalent of "Theo tài liệu của Huy".
+- No AI meta language, no translator notes, no markdown fences.
+- In plan lines use BUY/SELL, SL and TP.`;
+
+async function translateAnalysis({ fetchImpl, apiKey, model, payload, sleep }) {
+  const body = {
+    systemInstruction: { parts: [{ text: TRANSLATE_PROMPT }] },
+    contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
+    generationConfig: { maxOutputTokens: 4096 },
+  };
+  return callGemini({ fetchImpl, apiKey, model, body, sleep });
+}
+
+function parseTranslateJson(text) {
+  const raw = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  const start = raw.indexOf('{');
+  const end = raw.lastIndexOf('}');
+  if (start < 0 || end <= start) return null;
+  try { return JSON.parse(raw.slice(start, end + 1)); } catch { return null; }
+}
+
+function forbiddenTranslate(text) {
+  return /BB90|MA34|MA89|Theo tài liệu của Huy|according to Huy'?s (documents|materials)|as an AI|language model/i.test(String(text || ''));
+}
+
+module.exports = { GEMINI_BACKOFF_MS, GEMINI_TIMEOUT_MS, buildUserText, digitSignature, extractText, forbiddenTranslate, generateBoard, parseTranslateJson, proofreadBoard, rewriteSentences, sanitizeGeminiErrorText, translateAnalysis, TRANSLATE_PROMPT };
+

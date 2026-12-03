@@ -1,0 +1,65 @@
+name: auto-en-analysis
+# Khi anh đăng bài tiếng Việt (data/strategies.json) và autoEnAnalysis đang bật,
+# gọi máy Oregon dịch sang tiếng Anh, kiểm tra số liệu, rồi sinh trang en/posts.
+# Lệch số hoặc từ cấm: không đăng bản Anh, bài Việt giữ nguyên.
+# Push bằng GITHUB_TOKEN không kích hoạt workflow khác, nên job này tự chạy build-seo.
+# Không in H79_RUN_TOKEN hay RENDER_DEPLOY_HOOK.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/strategies.json'
+      - 'data/features.json'
+      - 'scripts/auto_en_analysis.py'
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'Chỉ dịch một bài (id trong strategies.json), ví dụ 2026-12-03-tong-quan-0940'
+        required: false
+        type: string
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: build-seo
+  cancel-in-progress: false
+jobs:
+  translate:
+    if: github.actor != 'github-actions[bot]' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dịch bài mới sang tiếng Anh
+        env:
+          H79_RUN_TOKEN: ${{ secrets.H79_RUN_TOKEN }}
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          H79_API_URL: https://h79-ai-server-oregon.onrender.com
+        run: |
+          if [ -n "${{ github.event.inputs.id }}" ]; then
+            python3 scripts/auto_en_analysis.py --id "${{ github.event.inputs.id }}" --force
+          else
+            python3 scripts/auto_en_analysis.py
+          fi
+      - name: Sinh trang tĩnh
+        run: python3 scripts/build-seo.py
+      - name: Commit nếu có thay đổi
+        id: c
+        run: |
+          git add data/strategies.json bai en/posts sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "Không có thay đổi"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "PROT1407"
+          git config user.email "201034500+PROT1407@users.noreply.github.com"
+          git commit -m "Auto-EN: bản tiếng Anh cho nhận định mới (tự động)"
+          git pull --rebase --autostash origin main && git push origin HEAD:main
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: Kích hoạt build GitHub Pages
+        if: steps.c.outputs.changed == '1'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed (Pages vẫn tự build khi có push)"

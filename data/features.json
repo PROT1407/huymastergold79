@@ -6,6 +6,7 @@
   "mobileLayout": true,
   "chartIndicators": false,
   "botVang": true,
+  "autoEnAnalysis": true,
   "homeOrdersSource": "auto",
   "homeOrdersPin": ""
 }

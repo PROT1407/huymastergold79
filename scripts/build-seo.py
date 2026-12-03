@@ -49,7 +49,7 @@ OUT_EN = ROOT / "en" / "posts"
 # Trang riêng cho từng tin vĩ mô (chia sẻ Facebook/Zalo): tin/ (VI) và en/stories/ (EN). Không có og:image để Facebook hiện thẻ chữ theo tiêu đề tin.
 OUT_TIN = ROOT / "tin"
 OUT_STORY_EN = ROOT / "en" / "stories"
-POST_SES = {"phien-au-my": "london-ny-overlap", "phien-au": "london-session", "phien-my": "new-york-session", "phien-a": "asian-session", "phien-dem": "new-york-session"}  # 21:00–23:00 VN = NY morning/midday ET; never "night-session" on EN
+POST_SES = {"phien-au-my": "london-ny-overlap", "phien-au": "london-session", "phien-my": "new-york-session", "phien-a": "asian-session", "phien-dem": "new-york-session", "tong-quan": "outlook", "nhan-dinh-chung": "daily-outlook", "cap-nhat-cau-truc": "structure-update", "tong-ket-tuan": "weekly-recap", "xa-luan": "editorial"}  # 21:00–23:00 VN = NY morning/midday ET; never "night-session" on EN
 # Old EN URLs kept alive as redirect stubs (meta refresh + canonical) after slug fixes.
 EN_REDIRECTS = {
     "en/posts/2026-10-16-gold-plan-night-session-2107.html": "en/posts/2026-10-16-gold-plan-ny-morning-update.html",
@@ -395,7 +395,7 @@ def build_strategies():
     return out
 
 def en_post_file(vi_file):
-    m = re.match(r"(\d{4}-\d\d-\d\d)-nhan-dinh-vang-(phien-[a-z-]+?)(-\d{4})?\.html$", vi_file)
+    m = re.match(r"(\d{4}-\d\d-\d\d)-nhan-dinh-vang-(phien-[a-z-]+?|tong-quan|nhan-dinh-chung|cap-nhat-cau-truc|tong-ket-tuan|xa-luan)(-\d{4})?\.html$", vi_file)
     if m and m.group(2) in POST_SES: return f"en/posts/{m.group(1)}-gold-plan-{POST_SES[m.group(2)]}{m.group(3) or ''}.html"
     m = re.match(r"(\d{4}-\d\d-\d\d)-tin-vi-mo-anh-huong-gia-vang\.html$", vi_file)
     return f"en/posts/{m.group(1)}-gold-macro-news.html" if m else None
