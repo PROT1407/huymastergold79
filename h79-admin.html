@@ -45,6 +45,10 @@ input[type=password],input[type=text]{width:100%;padding:11px 12px;border-radius
 .foot a{color:var(--muted);font-size:.85rem}
 .note{color:var(--muted);font-size:.82rem;margin:10px 2px}
 [hidden]{display:none!important}
+select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0d1117;color:var(--txt);font:inherit;margin:6px 0 0}
+.opts{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.opts label{display:block;font-size:.84rem;font-weight:700;margin-top:8px}
+.opts .hint{display:block;color:var(--muted);font-size:.78rem;font-weight:400;margin-top:8px}
 @media(max-width:520px){.row{flex-wrap:wrap}.row a{order:3;width:100%}}
 </style>
 </head>
@@ -80,7 +84,7 @@ input[type=password],input[type=text]{width:100%;padding:11px 12px;border-radius
   var WHO = { name: 'PROT1407', email: '201034500+PROT1407@users.noreply.github.com' };
   /* Mục mới: thêm một dòng ở đây và một khoá (mặc định false) trong data/features.json. Khoá lạ trong file vẫn hiện, tên = khoá. */
   var SECTIONS = [
-    { key: 'homeOrders', name: 'Hộp “Lệnh H79 đang theo dõi”', desc: 'Trang chủ: tóm tắt kế hoạch BÁN/MUA mới nhất và giá đang ở đâu so với vùng.', page: 'index.html' },
+    { key: 'homeOrders', name: 'Hộp “Lệnh H79 đang theo dõi”', desc: 'Trang chủ tiếng Việt: tóm tắt vùng BÁN/MUA của bài anh chọn. Chọn nguồn bên dưới rồi bấm Lưu.', page: 'index.html' },
     { key: 'cptCard', name: 'Thẻ CPT Markets', desc: 'Trang chủ (dưới Chênh SJC) và cột phải trang Tin tức: nút theo dõi và mở tài khoản.', page: 'index.html' },
     { key: 'newsSidebar', name: 'Cột phải trang Tin tức', desc: 'Giá vàng nhanh, nhận định mới nhất, lọc chủ đề, thẻ FXRebate / Bulenox / Zalo.', page: 'tin-tuc.html' },
     { key: 'stickyCard', name: 'Thẻ đi theo khi kéo (máy tính)', desc: 'Cột phải trang chủ và tin tức đi theo khi cuộn, đỡ trống chỗ.', page: 'tin-tuc.html' },
@@ -90,6 +94,23 @@ input[type=password],input[type=text]{width:100%;padding:11px 12px;border-radius
   ];
   var $ = function (id) { return document.getElementById(id); };
   var state = {}, remote = {}, sha = null, token = '';
+  var SOURCES = [
+    { v: 'auto', t: 'Tự chọn (mặc định): bài mới nhất + ưu tiên nhận định chung khi còn mới' },
+    { v: 'latest', t: 'Bài mới nhất (mọi phiên)' },
+    { v: 'chung', t: 'Chỉ nhận định chung' },
+    { v: 'a', t: 'Chỉ phiên Á' },
+    { v: 'au', t: 'Chỉ phiên Âu' },
+    { v: 'my', t: 'Chỉ phiên Mỹ' },
+    { v: 'tong-quan', t: 'Chỉ tổng quan' },
+    { v: 'pin', t: 'Ghim một bài cụ thể' }
+  ];
+  var SRC_DEFAULT = 'auto';
+  var pinList = [];
+  function normSrc(v) { if (v === 'chung-first') v = 'auto'; return SOURCES.some(function (s) { return s.v === v; }) ? v : SRC_DEFAULT; }
+  function readExtras(j) {
+    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '' };
+  }
+
   function getTok() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
   function setTok(v) { try { v ? localStorage.setItem(TK, v) : localStorage.removeItem(TK); } catch (e) { } }
   function msg(kind, text) { var m = $('msg'); m.className = kind; m.textContent = text; }
@@ -103,7 +124,7 @@ input[type=password],input[type=text]{width:100%;padding:11px 12px;border-radius
 
   function render() {
     var keys = SECTIONS.map(function (s) { return s.key; });
-    Object.keys(state).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+    Object.keys(state).forEach(function (k) { if (keys.indexOf(k) < 0 && typeof state[k] === 'boolean') keys.push(k); });
     var list = $('list'); list.textContent = '';
     keys.forEach(function (k) {
       var meta = SECTIONS.filter(function (s) { return s.key === k; })[0] || { name: k, desc: 'Mục mới (chưa có mô tả).', page: 'index.html' };
@@ -123,7 +144,44 @@ input[type=password],input[type=text]{width:100%;padding:11px 12px;border-radius
       inp.addEventListener('change', function () { state[k] = inp.checked; render(); });
       var knob = document.createElement('i'); sw.appendChild(inp); sw.appendChild(knob);
       row.appendChild(info); row.appendChild(a); row.appendChild(sw);
-      box.appendChild(row); list.appendChild(box);
+      box.appendChild(row);
+      if (k === 'homeOrders') {
+        var opts = document.createElement('div'); opts.className = 'opts';
+        var lb = document.createElement('label'); lb.textContent = 'Bài hiện trên hộp';
+        var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Chọn bài cho hộp Lệnh H79');
+        SOURCES.forEach(function (o) {
+          var op = document.createElement('option'); op.value = o.v; op.textContent = o.t;
+          if (o.v === state.homeOrdersSource) op.selected = true;
+          sel.appendChild(op);
+        });
+        sel.addEventListener('change', function () { state.homeOrdersSource = sel.value; render(); });
+        lb.appendChild(sel); opts.appendChild(lb);
+        var pinWrap = document.createElement('label'); pinWrap.textContent = 'Ghim bài';
+        if (state.homeOrdersSource !== 'pin') pinWrap.hidden = true;
+        var pin = document.createElement('select'); pin.setAttribute('aria-label', 'Ghim một bài nhận định');
+        if (!pinList.length) {
+          var dummy = document.createElement('option'); dummy.value = state.homeOrdersPin || ''; dummy.textContent = state.homeOrdersPin ? ('Đang ghim: ' + state.homeOrdersPin) : 'Đang tải danh sách bài…';
+          pin.appendChild(dummy);
+        } else {
+          var empty = document.createElement('option'); empty.value = ''; empty.textContent = '— Chọn bài —'; pin.appendChild(empty);
+          var seen = false;
+          pinList.forEach(function (it) {
+            var op = document.createElement('option'); op.value = it.id; op.textContent = it.label;
+            if (it.id === state.homeOrdersPin || it.url === state.homeOrdersPin) { op.selected = true; seen = true; }
+            pin.appendChild(op);
+          });
+          if (state.homeOrdersPin && !seen) {
+            var extra = document.createElement('option'); extra.value = state.homeOrdersPin; extra.textContent = 'Đang ghim: ' + state.homeOrdersPin; extra.selected = true; pin.appendChild(extra);
+          }
+        }
+        pin.addEventListener('change', function () { state.homeOrdersPin = pin.value; });
+        pinWrap.appendChild(pin); opts.appendChild(pinWrap);
+        var hint = document.createElement('span'); hint.className = 'hint';
+        hint.textContent = 'Tự chọn: ưu tiên nhận định chung khi còn mới (trong 3 ngày) và chưa bị bài mới hơn có vùng lệnh thay thế. Nếu nhận định chung đã cũ, hộp lấy bài mới nhất có vùng BÁN/MUA. Các mục khác để anh chọn tay. Chỉ hiện số có trong bài, không tự thêm. Xem thử rồi mới bật hộp cho khách.';
+        opts.appendChild(hint);
+        box.appendChild(opts);
+      }
+      list.appendChild(box);
     });
   }
 
@@ -140,8 +198,10 @@ input[type=password],input[type=text]{width:100%;padding:11px 12px;border-radius
       p = fetch('data/features.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw { status: r.status }; return r.json(); });
     }
     return p.then(function (j) {
-      remote = cleanFlags(j); state = Object.assign({}, remote);
+      remote = Object.assign(cleanFlags(j), readExtras(j));
+      state = Object.assign({}, remote);
       SECTIONS.forEach(function (s) { if (!(s.key in state)) { state[s.key] = false; } });
+      if (!state.homeOrdersSource) state.homeOrdersSource = SRC_DEFAULT;
       render();
       msg('', ''); $('msg').className = '';
       if (!token) msg('info', 'Chưa có token: đang xem trạng thái hiện tại. Nhập token ở trên để lưu thay đổi.');
@@ -172,16 +232,22 @@ input[type=password],input[type=text]{width:100%;padding:11px 12px;border-radius
       var out = {}, changes = [];
       Object.keys(latest).forEach(function (k) { out[k] = latest[k]; });
       Object.keys(state).forEach(function (k) {
+        if (k === 'homeOrdersSource' || k === 'homeOrdersPin') return;
         if (out[k] !== state[k]) changes.push(k + ': ' + (state[k] ? 'bật' : 'tắt'));
         out[k] = state[k];
       });
+      var ex = readExtras(state);
+      if ((out.homeOrdersSource || SRC_DEFAULT) !== ex.homeOrdersSource) changes.push('nguồn hộp lệnh: ' + ex.homeOrdersSource);
+      if ((out.homeOrdersPin || '') !== ex.homeOrdersPin) changes.push('ghim bài');
+      out.homeOrdersSource = ex.homeOrdersSource;
+      out.homeOrdersPin = ex.homeOrdersPin;
       if (!changes.length) { msg('info', 'Không có thay đổi để lưu.'); btn.disabled = false; return; }
       var body = { message: 'Admin: cập nhật hiển thị (' + changes.join(', ') + ')', content: b64e(JSON.stringify(out, null, 2) + '\n'), sha: cur.sha, branch: BRANCH, committer: WHO, author: WHO };
       return api('', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
         if (!r.ok) throw { status: r.status };
         return r.json();
       }).then(function (res) {
-        sha = res.content && res.content.sha; remote = cleanFlags(out); state = Object.assign({}, remote);
+        sha = res.content && res.content.sha; remote = Object.assign(cleanFlags(out), readExtras(out)); state = Object.assign({}, remote);
         render();
         msg('ok', 'Đã lưu: ' + changes.join(', ') + '.\nWeb sẽ cập nhật sau khoảng 1–2 phút. Tải lại trang web để thấy.');
         btn.disabled = false;
@@ -199,7 +265,21 @@ input[type=password],input[type=text]{width:100%;padding:11px 12px;border-radius
     setTok(''); token = ''; sha = null; $('tokenIn').value = ''; $('tokenBox').hidden = false;
     msg('info', 'Đã xoá token khỏi trình duyệt này.');
   });
+  function loadPins() {
+    fetch('data/strategies.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { strategies: [] }; }).then(function (d) {
+      var list = (d.strategies || []).filter(function (s) { return s && !s.news && !s.example && s.session; });
+      list.sort(function (a, b) { return (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')); });
+      pinList = list.slice(0, 40).map(function (s) {
+        var day = (s.date || '').slice(8, 10) + '/' + (s.date || '').slice(5, 7);
+        var t = (s.headline || s.title || s.id || '').replace(/\s+/g, ' ').trim();
+        if (t.length > 70) t = t.slice(0, 68) + '…';
+        return { id: s.id || s.url, url: s.url || '', label: day + (s.time ? ' ' + s.time : '') + ' · ' + (s.session || '') + ' · ' + t };
+      });
+      render();
+    }).catch(function () { });
+  }
   load();
+  loadPins();
 })();
 </script>
 </body>

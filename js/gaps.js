@@ -14,7 +14,7 @@
   const localOn = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const HM = window.HMG;
   if (!HM) return;
-  const allOn = j => { const o = {}; KNOWN.concat(Object.keys(j || {})).forEach(k => { if (/^[A-Za-z0-9_]+$/.test(k)) o[k] = true; }); return o; };
+  const allOn = j => { const o = {}; KNOWN.concat(Object.keys(j || {})).forEach(k => { if (/^[A-Za-z0-9_]+$/.test(k) && typeof (j||{})[k] !== 'string') o[k] = true; }); return o; };
   let started = false;
   function apply(flags) {
     const on = Object.keys(flags || {}).filter(k => flags[k] === true && /^[A-Za-z0-9_]+$/.test(k));
@@ -47,8 +47,45 @@
   const nums = s => (String(s || '').match(/\d[\d.,]*\d|\d/g) || []).map(num).filter(x => !isNaN(x));
   const f1 = n => H.fmt(n, 1);
 
-  const pick = list => (list || []).filter(s => !s.news && !s.example && /^Nhận định chung$/.test(s.session || '') && s.summary && (s.summary.sell || s.summary.buy))
-    .sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')))[0];
+  const byTime = (a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || ''));
+  const isPlan = s => s && !s.news && !s.example;
+  const hasLegs = s => !!(s && s.summary && ((s.summary.sell && s.summary.sell.zone) || (s.summary.buy && s.summary.buy.zone)));
+  const latest = (list, pred) => (list || []).filter(pred).sort(byTime)[0];
+  /* Sidebar vẫn lấy bài “Nhận định chung” mới nhất có vùng lệnh — không đổi theo công tắc hộp trang chủ. */
+  const pick = list => latest(list, s => isPlan(s) && s.session === 'Nhận định chung' && hasLegs(s));
+  const SESS = { chung: 'Nhận định chung', a: 'Phiên Á', au: 'Phiên Âu', my: 'Phiên Mỹ', 'tong-quan': 'Tổng quan' };
+  const CHUNG_DAYS = 3; /* auto: nhận định chung chỉ ưu tiên khi còn mới trong 3 ngày */
+  const daysAgo = s => { const t = Date.parse((s.date || '') + 'T00:00:00Z'); return isNaN(t) ? Infinity : (Date.now() - t) / 864e5; };
+  const srcOf = j => {
+    const ok = ['auto', 'chung-first', 'latest', 'chung', 'a', 'au', 'my', 'tong-quan', 'pin'];
+    const v = (j && j.homeOrdersSource) || '';
+    return { source: ok.indexOf(v) >= 0 ? (v === 'chung-first' ? 'auto' : v) : 'auto', pin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '' };
+  };
+  const pickHome = (list, src, pin) => {
+    list = list || [];
+    if (src === 'pin') {
+      const p = String(pin || '');
+      if (!p) return null;
+      return list.find(s => s.id === p || s.url === p || s.url_en === p) || null;
+    }
+    if (src === 'latest') return latest(list, s => isPlan(s) && hasLegs(s)) || latest(list, isPlan);
+    /* auto: chỉ lấy bài có vùng lệnh thật. Ưu tiên nhận định chung khi còn mới (≤3 ngày)
+       và chưa bị bài mới hơn (phiên/tổng quan) có vùng lệnh thay thế. Không lấy bài chung cũ hơn 3 ngày
+       nếu đã có bài mới hơn có vùng lệnh. */
+    if (src === 'auto' || src === 'chung-first') {
+      const ordered = latest(list, s => isPlan(s) && hasLegs(s));
+      const c = latest(list, s => isPlan(s) && s.session === 'Nhận định chung' && hasLegs(s));
+      if (c && daysAgo(c) <= CHUNG_DAYS) {
+        const cKey = c.date + (c.time || '');
+        if (ordered && (ordered.date + (ordered.time || '')) > cKey) return ordered;
+        return c;
+      }
+      return ordered || null;
+    }
+    const sess = SESS[src];
+    if (sess) return latest(list, s => isPlan(s) && s.session === sess);
+    return latest(list, s => isPlan(s) && s.session === 'Nhận định chung');
+  };
 
   const legs = s => ['sell', 'buy'].filter(k => s.summary[k] && s.summary[k].zone).map(k => {
     const o = s.summary[k], z = EN ? (o.zone_en || o.zone) : o.zone, sl = EN ? (o.sl_en || o.sl) : o.sl, tp = EN ? (o.tp_en || o.tp) : o.tp;
@@ -68,20 +105,23 @@
 
   const dShort = d => { const [y, m, dd] = d.split('-'); return EN ? new Date(Date.UTC(+y, +m - 1, +dd)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : dd + '/' + m; };
 
-  let PLAN = null;
+  let PLAN = null, HOME = null;
   const link = s => (EN ? s.url_en : s.url) || s.url;
   const planTitle = s => (EN ? (s.headline_en || s.title_en) : (s.headline || s.title)) || '';
 
   function drawHome() {
     const box = $('h79-plan'); if (!box || !on('homeOrders')) return;
-    if (!PLAN) { box.hidden = true; return; }
-    const D = H.data, p = D && D.xau, L = legs(PLAN);
-    const rows = L.map(l => {
-      const st = status(l, p);
-      return `<div class="pb-row"><b class="${l.k}">${l.k === 'sell' ? T.sell : T.buy}</b> ${E(l.z)}${l.sl ? ` · ${T.sl} ${E(l.sl)}` : ''}${l.tp ? ` · ${T.tp} ${E(l.tp)}` : ''}${st ? `<br><span class="pb-st ${st[0]}">${E(st[1])}</span>` : ''}</div>`;
-    }).join('');
-    const html = `<h3>🎯 ${T.title}</h3><div class="pb-meta">${T.plan} ${dShort(PLAN.date)}${PLAN.time ? ' ' + PLAN.time : ''}${p ? ` · ${T.price} $${f1(p)}` : ''}</div>${rows}<a class="pb-link" href="${E(link(PLAN))}">${T.open}</a>`;
-    box.innerHTML = html; box.hidden = false;
+    if (!HOME) { box.hidden = true; return; }
+    const D = H.data, p = D && D.xau, L = hasLegs(HOME) ? legs(HOME) : [];
+    const meta = `${E(HOME.session || T.plan)} ${dShort(HOME.date)}${HOME.time ? ' ' + HOME.time : ''}${p ? ` · ${T.price} $${f1(p)}` : ''}`;
+    const rows = L.length
+      ? L.map(l => {
+          const st = status(l, p);
+          return `<div class="pb-row"><b class="${l.k}">${l.k === 'sell' ? T.sell : T.buy}</b> ${E(l.z)}${l.sl ? ` · ${T.sl} ${E(l.sl)}` : ''}${l.tp ? ` · ${T.tp} ${E(l.tp)}` : ''}${st ? `<br><span class="pb-st ${st[0]}">${E(st[1])}</span>` : ''}</div>`;
+        }).join('')
+      : `<p class="pb-meta" style="margin:8px 0 0">${EN ? 'This post has no buy/sell zone yet.' : 'Bài này chưa có vùng BÁN/MUA.'}</p>`;
+    box.innerHTML = `<h3>🎯 ${T.title}</h3><div class="pb-meta">${meta}</div>${rows}<a class="pb-link" href="${E(link(HOME))}">${T.open}</a>`;
+    box.hidden = false;
   }
 
   function drawSide() {
@@ -109,7 +149,17 @@
     const u = el.querySelector('[data-sc-unit]'); if (u) u.textContent = EN ? '' : 'triệu đồng/lượng · ' + (D.time ? D.time.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '');
   }
 
-  H.getJSON(H.ROOT + 'data/strategies.json').then(d => { PLAN = pick(d.strategies); drawHome(); drawSide(); }).catch(() => { PLAN = null; drawHome(); drawSide(); });
+  const applyPlans = (list, feat) => {
+    const src = srcOf(feat);
+    PLAN = pick(list);
+    HOME = pickHome(list, src.source, src.pin);
+    drawHome(); drawSide();
+  };
+  Promise.all([
+    H.getJSON(H.ROOT + 'data/strategies.json'),
+    H.getJSON(H.ROOT + 'data/features.json').catch(() => ({}))
+  ]).then(([d, j]) => applyPlans(d.strategies, j)).catch(() => { PLAN = null; HOME = null; drawHome(); drawSide(); });
+  if (H) { H.pickHome = pickHome; H.srcOf = srcOf; }
   H.sub(() => { drawHome(); drawSide(); drawPrice(); });
   }
 })();

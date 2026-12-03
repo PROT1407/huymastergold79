@@ -1,9 +1,11 @@
 {
-  "homeOrders": true,
+  "homeOrders": false,
   "cptCard": true,
   "newsSidebar": true,
   "stickyCard": true,
   "mobileLayout": true,
   "chartIndicators": false,
-  "botVang": true
+  "botVang": true,
+  "homeOrdersSource": "auto",
+  "homeOrdersPin": ""
 }
