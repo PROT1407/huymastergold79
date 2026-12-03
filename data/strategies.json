@@ -1,6 +1,63 @@
 {
  "strategies": [
   {
+   "id": "2026-12-03-tong-quan-0940",
+   "date": "2026-12-03",
+   "time": "09:40",
+   "session": "Tổng quan",
+   "url": "bai/2026-12-03-nhan-dinh-vang-tong-quan-0940.html",
+   "headline": "Vàng khả năng test lại vùng cao hơn 3745 (mức 1) và 3800 trước khi rớt lại",
+   "title": "Vàng khả năng test lại vùng cao hơn 3745 (mức 1) và 3800 trước khi rớt lại",
+   "image": "img/charts/gold-2026-12-03-outlook-0940.jpg",
+   "image_alt": "Biểu đồ vàng 03/12 – tổng quan",
+   "trend": "chờ điều chỉnh quanh vùng 3630-3614 mua vào",
+   "trendType": "side",
+   "support": [],
+   "resistance": [],
+   "entryZones": [
+    "Mua 3630-3614-3600 | SL 3556 | TP 3700-3744"
+   ],
+   "sellZones": [
+    "Bán 3744-3712 | SL 3754 | TP 3700-3676"
+   ],
+   "scenarios": [
+    "Kế hoạch: BÁN 3744-3712 | SL 3754 | TP 3700-3676 · MUA 3630-3614-3600 | SL 3556 | TP 3700-3744"
+   ],
+   "macro": [],
+   "physicalAdvice": "Làm theo kế hoạch, đừng chạy theo nến tin.",
+   "dataTime": "Đăng lúc 09:40 ngày 03/12/2026 giờ VN (Tổng quan).",
+   "disclaimer": "Nhận định kỹ thuật tham khảo, không phải lời khuyên đầu tư.",
+   "brief": true,
+   "summary": {
+    "trend": "side",
+    "trendText": "chờ điều chỉnh quanh vùng 3630-3614 mua vào",
+    "buy": {
+     "zone": "3630-3614-3600",
+     "sl": "3556",
+     "tp": "3700-3744"
+    },
+    "sell": {
+     "zone": "3744-3712",
+     "sl": "3754",
+     "tp": "3700-3676"
+    }
+   },
+   "article": {
+    "sections": [
+     {
+      "h": "",
+      "p": "vàng \"trăn trở\" để test về mức cao hơn 3745-thậm chị 3k8 trước khi rớt sau trở lại"
+     },
+     {
+      "h": "Kế hoạch giao dịch",
+      "p": "🔴 BÁN 3744-3712 | SL 3754 | TP 3700-3676\n🟢 MUA 3630-3614-3600 | SL 3556 | TP 3700-3744"
+     }
+    ]
+   },
+   "vi_only": true,
+   "telegram_send": true
+  },
+  {
    "id": "2026-11-29-tong-hop-tin-vang",
    "date": "2026-11-29",
    "news": true,
