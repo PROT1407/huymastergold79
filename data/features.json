@@ -5,5 +5,5 @@
   "stickyCard": true,
   "mobileLayout": true,
   "chartIndicators": false,
-  "botVang": false
+  "botVang": true
 }
