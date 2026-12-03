@@ -1,5 +1,5 @@
 {
-  "homeOrders": true,
+  "homeOrders": false,
   "cptCard": true,
   "newsSidebar": true,
   "stickyCard": true,
