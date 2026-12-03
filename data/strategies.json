@@ -55,7 +55,13 @@
     ]
    },
    "vi_only": true,
-   "telegram_send": true
+   "telegram_sent": {
+    "at": "2026-12-03T09:52:43+07:00",
+    "chat": "-1001396622973",
+    "msgs": {
+     "vi": 1582
+    }
+   }
   },
   {
    "id": "2026-11-29-tong-hop-tin-vang",
