@@ -1,6 +1,63 @@
 {
   "strategies": [
     {
+      "id": "2026-12-04-tong-quan-1152",
+      "date": "2026-12-04",
+      "time": "11:52",
+      "session": "Tổng quan",
+      "url": "bai/2026-12-04-nhan-dinh-vang-tong-quan-1152.html",
+      "headline": "NHẬN ĐỊNH NHANH",
+      "title": "NHẬN ĐỊNH NHANH",
+      "image": "img/charts/gold-2026-12-04-outlook-1152.jpg",
+      "image_alt": "mô hình tam giác hội tụ rớt sâu-kỉ thuật",
+      "trend": "VÀNG VẨN KHẢ NĂNG TÁI KHẲNG ĐỊNH VÙNG XÁC LẬP 3770-3715 CHO PHE BÁN",
+      "trendType": "down",
+      "support": [],
+      "resistance": [],
+      "entryZones": [
+        "Mua 3441-3400 | SL 3380 | TP xem xét mức:3500-3549--"
+      ],
+      "sellZones": [
+        "Bán 3770-3715 | SL 3794 | TP 3600-3500-3400"
+      ],
+      "scenarios": [
+        "Kế hoạch: BÁN 3770-3715 | SL 3794 | TP 3600-3500-3400 · MUA 3441-3400 | SL 3380 | TP xem xét mức:3500-3549--"
+      ],
+      "macro": [],
+      "physicalAdvice": "Làm theo kế hoạch, đừng chạy theo nến tin.",
+      "dataTime": "Đăng lúc 11:52 ngày 04/12/2026 giờ VN (Tổng quan).",
+      "disclaimer": "Nhận định kỹ thuật tham khảo, không phải lời khuyên đầu tư.",
+      "brief": true,
+      "summary": {
+        "trend": "down",
+        "trendText": "VÀNG VẨN KHẢ NĂNG TÁI KHẲNG ĐỊNH VÙNG XÁC LẬP 3770-3715 CHO PHE BÁN",
+        "buy": {
+          "zone": "3441-3400",
+          "sl": "3380",
+          "tp": "xem xét mức:3500-3549--"
+        },
+        "sell": {
+          "zone": "3770-3715",
+          "sl": "3794",
+          "tp": "3600-3500-3400"
+        }
+      },
+      "article": {
+        "sections": [
+          {
+            "h": "vàng đã đạt mức kì vọng trong bài hôm qua-và bây giờ là",
+            "p": "Vàng cuối tuần đã thực hiện được mức trở về trong kì vọng 3700-thậm chí gần chớm đạt 3800 , thực chất mức 3777 trong phiên Mĩ còn lại hôm qua đến sáng phiên á  của ngày hôm nay, tuy vậy đây cũng là mức kì vọng và bán trở lại nhiều nhất\n(Bản chất,Vàng tăng vượt mốc 3.750 USD/oz nhờ dòng tiền tháo chạy khỏi Bitcoin và nhu cầu trú ẩn\nGiá vàng giao ngay đứng ở mức 3.755,70 USD/oz, tăng 2,5% trong phiên nhờ lực kéo từ nhu cầu trú ẩn an toàn và dòng vốn dịch chuyển mạnh khỏi Bitcoin.)\n\nXu hướng rớt trở lại được cũng cố sau đó , và vàng vẩn có nguy cơ rớt về sâu hơn để đạt mức kì vọng dài hạn trong trend 2k7 sắp tới"
+          },
+          {
+            "h": "Kế hoạch giao dịch",
+            "p": "🔴 BÁN 3770-3715 | SL 3794 | TP 3600-3500-3400\n🟢 MUA 3441-3400 | SL 3380 | TP xem xét mức:3500-3549--"
+          }
+        ]
+      },
+      "vi_only": true,
+      "telegram_send": true
+    },
+    {
       "id": "2026-12-03-tong-quan-0940",
       "date": "2026-12-03",
       "time": "09:40",
