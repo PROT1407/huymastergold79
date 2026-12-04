@@ -34,7 +34,7 @@ DATA = Path(os.environ.get("TG_DATA") or ROOT / "data" / "strategies.json")
 FEATURES = Path(os.environ.get("TG_FEATURES") or ROOT / "data" / "features.json")
 PINS = Path(os.environ.get("TG_PINS") or ROOT / "data" / "telegram-pins.json")
 CHAT = os.environ.get("TELEGRAM_CHAT_ID") or "-1001396622973"
-EN_CHAT = (os.environ.get("TELEGRAM_EN_CHAT_ID") or "").strip()
+EN_CHAT = (os.environ.get("TELEGRAM_EN_CHAT_ID") or "").strip() or CHAT  # mặc định: bản Anh cũng vào @HTFXGROUP như trước giờ
 DRY = os.environ.get("DRY_RUN", "0") == "1"
 WAIT_S = int(os.environ.get("TG_WAIT_S", "300"))
 MAX_AGE_H = float(os.environ.get("TG_MAX_AGE_H", "36"))
@@ -354,6 +354,9 @@ def main():
                 sid = s.get("id")
                 if sid in updates and "telegram_en_sent" in updates[sid]:
                     continue
+                prev_msgs = ((updates.get(sid) or {}).get("telegram_sent") or s.get("telegram_sent") or {})
+                if str(prev_msgs.get("chat") or "") == str(EN_CHAT) and (prev_msgs.get("msgs") or {}).get("en"):
+                    continue  # bản Anh đã gửi chung với bản Việt vào nhóm này
                 if age_h(s) > EN_MAX_AGE_H:
                     print(f"{sid}: bản Anh cũ hơn {EN_MAX_AGE_H:.0f} giờ – không gửi nhóm quốc tế")
                     continue
@@ -370,7 +373,7 @@ def main():
                 except Exception as ex:
                     print(f"{sid}: LỖI gửi nhóm quốc tế – {ex}"); failed += 1; continue
                 updates.setdefault(sid, {})["telegram_en_sent"] = {"at": now, "chat": EN_CHAT, "msgs": {"en": mid}}
-                if pin_new(EN_CHAT, mid, pins):
+                if str(EN_CHAT) != str(CHAT) and pin_new(EN_CHAT, mid, pins):
                     pins_changed = True
     record(updates, pins, pins_changed)
     return 1 if failed else 0

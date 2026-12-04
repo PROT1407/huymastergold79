@@ -11,7 +11,7 @@
   "shareAnalysis": true,
   "aboutBio": true,
   "telegramChartPhoto": true,
-  "telegramEnPost": false,
+  "telegramEnPost": true,
   "telegramButtons": false,
   "telegramPin": false,
   "homeOrdersSource": "auto",
