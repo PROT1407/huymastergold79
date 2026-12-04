@@ -586,6 +586,9 @@ def en_num(t):  # "4.211" -> "4,211", "4.211,5" -> "4,211.5"
     t = re.sub(r"(\d),(\d)", r"\1§\2", str(t or ""))
     return re.sub(r"(\d)\.(\d{3})(?!\d)", r"\1,\2", t).replace("§", ".")
 
+# Bản chờ duyệt: khách không có cờ xem thử thì bị đưa về trang chủ EN (xem thử: ?h79preview=1).
+PEND_GATE = '\n<script>try{if(!/[?&]h79preview=1/.test(location.search)&&localStorage.getItem("h79_preview")!=="1")location.replace(new URL("../index.html",location.href.split("?")[0]).href)}catch(e){}</script>'
+
 def en_page(a, body):
     url = BASE_URL + a["path"]; vi = BASE_URL + a["vi"] if a.get("vi") else None
     ld = {"@context": "https://schema.org", "@type": a.get("type", "NewsArticle"), "headline": a["title"][:110], "description": a["desc"],
@@ -604,9 +607,9 @@ def en_page(a, body):
 <base href="../../">
 <title>{e(a['title'])} | {SITE}</title>
 <meta name="description" content="{e(a['desc'])}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{'noindex, nofollow' if a.get('pending') else 'index, follow, max-image-preview:large'}">
 <meta name="author" content="{AUTHOR}">
-<link rel="canonical" href="{url}">{alt}
+<link rel="canonical" href="{url}">{'' if a.get('pending') else alt}{PEND_GATE if a.get('pending') else ''}
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="{og}"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{e(a['title'])}"><meta property="og:description" content="{e(a['desc'])}"><meta property="og:url" content="{url}">
@@ -675,12 +678,25 @@ def vn_gold_day(g):
     m = re.match(r"(\d\d:\d\d) (\d\d)/(\d\d)/(\d{4})", g.get("updated_vn", "") or "")
     return f"{m.group(4)}-{m.group(3)}-{m.group(2)}" if m else None
 
+def pending_en():
+    """Bản EN chờ duyệt (data/en-pending.json, status=pending): chỉ sinh trang xem thử noindex, không vào kho/sitemap."""
+    try: items = load("en-pending.json").get("items", [])
+    except Exception: return {}
+    return {f"{i['entry']['date']}{i['entry'].get('time') or ''}": i["entry"] for i in items
+            if i.get("status") == "pending" and isinstance(i.get("entry"), dict) and i["entry"].get("date") and str(i["entry"].get("url_en", "")).startswith("en/posts/")}
+
 def build_en(arts):
     OUT_EN.mkdir(parents=True, exist_ok=True)
     made = []
     strat = {f"{s['date']}{s.get('time') or ''}": s for s in load("strategies.json").get("strategies", []) if not s.get("example")}
+    pend = pending_en()
+    strat.update({k: v for k, v in pend.items() if not (strat.get(k) or {}).get("title_en")})
     macro = load("macro-news.json").get("items", [])
     for a in arts:
+        is_pend = False
+        if not a.get("en") and a["kind"] == "nd":
+            p = next((x for x in pend.values() if a["pub"].startswith(x["date"] + "T" + (x.get("time") or "00:00"))), None)
+            if p: a = dict(a, en=p["url_en"]); is_pend = True
         if not a.get("en"): continue
         if a["kind"] in ("nd", "tn"):
             s = next((x for k, x in strat.items() if a["pub"].startswith(x["date"] + "T" + (x.get("time") or "00:00"))), None)
@@ -719,6 +735,7 @@ def build_en(arts):
             if s.get("image_en") or s.get("image"): x["img"] = s.get("image_en") or s["image"]
             elif og_style_img(s, True): x["ogimg"] = og_style_img(s, True)
             x["body"] = en_head(x, "🎯 H79 Gold Plan") + article_html(s.get("article_en"), True) + (en_summary(s) if s.get("summary") else img_html(s, True)) + article_src(s.get("article_en"), True) + body
+            if is_pend: x["pending"] = True
         elif a["kind"] == "vm":
             its = sorted([i for i in macro if i.get("date") == a["date"] and i.get("title_en")], key=lambda i: i.get("priority", 9))
             if not its: continue
@@ -757,7 +774,8 @@ def build_en(arts):
         fp = ROOT / x["path"]; h = en_page(x, x["body"])
         if not fp.exists() or fp.read_text(encoding="utf-8") != h: fp.write_text(h, encoding="utf-8")
     groups = {}
-    for x in made: groups.setdefault(x["date"], []).append(x)
+    for x in made:
+        if not x.get("pending"): groups.setdefault(x["date"], []).append(x)
     lis = ""
     for d in sorted(groups, reverse=True):
         d0 = vn_dt(d); lis += f'<h2 style="margin-top:18px">📅 {d0:%b} {d0.day}, {d0.year}</h2><ul class="seo-list">'
@@ -765,8 +783,8 @@ def build_en(arts):
             lis += f'<li><span class="badge side">{e(x["kind"])}</span><br><a href="{x["path"]}">{e(x["title"])}</a><p class="small muted">{e(x["desc"])}</p></li>'
         lis += "</ul>"
     idx = dict(path="en/posts/index.html", vi="bai/index.html", type="CollectionPage", title="Archive – H79 gold plans and macro briefs",
-               desc=f"All {len(made)} published H79 gold (XAU/USD) session plans and daily gold macro briefs, newest first. Times in US Eastern (ET).",
-               pub=(made[0]["pub"] if made else TODAY + "T00:00:00+07:00"))
+               desc=f"All {len(made) - sum(1 for x in made if x.get('pending'))} published H79 gold (XAU/USD) session plans and daily gold macro briefs, newest first. Times in US Eastern (ET).",
+               pub=(next((x["pub"] for x in made if not x.get("pending")), None) or TODAY + "T00:00:00+07:00"))
     body = (f'<nav class="seo-bc"><a href="en/index.html">Home</a> › Archive</nav>\n<h1>{e(idx["title"])}</h1>\n'
             f'<section class="card"><p>Every H79 plan and macro brief, newest first. Session times are US Eastern (ET).</p>'
             f'<div class="chips" style="justify-content:flex-start"><a href="en/h79-analysis.html">🎯 Latest plan</a><a href="en/news.html">🌐 Macro news</a><a href="en/economic-calendar.html">📅 Calendar</a></div>{lis}</section>')
@@ -1056,7 +1074,7 @@ def main():
     urls += [(BASE_URL + p, latest, "daily", "0.7") for p in EN_PAGES if (ROOT / p).exists()]
     urls.append((BASE_URL + "bai/", latest, "daily", "0.8"))
     urls.append((BASE_URL + "en/posts/index.html", latest, "daily", "0.7"))
-    urls += [(BASE_URL + x["path"], x["date"], "weekly", "0.6") for x in en_arts]
+    urls += [(BASE_URL + x["path"], x["date"], "weekly", "0.6") for x in en_arts if not x.get("pending")]
     urls += [(BASE_URL + "bai/" + a["file"], a["date"], "weekly", "0.6") for a in arts]
     urls += [(u, d, "monthly", "0.5") for u, d in story_urls]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(

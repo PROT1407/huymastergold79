@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 import json
+import tempfile
 import unittest
+from datetime import datetime
+from pathlib import Path
+from unittest import mock
 
 from scripts import auto_en_analysis as m
 
@@ -47,6 +51,118 @@ class Apply(unittest.TestCase):
         self.assertTrue(out["sellZones_en"][0].startswith("Sell 3744-3712"))
         self.assertEqual(out["article_en"]["sections"][0]["p"], "3745")
         self.assertEqual(m.validate_translation(src, trans), [])
+
+
+VI = {
+    "id": "2026-12-04-tong-quan-1152", "date": "2026-12-04", "time": "11:52", "session": "Tổng quan",
+    "title": "Vàng 3745", "vi_only": True,
+    "summary": {"trendText": "x", "sell": {"zone": "3744-3712", "sl": "3754", "tp": "3700-3676"}},
+    "article": {"sections": [{"h": "", "p": "3745"}]},
+}
+TRANS = {"title_en": "Gold at 3745", "trendText_en": "wait", "sections": [{"h": "", "p": "3745 3744 3712 3754 3700 3676"}]}
+
+
+class Mode(unittest.TestCase):
+    def test_modes(self):
+        self.assertEqual(m.en_mode({"autoEnMode": "review"}), "review")
+        self.assertEqual(m.en_mode({"autoEnMode": "off", "autoEnAnalysis": True}), "off")
+        self.assertEqual(m.en_mode({"autoEnAnalysis": True}), "publish")
+        self.assertEqual(m.en_mode({"autoEnAnalysis": False}), "off")
+        self.assertEqual(m.en_mode({"autoEnMode": "xyz", "autoEnAnalysis": True}), "publish")
+        self.assertEqual(m.en_mode({}), "off")
+
+
+class Flow(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        (root / "data").mkdir()
+        self.root = root
+        vi = dict(VI, date=datetime.now(m.VN).strftime("%Y-%m-%d"))
+        self.vi = vi
+        self.set_features({"autoEnMode": "review"})
+        (root / "data/strategies.json").write_text(json.dumps({"strategies": [vi]}), encoding="utf-8")
+        p = mock.patch.multiple(m, ROOT=root, PENDING=root / "data/en-pending.json")
+        p.start(); self.addCleanup(p.stop)
+        t = mock.patch.object(m, "load_token", return_value="x"); t.start(); self.addCleanup(t.stop)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def set_features(self, f):
+        (self.root / "data/features.json").write_text(json.dumps(f), encoding="utf-8")
+
+    def strat(self):
+        return json.loads((self.root / "data/strategies.json").read_text(encoding="utf-8"))["strategies"][0]
+
+    def pend(self):
+        return json.loads((self.root / "data/en-pending.json").read_text(encoding="utf-8"))
+
+    def test_review_saves_hidden(self):
+        with mock.patch.object(m, "call_translate", return_value=TRANS) as ct:
+            self.assertEqual(m.main([]), 0)
+            self.assertEqual(ct.call_count, 1)
+            self.assertEqual(m.main([]), 0)  # lần sau không dịch lại
+            self.assertEqual(ct.call_count, 1)
+        self.assertTrue(self.strat().get("vi_only"))
+        self.assertNotIn("title_en", self.strat())
+        it = self.pend()["items"][0]
+        self.assertEqual(it["status"], "pending")
+        self.assertEqual(it["entry"]["title_en"], "Gold at 3745")
+        self.assertTrue(it["url_en"].startswith("en/posts/"))
+
+    def test_approve_publishes_then_clears(self):
+        with mock.patch.object(m, "call_translate", return_value=TRANS):
+            m.main([])
+        d = self.pend(); d["items"][0]["status"] = "approved"
+        (self.root / "data/en-pending.json").write_text(json.dumps(d), encoding="utf-8")
+        self.set_features({"autoEnMode": "off"})  # đăng vẫn chạy khi công tắc Tắt
+        with mock.patch.object(m, "call_translate", side_effect=AssertionError("không được dịch")):
+            self.assertEqual(m.main([]), 0)
+        s = self.strat()
+        self.assertEqual(s["title_en"], "Gold at 3745")
+        self.assertNotIn("vi_only", s)
+        self.assertEqual(self.pend()["items"], [])
+
+    def test_reject_not_retranslated(self):
+        with mock.patch.object(m, "call_translate", return_value=TRANS):
+            m.main([])
+        d = self.pend(); it = d["items"][0]
+        it["status"] = "rejected"; it.pop("trans"); it.pop("entry")
+        (self.root / "data/en-pending.json").write_text(json.dumps(d), encoding="utf-8")
+        with mock.patch.object(m, "call_translate", side_effect=AssertionError("không được dịch")):
+            self.assertEqual(m.main([]), 0)
+        self.assertTrue(self.strat().get("vi_only"))
+
+    def test_publish_mode_unchanged(self):
+        self.set_features({"autoEnAnalysis": True})
+        with mock.patch.object(m, "call_translate", return_value=TRANS):
+            self.assertEqual(m.main([]), 0)
+        self.assertEqual(self.strat()["title_en"], "Gold at 3745")
+        self.assertFalse((self.root / "data/en-pending.json").exists())
+
+    def test_off_does_nothing(self):
+        self.set_features({"autoEnMode": "off", "autoEnAnalysis": True})
+        with mock.patch.object(m, "call_translate", side_effect=AssertionError("không được dịch")):
+            self.assertEqual(m.main([]), 0)
+
+    def test_retry_once_on_422(self):
+        calls = [RuntimeError("HTTP 422: mismatch"), TRANS]
+        def fake(*a, **k):
+            r = calls.pop(0)
+            if isinstance(r, Exception): raise r
+            return r
+        with mock.patch.object(m, "call_translate", side_effect=fake) as ct:
+            self.assertEqual(m.main([]), 0)
+            self.assertEqual(ct.call_count, 2)
+        self.assertEqual(self.pend()["items"][0]["status"], "pending")
+
+    def test_number_mismatch_never_saved(self):
+        bad = dict(TRANS, title_en="Gold", sections=[{"h": "", "p": "no figures"}])
+        with mock.patch.object(m, "call_translate", return_value=bad) as ct:
+            self.assertEqual(m.main([]), 1)
+            self.assertEqual(ct.call_count, 2)  # một lần thử lại rồi thôi
+        self.assertFalse((self.root / "data/en-pending.json").exists())
 
 
 if __name__ == "__main__":

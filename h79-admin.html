@@ -68,6 +68,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
 
 <button class="save" id="saveBtn" type="button">Lưu lên web</button>
 <div id="msg" role="status" aria-live="polite"></div>
+<div id="pendBox"></div>
 <p class="note">Sau khi lưu, web cập nhật sau khoảng 1–2 phút (có khi lâu hơn một chút). “Xem thử” mở trang với chế độ xem thử: hiện tất cả mục, kể cả mục đang tắt.</p>
 
 <div class="foot">
@@ -90,7 +91,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     { key: 'stickyCard', name: 'Thẻ đi theo khi kéo (máy tính)', desc: 'Cột phải trang chủ và tin tức đi theo khi cuộn, đỡ trống chỗ.', page: 'tin-tuc.html' },
     { key: 'chartIndicators', name: 'Đường chỉ báo riêng trên biểu đồ', desc: 'Trang Biểu đồ (VI/EN): các đường chỉ báo riêng của H79, chú thích đi kèm và mục giải thích liên quan. Tắt = khách không thấy gì.', page: 'bieu-do.html' },
     { key: 'botVang', name: 'Chuyên mục BotVang H79', desc: 'Trang riêng (tiếng Việt): giới thiệu, hướng dẫn cài đặt, số liệu hiệu suất, khu vực thành viên. Bật thì có thêm mục trong menu Forex. Tắt = khách không thấy gì, trang không được lập chỉ mục.', page: 'bot-vang.html' },
-    { key: 'autoEnAnalysis', name: 'Tự dịch nhận định sang tiếng Anh', desc: 'Khi anh đăng bài tiếng Việt, máy tự tạo bản tiếng Anh trên bảng quốc tế. Số liệu, vùng lệnh, SL/TP giữ nguyên. Nếu dịch lệch số thì không đăng bản Anh, bài Việt vẫn lên. Tắt = chỉ đăng tiếng Việt, trừ khi anh tự điền bản Anh lúc đăng.', page: 'en/index.html' },
+    { key: 'autoEnMode', name: 'Tự dịch nhận định sang tiếng Anh', desc: 'Khi anh đăng bài tiếng Việt, máy tạo bản tiếng Anh. Số liệu, vùng lệnh, SL/TP giữ nguyên; lệch số thì không có bản Anh, bài Việt vẫn lên. Tắt = chỉ đăng tiếng Việt (trừ khi anh tự điền bản Anh lúc đăng). Dịch rồi đăng luôn = lên bảng quốc tế ngay. Dịch rồi lưu chờ duyệt = lưu ẩn, anh xem thử rồi bấm Đăng ở mục “Bản tiếng Anh chờ duyệt” bên dưới.', page: 'en/index.html' },
     { key: 'shareAnalysis', name: 'Nút chia sẻ trên khung nhận định', desc: 'Nút chia sẻ (Facebook, Zalo, Telegram, sao chép link) ngay dưới ô BÁN/MUA của bài nhận định, tiếng Việt và tiếng Anh. Trên điện thoại có thêm nút mở tờ chia sẻ của máy. Tắt = khách không thấy.', page: 'index.html' },
     { key: 'mobileLayout', name: 'Thẻ phụ trên điện thoại (Tin tức)', desc: 'Thẻ lướt ngang ngay dưới hàng chip lọc chủ đề.', page: 'tin-tuc.html' }
   ];
@@ -106,11 +107,17 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     { v: 'tong-quan', t: 'Chỉ tổng quan' },
     { v: 'pin', t: 'Ghim một bài cụ thể' }
   ];
+  var EN_MODES = [
+    { v: 'off', t: 'Tắt' },
+    { v: 'publish', t: 'Dịch rồi đăng luôn' },
+    { v: 'review', t: 'Dịch rồi lưu chờ duyệt' }
+  ];
+  function normMode(m, legacy) { if (EN_MODES.some(function (o) { return o.v === m; })) return m; return legacy === true ? 'publish' : 'off'; }
   var SRC_DEFAULT = 'auto';
   var pinList = [];
   function normSrc(v) { if (v === 'chung-first') v = 'auto'; return SOURCES.some(function (s) { return s.v === v; }) ? v : SRC_DEFAULT; }
   function readExtras(j) {
-    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '' };
+    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '', autoEnMode: normMode(j && j.autoEnMode, j && j.autoEnAnalysis) };
   }
 
   function getTok() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
@@ -118,11 +125,12 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
   function msg(kind, text) { var m = $('msg'); m.className = kind; m.textContent = text; }
   function b64d(s) { return decodeURIComponent(escape(atob(s.replace(/\s/g, '')))); }
   function b64e(s) { return btoa(unescape(encodeURIComponent(s))); }
-  function api(path, opt) {
+  function apiFile(file, path, opt) {
     opt = opt || {}; opt.headers = Object.assign({ 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Authorization': 'Bearer ' + token }, opt.headers || {});
-    return fetch('https://api.github.com/repos/' + REPO + '/contents/' + FILE + path, opt);
+    return fetch('https://api.github.com/repos/' + REPO + '/contents/' + file + path, opt);
   }
-  function cleanFlags(j) { var o = {}; Object.keys(j || {}).forEach(function (k) { if (typeof j[k] === 'boolean') o[k] = j[k]; }); return o; }
+  function api(path, opt) { return apiFile(FILE, path, opt); }
+  function cleanFlags(j) { var o = {}; Object.keys(j || {}).forEach(function (k) { if (typeof j[k] === 'boolean' && k !== 'autoEnAnalysis') o[k] = j[k]; }); return o; }
 
   function render() {
     var keys = SECTIONS.map(function (s) { return s.key; });
@@ -132,6 +140,25 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       var meta = SECTIONS.filter(function (s) { return s.key === k; })[0] || { name: k, desc: 'Mục mới (chưa có mô tả).', page: 'index.html' };
       var on = state[k] === true, was = remote[k] === true, changed = on !== was;
       var box = document.createElement('div'); box.className = 'box';
+      if (k === 'autoEnMode') {
+        var mi = document.createElement('div'); mi.className = 'info';
+        var mb = document.createElement('b'); mb.textContent = meta.name;
+        var mt = document.createElement('span'); mt.className = 'tag' + (state.autoEnMode !== remote.autoEnMode ? ' chg' : ' on');
+        mt.textContent = state.autoEnMode !== remote.autoEnMode ? 'chưa lưu' : 'đang chọn trên web';
+        mb.appendChild(mt);
+        var ms = document.createElement('small'); ms.textContent = meta.desc;
+        mi.appendChild(mb); mi.appendChild(ms);
+        var msel = document.createElement('select'); msel.setAttribute('aria-label', meta.name);
+        EN_MODES.forEach(function (o) {
+          var op = document.createElement('option'); op.value = o.v; op.textContent = o.t;
+          if (o.v === state.autoEnMode) op.selected = true;
+          msel.appendChild(op);
+        });
+        msel.addEventListener('change', function () { state.autoEnMode = msel.value; render(); });
+        box.appendChild(mi); box.appendChild(msel);
+        list.appendChild(box);
+        return;
+      }
       var row = document.createElement('div'); row.className = 'row';
       var info = document.createElement('div'); info.className = 'info';
       var b = document.createElement('b'); b.textContent = meta.name;
@@ -234,13 +261,17 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       var out = {}, changes = [];
       Object.keys(latest).forEach(function (k) { out[k] = latest[k]; });
       Object.keys(state).forEach(function (k) {
-        if (k === 'homeOrdersSource' || k === 'homeOrdersPin') return;
+        if (k === 'homeOrdersSource' || k === 'homeOrdersPin' || k === 'autoEnMode') return;
         if (out[k] !== state[k]) changes.push(k + ': ' + (state[k] ? 'bật' : 'tắt'));
         out[k] = state[k];
       });
       var ex = readExtras(state);
       if ((out.homeOrdersSource || SRC_DEFAULT) !== ex.homeOrdersSource) changes.push('nguồn hộp lệnh: ' + ex.homeOrdersSource);
       if ((out.homeOrdersPin || '') !== ex.homeOrdersPin) changes.push('ghim bài');
+      var prevMode = normMode(latest.autoEnMode, latest.autoEnAnalysis);
+      if (prevMode !== ex.autoEnMode) changes.push('tự dịch EN: ' + ex.autoEnMode);
+      out.autoEnMode = ex.autoEnMode;
+      out.autoEnAnalysis = ex.autoEnMode !== 'off';
       out.homeOrdersSource = ex.homeOrdersSource;
       out.homeOrdersPin = ex.homeOrdersPin;
       if (!changes.length) { msg('info', 'Không có thay đổi để lưu.'); btn.disabled = false; return; }
@@ -261,12 +292,66 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
   $('tokenSave').addEventListener('click', function () {
     var v = $('tokenIn').value.trim();
     if (!/^[A-Za-z0-9_\-]{20,}$/.test(v)) { msg('err', 'Token không đúng dạng. Dán lại toàn bộ chuỗi token (bắt đầu bằng github_pat_).'); return; }
-    setTok(v); $('tokenIn').value = ''; load();
+    setTok(v); $('tokenIn').value = ''; load().then(pendLoad);
   });
   $('forget').addEventListener('click', function () {
     setTok(''); token = ''; sha = null; $('tokenIn').value = ''; $('tokenBox').hidden = false;
     msg('info', 'Đã xoá token khỏi trình duyệt này.');
   });
+  /* ---- Bản tiếng Anh chờ duyệt (data/en-pending.json). Đăng/Bỏ = sửa file này bằng token của anh, workflow tự chạy. ---- */
+  var PEND = 'data/en-pending.json';
+  function pendRender(items) {
+    var box = $('pendBox'); box.textContent = '';
+    var wrap = document.createElement('div'); wrap.className = 'box';
+    var h = document.createElement('b'); h.textContent = 'Bản tiếng Anh chờ duyệt'; wrap.appendChild(h);
+    var shown = (items || []).filter(function (i) { return i.status === 'pending' || i.status === 'approved'; });
+    if (!shown.length) {
+      var e = document.createElement('small'); e.style.cssText = 'display:block;color:var(--muted);margin-top:4px'; e.textContent = 'Không có bản nào đang chờ.'; wrap.appendChild(e);
+    }
+    shown.forEach(function (it) {
+      var r = document.createElement('div'); r.className = 'opts';
+      var t = document.createElement('div'); t.textContent = (it.date || '') + (it.time ? ' ' + it.time : '') + ' · ' + (it.title_en || it.id);
+      r.appendChild(t);
+      if (it.status === 'approved') {
+        var w = document.createElement('small'); w.style.color = 'var(--muted)'; w.textContent = 'Đã bấm Đăng, đang lên web (1–3 phút).'; r.appendChild(w);
+      } else {
+        var bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center';
+        var a = document.createElement('a'); a.href = it.url_en + '?h79preview=1'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Xem thử →'; a.style.cssText = 'color:var(--gold);font-weight:700;font-size:.9rem';
+        var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'ghost'; ok.textContent = 'Đăng';
+        var no = document.createElement('button'); no.type = 'button'; no.className = 'ghost'; no.textContent = 'Bỏ';
+        ok.addEventListener('click', function () { pendAct(it.id, 'approved'); });
+        no.addEventListener('click', function () { if (confirm('Bỏ bản tiếng Anh này? Bài tiếng Việt vẫn giữ nguyên.')) pendAct(it.id, 'rejected'); });
+        bar.appendChild(a); bar.appendChild(ok); bar.appendChild(no); r.appendChild(bar);
+      }
+      wrap.appendChild(r);
+    });
+    box.appendChild(wrap);
+  }
+  function pendLoad() {
+    var p = token
+      ? apiFile(PEND, '?ref=' + BRANCH + '&t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (r.status === 404) return { items: [] }; if (!r.ok) throw { status: r.status }; return r.json().then(function (j) { return JSON.parse(b64d(j.content)); }); })
+      : fetch(PEND + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { items: [] }; });
+    p.then(function (d) { pendRender((d && d.items) || []); }).catch(function () { pendRender([]); });
+  }
+  function pendAct(id, status) {
+    if (!token) { $('tokenBox').hidden = false; $('tokenIn').focus(); msg('err', 'Cần nhập token trước.'); return; }
+    msg('info', 'Đang gửi…');
+    apiFile(PEND, '?ref=' + BRANCH + '&t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw { status: r.status };
+      return r.json();
+    }).then(function (cur) {
+      var d = JSON.parse(b64d(cur.content)), it = (d.items || []).filter(function (x) { return x.id === id && x.status === 'pending'; })[0];
+      if (!it) { msg('info', 'Bản này không còn chờ nữa. Đã tải lại danh sách.'); return pendLoad(); }
+      it.status = status;
+      if (status === 'rejected') { delete it.trans; delete it.entry; }
+      var body = { message: 'Admin: ' + (status === 'approved' ? 'đăng' : 'bỏ') + ' bản tiếng Anh ' + id, content: b64e(JSON.stringify(d, null, 2) + '\n'), sha: cur.sha, branch: BRANCH, committer: WHO, author: WHO };
+      return apiFile(PEND, '', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
+        if (!r.ok) throw { status: r.status };
+        msg('ok', status === 'approved' ? 'Đã gửi lệnh đăng. Khoảng 1–3 phút bản tiếng Anh lên bảng quốc tế.' : 'Đã bỏ bản tiếng Anh. Bài Việt giữ nguyên.');
+        pendRender((d.items || []).map(function (x) { return x; }));
+      });
+    }).catch(function (e) { msg('err', errText(e, 'Không gửi được.')); });
+  }
   function loadPins() {
     fetch('data/strategies.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { strategies: [] }; }).then(function (d) {
       var list = (d.strategies || []).filter(function (s) { return s && !s.news && !s.example && s.session; });
@@ -280,7 +365,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       render();
     }).catch(function () { });
   }
-  load();
+  load().then(pendLoad);
   loadPins();
 })();
 </script>

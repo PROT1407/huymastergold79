@@ -2,8 +2,10 @@
 """Tạo bản tiếng Anh cho bài nhận định tiếng Việt vừa đăng.
 
 Gọi máy Oregon (H79_API_URL, mặc định https://h79-ai-server-oregon.onrender.com)
-POST /api/translate-analysis với H79_RUN_TOKEN. Chỉ chạy khi data/features.json
-có autoEnAnalysis=true, trừ khi truyền --id hoặc --force.
+POST /api/translate-analysis với H79_RUN_TOKEN. Chế độ lấy từ data/features.json
+(autoEnMode: off | publish | review; thiếu thì theo autoEnAnalysis true=publish, false=off).
+off: không dịch (trừ --id/--force). publish: dịch rồi đăng luôn. review: dịch rồi lưu
+vào data/en-pending.json, chờ anh bấm Đăng trong h79-admin (status=approved → script gắn vào bài).
 
 Giữ nguyên mọi số/vùng/SL/TP (kiểm tra sau khi dịch). Lệch số hoặc từ cấm
 → không ghi bản Anh, bài Việt giữ nguyên. Không in token.
@@ -25,6 +27,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VN = ZoneInfo("Asia/Ho_Chi_Minh")
 NY = ZoneInfo("America/New_York")
 DISC_EN = "Technical analysis for educational purposes only – not investment advice."
+PENDING = ROOT / "data/en-pending.json"
+MODES = ("off", "publish", "review")
 DEFAULT_ADVICE = "Follow the plan, not the noise."
 SESSION = {
     "Phiên Á": ("Asian Session", "asian-session"),
@@ -84,8 +88,72 @@ def missing_numbers(src: str, dst: str) -> list[str]:
     return missing
 
 
+def en_mode(data: dict) -> str:
+    """off | publish | review. Thiếu autoEnMode thì theo cờ cũ autoEnAnalysis."""
+    data = data or {}
+    m = data.get("autoEnMode")
+    if m in MODES:
+        return m
+    return "publish" if data.get("autoEnAnalysis") is True else "off"
+
+
 def flag_on(data: dict) -> bool:
-    return bool(data) and data.get("autoEnAnalysis") is True
+    return en_mode(data) != "off"
+
+
+def load_pending() -> dict:
+    try:
+        d = json.loads(PENDING.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    if not isinstance(d, dict) or not isinstance(d.get("items"), list):
+        d = {"items": []}
+    return d
+
+
+def save_pending(d: dict) -> None:
+    PENDING.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def pending_ids(d: dict) -> set:
+    return {i.get("id") for i in d.get("items", []) if i.get("id")}
+
+
+def approve_pending(items: list, pend: dict) -> tuple[int, bool]:
+    """Gắn bản Anh cho các mục status=approved vào bài Việt hiện tại (dịch lại từ trans, kiểm số lại).
+    Trả (số bài đã đăng, pend có đổi không)."""
+    done, changed, keep = 0, False, []
+    for it in pend.get("items", []):
+        if it.get("status") != "approved":
+            keep.append(it)
+            continue
+        changed = True
+        sid = it.get("id")
+        hit = next((s for s in items if s.get("id") == sid), None)
+        trans = it.get("trans") or {}
+        if not hit or not trans:
+            say(f"Không đăng được {sid}: thiếu bài Việt hoặc bản dịch. Bỏ khỏi danh sách chờ.")
+            continue
+        errs = validate_translation(hit, trans)
+        if errs:
+            say(f"Không đăng bản Anh cho {sid}: {', '.join(errs)}. Bỏ khỏi danh sách chờ.")
+            continue
+        new = apply_translation(hit, trans)
+        for i, x in enumerate(items):
+            if x is hit:
+                items[i] = new
+        done += 1
+        say(f"Đã đăng bản Anh {sid} → {new.get('url_en')}")
+    pend["items"] = keep
+    return done, changed
+
+
+def prune_pending(pend: dict, days: int = 30, now: datetime | None = None) -> bool:
+    """Bỏ mục đã 'rejected' quá cũ (giữ lại để không dịch lại lần nữa trong cửa sổ ngày)."""
+    keep = [i for i in pend.get("items", []) if i.get("status") != "rejected" or recent_enough({"date": i.get("date")}, days, now)]
+    ch = len(keep) != len(pend.get("items", []))
+    pend["items"] = keep
+    return ch
 
 
 def needs_en(s: dict) -> bool:
@@ -262,77 +330,121 @@ def call_translate(post: dict, token: str, timeout: int = 120) -> dict:
     return body["translation"]
 
 
+def translate_checked(s: dict, token: str, attempts: int = 2) -> tuple[dict | None, str]:
+    """Dịch + kiểm số. Thử lại một lần nếu máy trả 422 hoặc lệch số. Trả (translation|None, lý do lỗi)."""
+    last = ""
+    for n in range(attempts):
+        try:
+            trans = call_translate(s, token)
+        except Exception as exc:
+            last = f"Lỗi dịch: {exc}"
+            if "HTTP 422" in str(exc) and n + 1 < attempts:
+                say("Máy báo lệch số (422), thử dịch lại một lần…")
+                continue
+            return None, last
+        errs = validate_translation(s, trans)
+        if not errs:
+            return trans, ""
+        last = ", ".join(errs)
+        if n + 1 < attempts:
+            say(f"Kiểm tra số liệu chưa đạt ({last}), thử dịch lại một lần…")
+    return None, last
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", help="Chỉ dịch một bài (bỏ qua cửa sổ ngày).")
-    ap.add_argument("--force", action="store_true", help="Chạy dù autoEnAnalysis đang tắt.")
+    ap.add_argument("--force", action="store_true", help="Chạy dù tự dịch đang tắt (đăng luôn).")
     ap.add_argument("--days", type=int, default=14, help="Chỉ bài trong N ngày gần đây (mặc định 14).")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
     features = json.loads((ROOT / "data/features.json").read_text(encoding="utf-8"))
-    if not args.force and not flag_on(features):
-        say("autoEnAnalysis tắt — bỏ qua.")
-        return 0
+    mode = en_mode(features)
+    if args.force and mode == "off":
+        mode = "publish"
 
     raw = (ROOT / "data/strategies.json").read_text(encoding="utf-8")
     data = json.loads(raw)
     items = data.get("strategies") or []
+    pend = load_pending()
+    pend_changed = False
+
+    # 1) Bài anh đã bấm Đăng trong admin: luôn xử lý, kể cả khi công tắc đang Tắt.
+    approved, ch = approve_pending(items, pend)
+    pend_changed |= ch
+    if prune_pending(pend):
+        pend_changed = True
+
+    # 2) Dịch bài mới.
     chosen = []
-    if args.id:
+    if mode == "off":
+        say("Tự dịch đang tắt — không dịch bài mới.")
+    elif args.id:
         hit = next((s for s in items if s.get("id") == args.id), None)
         if not hit:
             say(f"Không thấy bài {args.id}.")
             return 1
         if not needs_en(hit):
             say(f"{args.id} đã có bản Anh — bỏ qua.")
-            return 0
-        chosen = [hit]
+        else:
+            chosen = [hit]
     else:
-        chosen = [s for s in items if needs_en(s) and recent_enough(s, args.days)]
-
-    if not chosen:
-        say("Không có bài tiếng Việt nào cần dịch.")
-        return 0
-
-    token = load_token()
-    if not token:
-        say("Thiếu H79_RUN_TOKEN — không dịch, bài Việt giữ nguyên.")
-        return 1
+        waiting = pending_ids(pend)
+        chosen = [s for s in items if needs_en(s) and recent_enough(s, args.days) and s.get("id") not in waiting]
 
     updated = 0
+    queued = 0
     failed = 0
-    for s in chosen:
-        sid = s.get("id") or s.get("url")
-        say(f"Đang dịch {sid}…")
-        try:
-            trans = call_translate(s, token)
-        except Exception as exc:
-            say(f"Lỗi dịch {sid}: {exc}. Bài Việt giữ nguyên.")
-            failed += 1
-            continue
-        errs = validate_translation(s, trans)
-        if errs:
-            say(f"Không đăng bản Anh cho {sid}: {', '.join(errs)}. Bài Việt giữ nguyên.")
-            failed += 1
-            continue
-        new = apply_translation(s, trans)
-        # replace in list
-        for i, item in enumerate(items):
-            if item is s or item.get("id") == s.get("id"):
-                items[i] = new
-                break
-        updated += 1
-        say(f"Đã gắn bản Anh cho {sid} → {new.get('url_en')}")
+    if chosen:
+        token = load_token()
+        if not token:
+            say("Thiếu H79_RUN_TOKEN — không dịch, bài Việt giữ nguyên.")
+            return 1
+        for s in chosen:
+            sid = s.get("id") or s.get("url")
+            say(f"Đang dịch {sid}…")
+            trans, why = translate_checked(s, token)
+            if trans is None:
+                say(f"Không đăng bản Anh cho {sid}: {why}. Bài Việt giữ nguyên.")
+                failed += 1
+                continue
+            new = apply_translation(s, trans)
+            if mode == "review":
+                pend["items"] = [i for i in pend["items"] if i.get("id") != s.get("id")]
+                pend["items"].append({
+                    "id": s.get("id"), "status": "pending", "date": s.get("date"), "time": s.get("time"),
+                    "title_en": new.get("title_en"), "url_en": new.get("url_en"),
+                    "created": datetime.now(VN).isoformat(timespec="seconds"),
+                    "trans": trans, "entry": new,
+                })
+                pend_changed = True
+                queued += 1
+                say(f"Đã lưu bản Anh chờ duyệt cho {sid} → {new.get('url_en')} (chưa đăng cho khách)")
+                continue
+            for i, item in enumerate(items):
+                if item is s or item.get("id") == s.get("id"):
+                    items[i] = new
+                    break
+            if s.get("id") in pending_ids(pend):
+                pend["items"] = [i for i in pend["items"] if i.get("id") != s.get("id")]
+                pend_changed = True
+            updated += 1
+            say(f"Đã gắn bản Anh cho {sid} → {new.get('url_en')}")
 
-    if updated and not args.dry_run:
-        # Keep original indent if possible (file uses indent 2 often, or compact)
+    if not chosen and not approved and not pend_changed:
+        say("Không có bài tiếng Việt nào cần dịch.")
+
+    if (updated or approved) and not args.dry_run:
         text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
         (ROOT / "data/strategies.json").write_text(text, encoding="utf-8")
-        say(f"Đã ghi data/strategies.json ({updated} bài).")
-    elif updated:
-        say(f"Dry-run: sẽ ghi {updated} bài.")
-    return 1 if failed and not updated else 0
+        say(f"Đã ghi data/strategies.json ({updated + approved} bài).")
+    elif updated or approved:
+        say(f"Dry-run: sẽ ghi {updated + approved} bài.")
+    if pend_changed and not args.dry_run:
+        save_pending(pend)
+        say(f"Đã ghi data/en-pending.json ({len(pend['items'])} mục).")
+    return 1 if failed and not (updated or queued or approved) else 0
 
 
 if __name__ == "__main__":

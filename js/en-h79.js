@@ -63,7 +63,7 @@
     const any = s.trend_en || s.entryZones_en || s.scenarios_en;
     return `${s.trend_en ? `<p><b>Trend read:</b> ${E(s.trend_en)}</p>` : ''}${lv}${list(s.entryZones_en, '🎯 Long setups')}${list(s.sellZones_en, '🔻 Short setups & invalidation')}${list(s.scenarios_en, '🧭 Levels, indicators & scenarios')}${list(s.macro_en, '🌐 Macro backdrop')}${s.physicalAdvice_en || s.physicalAdvice ? `<div class="note"><b>💡 Our take:</b> ${E(s.physicalAdvice_en || s.physicalAdvice)}</div>` : ''}${s.notes_en ? `<p class="muted small" style="margin-top:8px">📝 ${E(s.notes_en)}</p>` : ''}${s.dataTime_en ? `<p class="small muted">🕐 ${E(s.dataTime_en)}</p>` : ''}${any ? '' : `<p class="small muted">No detailed breakdown was published for this plan.</p>`}`;
   }
-  const title = s => s.title_en || `H79 Gold Plan – ${ses(s) || 'XAUUSD'}, ${fETd.format(vnDate(s))}`;
+  const title = s => (s._pending ? '[Pending review] ' : '') + (s.title_en || `H79 Gold Plan – ${ses(s) || 'XAUUSD'}, ${fETd.format(vnDate(s))}`);
   function full(s) {
     const sumLabel = s.brief ? 'More details' : 'Full breakdown: indicators, scenarios, macro';
     return `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><div><span class="muted">📅 ${ses(s) ? ses(s) + ' · ' : ''}${when(s)}</span><h2 style="font-size:1.4rem;color:var(--txt);margin:4px 0">${E(title(s))}</h2></div><div><span class="badge ex">H79 PLAN</span></div></div>${sumHTML(s)}<details class="h79more"><summary>${sumLabel}</summary>${details(s)}</details><p class="small muted" style="margin-top:8px"><i>${E(s.disclaimer_en || 'Technical analysis for educational purposes only – not investment advice.')}</i></p>${H.shareHTML(title(s))}`;
@@ -72,9 +72,12 @@
     return `<span class="tag">⚡ ${ses(s) ? ses(s) + ' · ' : ''}${when(s)}</span> <span class="badge ex">H79 PLAN</span><h2>${E(title(s))}</h2>${sumHTML(s)}<a class="btn" style="margin-top:10px" href="en/h79-analysis.html">See the full plan →</a>`;
   }
   if (!$('strategy') && !$('quick')) return;
-  H.getJSON('data/strategies.json').then(d => {
+  /* Bản Anh chờ duyệt (data/en-pending.json): chỉ hiện khi xem thử ?h79preview=1. Khách không thấy. */
+  const preview = () => { try { return localStorage.getItem('h79_preview') === '1'; } catch (e) { return false; } };
+  const pendingEn = () => preview() ? H.getJSON('data/en-pending.json').then(j => ((j && j.items) || []).filter(i => i.status === 'pending' && i.entry).map(i => Object.assign({}, i.entry, { _pending: true }))).catch(() => []) : Promise.resolve([]);
+  Promise.all([H.getJSON('data/strategies.json'), pendingEn()]).then(([d, pend]) => {
     const key = s => s.id || s.date;
-    const L = (d.strategies || []).filter(s => !s.example && !s.vi_only && !s.news).sort((a, b) => vnDate(b) - vnDate(a));
+    const L = (d.strategies || []).filter(s => !s.example && !s.vi_only && !s.news).concat(pend.filter(p => !(d.strategies || []).some(s => s.id === p.id && s.title_en))).sort((a, b) => vnDate(b) - vnDate(a));
     if (!L.length) { ($('strategy') || $('quick')).textContent = 'No analysis published yet.'; return; }
     if ($('quick')) $('quick').innerHTML = compact(L[0]);
     if (!$('strategy')) return;

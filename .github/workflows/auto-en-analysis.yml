@@ -1,6 +1,8 @@
 name: auto-en-analysis
-# Khi anh đăng bài tiếng Việt (data/strategies.json) và autoEnAnalysis đang bật,
-# gọi máy Oregon dịch sang tiếng Anh, kiểm tra số liệu, rồi sinh trang en/posts.
+# Khi anh đăng bài tiếng Việt (data/strategies.json), tùy autoEnMode trong data/features.json:
+#   off = không dịch; publish = dịch rồi đăng luôn; review = dịch rồi lưu ẩn vào data/en-pending.json.
+# Máy Oregon dịch, kiểm tra số liệu, rồi sinh trang en/posts.
+# Bấm Đăng/Bỏ trong h79-admin sửa data/en-pending.json (push bằng token của anh) nên cũng kích hoạt job này.
 # Lệch số hoặc từ cấm: không đăng bản Anh, bài Việt giữ nguyên.
 # Push bằng GITHUB_TOKEN không kích hoạt workflow khác, nên job này tự chạy build-seo.
 # Không in H79_RUN_TOKEN hay RENDER_DEPLOY_HOOK.
@@ -10,6 +12,7 @@ on:
     paths:
       - 'data/strategies.json'
       - 'data/features.json'
+      - 'data/en-pending.json'
       - 'scripts/auto_en_analysis.py'
   workflow_dispatch:
     inputs:
@@ -52,7 +55,7 @@ jobs:
       - name: Commit nếu có thay đổi
         id: c
         run: |
-          git add data/strategies.json bai en/posts sitemap.xml robots.txt
+          git add data/strategies.json data/en-pending.json bai en/posts sitemap.xml robots.txt
           if git diff --cached --quiet; then echo "Không có thay đổi"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "PROT1407"
           git config user.email "201034500+PROT1407@users.noreply.github.com"
