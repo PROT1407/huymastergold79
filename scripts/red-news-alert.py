@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """Cảnh báo tin đỏ Mỹ (High impact) trước giờ ra tin: Telegram + (tùy chọn) OneSignal.
 
-Chạy bởi .github/workflows/red-news-alert.yml mỗi 5 phút. Cửa sổ: 0 < phút tới tin <= WINDOW_MIN
-(mặc định 20, chịu được cron GitHub trễ vài phút). Chống trùng: state file (ALERT_STATE,
-mặc định data/alert-state.json) lưu khóa = time_utc đã gửi; workflow giữ file qua actions/cache.
-Tin Telegram: khối English/ET trước, khối tiếng Việt sau (một tin song ngữ).
-HẬU TIN (post-release): với mỗi tin USD High có số liệu, từ T+1 đến T+30 phút script đọc trang
-ForexFactory theo ngày (JSON nhúng: actual/forecast/previous/actualBetterWorse), có 'actual' là gửi
-MỘT tin/sự kiện (EN trước, VN sau), ghi actual vào data/calendar-us.json (workflow commit). Quá
-T+30 chưa có số → bỏ qua + log, KHÔNG bịa số. Khi có tin trong cửa sổ [T-POLL_LEAD, T+30] script tự
-lặp mỗi POLL_SEC giây (không phụ thuộc cron GitHub chạy đúng giờ). State: sent (trước tin), post (sau tin).
+Chạy bởi .github/workflows/red-news-alert.yml mỗi 5 phút. Công tắc data/features.json
+telegramRedNewsAlert (mặc định tắt): khi bật, gửi một tin tiếng Việt ngắn (cùng kiểu banner web)
+vào @HTFXGROUP khoảng 10–15 phút trước giờ tin. Nhiều tin cùng mốc giờ gom một tin. Chống trùng:
+data/red-alert-sent.json (workflow commit [skip ci]). Cửa sổ gửi: 0 < phút tới tin <= BANNER_MAX
+(mặc định 15); nếu job chạy sớm hơn, giữ job tới khoảng T-15 (HOLD_MAX, mặc định 300 phút) vì cron
+GitHub */5 thường bị trễ. Khi công tắc tắt: không gửi tin trước giờ ra tin.
+
+HẬU TIN (post-release, không phụ thuộc công tắc trên): với mỗi tin USD High có số liệu, từ T+1 đến
+T+30 phút script đọc trang ForexFactory theo ngày (JSON nhúng: actual/forecast/previous/actualBetterWorse),
+có 'actual' là gửi MỘT tin/sự kiện (EN trước, VN sau), ghi actual vào data/calendar-us.json (workflow
+commit). Quá T+30 chưa có số → bỏ qua + log, KHÔNG bịa số. Khi có tin trong cửa sổ [T-POLL_LEAD, T+30]
+script tự lặp mỗi POLL_SEC giây. State hậu tin: ALERT_STATE (mặc định .alert-state.json / cache).
+Không bịa số liệu. Không đụng data/strategies.json.
 Env: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, ONESIGNAL_APP_ID, ONESIGNAL_REST_KEY, DRY_RUN=1, NOW_UTC (test).
 """
 import json, os, re, sys, time, urllib.request
@@ -18,7 +22,12 @@ from zoneinfo import ZoneInfo
 
 CAL = os.environ.get("CALENDAR", "data/calendar-us.json")
 STATE = os.environ.get("ALERT_STATE", "data/alert-state.json")
+FEATURES = os.environ.get("FEATURES", "data/features.json")
+SENT_FILE = os.environ.get("RED_ALERT_SENT", "data/red-alert-sent.json")
 WINDOW = float(os.environ.get("WINDOW_MIN", "20"))
+BANNER_MAX = float(os.environ.get("BANNER_MAX_MIN", "15"))  # gửi khi còn <= 15 phút
+BANNER_MIN = float(os.environ.get("BANNER_MIN_MIN", "0"))   # vẫn gửi nếu cron tới muộn (còn > 0 phút)
+HOLD_MAX = float(os.environ.get("HOLD_MAX_MIN", "300"))     # giữ job nếu tin còn trong 5 giờ
 DRY = os.environ.get("DRY_RUN", "0") in ("1", "true", "yes")
 CHAT = os.environ.get("TELEGRAM_CHAT_ID", "-1001396622973")
 SITE = "https://h79gold.com/"
@@ -30,10 +39,135 @@ POLL_SEC = int(os.environ.get("POLL_SEC", "60"))
 POLL = os.environ.get("POLL", "1") in ("1", "true", "yes")
 CAL_VI = SITE + "lich-kinh-te.html"
 CAL_EN = SITE + "en/economic-calendar.html"
+FEATURE_KEY = "telegramRedNewsAlert"
 
 
 def parse(t):
     return datetime.fromisoformat(t.replace("Z", "+00:00"))
+
+
+def feature_on(path=None, key=FEATURE_KEY):
+    """True only when the features.json key is exactly true."""
+    path = path or FEATURES
+    try:
+        with open(path, encoding="utf-8") as f:
+            j = json.load(f)
+    except Exception:
+        return False
+    return isinstance(j, dict) and j.get(key) is True
+
+
+def load_sent(path=None):
+    path = path or SENT_FILE
+    try:
+        with open(path, encoding="utf-8") as f:
+            j = json.load(f)
+    except Exception:
+        j = {}
+    sent = j.get("sent") if isinstance(j, dict) else None
+    return sent if isinstance(sent, dict) else {}
+
+
+def prune_sent(sent, now, days=3):
+    out = {}
+    for k, v in sent.items():
+        try:
+            if parse(k) >= now - timedelta(days=days):
+                out[k] = v
+        except Exception:
+            continue
+    return out
+
+
+def save_sent(sent, path=None):
+    path = path or SENT_FILE
+    doc = {"sent": sent}
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def high_events(data):
+    return [e for e in data.get("events", []) if e.get("impact") == "High" and e.get("time_utc")]
+
+
+def due_groups(events, now, sent, window_min=BANNER_MIN, window_max=BANNER_MAX):
+    """Group High events at the same time_utc that are still unsending and inside the window.
+
+    Window: window_min < minutes_until <= window_max. Default 0 < mins <= 15, so a late
+    cron still alerts if the event has not started. Events 16+ minutes away wait.
+    """
+    groups = {}
+    for e in events:
+        if e.get("impact") != "High" or not e.get("time_utc"):
+            continue
+        try:
+            mins = (parse(e["time_utc"]) - now).total_seconds() / 60
+        except Exception:
+            continue
+        if window_min < mins <= window_max and e["time_utc"] not in sent:
+            groups.setdefault(e["time_utc"], []).append(e)
+    return groups
+
+
+def event_names(evs):
+    names = []
+    seen = set()
+    for e in evs:
+        n = (e.get("title_vi") or e.get("title") or "").strip()
+        if n and n not in seen:
+            seen.add(n)
+            names.append(n)
+    return names
+
+
+def build_banner(when, mins, evs):
+    """Tin ngắn giống banner web. Chỉ dùng tên tin có trong lịch, không bịa số."""
+    names = ", ".join(event_names(evs))
+    hhmm = when.astimezone(VN).strftime("%H:%M")
+    return (
+        f"⚠️ {mins} phút nữa ({hhmm} VN) ra tin đỏ Mỹ: {names} – tránh vào lệnh sát giờ tin.\n"
+        f"{CAL_VI}"
+    )
+
+
+def minutes_until(time_utc, now):
+    return (parse(time_utc) - now).total_seconds() / 60
+
+
+def upcoming_hold(events, now, sent, hold_max=HOLD_MAX, window_max=BANNER_MAX):
+    """Seconds to sleep before the next unsending High event enters the banner window, or 0 if due now.
+
+    None if nothing is coming within hold_max minutes.
+    """
+    best = None
+    for e in events:
+        if e.get("impact") != "High" or not e.get("time_utc") or e["time_utc"] in sent:
+            continue
+        try:
+            mins = minutes_until(e["time_utc"], now)
+        except Exception:
+            continue
+        if mins <= 0 or mins > hold_max:
+            continue
+        wait = max(0.0, (mins - window_max) * 60)
+        if best is None or wait < best:
+            best = wait
+    return best
+
+
+def collect_pre_alerts(events, now, sent, enabled, window_min=BANNER_MIN, window_max=BANNER_MAX):
+    """Return [(time_utc, mins, evs, text), ...] or [] when the feature is off."""
+    if not enabled:
+        return []
+    out = []
+    for t, evs in sorted(due_groups(events, now, sent, window_min, window_max).items()):
+        when = parse(t)
+        mins = max(1, round((when - now).total_seconds() / 60))
+        out.append((t, mins, evs, build_banner(when, mins, evs)))
+    return out
 
 
 def post(url, payload, headers=None):
@@ -230,79 +364,78 @@ def post_phase(now, data, state):
     return waiting, changed
 
 
-def main():
-    if os.environ.get("NOW_UTC") or not POLL:
-        return run_once()
-    t0 = time.time()
-    while True:
-        waiting = run_once()
-        if not waiting or time.time() - t0 > (POST_MAX + POLL_LEAD + 5) * 60:
-            return 0
-        print(f"... còn {waiting} tin chờ actual, ngủ {POLL_SEC}s"); sys.stdout.flush()
-        time.sleep(POLL_SEC)
+def _old_key(k, now):
+    try:
+        return parse(k) < now - timedelta(days=3)
+    except Exception:
+        return False
 
 
 def run_once():
     now = parse(os.environ["NOW_UTC"]) if os.environ.get("NOW_UTC") else datetime.now(timezone.utc)
-    data = json.load(open(CAL, encoding="utf-8"))
-    events = [e for e in data.get("events", []) if e.get("impact") == "High" and e.get("time_utc")]
+    with open(CAL, encoding="utf-8") as f:
+        data = json.load(f)
+    events = high_events(data)
     try:
-        state = json.load(open(STATE, encoding="utf-8"))
+        with open(STATE, encoding="utf-8") as f:
+            state = json.load(f)
     except Exception:
         state = {"sent": {}}
-    sent = state.setdefault("sent", {})
-    # dọn khóa cũ > 3 ngày
-    for k in [k for k in sent if parse(k) < now - timedelta(days=3)]:
-        del sent[k]
-    groups = {}
-    for e in events:
-        mins = (parse(e["time_utc"]) - now).total_seconds() / 60
-        if 0 < mins <= WINDOW and e["time_utc"] not in sent:
-            groups.setdefault(e["time_utc"], []).append(e)
-    print(f"now={now.isoformat()} high_events={len(events)} due_groups={len(groups)} dry_run={DRY}")
+    # state["sent"] vẫn dùng cho đường cũ / cache; tin banner dùng red-alert-sent.json
+    legacy_sent = state.setdefault("sent", {})
+    for k in [k for k in legacy_sent if _old_key(k, now)]:
+        del legacy_sent[k]
+    enabled = feature_on()
+    banner_sent = prune_sent(load_sent(), now)
+    alerts = collect_pre_alerts(events, now, banner_sent, enabled)
+    print(f"now={now.isoformat()} high_events={len(events)} feature={FEATURE_KEY}:{enabled} "
+          f"due_groups={len(alerts)} dry_run={DRY}")
+    if not enabled:
+        print(f"{FEATURE_KEY} đang tắt – không gửi cảnh báo trước giờ ra tin")
     tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
-    os_app, os_key = os.environ.get("ONESIGNAL_APP_ID", ""), os.environ.get("ONESIGNAL_REST_KEY", "")
-    for t, evs in sorted(groups.items()):
-        when = parse(t)
-        mins = max(1, round((when - now).total_seconds() / 60))
-        hhmm = when.astimezone(VN).strftime("%H:%M")
-        text = build_text(when, mins, evs)
+    sent_changed = False
+    for t, mins, evs, text in alerts:
         print("---- message ----\n" + text + "\n-----------------")
         ok = False
         if DRY:
-            print("[DRY_RUN] không gửi Telegram/OneSignal")
+            print("[DRY_RUN] không gửi Telegram")
             continue
         if tg_token:
-            try:
-                st, _ = post(f"https://api.telegram.org/bot{tg_token}/sendMessage",
-                             {"chat_id": CHAT, "text": text, "disable_web_page_preview": True})
-                print("telegram:", st); ok = True
-            except Exception as ex:
-                print("telegram lỗi:", type(ex).__name__, getattr(ex, "code", ""))
+            ok = tg_send(text)
         else:
             print("Thiếu TELEGRAM_BOT_TOKEN – bỏ qua Telegram")
-        if os_app and os_key:
-            try:
-                names = ", ".join(dict.fromkeys(e.get("title_vi") or e["title"] for e in evs))
-                names_en = ", ".join(dict.fromkeys(e["title"] for e in evs))
-                st, _ = post("https://api.onesignal.com/notifications",
-                             {"app_id": os_app, "included_segments": ["Total Subscriptions"],
-                              "headings": {"en": f"⚠️ US high-impact data in {mins} min", "vi": f"⚠️ {mins} phút nữa ra tin đỏ Mỹ"},
-                              "contents": {"en": f"{names_en} – avoid trading right before the release.",
-                                           "vi": f"{hhmm} VN: {names} – tránh vào lệnh sát giờ tin."},
-                              "url": SITE + "en/economic-calendar.html", "ttl": 1200},
-                             {"Authorization": f"Key {os_key}"})
-                print("onesignal:", st); ok = True
-            except Exception as ex:
-                print("onesignal lỗi:", type(ex).__name__, getattr(ex, "code", ""))
-        else:
-            print("Chưa cấu hình OneSignal – bỏ qua push")
         if ok:
-            sent[t] = now.isoformat()
+            banner_sent[t] = now.isoformat()
+            sent_changed = True
+    if sent_changed and not DRY:
+        save_sent(banner_sent)
+        print("đã ghi", SENT_FILE)
     waiting, _ = post_phase(now, data, state)
     if not DRY:
-        json.dump(state, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    return waiting
+        with open(STATE, "w", encoding="utf-8") as f:
+            json.dump(state, f, ensure_ascii=False, indent=1)
+    hold = upcoming_hold(events, now, banner_sent) if enabled else None
+    # waiting>0: còn chờ actual; hold is not None: còn tin sắp tới cần giữ job
+    return waiting + (1 if hold is not None else 0), hold
+
+
+def main():
+    if os.environ.get("NOW_UTC") or not POLL:
+        run_once()
+        return 0
+    t0 = time.time()
+    budget = (HOLD_MAX + POST_MAX + 5) * 60
+    while True:
+        waiting, hold = run_once()
+        if not waiting or time.time() - t0 > budget:
+            return 0
+        if hold and hold > POLL_SEC:
+            sleep = min(int(hold), POLL_SEC * 5, int(max(1, budget - (time.time() - t0))))
+            print(f"... chờ cửa sổ báo tin (~{sleep}s), ngủ"); sys.stdout.flush()
+        else:
+            sleep = POLL_SEC
+            print(f"... còn việc phải chờ, ngủ {sleep}s"); sys.stdout.flush()
+        time.sleep(max(1, sleep))
 
 
 if __name__ == "__main__":

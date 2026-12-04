@@ -215,7 +215,8 @@ class EnGroup(TgBase):
     def test_flag_on_sends_to_en_chat_and_marks(self):
         self.write_feat(telegramEnPost=True)
         self.m.EN_CHAT = "-100222"
-        # recent enough: age_h uses real now; POST is 2026-12-04 11:52, today is 2026-12-04
+        # Bài 11:52 cùng ngày; cửa sổ mặc định 8 giờ hết sau 19:52 VN, nên nới trong test này.
+        self.m.EN_MAX_AGE_H = 24
         self.write_data([dict(POST)])
         rc, out = self.run_main()
         self.assertEqual(rc, 0)

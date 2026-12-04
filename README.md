@@ -108,8 +108,8 @@ Trang EN **ẩn** mục chưa có bản tiếng Anh (không hiện tiếng Việ
 Cache-busting: đổi `?v=` trên mọi trang (kể cả `en/`, `en/posts/`, `bai/`) và `ASSET_V` trong `scripts/build-seo.py` cùng lúc.
 
 ## Cảnh báo tin đỏ Mỹ (tự động)
-- `.github/workflows/red-news-alert.yml` chạy mỗi 5 phút → `scripts/red-news-alert.py` đọc `data/calendar-us.json`, gửi 1 tin Telegram (chat -1001396622973) cho mỗi mốc giờ có tin High trong 0–20 phút tới. Chống trùng bằng `.alert-state.json` giữ qua `actions/cache`. Chạy tay: Actions → red-news-alert → Run workflow (mặc định dry_run=1, chỉ log; `now_utc` để giả lập).
-- Banner web: `js/news-alert.js` (tự tải từ `js/common.js`), hiện 15' trước → 5' sau tin.
+- `.github/workflows/red-news-alert.yml` chạy mỗi 5 phút → `scripts/red-news-alert.py` đọc `data/calendar-us.json`. Tin trước giờ ra tin (tiếng Việt ngắn, cùng kiểu banner web) chỉ gửi khi công tắc `telegramRedNewsAlert` trong `data/features.json` / admin bật; mặc định tắt. Cửa sổ khoảng 10–15 phút trước (vẫn gửi nếu cron tới muộn, còn > 0 phút). Chống trùng bằng `data/red-alert-sent.json` (commit `[skip ci]`). Cron GitHub `*/5` thường bị trễ: khi công tắc bật, job giữ tới T-15 nếu tin còn trong 5 giờ. Chạy tay: Actions → red-news-alert → Run workflow (mặc định dry_run=1, chỉ log; `now_utc` để giả lập).
+- Banner web: `js/news-alert.js` (tự tải từ `js/common.js`), hiện 15' trước → 5' sau tin. Không đổi.
 - OneSignal (đang TẮT): điền `ONESIGNAL_APP_ID` trong `js/push-config.js` để bật web push; thêm repo variable/secret `ONESIGNAL_APP_ID` + secret `ONESIGNAL_REST_KEY` để workflow gửi push. Worker: `/OneSignalSDKWorker.js`, scope `/` (custom domain https://h79gold.com phục vụ ở gốc; trong OneSignal Dashboard chọn "Custom Code", Site URL `https://h79gold.com`).
 
 ## Trang quản trị /admin/ (chủ site tự đăng bài)
