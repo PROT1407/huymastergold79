@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-04",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Dầu thô WTI giảm về 84,36 USD/thùng trong bối cảnh tồn kho tăng",
+   "summary": "",
+   "reason": "Ngắn hạn, giá năng lượng hạ nhiệt giúp giảm bớt áp lực lạm phát cơ bản. Dài hạn, sự biến động của thị trường dầu mỏ tiếp tục tác động đến chi phí đầu vào và phán đoán chính sách lãi suất của Ngân hàng Trung ương.",
+   "source": {
+    "name": "Gold and silver rally as weak services hiring offsets resilient U.S. growth - Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver rally as weak services hiring offsets resilient U.S. growth - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-and-silver-rally-weak-services-hiring-offsets-resilient-us-growth"
+   },
+   "time_vn": "Thứ Sáu 04/12/2026 10:21 giờ VN",
+   "title_en": "WTI Crude Oil Falls to $84.36 a Barrel Amid Rising Inventories",
+   "summary_en": "January Nymex WTI crude futures fell approximately 3% to settle at $84.36 a barrel, while Brent crude declined about 2.5% to $92.94 following an EIA report showing commercial crude inventories increased by 3.3 million barrels to 422.2 million barrels.",
+   "reason_en": "In the near term, cooling energy prices help ease underlying inflation pressures. Long-term, oil market volatility continues to influence input costs and central bank rate decisions.",
+   "time_en": "Thursday, December 3, 2026, 22:21 EST",
+   "source2": {
+    "name": "‘Gold is a financial asset, not a monetary talisman’ for central bank reserves – IMF | Kitco News",
+    "name_en": "‘Gold is a financial asset, not a monetary talisman’ for central bank reserves – IMF | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-03/gold-financial-asset-not-monetary-talisman-central-bank-reserves-imf"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-04 10:21",
+   "slug": "2026-12-04-dau-tho-wti-giam-ve-84-36-usd-thung-trong-boi-canh-ton-kho",
+   "slug_en": "2026-12-04-wti-crude-oil-falls-to-84-36-a-barrel-amid-rising"
+  },
+  {
+   "date": "2026-12-04",
    "category": "Vàng",
    "priority": 1,
    "impact": "tăng",
