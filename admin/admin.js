@@ -6,6 +6,54 @@
   'use strict';
   const OWNER = 'PROT1407', REPO = 'huymastergold79', BRANCH = 'main', API = 'https://api.github.com';
   const SITE = 'https://h79gold.com/';
+  function zoneLine(label, o) {
+    if (!o || !o.zone) return '';
+    const p = [label + ' ' + String(o.zone).trim()];
+    if (o.sl) p.push('SL ' + String(o.sl).trim());
+    if (o.tp) { const tp = String(o.tp).replace(/\s+/g, ' ').trim(); if (tp) p.push('TP ' + tp); }
+    return p.join(' | ');
+  }
+  function zaloSnippet(s) {
+    const title = String((s && (s.headline || s.title)) || '').replace(/\s+/g, ' ').trim();
+    const m = (s && s.summary) || {};
+    const lines = [];
+    if (title) lines.push(title);
+    const sell = zoneLine('BÁN', m.sell);
+    const buy = zoneLine('MUA', m.buy);
+    if (sell) lines.push(sell);
+    if (buy) lines.push(buy);
+    const path = (s && s.url) || '';
+    const url = /^https?:\/\//i.test(path) ? path : (path ? SITE + path.replace(/^\//, '') : '');
+    if (url) lines.push(url);
+    return { text: lines.join('\n'), url, title };
+  }
+  function copyZaloText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      ta.remove();
+    });
+  }
+  function showZaloBox(s) {
+    const box = $('zalo-share-box'); if (!box) return;
+    const sn = zaloSnippet(s || {});
+    if (!sn.text) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<p class="small" style="margin:0 0 6px"><b>Chia sẻ Zalo</b> — đoạn sẵn để dán vào nhóm (không tự đăng). Chữ và số lấy từ bài này.</p>'
+      + '<pre style="white-space:pre-wrap;background:var(--bg, #0d1117);border:1px solid var(--line,#2a313c);border-radius:10px;padding:10px 12px;font:inherit;font-size:.92em;margin:0 0 8px">' + esc(sn.text) + '</pre>'
+      + '<div class="actions" style="margin:0"><button class="b gh sm" type="button" id="zalo-copy">Sao chép</button>'
+      + '<button class="b gh sm" type="button" id="zalo-share">Chia sẻ Zalo</button></div>';
+    const copyBtn = $('zalo-copy');
+    if (copyBtn) copyBtn.onclick = () => copyZaloText(sn.text).then(() => { copyBtn.textContent = 'Đã chép'; setTimeout(() => { copyBtn.textContent = 'Sao chép'; }, 1600); }).catch(() => {});
+    const shareBtn = $('zalo-share');
+    if (shareBtn) shareBtn.onclick = () => {
+      if (navigator.share) { navigator.share({ title: sn.title || 'H79', text: sn.text, url: sn.url }).catch(() => {}); return; }
+      if (sn.url) window.open('https://zalo.me/share?u=' + encodeURIComponent(sn.url), '_blank', 'noopener');
+    };
+  }
+
   const TK = 'h79_admin_token', DRAFT = 'h79_admin_draft';
 
   /* ================= Phần logic thuần (test được bằng node) ================= */
@@ -354,7 +402,7 @@
     EDIT = null; IMG = null; $('p-img').value = ''; $('img-pv').classList.add('hidden'); $('img-cur').innerHTML = ''; $('preview').innerHTML = '';
     $('post-form-title').textContent = '✍️ Viết bài mới'; $('edit-note').classList.add('hidden'); $('btn-cancel-edit').classList.add('hidden');
     $('type-wrap').classList.remove('hidden'); $('inval-wrap').classList.remove('hidden'); $('e-inval').parentElement && ($('e-inval').style.display = '', $('e-inval').previousElementSibling.style.display = '');
-    $('btn-publish').textContent = '🚀 Đăng bài'; $('p-tg').checked = false; $('tg-sent').innerHTML = '';
+    $('btn-publish').textContent = '🚀 Đăng bài'; $('p-tg').checked = false; $('tg-sent').innerHTML = ''; if ($('zalo-share-box')) { $('zalo-share-box').hidden = true; $('zalo-share-box').innerHTML = ''; }
     let f = null; if (keepDraft) try { f = JSON.parse(ls.get(DRAFT) || 'null'); } catch (e) { }
     const n = nowVN(); f = f || {}; f.date = n.date; f.time = n.time; // ngày giờ luôn lấy lúc mở trang
     fillForm(f);
@@ -446,6 +494,7 @@
     $('img-cur').innerHTML = s.image ? `Ảnh hiện tại: <a href="../${esc(s.image)}" target="_blank">${esc(s.image.split('/').pop())}</a> <label style="margin-left:8px"><input type="checkbox" id="img-del"> xoá ảnh</label> · chọn ảnh mới để thay` : 'Bài chưa có ảnh.';
     ogNote();
     $('tg-sent').innerHTML = s.telegram_sent ? `✅ Bài này đã gửi Telegram lúc ${esc(String(s.telegram_sent.at || '').replace('T', ' ').slice(0, 16))}. Tick lại thì sẽ gửi thêm lần nữa.` : s.telegram_send ? '⏳ Bài này đang chờ gửi Telegram.' : '';
+    showZaloBox(s);
     openTab('new'); scrollTo({ top: 0 });
   }
 
@@ -484,6 +533,7 @@
         ls.del(DRAFT); resetNew(false);
         const link = SITE + entry.url;
         flash(`🎉 <b>Đã đăng, khoảng 1–3 phút sau bài lên web.</b><br>Link bài: <a href="${esc(link)}" target="_blank">${esc(link)}</a><br><span class="small">Trang <a href="${SITE}chien-luoc.html" target="_blank">Chiến lược</a> cũng tự cập nhật.</span><br><span id="live-ok" class="small muted">⏳ Đang chờ web cập nhật…</span>${f.telegram ? '<br>📲 Telegram: máy sẽ tự gửi bài lên @HTFXGROUP sau khi bài lên web (khoảng 2–6 phút).' : ''}${r.commit ? `<br><span class="small muted">Mã lưu: ${esc(r.commit.slice(0, 7))}</span>` : ''}`, 'ok');
+        showZaloBox(entry);
         pollLive(entry.url, 'Bài');
         loaded.posts = 0;
       } else {

@@ -10,6 +10,10 @@
   "autoEnMode": "publish",
   "shareAnalysis": true,
   "aboutBio": true,
+  "telegramChartPhoto": false,
+  "telegramEnPost": false,
+  "telegramButtons": false,
+  "telegramPin": false,
   "homeOrdersSource": "auto",
   "homeOrdersPin": ""
 }

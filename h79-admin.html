@@ -49,6 +49,9 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
 .opts{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .opts label{display:block;font-size:.84rem;font-weight:700;margin-top:8px}
 .opts .hint{display:block;color:var(--muted);font-size:.78rem;font-weight:400;margin-top:8px}
+.zalo-pre{white-space:pre-wrap;background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem;margin:8px 0;word-break:break-word}
+.zalo-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+
 @media(max-width:520px){.row{flex-wrap:wrap}.row a{order:3;width:100%}}
 </style>
 </head>
@@ -69,6 +72,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
 <button class="save" id="saveBtn" type="button">Lưu lên web</button>
 <div id="msg" role="status" aria-live="polite"></div>
 <div id="pendBox"></div>
+<div id="zaloBox"></div>
 <p class="note">Sau khi lưu, web cập nhật sau khoảng 1–2 phút (có khi lâu hơn một chút). “Xem thử” mở trang với chế độ xem thử: hiện tất cả mục, kể cả mục đang tắt.</p>
 
 <div class="foot">
@@ -94,6 +98,10 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     { key: 'autoEnMode', name: 'Tự dịch nhận định sang tiếng Anh', desc: 'Khi anh đăng bài tiếng Việt, máy tạo bản tiếng Anh. Số liệu, vùng lệnh, SL/TP giữ nguyên; lệch số thì không có bản Anh, bài Việt vẫn lên. Tắt = chỉ đăng tiếng Việt (trừ khi anh tự điền bản Anh lúc đăng). Dịch rồi đăng luôn = lên bảng quốc tế ngay. Dịch rồi lưu chờ duyệt = lưu ẩn, anh xem thử rồi bấm Đăng ở mục “Bản tiếng Anh chờ duyệt” bên dưới.', page: 'en/index.html' },
     { key: 'shareAnalysis', name: 'Nút chia sẻ trên khung nhận định', desc: 'Nút chia sẻ (Facebook, Zalo, Telegram, sao chép link) ngay dưới ô BÁN/MUA của bài nhận định, tiếng Việt và tiếng Anh. Trên điện thoại có thêm nút mở tờ chia sẻ của máy. Tắt = khách không thấy.', page: 'index.html' },
     { key: 'aboutBio', name: 'Tiểu sử thật trên trang Liên hệ', desc: 'Trang Liên hệ (VI) và Contact (EN): thay nội dung mẫu bằng tiểu sử thật. Tắt = khách vẫn thấy bản cũ. Xem thử bằng ?h79preview=1.', page: 'lien-he.html' },
+    { key: 'telegramChartPhoto', name: 'Gửi kèm ảnh biểu đồ lên Telegram', desc: 'Khi bài có ảnh biểu đồ, tin Telegram gửi kèm ảnh. Chữ ngắn thì đặt dưới ảnh; chữ dài thì gửi ảnh rồi gửi chữ. Không có ảnh hoặc gửi ảnh lỗi thì vẫn gửi chữ như cũ, không gửi trùng. Tắt = chỉ gửi chữ.', page: 'index.html' },
+    { key: 'telegramEnPost', name: 'Gửi bản tiếng Anh lên nhóm Telegram quốc tế', desc: 'Khi bản tiếng Anh lên bảng quốc tế (đăng luôn hoặc anh bấm Đăng sau khi chờ duyệt), máy gửi tin sang nhóm Telegram quốc tế. Cần mã nhóm TELEGRAM_EN_CHAT_ID trong GitHub Secrets. Tắt = không tự gửi.', page: 'en/index.html' },
+    { key: 'telegramButtons', name: 'Nút bấm dưới tin Telegram', desc: 'Thêm hai nút dưới tin: “Xem chi tiết” (mở bài trên web) và “Follow H79” (trang theo dõi CPT Markets). Nhóm quốc tế hiện “View details” / “Follow H79”. Không đổi nội dung chữ của tin. Tắt = không có nút.', page: 'index.html' },
+    { key: 'telegramPin', name: 'Tự ghim bài nhận định trên Telegram', desc: 'Sau khi gửi tin, máy ghim bài mới (không kêu thông báo) và bỏ ghim bài nhận định mà máy đã ghim trước đó. Không đụng ghim do người khác đặt. Cần cấp quyền ghim cho bot trong nhóm. Ghim lỗi thì tin vẫn gửi bình thường. Tắt = không ghim.', page: 'index.html' },
     { key: 'mobileLayout', name: 'Thẻ phụ trên điện thoại (Tin tức)', desc: 'Thẻ lướt ngang ngay dưới hàng chip lọc chủ đề.', page: 'tin-tuc.html' }
   ];
   var $ = function (id) { return document.getElementById(id); };
@@ -353,6 +361,77 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       });
     }).catch(function (e) { msg('err', errText(e, 'Không gửi được.')); });
   }
+  var SITE_PUBLIC = 'https://h79gold.com/';
+  var zaloPosts = [];
+  function zoneLine(label, o) {
+    if (!o || !o.zone) return '';
+    var parts = [label + ' ' + String(o.zone).trim()];
+    if (o.sl) parts.push('SL ' + String(o.sl).trim());
+    if (o.tp) { var tp = String(o.tp).replace(/\s+/g, ' ').trim(); if (tp) parts.push('TP ' + tp); }
+    return parts.join(' | ');
+  }
+  function zaloSnippet(s) {
+    var title = String((s && (s.headline || s.title)) || '').replace(/\s+/g, ' ').trim();
+    var m = (s && s.summary) || {};
+    var lines = [];
+    if (title) lines.push(title);
+    var sell = zoneLine('BÁN', m.sell);
+    var buy = zoneLine('MUA', m.buy);
+    if (sell) lines.push(sell);
+    if (buy) lines.push(buy);
+    var path = (s && s.url) || '';
+    var url = /^https?:\/\//i.test(path) ? path : (path ? SITE_PUBLIC + path.replace(/^\//, '') : '');
+    if (url) lines.push(url);
+    return { text: lines.join('\n'), url: url, title: title };
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? resolve() : reject(); } catch (e) { reject(e); }
+      ta.remove();
+    });
+  }
+  function shareZalo(sn) {
+    if (navigator.share) {
+      navigator.share({ title: sn.title || 'H79', text: sn.text, url: sn.url }).catch(function () {});
+      return;
+    }
+    if (sn.url) window.open('https://zalo.me/share?u=' + encodeURIComponent(sn.url), '_blank', 'noopener');
+  }
+  function zaloRender() {
+    var box = $('zaloBox'); if (!box) return;
+    box.textContent = '';
+    var wrap = document.createElement('div'); wrap.className = 'box';
+    var h = document.createElement('b'); h.textContent = 'Chia sẻ Zalo sau khi đăng bài'; wrap.appendChild(h);
+    var hint = document.createElement('small'); hint.style.cssText = 'display:block;color:var(--muted);margin-top:4px';
+    hint.textContent = 'Đoạn sẵn để dán vào nhóm Zalo (không tự đăng). Chữ và số lấy từ bài, không viết thêm. Nút Sao chép lấy cả đoạn; Chia sẻ Zalo mở Zalo (trên điện thoại có tờ chia sẻ của máy).';
+    wrap.appendChild(hint);
+    if (!zaloPosts.length) {
+      var e = document.createElement('small'); e.style.cssText = 'display:block;color:var(--muted);margin-top:8px'; e.textContent = 'Chưa tải được bài nhận định.'; wrap.appendChild(e);
+    }
+    zaloPosts.forEach(function (s) {
+      var sn = zaloSnippet(s);
+      if (!sn.text) return;
+      var r = document.createElement('div'); r.className = 'opts';
+      var day = (s.date || '').slice(8, 10) + '/' + (s.date || '').slice(5, 7);
+      var cap = document.createElement('div'); cap.style.fontWeight = '700'; cap.style.marginBottom = '4px';
+      cap.textContent = day + (s.time ? ' ' + s.time : '') + (s.session ? ' · ' + s.session : '');
+      var pre = document.createElement('pre'); pre.className = 'zalo-pre'; pre.textContent = sn.text;
+      var bar = document.createElement('div'); bar.className = 'zalo-bar';
+      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'ghost'; copy.textContent = 'Sao chép';
+      copy.addEventListener('click', function () {
+        copyText(sn.text).then(function () { copy.textContent = 'Đã chép'; setTimeout(function () { copy.textContent = 'Sao chép'; }, 1600); }).catch(function () {});
+      });
+      var za = document.createElement('button'); za.type = 'button'; za.className = 'ghost'; za.textContent = 'Chia sẻ Zalo';
+      za.addEventListener('click', function () { shareZalo(sn); });
+      bar.appendChild(copy); bar.appendChild(za);
+      r.appendChild(cap); r.appendChild(pre); r.appendChild(bar);
+      wrap.appendChild(r);
+    });
+    box.appendChild(wrap);
+  }
   function loadPins() {
     fetch('data/strategies.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { strategies: [] }; }).then(function (d) {
       var list = (d.strategies || []).filter(function (s) { return s && !s.news && !s.example && s.session; });
@@ -363,8 +442,10 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
         if (t.length > 70) t = t.slice(0, 68) + '…';
         return { id: s.id || s.url, url: s.url || '', label: day + (s.time ? ' ' + s.time : '') + ' · ' + (s.session || '') + ' · ' + t };
       });
+      zaloPosts = list.slice(0, 8);
       render();
-    }).catch(function () { });
+      zaloRender();
+    }).catch(function () { zaloRender(); });
   }
   load().then(pendLoad);
   loadPins();

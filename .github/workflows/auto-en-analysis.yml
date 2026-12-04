@@ -6,6 +6,7 @@ name: auto-en-analysis
 # Lệch số hoặc từ cấm: không đăng bản Anh, bài Việt giữ nguyên.
 # Push bằng GITHUB_TOKEN không kích hoạt workflow khác, nên job này tự chạy build-seo.
 # Không in H79_RUN_TOKEN hay RENDER_DEPLOY_HOOK.
+# Sau khi bản Anh lên, job này gọi send-telegram.py nếu telegramEnPost bật (TELEGRAM_EN_CHAT_ID).
 on:
   push:
     branches: [main]
@@ -66,3 +67,10 @@ jobs:
         if: steps.c.outputs.changed == '1'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed (Pages vẫn tự build khi có push)"
+      - name: Gửi Telegram bản Anh (nếu công tắc bật)
+        if: steps.c.outputs.changed == '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: '-1001396622973'
+          TELEGRAM_EN_CHAT_ID: ${{ secrets.TELEGRAM_EN_CHAT_ID }}
+        run: python3 scripts/send-telegram.py
