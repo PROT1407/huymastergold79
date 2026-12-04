@@ -10,7 +10,7 @@
   "autoEnMode": "publish",
   "shareAnalysis": true,
   "aboutBio": true,
-  "telegramChartPhoto": false,
+  "telegramChartPhoto": true,
   "telegramEnPost": false,
   "telegramButtons": false,
   "telegramPin": false,
