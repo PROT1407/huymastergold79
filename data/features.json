@@ -9,6 +9,7 @@
   "autoEnAnalysis": true,
   "autoEnMode": "publish",
   "shareAnalysis": true,
+  "aboutBio": false,
   "homeOrdersSource": "auto",
   "homeOrdersPin": ""
 }

@@ -261,7 +261,8 @@
 
   /* ---- Công tắc mục (data/features.json): H.feature('khoá') -> Promise<boolean>.
      Xem thử riêng trên máy này: ?h79preview=1 (lưu localStorage), ?h79preview=0 xoá -> mọi mục đều bật. Không có cờ: chỉ mục true trong features.json.
-     Phần tử có data-feature="khoá" (và hidden) tự hiện khi mục bật; trang không có phần tử đó thì không tải features.json. ---- */
+     Phần tử có data-feature="khoá" (và hidden) tự hiện khi mục bật; data-feature-unless="khoá" thì ẩn khi mục bật.
+     Trang không có phần tử đó thì không tải features.json. ---- */
   (() => {
     const K = 'h79_preview', qs = new URLSearchParams(location.search), pv = qs.get('h79preview');
     try {
@@ -272,14 +273,19 @@
     let P = null;
     H.feature = key => local() ? Promise.resolve(true)
       : (P || (P = H.getJSON(H.ROOT + 'data/features.json').catch(() => ({})))).then(j => !!j && j[key] === true);
-    const reveal = () => document.querySelectorAll('[data-feature]').forEach(el => H.feature(el.dataset.feature).then(on => {
-      if (on) {
-        el.hidden = false;
-        if (el.classList.contains('h79share') && navigator.share) {
-          const n = el.querySelector('.h79share-native'); if (n) n.hidden = false;
+    const reveal = () => {
+      document.querySelectorAll('[data-feature]').forEach(el => H.feature(el.dataset.feature).then(on => {
+        if (on) {
+          el.hidden = false;
+          if (el.classList.contains('h79share') && navigator.share) {
+            const n = el.querySelector('.h79share-native'); if (n) n.hidden = false;
+          }
         }
-      }
-    }));
+      }));
+      document.querySelectorAll('[data-feature-unless]').forEach(el => H.feature(el.dataset.featureUnless).then(on => {
+        if (on) el.hidden = true;
+      }));
+    };
     H.revealFeatures = reveal;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
     if ('MutationObserver' in window) {
