@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-05",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Lực cầu trú ẩn an toàn từ vàng gia tăng khi thị trường tiền số lao dốc và chứng khoán biến động",
+   "summary": "Trong bối cảnh thị trường tiền mã hóa đối mặt với đợt bán tháo mạnh (Bitcoin chạm mốc 50.000 USD) và chứng khoán châu Á giảm sâu, dòng tiền có xu hướng dịch chuyển mạnh mẽ sang các tài sản thực truyền thống.",
+   "reason": "Nỗi lo về biến động tài sản rủi ro và các vấn đề an ninh mạng liên quan đến mã hóa đã thúc đẩy dòng tiền tìm đến vàng làm nơi trú ẩn an toàn, giúp giá vàng có nhịp bứt phá trong tuần lên vùng 3.760 USD/oz trước khi dao động quanh 3.693 – 3.720 USD/oz.",
+   "source": {
+    "name": "The quantum scare hit Bitcoin. The jobs report hit the dollar. | Kitco News",
+    "name_en": "The quantum scare hit Bitcoin. The jobs report hit the dollar. | Kitco News",
+    "url": "https://www.kitco.com/opinion/2026-12-04/quantum-scare-hit-bitcoin-jobs-report-hit-dollar"
+   },
+   "time_vn": "Thứ Bảy 05/12/2026 03:57 giờ VN",
+   "title_en": "Gold Catches Safe-Haven Flows Amid Crypto Turbulence and Equity Market Volatility",
+   "summary_en": "As cryptocurrency markets faced sharp sell-offs, including Bitcoin touching $50,000, and Asian equities retreated sharply, capital rotated toward traditional hard assets like gold.",
+   "reason_en": "Heightened volatility across risk assets and crypto markets reinforced safe-haven demand for gold, supporting its upward momentum through the week.",
+   "time_en": "Friday, December 4, 2026, 15:57 EST",
+   "source2": {
+    "name": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
+    "name_en": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/gold-silver-retreat-us-payrolls-unexpectedly-decline-kitco-am-report"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-05 03:57",
+   "slug": "2026-12-05-luc-cau-tru-an-an-toan-tu-vang-gia-tang-khi-thi-truong-tien",
+   "slug_en": "2026-12-05-gold-catches-safe-haven-flows-amid-crypto-turbulence-and"
+  },
+  {
+   "date": "2026-12-05",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
