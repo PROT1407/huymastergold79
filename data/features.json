@@ -12,8 +12,8 @@
   "aboutBio": true,
   "telegramChartPhoto": true,
   "telegramEnPost": true,
-  "telegramButtons": false,
-  "telegramPin": false,
+  "telegramButtons": true,
+  "telegramPin": true,
   "homeOrdersSource": "auto",
   "homeOrdersPin": ""
 }
