@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,131 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-06",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Báo cáo việc làm Mỹ gây thất vọng, vàng bật tăng mạnh hướng sát mốc 3.800 USD/oz",
+   "summary": "Thị trường lao động Mỹ ghi nhận sự sụt giảm bất ngờ trong tháng 11 khi nền kinh tế mất đi 6.000 việc làm phi nông nghiệp, thấp xa so với kỳ vọng tăng khoảng 90.000 việc làm. Tỷ lệ thất nghiệp nhích nhẹ xuống mức 4,0%, trong khi thu nhập bình quân theo giờ tăng 0,2% trong tháng và 3,0% so với cùng kỳ năm trước. Dữ liệu yếu kém này đã kéo lợi suất trái phiếu kho bạc và đồng USD suy giảm, qua đó thúc đẩy giá vàng giao ngay tăng mạnh lên sát vùng 3.800 USD/oz (giao dịch gần 3.793,40 USD/oz, tăng 60,70 USD tương đương 1,63%). Theo Kitco (09:16 EST 4/12), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 92,5%. Quỹ SPDR Gold Trust nắm 1.032,72 tấn vàng tính đến ngày 3/12/2026, tăng 2,85 tấn so với phiên trước (2/12/2026).",
+   "reason": "Ngắn hạn, dữ liệu việc làm tiêu cực làm dấy lên nghi ngờ về khả năng duy trì chu kỳ thắt chặt chính sách của Fed, trực tiếp làm suy yếu đồng USD và lợi suất, tạo động lực tăng giá mạnh cho vàng. Dài hạn, sự suy yếu của thị trường lao động phản ánh rủi ro kinh tế gia tăng, củng cố nhu cầu nắm giữ tài sản trú ẩn an toàn và đặt nền tảng vững chắc cho xu hướng phục hồi của kim loại quý.",
+   "source": {
+    "name": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "name_en": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+   },
+   "time_vn": "Chủ Nhật 06/12/2026 00:32 giờ VN",
+   "title_en": "Gold Climbs Toward $3,800 as Weak U.S. Jobs Data Lifts Precious Metals",
+   "summary_en": "Spot gold climbed toward $3,800, trading near $3,793.40 an ounce (up $60.70 or 1.63%) after the U.S. Bureau of Labor Statistics reported an unexpected nonfarm payroll decline of 6,000 jobs in November, compared with expectations of an increase of approximately 90,000. The unemployment rate edged down to 4.0%, while average hourly earnings rose 0.2% on the month and 3.0% year-over-year. The weak data pressured Treasury yields and the dollar, sparking renewed buying in precious metals. SPDR Gold Trust (GLD) held 1,032.72 tonnes of gold as of 3/12/2026, up 2.85 tonnes from the previous session (2/12/2026).",
+   "reason_en": "In the short term, weaker-than-expected labor market data challenges the sustainability of aggressive Federal Reserve tightening, dragging down the dollar and Treasury yields to provide immediate upside momentum for gold. Over the long term, structural cooling in employment highlights economic vulnerabilities, cementing safe-haven demand and supporting a broader recovery for precious metals.",
+   "time_en": "Saturday, December 5, 2026, 12:32 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-06 00:32",
+   "slug": "2026-12-06-bao-cao-viec-lam-my-gay-that-vong-vang-bat-tang-manh-huong",
+   "slug_en": "2026-12-06-gold-climbs-toward-3-800-as-weak-u-s-jobs-data-lifts"
+  },
+  {
+   "date": "2026-12-06",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Lợi suất trái phiếu và USD sụt giảm trước áp lực từ dữ liệu vĩ mô",
+   "summary": "Lợi suất trái phiếu kho bạc Mỹ sụt giảm khi giới đầu tư định giá lại triển vọng tăng trưởng thị trường lao động và lạm phát, với lợi suất kỳ hạn 10 năm dịch chuyển về sát mốc 5,00% và lợi suất kỳ hạn 2 năm trượt xuống dưới 4,80%. Đồng USD cũng chùng xuống sau khi tiệm cận các đỉnh nhiều tháng, phản ánh kỳ vọng chính sách tiền tệ bớt diều hâu hơn từ phía Cục Dự trữ Liên bang (Fed).",
+   "reason": "Ngắn hạn, lợi suất và USD hạ nhiệt làm giảm chi phí cơ hội khi nắm giữ vàng, giúp kim loại quý hút dòng tiền bắt đáy. Dài hạn, xu hướng điều chỉnh của lợi suất cho thấy thị trường đang kỳ vọng chu kỳ lãi suất cao sắp đạt đỉnh, mở ra dư địa thuận lợi cho vàng trong các quý tới.",
+   "source": {
+    "name": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "name_en": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+   },
+   "time_vn": "Chủ Nhật 06/12/2026 00:32 giờ VN",
+   "title_en": "Treasury Yields and U.S. Dollar Retreat Following Soft Employment Report",
+   "summary_en": "Treasury yields retreated as investors reassessed labor-market growth and inflation, with the benchmark 10-year yield moving toward 5.00% and the two-year yield slipping below 4.80%. The U.S. dollar also surrendered earlier gains near multi-month highs, easing headwinds for non-yielding assets.",
+   "reason_en": "In the short term, declining yields and a softer dollar reduce the opportunity cost of holding bullion, attracting fresh capital into precious metals. Over the long term, falling yields signal an approaching peak in the global rate cycle, favoring gold structurally.",
+   "time_en": "Saturday, December 5, 2026, 12:32 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-06 00:32",
+   "slug": "2026-12-06-loi-suat-trai-phieu-va-usd-sut-giam-truoc-ap-luc-tu-du-lieu",
+   "slug_en": "2026-12-06-treasury-yields-and-u-s-dollar-retreat-following-soft"
+  },
+  {
+   "date": "2026-12-06",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Giá dầu thô giảm nhẹ do áp lực nguồn cung vượt trội hơn rủi ro địa chính trị",
+   "summary": "Giá dầu thô giảm trong phiên giao dịch cuối tuần do những kỳ vọng về nguồn cung dầu toàn cầu dồi dào lấn át các rủi ro địa chính trị liên quan đến hoạt động vận chuyển qua eo biển Hormuz. Hợp đồng tương lai dầu WTI tháng 1 giảm khoảng 1,4% xuống chốt ở mức 83,15 USD/thùng, trong khi dầu Brent giảm khoảng 1,4% xuống 91,63 USD/thùng, chịu áp lực từ lượng tồn kho dầu thương mại Mỹ tăng 3,3 triệu thùng trong tuần kết thúc ngày 27/11.",
+   "reason": "Ngắn hạn, giá dầu hạ nhiệt giúp xoa dịu lo ngại về lạm phát do chi phí năng lượng, tạo không gian để Fed cân nhắc chính sách mềm mỏng hơn và qua đó hỗ trợ gián tiếp cho vàng. Dài hạn, biến động của thị trường dầu mỏ tiếp tục là một biến số quan trọng cấu thành bức tranh lạm phát toàn cầu.",
+   "source": {
+    "name": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "name_en": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+   },
+   "time_vn": "Chủ Nhật 06/12/2026 00:32 giờ VN",
+   "title_en": "Crude Oil Prices Decline as Global Supply Expectations Outweigh Middle East Risks",
+   "summary_en": "Crude oil prices declined as expectations for abundant global supplies outweighed geopolitical risks in the Strait of Hormuz. January Nymex WTI crude futures fell approximately 1.4% to settle at $83.15 a barrel, while Brent crude declined approximately 1.4% to $91.63, pressured by a 3.3-million-barrel build in U.S. commercial crude inventories.",
+   "reason_en": "In the short term, lower oil prices ease immediate energy-inflation anxieties, giving the Fed flexibility to adopt a less restrictive stance, which indirectly supports gold. Long-term energy trends remain critical inputs for baseline inflation models.",
+   "time_en": "Saturday, December 5, 2026, 12:32 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-06 00:32",
+   "slug": "2026-12-06-gia-dau-tho-giam-nhe-do-ap-luc-nguon-cung-vuot-troi-hon-rui",
+   "slug_en": "2026-12-06-crude-oil-prices-decline-as-global-supply-expectations"
+  },
+  {
+   "date": "2026-12-06",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Thị trường duy trì kỳ vọng Fed nâng lãi suất 25 điểm cơ bản trong cuộc họp tuần tới",
+   "summary": "Trước khi báo cáo việc làm được công bố, thị trường hợp đồng tương lai đánh giá xác suất khoảng 92,5% cho kịch bản Cục Dự trữ Liên bang (Fed) tăng lãi suất 25 điểm cơ bản trong cuộc họp chính sách ngày 8-9/12. Mặc dù dữ liệu việc làm tháng 11 bất ngờ suy yếu và số liệu các tháng trước bị điều chỉnh giảm tổng cộng 78.000 việc làm, giới giao dịch vẫn dự phóng khả năng cao Fed sẽ tiến hành đợt nâng 25 điểm cơ bản này nhằm kiểm soát áp lực giá cả cơ bản.",
+   "reason": "Ngắn hạn, việc thị trường đã định giá trước động thái tăng lãi suất 25 điểm cơ bản giúp giảm bớt rủi ro sốc chính sách, qua đó giúp vàng ổn định sau chuỗi biến động mạnh. Dài hạn, lộ trình lãi suất sau tháng 12 sẽ phụ thuộc rất lớn vào các dữ liệu lạm phát tiếp theo.",
+   "source": {
+    "name": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
+    "name_en": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/gold-silver-retreat-us-payrolls-unexpectedly-decline-kitco-am-report"
+   },
+   "time_vn": "Chủ Nhật 06/12/2026 00:32 giờ VN",
+   "title_en": "Markets Maintain High Probability of a 25-Basis Point Rate Hike at Upcoming Fed Meeting",
+   "summary_en": "Before Friday's jobs report, futures markets assigned approximately a 92.5% probability to a 25-basis point rate increase at the Dec. 8-9 policy meeting. Despite the unexpected contraction in November payrolls and 78,000 downward revisions to prior months, market pricing continues to bake in a quarter-point hike.",
+   "reason_en": "In the short term, fully anticipated rate hike expectations limit policy shock risks, stabilizing gold markets. Over the long term, the trajectory of monetary policy beyond December remains entirely dependent on incoming inflation metrics.",
+   "time_en": "Saturday, December 5, 2026, 12:32 EST",
+   "source2": {
+    "name": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "name_en": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-06 00:32",
+   "slug": "2026-12-06-thi-truong-duy-tri-ky-vong-fed-nang-lai-suat-25-diem-co-ban",
+   "slug_en": "2026-12-06-markets-maintain-high-probability-of-a-25-basis-point-rate"
+  },
+  {
+   "date": "2026-12-06",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust tăng lượng nắm giữ",
+   "summary": "Theo dữ liệu cập nhật chính thức, quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.032,72 tấn vàng tính đến ngày 3/12/2026, ghi nhận mức tăng 2,85 tấn so với phiên trước đó (2/12/2026).",
+   "reason": "Ngắn hạn, động thái gom hàng của quỹ lớn phản ánh dòng tiền tổ chức đang quay trở lại bắt đáy sau nhịp điều chỉnh sâu của kim loại quý. Dài hạn, sự gia tăng lượng nắm giữ của GLD là chỉ báo củng cố niềm tin vững chắc của dòng vốn lớn vào xu hướng tăng của vàng.",
+   "source": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html"
+   },
+   "time_vn": "Chủ Nhật 06/12/2026 00:32 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Increase as Institutional Demand Responds",
+   "summary_en": "According to official data, SPDR Gold Trust (GLD) held 1,032.72 tonnes of gold as of December 3, 2026, an increase of 2.85 tonnes from the previous session on December 2, 2026.",
+   "reason_en": "In the short term, institutional accumulation via major ETFs signals renewed bargain-hunting following deep pullbacks. Long-term, sustained inflows into GLD reinforce strong institutional conviction in gold's underlying bull trend.",
+   "time_en": "Saturday, December 5, 2026, 12:32 EST",
+   "source2": {
+    "name": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "name_en": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-06 00:32",
+   "slug": "2026-12-06-quy-tin-thac-vang-lon-nhat-the-gioi-spdr-gold-trust-tang",
+   "slug_en": "2026-12-06-spdr-gold-trust-holdings-increase-as-institutional-demand"
+  },
   {
    "date": "2026-12-05",
    "category": "Lợi suất",
