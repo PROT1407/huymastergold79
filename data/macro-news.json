@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-05",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Lợi suất trái phiếu và USD sụt giảm sau báo cáo việc làm",
+   "summary": "Lợi suất trái phiếu kho bạc kỳ hạn 10 năm hướng về mức 5,00%, kỳ hạn 2 năm trượt xuống dưới 4,80%, trong khi đồng USD hạ nhiệt từ các mức đỉnh đa tháng sau số liệu việc làm tháng 11.",
+   "reason": "Ngắn hạn và dài hạn: Lợi suất và đồng USD suy yếu trực tiếp loại bỏ áp lực đè nặng lên các tài sản không sinh lời như vàng, tạo điều kiện kỹ thuật thuận lợi cho kim loại quý bứt phá.",
+   "source": {
+    "name": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "name_en": "Gold climbs toward $3,800, silver gains as weak U.S. jobs data lifts metals - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/gold-climbs-toward-3800-silver-gains-weak-us-jobs-data-lifts-metals-kitco"
+   },
+   "time_vn": "Thứ Bảy 05/12/2026 08:58 giờ VN",
+   "title_en": "Treasury Yields and U.S. Dollar Retreat Following Employment Report",
+   "summary_en": "The benchmark 10-year Treasury yield moved toward 5.00%, the two-year yield slipped below 4.80%, and the U.S. dollar pulled back from earlier multi-month highs following the November employment report.",
+   "reason_en": "Short and long-term: Lower yields and a softer dollar remove headwinds for non-yielding assets like gold, providing a favorable technical backdrop.",
+   "time_en": "Friday, December 4, 2026, 20:58 EST",
+   "source2": {
+    "name": "Gold’s recovery faces a critical test as the Fed and inflation take center stage | Kitco News",
+    "name_en": "Gold’s recovery faces a critical test as the Fed and inflation take center stage | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-04/golds-recovery-faces-critical-test-fed-and-inflation-take-center-stage"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-05 08:58",
+   "slug": "2026-12-05-loi-suat-trai-phieu-va-usd-sut-giam-sau-bao-cao-viec-lam",
+   "slug_en": "2026-12-05-treasury-yields-and-u-s-dollar-retreat-following-employment"
+  },
+  {
+   "date": "2026-12-05",
    "category": "Tương quan",
    "priority": 1,
    "impact": "tăng",
