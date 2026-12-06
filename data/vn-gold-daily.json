@@ -14,11 +14,11 @@
  },
  "refs": [],
  "analysis": [
-  "SJC miếng mua 134.000.000 / bán 138.000.000, bán tăng 500.000. nhẫn SJC mua 133.800.000 / bán 137.800.000, bán tăng 500.000. PNJ 24K mua 129.000.000 / bán 135.000.000, bán tăng 1.000.000. Giá thế giới quy đổi 119,3 triệu đồng/lượng. Chênh SJC bán so với quy đổi 18,7 triệu."
+  "SJC miếng mua 134.000.000 / bán 138.000.000. nhẫn SJC mua 133.800.000 / bán 137.800.000. PNJ 24K mua 129.000.000 / bán 133.600.000, bán giảm 1.400.000. Giá thế giới quy đổi 119,3 triệu đồng/lượng. Chênh SJC bán so với quy đổi 18,7 triệu."
  ],
- "advice": "SJC miếng mua 134.000.000 / bán 138.000.000, bán tăng 500.000. nhẫn SJC mua 133.800.000 / bán 137.800.000, bán tăng 500.000. PNJ 24K mua 129.000.000 / bán 135.000.000, bán tăng 1.000.000. Giá thế giới quy đổi 119,3 triệu đồng/lượng. Chênh SJC bán so với quy đổi 18,7 triệu.",
+ "advice": "SJC miếng mua 134.000.000 / bán 138.000.000. nhẫn SJC mua 133.800.000 / bán 137.800.000. PNJ 24K mua 129.000.000 / bán 133.600.000, bán giảm 1.400.000. Giá thế giới quy đổi 119,3 triệu đồng/lượng. Chênh SJC bán so với quy đổi 18,7 triệu.",
  "_ghi_chu": "Phần giá/lịch sử/world/sjc_compare do scripts/update-vn-gold.py tự sinh. peak/refs/analysis/advice/world_news/quick_advice: sửa tay (chỉ số liệu có nguồn). world_news: mỗi mục {text (1 dòng tiếng Việt), source:{name,url}, intl}; luôn giữ ≥1 nguồn quốc tế (ưu tiên CNBC, rồi Reuters/Kitco/Bloomberg), bài trong ngày, link đã kiểm tra.",
- "updated_vn": "16:46 05/12/2026",
+ "updated_vn": "00:30 07/12/2026",
  "rows": [
   {
    "code": "SJL1L10",
@@ -43,12 +43,12 @@
      "url": "https://webgia.com/gia-vang/sjc/"
     }
    ],
-   "src_time": "16:45 05/12/2026",
-   "chg_buy": 500000,
-   "chg_sell": 500000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 133500000,
-   "prev_sell": 137500000
+   "src_time": "22:55 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 134000000,
+   "prev_sell": 138000000
   },
   {
    "code": "DOHNL",
@@ -73,12 +73,12 @@
      "url": "https://webgia.com/gia-vang/doji/"
     }
    ],
-   "src_time": "16:00 05/12/2026",
-   "chg_buy": 2000000,
-   "chg_sell": 2000000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 132000000,
-   "prev_sell": 136000000
+   "src_time": "18:00 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 134000000,
+   "prev_sell": 138000000
   },
   {
    "code": "DOHCML",
@@ -103,12 +103,12 @@
      "url": "https://webgia.com/gia-vang/doji/"
     }
    ],
-   "src_time": "16:00 05/12/2026",
-   "chg_buy": 2000000,
-   "chg_sell": 2000000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 132000000,
-   "prev_sell": 136000000
+   "src_time": "18:00 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 134000000,
+   "prev_sell": 138000000
   },
   {
    "code": "PQHNVM",
@@ -123,12 +123,12 @@
    "src_mode": "direct",
    "src_brand": "PNJ",
    "src_host": "giavang.pnj.com.vn",
-   "src_time": "16:46 05/12/2026",
-   "chg_buy": 500000,
-   "chg_sell": 500000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 133500000,
-   "prev_sell": 137500000
+   "src_time": "00:30 07/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 134000000,
+   "prev_sell": 138000000
   },
   {
    "code": "BTSJC",
@@ -153,12 +153,12 @@
      "url": "https://webgia.com/gia-vang/bao-tin-minh-chau/"
     }
    ],
-   "src_time": "16:45 05/12/2026",
-   "chg_buy": 3500000,
-   "chg_sell": 2000000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 129700000,
-   "prev_sell": 136000000
+   "src_time": "22:55 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 133200000,
+   "prev_sell": 138000000
   },
   {
    "code": "SJ9999",
@@ -183,12 +183,12 @@
      "url": "https://webgia.com/gia-vang/sjc/"
     }
    ],
-   "src_time": "16:45 05/12/2026",
-   "chg_buy": 500000,
-   "chg_sell": 500000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 133300000,
-   "prev_sell": 137300000
+   "src_time": "22:55 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 133800000,
+   "prev_sell": 137800000
   },
   {
    "code": "PQHN24NTT",
@@ -197,18 +197,18 @@
    "group": "nhan",
    "co": "PNJ",
    "buy": 129000000,
-   "sell": 135000000,
+   "sell": 133600000,
    "src_name": "PNJ (giavang.pnj.com.vn) – trực tiếp",
    "src_url": "https://giavang.pnj.com.vn/",
    "src_mode": "direct",
    "src_brand": "PNJ",
    "src_host": "giavang.pnj.com.vn",
-   "src_time": "16:46 05/12/2026",
+   "src_time": "00:30 07/12/2026",
    "chg_buy": 0,
-   "chg_sell": 1000000,
-   "prev_date": "2026-12-04",
+   "chg_sell": -1400000,
+   "prev_date": "2026-12-05",
    "prev_buy": 129000000,
-   "prev_sell": 134000000
+   "prev_sell": 135000000
   },
   {
    "code": "BT9999NTT",
@@ -233,12 +233,12 @@
      "url": "https://webgia.com/gia-vang/bao-tin-minh-chau/"
     }
    ],
-   "src_time": "16:45 05/12/2026",
-   "chg_buy": 3500000,
-   "chg_sell": 3000000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 129700000,
-   "prev_sell": 134700000
+   "src_time": "22:55 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 133200000,
+   "prev_sell": 137700000
   },
   {
    "code": "DOJINHTV",
@@ -259,12 +259,12 @@
      "url": "https://giavang.org/trong-nuoc/doji/"
     }
    ],
-   "src_time": "16:00 05/12/2026",
-   "chg_buy": 3000000,
-   "chg_sell": 3000000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 130000000,
-   "prev_sell": 135000000
+   "src_time": "18:00 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 133000000,
+   "prev_sell": 138000000
   },
   {
    "code": "PQ_SJC",
@@ -279,12 +279,12 @@
    "src_mode": "direct",
    "src_brand": "Phú Quý",
    "src_host": "phuquygroup.vn",
-   "src_time": "09:22 05/12/2026",
-   "chg_buy": 500000,
-   "chg_sell": 500000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 132000000,
-   "prev_sell": 137500000
+   "src_time": "09:28 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 132500000,
+   "prev_sell": 138000000
   },
   {
    "code": "PQ_NHAN",
@@ -299,12 +299,12 @@
    "src_mode": "direct",
    "src_brand": "Phú Quý",
    "src_host": "phuquygroup.vn",
-   "src_time": "09:22 05/12/2026",
-   "chg_buy": 500000,
-   "chg_sell": 500000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 132000000,
-   "prev_sell": 136000000
+   "src_time": "09:28 06/12/2026",
+   "chg_buy": 0,
+   "chg_sell": 0,
+   "prev_date": "2026-12-05",
+   "prev_buy": 132500000,
+   "prev_sell": 136500000
   },
   {
    "code": "MH_SJC",
@@ -312,19 +312,19 @@
    "type": "Vàng miếng SJC",
    "group": "mieng",
    "co": "Mi Hồng",
-   "buy": 135500000,
-   "sell": 137000000,
+   "buy": 136000000,
+   "sell": 137500000,
    "src_name": "Mi Hồng (mihong.vn) – trực tiếp",
    "src_url": "https://mihong.vn/",
    "src_mode": "direct",
    "src_brand": "Mi Hồng",
    "src_host": "mihong.vn",
-   "src_time": "05/12/2026 08:33",
+   "src_time": "06/12/2026 06:53",
    "chg_buy": 500000,
    "chg_sell": 500000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 135000000,
-   "prev_sell": 136500000
+   "prev_date": "2026-12-05",
+   "prev_buy": 135500000,
+   "prev_sell": 137000000
   },
   {
    "code": "MH_999",
@@ -332,28 +332,23 @@
    "type": "Vàng 99,9%",
    "group": "nhan",
    "co": "Mi Hồng",
-   "buy": 135500000,
-   "sell": 137000000,
+   "buy": 136000000,
+   "sell": 137500000,
    "src_name": "Mi Hồng (mihong.vn) – trực tiếp",
    "src_url": "https://mihong.vn/",
    "src_mode": "direct",
    "src_brand": "Mi Hồng",
    "src_host": "mihong.vn",
-   "src_time": "05/12/2026 08:33",
+   "src_time": "06/12/2026 06:53",
    "chg_buy": 500000,
    "chg_sell": 500000,
-   "prev_date": "2026-12-04",
-   "prev_buy": 135000000,
-   "prev_sell": 136500000
+   "prev_date": "2026-12-05",
+   "prev_buy": 135500000,
+   "prev_sell": 137000000
   }
  ],
  "history": {
   "SJL1L10": [
-   {
-    "date": "2026-10-21",
-    "buy": 139300000,
-    "sell": 142300000
-   },
    {
     "date": "2026-10-22",
     "buy": 139300000,
@@ -498,14 +493,14 @@
     "date": "2026-12-05",
     "buy": 134000000,
     "sell": 138000000
+   },
+   {
+    "date": "2026-12-07",
+    "buy": 134000000,
+    "sell": 138000000
    }
   ],
   "SJ9999": [
-   {
-    "date": "2026-10-21",
-    "buy": 137400000,
-    "sell": 140900000
-   },
    {
     "date": "2026-10-22",
     "buy": 137400000,
@@ -650,14 +645,19 @@
     "date": "2026-12-05",
     "buy": 133800000,
     "sell": 137800000
+   },
+   {
+    "date": "2026-12-07",
+    "buy": 133800000,
+    "sell": 137800000
    }
   ]
  },
  "world": {
   "xau_usd": 3795.149902,
-  "xau_time_utc": "2026-12-05T09:46:16Z",
-  "usdvnd": 26075.123819,
-  "fx_time_utc": "Sat, 05 Dec 2026 00:02:31 +0000",
+  "xau_time_utc": "2026-12-06T17:30:48Z",
+  "usdvnd": 26073.990757,
+  "fx_time_utc": "Sun, 06 Dec 2026 00:02:31 +0000",
   "factor": 1.20565,
   "vnd_per_luong": 119300000.0,
   "gap_sjc_sell": 18700000.0,
@@ -683,24 +683,24 @@
  "quick_advice_en": "World gold broke below 3,700–3,600 to a 14-month low (~$3,528): don't catch the falling knife, buy in small portions, next reference zone $3,500.",
  "sjc_compare": {
   "d1": {
-   "date": "2026-12-04",
-   "buy": 133500000,
-   "sell": 137500000
+   "date": "2026-12-05",
+   "buy": 134000000,
+   "sell": 138000000
   },
   "w1": {
-   "date": "2026-11-28",
-   "buy": 131000000,
-   "sell": 136000000
+   "date": "2026-11-30",
+   "buy": 131200000,
+   "sell": 135700000
   },
   "m1": {
-   "date": "2026-11-05",
-   "buy": 141500000,
-   "sell": 144500000
+   "date": "2026-11-06",
+   "buy": 138000000,
+   "sell": 141000000
   }
  },
  "world_news": [
   {
-   "text": "Giá vàng thế giới chốt tuần quanh mốc 3.768 USD/oz trong bối cảnh các nhà đầu tư theo sát dữ liệu vĩ mô và động thái của Cục Dự trữ Liên bang Mỹ.",
+   "text": "",
    "source": {
     "name": "Gold API",
     "url": "https://api.gold-api.com/price/XAU"
@@ -708,7 +708,7 @@
    "intl": false
   }
  ],
- "quick_advice": "SJC miếng mua 134.000.000 / bán 138.000.000, bán tăng 500.000. nhẫn SJC mua 133.800.000 / bán 137.800.000, bán tăng 500.000. PNJ 24K mua 129.000.000 / bán 135.000.000, bán tăng 1.000.000. Giá thế giới quy đổi 119,3 triệu đồng/lượng. Chênh SJC bán so với quy đổi 18,7 triệu.",
+ "quick_advice": "SJC miếng mua 134.000.000 / bán 138.000.000. nhẫn SJC mua 133.800.000 / bán 137.800.000. PNJ 24K mua 129.000.000 / bán 133.600.000, bán giảm 1.400.000. Giá thế giới quy đổi 119,3 triệu đồng/lượng. Chênh SJC bán so với quy đổi 18,7 triệu.",
  "official_ok": [
   "PNJ",
   "Mi Hồng",
@@ -716,6 +716,6 @@
  ],
  "official_fail": [],
  "world_news_rules": "Giữ ≥1 mục nguồn quốc tế (CNBC ưu tiên, rồi Reuters/Kitco/Bloomberg), bài trong ngày, link đã kiểm tra, 1 dòng tiếng Việt, không bịa số.",
- "price_time": "16:45 05/12/2026",
+ "price_time": "22:55 06/12/2026",
  "history_note": "Dữ liệu lưu hằng ngày của H79"
 }
