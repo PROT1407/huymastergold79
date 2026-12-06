@@ -7,6 +7,7 @@ name: auto-en-analysis
 # Push bằng GITHUB_TOKEN không kích hoạt workflow khác, nên job này tự chạy build-seo.
 # Không in H79_RUN_TOKEN hay RENDER_DEPLOY_HOOK.
 # Sau khi bản Anh lên, job này gọi send-telegram.py nếu telegramEnPost bật (TELEGRAM_EN_CHAT_ID).
+# Rồi gọi post-x.py nếu xEnPost bật (mặc định tắt). xPostLang=en (mặc định) đăng bản Anh; =vi đăng bản Việt đã tick Telegram. Thiếu mã X thì bỏ qua.
 on:
   push:
     branches: [main]
@@ -74,3 +75,11 @@ jobs:
           TELEGRAM_CHAT_ID: '-1001396622973'
           TELEGRAM_EN_CHAT_ID: ${{ secrets.TELEGRAM_EN_CHAT_ID }}
         run: python3 scripts/send-telegram.py
+      - name: Đăng bài lên X (nếu công tắc bật)
+        if: steps.c.outputs.changed == '1'
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python3 scripts/post-x.py

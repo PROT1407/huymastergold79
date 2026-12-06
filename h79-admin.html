@@ -103,6 +103,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     { key: 'telegramButtons', name: 'Nút bấm dưới tin Telegram', desc: 'Thêm hai nút dưới tin: “Xem chi tiết” (mở bài trên web) và “Follow H79” (trang theo dõi CPT Markets). Nhóm quốc tế hiện “View details” / “Follow H79”. Không đổi nội dung chữ của tin. Tắt = không có nút.', page: 'index.html' },
     { key: 'telegramPin', name: 'Tự ghim bài nhận định trên Telegram', desc: 'Sau khi gửi tin, máy ghim bài mới (không kêu thông báo) và bỏ ghim bài nhận định mà máy đã ghim trước đó. Không đụng ghim do người khác đặt. Cần cấp quyền ghim cho bot trong nhóm. Ghim lỗi thì tin vẫn gửi bình thường. Tắt = không ghim.', page: 'index.html' },
     { key: 'telegramRedNewsAlert', name: 'Báo tin đỏ lên Telegram trước giờ ra tin', desc: 'Trước giờ ra tin đỏ Mỹ khoảng 10–15 phút, máy gửi một tin ngắn vào nhóm Telegram @HTFXGROUP, cùng kiểu dòng cảnh báo trên web. Nhiều tin cùng một giờ thì gom một tin. Không gửi trùng. Tắt = không gửi.', page: 'lich-kinh-te.html' },
+    { key: 'xEnPost', name: 'Tự đăng bài lên X', desc: 'Khi bài lên web, máy đăng một bài ngắn lên tài khoản X của anh (tiêu đề hoặc tóm tắt có sẵn, link bài, hashtag). Chọn ngôn ngữ ở danh sách bên dưới; mặc định là bản tiếng Anh (bảng quốc tế). Cần 4 mã X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET trong GitHub Secrets. Thiếu mã thì bỏ qua, không đánh dấu đã gửi. Đăng X hiện tính phí theo lượt (bài có link khoảng 0,20 USD/bài), không có gói miễn phí. Tắt = không đăng.', page: 'en/index.html' },
     { key: 'mobileLayout', name: 'Thẻ phụ trên điện thoại (Tin tức)', desc: 'Thẻ lướt ngang ngay dưới hàng chip lọc chủ đề.', page: 'tin-tuc.html' }
   ];
   var $ = function (id) { return document.getElementById(id); };
@@ -122,12 +123,17 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     { v: 'publish', t: 'Dịch rồi đăng luôn' },
     { v: 'review', t: 'Dịch rồi lưu chờ duyệt' }
   ];
+  var X_LANGS = [
+    { v: 'en', t: 'Bản tiếng Anh (quốc tế)' },
+    { v: 'vi', t: 'Bản tiếng Việt' }
+  ];
   function normMode(m, legacy) { if (EN_MODES.some(function (o) { return o.v === m; })) return m; return legacy === true ? 'publish' : 'off'; }
+  function normXLang(v) { return v === 'vi' ? 'vi' : 'en'; }
   var SRC_DEFAULT = 'auto';
   var pinList = [];
   function normSrc(v) { if (v === 'chung-first') v = 'auto'; return SOURCES.some(function (s) { return s.v === v; }) ? v : SRC_DEFAULT; }
   function readExtras(j) {
-    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '', autoEnMode: normMode(j && j.autoEnMode, j && j.autoEnAnalysis) };
+    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '', autoEnMode: normMode(j && j.autoEnMode, j && j.autoEnAnalysis), xPostLang: normXLang(j && j.xPostLang) };
   }
 
   function getTok() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
@@ -220,6 +226,22 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
         opts.appendChild(hint);
         box.appendChild(opts);
       }
+      if (k === 'xEnPost') {
+        var xopts = document.createElement('div'); xopts.className = 'opts';
+        var xlb = document.createElement('label'); xlb.textContent = 'Ngôn ngữ đăng lên X';
+        var xsel = document.createElement('select'); xsel.setAttribute('aria-label', 'Ngôn ngữ đăng lên X');
+        X_LANGS.forEach(function (o) {
+          var op = document.createElement('option'); op.value = o.v; op.textContent = o.t;
+          if (o.v === state.xPostLang) op.selected = true;
+          xsel.appendChild(op);
+        });
+        xsel.addEventListener('change', function () { state.xPostLang = xsel.value; render(); });
+        xlb.appendChild(xsel); xopts.appendChild(xlb);
+        var xhint = document.createElement('span'); xhint.className = 'hint';
+        xhint.textContent = 'Mặc định đăng bản tiếng Anh (bảng quốc tế). Chọn bản tiếng Việt thì máy đăng bài đã tick gửi Telegram, dùng tiêu đề và link tiếng Việt.';
+        xopts.appendChild(xhint);
+        box.appendChild(xopts);
+      }
       list.appendChild(box);
     });
   }
@@ -241,6 +263,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       state = Object.assign({}, remote);
       SECTIONS.forEach(function (s) { if (!(s.key in state)) { state[s.key] = false; } });
       if (!state.homeOrdersSource) state.homeOrdersSource = SRC_DEFAULT;
+      if (!state.xPostLang) state.xPostLang = 'en';
       render();
       msg('', ''); $('msg').className = '';
       if (!token) msg('info', 'Chưa có token: đang xem trạng thái hiện tại. Nhập token ở trên để lưu thay đổi.');
@@ -271,7 +294,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       var out = {}, changes = [];
       Object.keys(latest).forEach(function (k) { out[k] = latest[k]; });
       Object.keys(state).forEach(function (k) {
-        if (k === 'homeOrdersSource' || k === 'homeOrdersPin' || k === 'autoEnMode') return;
+        if (k === 'homeOrdersSource' || k === 'homeOrdersPin' || k === 'autoEnMode' || k === 'xPostLang') return;
         if (out[k] !== state[k]) changes.push(k + ': ' + (state[k] ? 'bật' : 'tắt'));
         out[k] = state[k];
       });
@@ -284,6 +307,8 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       out.autoEnAnalysis = ex.autoEnMode !== 'off';
       out.homeOrdersSource = ex.homeOrdersSource;
       out.homeOrdersPin = ex.homeOrdersPin;
+      if (normXLang(latest.xPostLang) !== ex.xPostLang) changes.push('ngôn ngữ X: ' + ex.xPostLang);
+      out.xPostLang = ex.xPostLang;
       if (!changes.length) { msg('info', 'Không có thay đổi để lưu.'); btn.disabled = false; return; }
       var body = { message: 'Admin: cập nhật hiển thị (' + changes.join(', ') + ')', content: b64e(JSON.stringify(out, null, 2) + '\n'), sha: cur.sha, branch: BRANCH, committer: WHO, author: WHO };
       return api('', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {

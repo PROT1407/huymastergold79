@@ -6,6 +6,7 @@ name: build-seo
 #   sau khi trang đã lên web, ghi telegram_sent (commit [skip ci] bằng GITHUB_TOKEN → không lặp, không gửi lại).
 #   Công tắc telegramChartPhoto / telegramButtons / telegramPin / telegramEnPost trong data/features.json (mặc định tắt).
 #   telegramEnPost: gửi bản Anh sang nhóm TELEGRAM_EN_CHAT_ID (secret; thiếu thì bỏ qua, không đoán id).
+#   xEnPost (mặc định tắt): scripts/post-x.py đăng lên X. xPostLang=en (mặc định) hoặc vi. Thiếu mã X thì bỏ qua, không đánh dấu đã gửi.
 # Không dùng [skip ci] để GitHub Pages (pages-build-deployment) vẫn chạy; vẫn gọi API build Pages cho chắc.
 on:
   push:
@@ -56,7 +57,8 @@ jobs:
         run: |
           if grep -q '"telegram_send": true' data/strategies.json; then echo "go=1" >> "$GITHUB_OUTPUT"
           elif grep -q '"telegramEnPost": true' data/features.json; then echo "go=1" >> "$GITHUB_OUTPUT"
-          else echo "Không có bài cần gửi Telegram"; fi
+          elif grep -q '"xEnPost": true' data/features.json; then echo "go=1" >> "$GITHUB_OUTPUT"
+          else echo "Không có bài cần gửi Telegram hoặc X"; fi
       - uses: actions/setup-python@v5
         if: steps.f.outputs.go == '1'
         with: { python-version: '3.12' }
@@ -67,3 +69,11 @@ jobs:
           TELEGRAM_CHAT_ID: '-1001396622973'
           TELEGRAM_EN_CHAT_ID: ${{ secrets.TELEGRAM_EN_CHAT_ID }}
         run: python3 scripts/send-telegram.py
+      - name: Đăng bài lên X (nếu công tắc bật)
+        if: steps.f.outputs.go == '1'
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python3 scripts/post-x.py
