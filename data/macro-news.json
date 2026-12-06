@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,29 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-07",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Quỹ SPDR Gold Trust tăng lượng nắm giữ vàng lên 1.032,72 tấn",
+   "summary": "Quỹ SPDR Gold Trust nắm 1.032,72 tấn vàng tính đến ngày 3/12/2026, tăng 2,85 tấn so với phiên trước (2/12/2026).",
+   "reason": "Việc quỹ lớn tiếp tục gom thêm 2,85 tấn vàng cho thấy dòng tiền tổ chức vẫn duy trì thái độ tích lũy trong ngắn hạn, hỗ trợ lực cầu vật chất và tâm lý thị trường.",
+   "source": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html"
+   },
+   "time_vn": "Thứ Hai 07/12/2026 00:29 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Increase to 1,032.72 Tonnes",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,032.72 tonnes of gold as of 3/12/2026, up 2.85 tonnes from the previous session (2/12/2026).",
+   "reason_en": "Continuous accumulation by major ETFs highlights steady institutional demand in the short term, supporting physical buying interest and market sentiment.",
+   "time_en": "Sunday, December 6, 2026, 12:29 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-07 00:29",
+   "slug": "2026-12-07-quy-spdr-gold-trust-tang-luong-nam-giu-vang-len-1-032-72-tan",
+   "slug_en": "2026-12-07-spdr-gold-trust-holdings-increase-to-1-032-72-tonnes"
+  },
   {
    "date": "2026-12-06",
    "category": "Vàng",
