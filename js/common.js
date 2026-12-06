@@ -160,11 +160,11 @@
 
   /* ---- chia sẻ bài (Facebook, Zalo, Telegram) + tham gia nhóm.
         VN: Chia sẻ Zalo giữ nguyên, thêm Vào nhóm Zalo cạnh Vào nhóm Telegram.
-        EN: Share on Zalo giữ nguyên, chỉ Join Telegram — không thêm nhóm Zalo. ---- */
+        EN: bỏ nút chia sẻ Zalo; chỉ Facebook, Telegram, Copy link và Join Telegram. ---- */
   H.shareHTML = (text) => {
     const u = encodeURIComponent(location.href.split('#')[0]), t = encodeURIComponent(text || document.title);
     const fb = EN ? 'Share on Facebook' : 'Chia sẻ Facebook';
-    const za = EN ? 'Share on Zalo' : 'Chia sẻ Zalo';
+    const za = EN ? '' : `<a target="_blank" rel="noopener" href="https://zalo.me/share?u=${u}">Chia sẻ Zalo</a>`;
     const tg = EN ? 'Share on Telegram' : 'Chia sẻ Telegram';
     const copy = EN ? 'Copy link' : 'Sao chép link';
     const done = EN ? 'Copied ✓' : 'Đã sao chép ✓';
@@ -172,7 +172,7 @@
       ? `<a class="tg-link" target="_blank" rel="noopener" href="${H.TG}">✈ Join Telegram group</a>`
       : `<a class="za-link" target="_blank" rel="noopener" href="${H.ZALO_GROUP}">✈ Vào nhóm Zalo</a><a class="tg-link" target="_blank" rel="noopener" href="${H.TG}">✈ Vào nhóm Telegram</a>`;
     const qr = EN ? '' : `<figure class="za-qr"><a href="${H.ZALO_GROUP}" target="_blank" rel="noopener"><img src="assets/zalo-group-qr.jpg" alt="H79 gold · Nhóm Zalo. Quét mã QR này bằng Zalo để tham gia" width="280" height="427" loading="lazy"></a><figcaption>Quét mã QR này bằng Zalo để tham gia</figcaption></figure>`;
-    return `<div class="share-block"><div class="share"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">${fb}</a><a target="_blank" rel="noopener" href="https://zalo.me/share?u=${u}">${za}</a><a target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&amp;text=${t}">${tg}</a>${join}<button type="button" data-copy="${done}">${copy}</button></div>${qr}</div>`;
+    return `<div class="share-block"><div class="share"><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">${fb}</a>${za}<a target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&amp;text=${t}">${tg}</a>${join}<button type="button" data-copy="${done}">${copy}</button></div>${qr}</div>`;
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-copy]'); if (!b) return;
@@ -202,13 +202,14 @@
     if (!abs) return '';
     const u = encodeURIComponent(abs), t = encodeURIComponent(String(text || '').trim());
     const L = EN
-      ? { share: 'Share', fb: 'Facebook', za: 'Zalo', tg: 'Telegram', copy: 'Copy link', done: 'Link copied' }
+      ? { share: 'Share', fb: 'Facebook', tg: 'Telegram', copy: 'Copy link', done: 'Link copied' }
       : { share: 'Chia sẻ', fb: 'Facebook', za: 'Zalo', tg: 'Telegram', copy: 'Sao chép link', done: 'Đã chép link' };
+    const za = EN ? '' : `<a class="h79share-za" target="_blank" rel="noopener" href="https://zalo.me/share?u=${u}">${L.za}</a>`;
     return `<div class="h79share" hidden data-feature="shareAnalysis" data-url="${H.esc(abs)}" data-text="${H.esc(String(text || '').trim())}" data-copied="${H.esc(L.done)}">`
       + `<button type="button" class="h79share-native" data-h79share="native" hidden aria-label="${H.esc(L.share)}">📤 ${L.share}</button>`
       + `<div class="h79share-apps">`
       + `<a class="h79share-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">${L.fb}</a>`
-      + `<a class="h79share-za" target="_blank" rel="noopener" href="https://zalo.me/share?u=${u}">${L.za}</a>`
+      + za
       + `<a class="h79share-tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${u}&amp;text=${t}">${L.tg}</a>`
       + `<button type="button" class="h79share-copy" data-h79share="copy">${L.copy}</button>`
       + `</div></div>`;

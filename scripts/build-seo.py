@@ -57,7 +57,7 @@ EN_REDIRECTS = {
     "en/posts/2026-10-14-gold-plan-night-session-2237.html": "en/posts/2026-10-14-gold-plan-new-york-session-2237.html",
 }
 STORY_V = "20261127a"  # cache-busting js/story-share.js
-ASSET_V = "20261026z"  # cache-busting cho css/js trong trang sinh tự động
+ASSET_V = "20261206a"  # cache-busting cho css/js trong trang sinh tự động
 OLD_BASES = ["https://prot1407.github.io/huymastergold79/", "https://huymastergold79.com.vn/", "https://h79gold.com/"]
 VN = dt.timezone(dt.timedelta(hours=7))
 TODAY = dt.datetime.now(VN).date().isoformat()

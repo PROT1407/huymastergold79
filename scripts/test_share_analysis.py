@@ -31,6 +31,15 @@ class ShareAnalysis(unittest.TestCase):
         self.assertIn('Đã chép link', js)
         self.assertIn('Link copied', js)
 
+    def test_en_share_omits_zalo_vn_keeps_it(self):
+        js = (ROOT / 'js/common.js').read_text(encoding='utf-8')
+        self.assertNotIn('Share on Zalo', js)
+        self.assertIn('Chia sẻ Zalo', js)
+        self.assertIn("EN ? '' : `<a target=\"_blank\" rel=\"noopener\" href=\"https://zalo.me/share?u=${u}\">Chia sẻ Zalo</a>`", js)
+        self.assertIn("EN ? '' : `<a class=\"h79share-za\" target=\"_blank\" rel=\"noopener\" href=\"https://zalo.me/share?u=${u}\">${L.za}</a>`", js)
+        self.assertIn('Share on Facebook', js)
+        self.assertIn('Share on Telegram', js)
+
     def test_renderers_pass_post_url(self):
         vn = (ROOT / 'js/app.js').read_text(encoding='utf-8')
         en = (ROOT / 'js/en-h79.js').read_text(encoding='utf-8')
