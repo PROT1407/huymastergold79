@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,141 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-08",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng giao ngay lùi nhẹ đầu tuần khi thị trường chờ quyết định lãi suất của Fed",
+   "summary": "Giá vàng giao ngay giao dịch quanh mức 3.763,32 USD/oz, giảm 0,84% trên biểu đồ ngày khi chịu áp lực từ đồng USD mạnh và tâm lý thận trọng trước cuộc họp chính sách của Fed. Theo Kitco (13:12 EST 7/12), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 5%. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 4/12/2026, tăng 1,71 tấn so với phiên trước (3/12/2026).",
+   "reason": "Trong ngắn hạn, áp lực chốt lời và đồng USD duy trì ở mức cao quanh 104,7 đè nặng lên kim loại quý. Tuy nhiên, về dài hạn, việc kinh tế phát tín hiệu chậm lại cùng nhu cầu từ các ngân hàng trung ương vẫn tạo nền tảng hỗ trợ phòng thủ cho vàng.",
+   "source": {
+    "name": "Gold and silver prices could rally despite a Fed hike if markets see the end in sight – Heraeus | Kitco News",
+    "name_en": "Gold and silver prices could rally despite a Fed hike if markets see the end in sight – Heraeus | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/gold-and-silver-prices-could-rally-despite-fed-hike-if-markets-see-end"
+   },
+   "time_vn": "Thứ Ba 08/12/2026 05:09 giờ VN",
+   "title_en": "Spot gold retreats in early trading as markets await Fed decision",
+   "summary_en": "Spot gold traded near $3,763.32 per ounce for a loss of 0.84% on horse, pressured by a firm dollar and caution ahead of the Fed meeting. SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 4/12/2026, up 1.71 tonnes from the previous session (3/12/2026).",
+   "reason_en": "In the short term, profit-taking and a firm dollar index near 104.7 pressured precious metals. Long-term, economic cooling and strong central bank demand continue to provide defensive support.",
+   "time_en": "Monday, December 7, 2026, 17:09 EST",
+   "source2": {
+    "name": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "name_en": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/us-economy-near-cliff-next-fed-hike-could-be-pushing-us-over-edge-phoenix"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-08 05:09",
+   "slug": "2026-12-08-vang-giao-ngay-lui-nhe-dau-tuan-khi-thi-truong-cho-quyet",
+   "slug_en": "2026-12-08-spot-gold-retreats-in-early-trading-as-markets-await-fed"
+  },
+  {
+   "date": "2026-12-08",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Ngân hàng Nhân dân Trung Quốc kéo dài chuỗi mua vàng sang tháng thứ 25",
+   "summary": "Dữ liệu cập nhật từ Hội đồng Vàng Thế giới cho biết Ngân hàng Nhân dân Trung Quốc đã mua khoảng 20 tấn vàng trong tháng 11, nâng lượng mua ròng từ đầu năm lên 149 tấn và tổng dự trữ vàng lên 2.455 tấn.",
+   "reason": "Hoạt động tích lũy liên tục của các ngân hàng trung ương như Trung Quốc mang lại động lực mua dài hạn vững chắc, giúp neo giữ giá vàng trước các biến động ngắn hạn của chính sách tiền tệ.",
+   "source": {
+    "name": "China extends gold-buying streak to 25 months as central bank demand remains strong | Kitco News",
+    "name_en": "China extends gold-buying streak to 25 months as central bank demand remains strong | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
+   },
+   "time_vn": "Thứ Ba 08/12/2026 05:09 giờ VN",
+   "title_en": "People's Bank of China extends gold buying streak to 25 months",
+   "summary_en": "Citing updated reserve data from the People’s Bank of China, the World Gold Council reported that the central bank bought roughly 20 tonnes of gold in November, lifting YTD net additions to 149 tonnes and holdings to 2,455 tonnes.",
+   "reason_en": "Consistent official sector accumulation provides strong long-term support for gold, helping anchor prices against short-term monetary policy shifts.",
+   "time_en": "Monday, December 7, 2026, 17:09 EST",
+   "source2": {
+    "name": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "name_en": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/us-economy-near-cliff-next-fed-hike-could-be-pushing-us-over-edge-phoenix"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-08 05:09",
+   "slug": "2026-12-08-ngan-hang-nhan-dan-trung-quoc-keo-dai-chuoi-mua-vang-sang",
+   "slug_en": "2026-12-08-people-s-bank-of-china-extends-gold-buying-streak-to-25"
+  },
+  {
+   "date": "2026-12-08",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm duy trì quanh 5,02%",
+   "summary": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm giao dịch ở mức khoảng 5,02% trong các giao dịch đầu tuần, phản ánh quan điểm thắt chặt vẫn được duy trì.",
+   "reason": "Lợi suất ở mức cao gây áp lực bất lợi cho tài sản không sinh lời như vàng trong ngắn hạn, nhưng kỳ vọng chu kỳ tăng lãi suất sắp kết thúc có thể sớm làm giảm bớt sức ép này.",
+   "source": {
+    "name": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
+    "name_en": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/gold-silver-retreat-us-payrolls-unexpectedly-decline-kitco-am-report"
+   },
+   "time_vn": "Thứ Ba 08/12/2026 05:09 giờ VN",
+   "title_en": "10-year U.S. Treasury yield trades near 5.02%",
+   "summary_en": "The benchmark 10-year U.S. Treasury yield traded near 5.02% in early Monday dealings, reflecting ongoing restrictive policy expectations.",
+   "reason_en": "Elevated yields pressure non-yielding assets like gold in the near term, though expectations of an approaching end to the tightening cycle could ease this headwind.",
+   "time_en": "Monday, December 7, 2026, 17:09 EST",
+   "source2": {
+    "name": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "name_en": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/us-economy-near-cliff-next-fed-hike-could-be-pushing-us-over-edge-phoenix"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-08 05:09",
+   "slug": "2026-12-08-loi-suat-trai-phieu-kho-bac-my-ky-han-10-nam-duy-tri-quanh",
+   "slug_en": "2026-12-08-10-year-u-s-treasury-yield-trades-near-5-02"
+  },
+  {
+   "date": "2026-12-08",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Thị trường định giá khả năng Fed tăng lãi suất 25 điểm cơ bản trong cuộc họp tuần này",
+   "summary": "Công cụ CME FedWatch cho thấy thị trường đang định giá gần như hoàn toàn khả năng Fed tăng lãi suất 25 điểm cơ bản, với khoảng 5% cơ hội tăng 50 điểm chuẩn.",
+   "reason": "Việc thị trường đã hấp thụ phần lớn đợt tăng lãi suất dự kiến khiến mọi tín hiệu về lộ trình chính sách năm 2027 sắp tới từ Fed sẽ mang tính quyết định lớn đối với xu hướng giá vàng.",
+   "source": {
+    "name": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "name_en": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/us-economy-near-cliff-next-fed-hike-could-be-pushing-us-over-edge-phoenix"
+   },
+   "time_vn": "Thứ Ba 08/12/2026 05:09 giờ VN",
+   "title_en": "Markets fully price in a 25-basis point Fed rate hike for this week's meeting",
+   "summary_en": "The CME FedWatch tool shows markets almost fully priced in for a 25-basis point hike, with around a 5% chance of a larger 50bps hike.",
+   "reason_en": "With a hike largely priced in, future signals regarding the 2027 policy path will be critical drivers for gold prices.",
+   "time_en": "Monday, December 7, 2026, 17:09 EST",
+   "slot": "sang",
+   "published_vn": "2026-12-08 05:09",
+   "slug": "2026-12-08-thi-truong-dinh-gia-kha-nang-fed-tang-lai-suat-25-diem-co",
+   "slug_en": "2026-12-08-markets-fully-price-in-a-25-basis-point-fed-rate-hike-for"
+  },
+  {
+   "date": "2026-12-08",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Quỹ SPDR Gold Trust tăng lượng nắm giữ thêm 1,71 tấn",
+   "summary": "Quỹ SPDR Gold Trust nắm giữ 1.034,43 tấn vàng tính đến ngày 4/12/2026, tăng 1,71 tấn so với phiên trước ngày 3/12/2026.",
+   "reason": "Động thái mua ròng từ các quỹ ETF lớn cho thấy dòng tiền tổ chức vẫn duy trì sự quan tâm phòng thủ nhất định ở các vùng giá hiện tại.",
+   "source": {
+    "name": "China extends gold-buying streak to 25 months as central bank demand remains strong | Kitco News",
+    "name_en": "China extends gold-buying streak to 25 months as central bank demand remains strong | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
+   },
+   "time_vn": "Thứ Ba 08/12/2026 05:09 giờ VN",
+   "title_en": "SPDR Gold Trust holdings increase by 1.71 tonnes",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 4/12/2026, up 1.71 tonnes from the previous session on 3/12/2026.",
+   "reason_en": "Inflows into major gold ETFs indicate steady institutional support and defensive positioning at current price levels.",
+   "time_en": "Monday, December 7, 2026, 17:09 EST",
+   "source2": {
+    "name": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "name_en": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/us-economy-near-cliff-next-fed-hike-could-be-pushing-us-over-edge-phoenix"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-08 05:09",
+   "slug": "2026-12-08-quy-spdr-gold-trust-tang-luong-nam-giu-them-1-71-tan",
+   "slug_en": "2026-12-08-spdr-gold-trust-holdings-increase-by-1-71-tonnes"
+  },
   {
    "date": "2026-12-07",
    "category": "Vàng",
