@@ -60,6 +60,34 @@
    "date": "2026-12-07",
    "category": "Vàng",
    "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng thế giới lùi bước đầu tuần trong bối cảnh USD vững và chờ đợi quyết định lãi suất của Fed",
+   "summary": "Giá vàng giao ngay (vàng giao ngay) giao dịch quanh mức 3.763,32 USD/oz, giảm 0,84% trong phiên giao dịch đầu tuần khi đồng USD duy trì ở vùng 104,7 và lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm đứng quanh 5,02%, trong khi thị trường chờ đợi cuộc họp chính sách của Fed vào ngày 8-9 tháng 12. Theo Kitco (09:02 EST 7/12), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 97%. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 4/12/2026, tăng 1,71 tấn so với phiên trước (3/12/2026).",
+   "reason": "Ngắn hạn, đồng USD mạnh lên, lợi suất cao và áp lực chốt lời đè nặng lên vàng sau khi giá từng chạm mức cao hơn 3,7 USD/oz tuần trước. Dài hạn, kỳ vọng về lộ trình lãi suất năm 2027 sau cuộc họp của Fed sẽ tiếp tục chi phối xu hướng kim loại quý.",
+   "source": {
+    "name": "Gold and silver prices could rally despite a Fed hike if markets see the end in sight – Heraeus | Kitco News",
+    "name_en": "Gold and silver prices could rally despite a Fed hike if markets see the end in sight – Heraeus | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/gold-and-silver-prices-could-rally-despite-fed-hike-if-markets-see-end"
+   },
+   "time_vn": "Thứ Hai 07/12/2026 23:51 giờ VN",
+   "title_en": "Gold and silver retreat as U.S. payrolls unexpectedly decline and Fed decision looms",
+   "summary_en": "Spot gold traded near $3,763.32 per ounce, down 0.84% on Monday morning, pressured by a firm dollar near 104.7 and the 10-year Treasury yield near 5.02% as markets await the Federal Reserve's policy decision. SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 4/12/2026, up 1.71 tonnes from the previous session (3/12/2026).",
+   "reason_en": "In the short term, a firm dollar, high yields, and profit-taking pressured gold. In the long term, upcoming signals on 2027 interest rates from the Fed will dictate the trajectory for precious metals.",
+   "time_en": "Monday, December 7, 2026, 11:51 EST",
+   "source2": {
+    "name": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
+    "name_en": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/gold-silver-retreat-us-payrolls-unexpectedly-decline-kitco-am-report"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-07 23:51",
+   "slug": "2026-12-07-vang-the-gioi-lui-buoc-dau-tuan-trong-boi-canh-usd-vung-va",
+   "slug_en": "2026-12-07-gold-and-silver-retreat-as-u-s-payrolls-unexpectedly"
+  },
+  {
+   "date": "2026-12-07",
+   "category": "Vàng",
+   "priority": 1,
    "impact": "tăng",
    "title": "Quỹ SPDR Gold Trust tăng lượng nắm giữ vàng lên 1.032,72 tấn",
    "summary": "Quỹ SPDR Gold Trust nắm 1.032,72 tấn vàng tính đến ngày 3/12/2026, tăng 2,85 tấn so với phiên trước (2/12/2026).",

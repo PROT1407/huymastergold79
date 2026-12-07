@@ -1,7 +1,7 @@
 {
  "_ghi_chu": "Xác suất lãi suất Fed theo CME FedWatch (suy ra từ giá hợp đồng tương lai Fed Funds 30 ngày). CME chặn truy cập tự động (403, điều khoản cấm scraping) nên số liệu được nhập TAY từ bài báo trích dẫn CME FedWatch – ghi rõ nguồn. Không tự bịa số. Để trống 'meetings' → web hiện trạng thái 'đang cập nhật'. Đơn vị: %, khoảng lãi suất theo điểm cơ bản (bps).",
- "updated_vn": "00:32 06/12/2026 (UTC+7)",
- "as_of_note": "Before Friday&#x27;s jobs report, futures markets assigned approximately a 92.5% probability to a 25-basis point increase, reflecting the central bank&#x27;s continuing emphasis on containing underlying price pressures.",
+ "updated_vn": "23:51 07/12/2026 (UTC+7)",
+ "as_of_note": "8-9 meeting, with futures markets indicating approximately a 97% probability of a 25-basis point increase and a 3% probability of a larger 50-basis point move.",
  "current_range": [
   375,
   400
@@ -13,7 +13,7 @@
  },
  "source": {
   "name": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News",
-  "url": "https://www.kitco.com/news/article/2026-12-04/gold-silver-retreat-us-payrolls-unexpectedly-decline-kitco-am-report",
+  "url": "https://www.kitco.com/news/article/2026-12-07/gold-silver-retreat-us-payrolls-unexpectedly-decline-kitco-am-report",
   "name_en": "Gold, silver retreat as U.S. payrolls unexpectedly decline - Kitco AM Report | Kitco News"
  },
  "source_alt": {
