@@ -248,7 +248,7 @@ async function rewriteSentences({ fetchImpl, apiKey, model, sentences, sleep }) 
 }
 
 const TRANSLATE_PROMPT = `You translate H79 gold (XAUUSD) analysis from Vietnamese into natural, concise English, as a market analyst would write it.
-Return ONLY JSON with keys: title_en, trendText_en, note_en, physicalAdvice_en, image_alt_en, sections (an array of {h, p}).
+Return ONLY JSON with keys: title_en, trendText_en, note_en, physicalAdvice_en, image_alt_en, sections (an array of {h, p}), plan_en (an object {sell: {zone, sl, tp}, buy: {zone, sl, tp}} mirroring the input plan; use null for a side or field that is empty in the input).
 Rules:
 - sections must have the same length and order as the input. Keep h empty when the source heading is empty.
 - Keep every number, price, zone, stop (SL) and target (TP) exactly. Do not add, drop, round or reorder figures. Keep forms like 3k8 if the source uses them. You may only change thousand or decimal separators to English style (3.677 → 3,677).
@@ -258,7 +258,8 @@ Rules:
 - Never mention BB90, MA34, MA89 or any similar private indicator names.
 - Never write "according to Huy's documents" or any equivalent of "Theo tài liệu của Huy".
 - No AI meta language, no translator notes, no markdown fences.
-- In plan lines use BUY/SELL, SL and TP.`;
+- In plan lines use BUY/SELL, SL and TP.
+- The English must read as if a native US gold trader wrote it. Translate EVERY Vietnamese word, including labels and notes inside the plan (for example "xem xét", "xem xét hỗ trợ", "xem xet" → "watch" / "watch support", or "TBD" when it means the level is not set yet). Never leave Vietnamese words or Vietnamese diacritics in any output field.`;
 
 async function translateAnalysis({ fetchImpl, apiKey, model, payload, sleep }) {
   const body = {

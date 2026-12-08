@@ -8,6 +8,33 @@ const { digitSignature, forbiddenTranslate, generateBoard, parseTranslateJson, p
 const { gate, isFigureGateFailure, parseBoard, quotesBefore, renderText, replaceFlagged, salvageFigureBoard, sanitizePrevious } = require('./quality');
 const { resolveClock } = require('./time');
 const { missingNumbers } = require('./number-check');
+const { vietnameseLeftovers } = require('./vi-guard');
+
+// Dòng kế hoạch (vùng MUA/BÁN, SL, TP) cũng phải được dịch, không để sót chữ Việt trên trang EN.
+function planSide(o) {
+  if (!o || typeof o !== 'object') return null;
+  const side = { zone: String(o.zone || ''), sl: String(o.sl || ''), tp: String(o.tp || '') };
+  return side.zone || side.sl || side.tp ? side : null;
+}
+
+function planPayload(post) {
+  const sm = (post && post.summary) || {};
+  return { buy: planSide(sm.buy), sell: planSide(sm.sell) };
+}
+
+function cleanPlanEn(p) {
+  const out = { buy: planSide(p && p.buy), sell: planSide(p && p.sell) };
+  return out;
+}
+
+function planTexts(p) {
+  const out = [];
+  for (const side of ['sell', 'buy']) {
+    const o = p && p[side];
+    if (o) out.push(o.zone || '', o.sl || '', o.tp || '');
+  }
+  return out;
+}
 
 const BODY_LIMIT = 256 * 1024;
 const DEFAULT_RATE = { windowMs: 10 * 60 * 1000, max: 20 };
@@ -184,6 +211,7 @@ function createServer(options = {}) {
       physicalAdvice: String(post.physicalAdvice || ''),
       image_alt: String(post.image_alt || ''),
       sections,
+      plan: planPayload(post),
     };
     let text;
     try {
@@ -202,8 +230,11 @@ function createServer(options = {}) {
       send(res, 422, { ok: false, error: 'Bản dịch lệch số mục. Không đăng bản Anh.', debug: { detail: 'section_count' } });
       return;
     }
-    const srcText = [payload.title, payload.trendText, payload.note, payload.physicalAdvice].concat(sections.map((x) => x.h + ' ' + x.p)).join('\n');
-    const dstText = [parsed.title_en, parsed.trendText_en, parsed.note_en, parsed.physicalAdvice_en].concat(outSections.map((x) => x.h + ' ' + x.p)).join('\n');
+    const planEn = cleanPlanEn(parsed.plan_en);
+    const srcText = [payload.title, payload.trendText, payload.note, payload.physicalAdvice, payload.image_alt]
+      .concat(sections.map((x) => x.h + ' ' + x.p), planTexts(payload.plan)).join('\n');
+    const dstText = [parsed.title_en, parsed.trendText_en, parsed.note_en, parsed.physicalAdvice_en, parsed.image_alt_en]
+      .concat(outSections.map((x) => x.h + ' ' + x.p), planTexts(planEn)).join('\n');
     if (forbiddenTranslate(dstText)) {
       send(res, 422, { ok: false, error: 'Bản dịch chứa nội dung không được phép. Không đăng bản Anh.', debug: { detail: 'forbidden' } });
       return;
@@ -211,6 +242,19 @@ function createServer(options = {}) {
     const missing = missingNumbers(srcText, dstText);
     if (missing.length) {
       send(res, 422, { ok: false, error: 'Bản dịch lệch số liệu. Không đăng bản Anh, bài Việt giữ nguyên.', debug: { detail: 'numbers', missing } });
+      return;
+    }
+    const viLeft = vietnameseLeftovers(dstText);
+    // Máy dịch bỏ qua dòng kế hoạch có chữ Việt → coi như còn sót tiếng Việt.
+    for (const side of ['sell', 'buy']) {
+      const srcSide = payload.plan && payload.plan[side];
+      const enSide = planEn && planEn[side];
+      if (srcSide && !enSide && vietnameseLeftovers([srcSide.zone, srcSide.sl, srcSide.tp].join(' ')).length) {
+        viLeft.push('plan.' + side);
+      }
+    }
+    if (viLeft.length) {
+      send(res, 422, { ok: false, error: 'Bản dịch còn sót tiếng Việt. Không đăng bản Anh, bài Việt giữ nguyên.', debug: { detail: 'vietnamese', words: viLeft.slice(0, 20) } });
       return;
     }
     send(res, 200, {
@@ -222,6 +266,7 @@ function createServer(options = {}) {
         physicalAdvice_en: String(parsed.physicalAdvice_en || '').trim(),
         image_alt_en: String(parsed.image_alt_en || '').trim(),
         sections: outSections,
+        plan_en: planEn,
       },
     });
   }

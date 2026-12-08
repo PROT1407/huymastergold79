@@ -26,6 +26,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from number_check import missing_numbers, number_values  # noqa: E402
+from vi_guard import vietnamese_leftovers  # noqa: E402
 VN = ZoneInfo("Asia/Ho_Chi_Minh")
 NY = ZoneInfo("America/New_York")
 DISC_EN = "Technical analysis for educational purposes only – not investment advice."
@@ -155,13 +156,16 @@ def url_en_for(s: dict) -> str:
     return f"en/posts/{s['date']}-gold-plan-{meta[1]}{tail}.html"
 
 
-def zone_en(obj: dict | None) -> dict | None:
+def zone_en(obj: dict | None, translated: dict | None = None) -> dict | None:
+    """*_en của vùng/SL/TP: lấy từ máy dịch (plan_en) nếu có, không thì chỉ đổi dấu phân cách số."""
     if not obj:
         return None
     out = dict(obj)
+    translated = translated if isinstance(translated, dict) else {}
     for k in ("zone", "sl", "tp"):
         if obj.get(k):
-            out[k + "_en"] = en_num(obj[k])
+            t = translated.get(k)
+            out[k + "_en"] = t.strip() if isinstance(t, str) and t.strip() else en_num(obj[k])
     return out
 
 
@@ -200,18 +204,21 @@ def apply_translation(entry: dict, trans: dict) -> dict:
         s["trend_en"] = trans["trendText_en"].strip()
     if trans.get("note_en"):
         sm["note_en"] = trans["note_en"].strip()
+    plan_en = trans.get("plan_en") if isinstance(trans.get("plan_en"), dict) else {}
     buy, sell = sm.get("buy"), sm.get("sell")
     if buy:
-        sm["buy"] = zone_en(buy)
-        s["entryZones_en"] = [f"Buy {en_num(buy.get('zone'))} | SL {en_num(buy.get('sl'))} | TP {en_num(buy.get('tp'))}"] if buy.get("zone") else []
+        buy = zone_en(buy, plan_en.get("buy"))
+        sm["buy"] = buy
+        s["entryZones_en"] = [f"Buy {buy.get('zone_en')} | SL {buy.get('sl_en') or ''} | TP {buy.get('tp_en') or ''}"] if buy.get("zone") else []
     if sell:
-        sm["sell"] = zone_en(sell)
-        s["sellZones_en"] = [f"Sell {en_num(sell.get('zone'))} | SL {en_num(sell.get('sl'))} | TP {en_num(sell.get('tp'))}"] if sell.get("zone") else []
+        sell = zone_en(sell, plan_en.get("sell"))
+        sm["sell"] = sell
+        s["sellZones_en"] = [f"Sell {sell.get('zone_en')} | SL {sell.get('sl_en') or ''} | TP {sell.get('tp_en') or ''}"] if sell.get("zone") else []
     parts = []
     if sell and sell.get("zone"):
-        parts.append("SELL " + en_num(sell.get("zone")) + (f" | SL {en_num(sell.get('sl'))}" if sell.get("sl") else "") + (f" | TP {en_num(sell.get('tp'))}" if sell.get("tp") else ""))
+        parts.append("SELL " + sell.get("zone_en", "") + (f" | SL {sell.get('sl_en')}" if sell.get("sl") else "") + (f" | TP {sell.get('tp_en')}" if sell.get("tp") else ""))
     if buy and buy.get("zone"):
-        parts.append("BUY " + en_num(buy.get("zone")) + (f" | SL {en_num(buy.get('sl'))}" if buy.get("sl") else "") + (f" | TP {en_num(buy.get('tp'))}" if buy.get("tp") else ""))
+        parts.append("BUY " + buy.get("zone_en", "") + (f" | SL {buy.get('sl_en')}" if buy.get("sl") else "") + (f" | TP {buy.get('tp_en')}" if buy.get("tp") else ""))
     if parts:
         s["scenarios_en"] = ["Plan: " + " · ".join(parts)]
     s["summary"] = sm
@@ -222,22 +229,53 @@ def apply_translation(entry: dict, trans: dict) -> dict:
     return s
 
 
+def plan_bits(plan: dict | None) -> list[str]:
+    """Chữ trong dòng kế hoạch MUA/BÁN (vùng, SL, TP) – cũng phải được dịch và kiểm số."""
+    out: list[str] = []
+    for side in ("sell", "buy"):
+        o = (plan or {}).get(side) if isinstance(plan, dict) else None
+        if isinstance(o, dict):
+            out.extend(str(o.get(k) or "") for k in ("zone", "sl", "tp"))
+    return out
+
+
 def source_text(s: dict) -> str:
     art = s.get("article") or {}
     secs = art.get("sections") or []
     bits = [s.get("title") or "", s.get("headline") or "", s.get("trend") or "",
             (s.get("summary") or {}).get("trendText") or "", (s.get("summary") or {}).get("note") or "",
-            s.get("physicalAdvice") or ""]
+            s.get("physicalAdvice") or "", s.get("image_alt") or ""]
     for x in secs:
         bits.append((x.get("h") or "") + " " + (x.get("p") or ""))
+    bits.extend(plan_bits(s.get("summary")))
     return "\n".join(bits)
 
 
 def dest_text(trans: dict) -> str:
     bits = [trans.get("title_en") or "", trans.get("trendText_en") or "", trans.get("note_en") or "",
-            trans.get("physicalAdvice_en") or ""]
+            trans.get("physicalAdvice_en") or "", trans.get("image_alt_en") or ""]
     for x in trans.get("sections") or []:
         bits.append((x.get("h") or "") + " " + (x.get("p") or ""))
+    bits.extend(plan_bits(trans.get("plan_en")))
+    return "\n".join(bits)
+
+
+def published_en_text(entry: dict) -> str:
+    """Mọi chữ *_en sẽ hiện trên trang EN / tin Telegram EN của bài (sau khi gắn bản dịch)."""
+    bits: list[str] = []
+    for k, v in entry.items():
+        if k.endswith("_en") and k not in ("url_en", "image_en"):
+            bits.append(json.dumps(v, ensure_ascii=False) if not isinstance(v, str) else v)
+    sm = entry.get("summary") or {}
+    for k, v in sm.items():
+        if k.endswith("_en"):
+            bits.append(str(v))
+    for side in ("sell", "buy"):
+        o = sm.get(side)
+        if isinstance(o, dict):
+            bits.extend(str(v) for k, v in o.items() if k.endswith("_en"))
+    art = entry.get("article_en") or {}
+    bits.append(json.dumps(art, ensure_ascii=False))
     return "\n".join(bits)
 
 
@@ -254,6 +292,19 @@ def validate_translation(src: dict, trans: dict) -> list[str]:
     miss = missing_numbers(source_text(src), dest_text(trans))
     if miss:
         errors.append("numbers:" + ",".join(miss))
+    vi = vietnamese_leftovers(dest_text(trans))
+    plan_en = trans.get("plan_en") if isinstance(trans.get("plan_en"), dict) else {}
+    for side in ("sell", "buy"):
+        src_side = (src.get("summary") or {}).get(side)
+        if isinstance(src_side, dict) and not plan_en.get(side):
+            if vietnamese_leftovers(" ".join(str(src_side.get(k) or "") for k in ("zone", "sl", "tp"))):
+                vi.append("plan." + side)
+    try:
+        vi += [w for w in vietnamese_leftovers(published_en_text(apply_translation(src, trans))) if w not in vi]
+    except ValueError:
+        pass
+    if vi:
+        errors.append("vietnamese:" + ",".join(vi[:10]))
     return errors
 
 
@@ -362,8 +413,10 @@ def main(argv: list[str] | None = None) -> int:
         if not hit:
             say(f"Không thấy bài {args.id}.")
             return 1
-        if not needs_en(hit):
+        if not needs_en(hit) and not args.force:
             say(f"{args.id} đã có bản Anh — bỏ qua.")
+        elif not needs_en(hit) and not (hit.get("title") or hit.get("headline") or (hit.get("article") or {}).get("sections")):
+            say(f"{args.id} không có nội dung tiếng Việt — bỏ qua.")
         else:
             chosen = [hit]
     else:

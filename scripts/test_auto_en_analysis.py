@@ -42,7 +42,9 @@ class Apply(unittest.TestCase):
             "article": {"sections": [{"h": "", "p": "3745"}]},
         }
         trans = {"title_en": "Gold at 3745", "trendText_en": "wait", "physicalAdvice_en": "Follow the plan.",
-                 "image_alt_en": "Gold chart", "sections": [{"h": "", "p": "3745"}]}
+                 "image_alt_en": "Gold chart", "sections": [{"h": "", "p": "3745"}],
+                 "plan_en": {"sell": {"zone": "3744-3712", "sl": "3754", "tp": "3700-3676"},
+                             "buy": {"zone": "3630-3614-3600", "sl": "3556", "tp": "3700-3744"}}}
         out = m.apply_translation(src, trans)
         self.assertNotIn("vi_only", out)
         self.assertEqual(out["url_en"], "en/posts/2026-12-03-gold-plan-outlook-0940.html")
@@ -197,3 +199,56 @@ class DateTimeUs(unittest.TestCase):
     def test_client_timeout_covers_server_retries(self):
         # Máy Oregon: 3 lần × 60s + chờ 15s + 45s = 240s.
         self.assertGreaterEqual(m.TRANSLATE_TIMEOUT_S, 240 + 30)
+
+
+VN_PLAN_POST = {
+    "id": "2026-12-08-tong-quan-2037", "date": "2026-12-08", "time": "20:37", "session": "Tổng quan",
+    "title": "Vàng kỉ thuật", "brief": True,
+    "summary": {
+        "trendText": "Xem xét và kì vọng bán",
+        "buy": {"zone": "xem xét hổ trợ : 3571-3534-3458-3400", "sl": "xem xét", "tp": "xem xet"},
+        "sell": {"zone": "3811-3830", "sl": "3860", "tp": "3640-3600-3400"},
+    },
+    "article": {"sections": [{"h": "", "p": "vàng chờ tin"}, {"h": "Kế hoạch giao dịch", "p": "BÁN 3811-3830"}]},
+    "telegram_en_sent": {"at": "2026-12-08T21:49:00+07:00", "msgs": {"en": 1593}},
+}
+EN_PLAN_OK = {
+    "title_en": "Gold technicals",
+    "trendText_en": "Watching for and expecting a sell",
+    "sections": [{"h": "", "p": "Gold waits for news"}, {"h": "Trading plan", "p": "SELL 3811-3830"}],
+    "plan_en": {
+        "sell": {"zone": "3811-3830", "sl": "3860", "tp": "3640-3600-3400"},
+        "buy": {"zone": "watch support: 3571-3534-3458-3400", "sl": "TBD", "tp": "TBD"},
+    },
+}
+
+
+class PlanTranslation(unittest.TestCase):
+    def test_plan_en_used_for_zones_and_scenarios(self):
+        out = m.apply_translation(VN_PLAN_POST, EN_PLAN_OK)
+        self.assertEqual(out["summary"]["buy"]["zone_en"], "watch support: 3571-3534-3458-3400")
+        self.assertEqual(out["summary"]["buy"]["sl_en"], "TBD")
+        self.assertIn("BUY watch support: 3571-3534-3458-3400 | SL TBD | TP TBD", out["scenarios_en"][0])
+        self.assertEqual(out["telegram_en_sent"]["msgs"]["en"], 1593)
+        self.assertEqual(m.validate_translation(VN_PLAN_POST, EN_PLAN_OK), [])
+
+    def test_vietnamese_left_in_plan_is_rejected(self):
+        bad = dict(EN_PLAN_OK, plan_en={"sell": EN_PLAN_OK["plan_en"]["sell"],
+                                        "buy": {"zone": "xem xét hổ trợ : 3571-3534-3458-3400", "sl": "xem xét", "tp": "xem xet"}})
+        errs = m.validate_translation(VN_PLAN_POST, bad)
+        self.assertTrue(any(e.startswith("vietnamese:") for e in errs), errs)
+
+    def test_missing_plan_translation_is_rejected_when_plan_has_vietnamese(self):
+        bad = {k: v for k, v in EN_PLAN_OK.items() if k != "plan_en"}
+        errs = m.validate_translation(VN_PLAN_POST, bad)
+        self.assertTrue(any("plan.buy" in e for e in errs), errs)
+
+    def test_numbers_in_plan_are_checked(self):
+        bad = dict(EN_PLAN_OK, plan_en={"sell": EN_PLAN_OK["plan_en"]["sell"],
+                                        "buy": {"zone": "watch support: 3571-3534-3400", "sl": "TBD", "tp": "TBD"}})
+        post = json.loads(json.dumps(VN_PLAN_POST))
+        errs = m.validate_translation(post, bad)
+        self.assertTrue(any(e.startswith("numbers:") and "3458" in e for e in errs), errs)
+
+    def test_force_with_id_retranslates_existing_en(self):
+        self.assertFalse(m.needs_en(dict(VN_PLAN_POST, title_en="x")))

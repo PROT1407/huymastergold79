@@ -214,3 +214,88 @@ test('translate prompt asks for US-style dates and AM/PM Vietnam times', () => {
   assert.match(TRANSLATE_PROMPT, /"Month D" \(December 10/);
   assert.match(TRANSLATE_PROMPT, /h:mm AM\/PM \(Vietnam time\)/);
 });
+
+const { vietnameseLeftovers } = require('../src/vi-guard');
+
+const vnPlanPost = {
+  title: 'Vàng kỉ thuật vẩn trong khả năng xác lập vùng 3800-3860 vững',
+  summary: {
+    trendText: 'Xem xét và kì vọng bán',
+    buy: { zone: 'xem xét hổ trợ : 3571-3534-3458-3400', sl: 'xem xét', tp: 'xem xet' },
+    sell: { zone: '3811-3830', sl: '3860', tp: '3640-3600-3400' },
+  },
+  article: { sections: [
+    { h: '', p: 'chờ tin từ fed ngày thứ 5 (ngày 10/12 tuần này), mức dự báo 4,25%' },
+    { h: 'Kế hoạch giao dịch', p: 'BÁN 3811-3830 | SL 3860 | TP 3640-3600-3400\nMUA xem xét hổ trợ : 3571-3534-3458-3400 | SL xem xét | TP xem xet' },
+  ] },
+};
+
+const enPlanOk = {
+  title_en: 'Gold technicals still capable of establishing a firm 3800-3860 zone',
+  trendText_en: 'Watching for and expecting a sell',
+  sections: [
+    { h: '', p: 'waiting for Fed data on Thursday, December 10 this week; the forecast is 4.25%' },
+    { h: 'Trading plan', p: 'SELL 3811-3830 | SL 3860 | TP 3640-3600-3400\nBUY (watch support): 3571-3534-3458-3400 | SL: TBD | TP: TBD' },
+  ],
+  plan_en: {
+    sell: { zone: '3811-3830', sl: '3860', tp: '3640-3600-3400' },
+    buy: { zone: 'watch support: 3571-3534-3458-3400', sl: 'TBD', tp: 'TBD' },
+  },
+};
+
+async function postTranslate(en) {
+  let sent;
+  return withServer({
+    env: env(),
+    fetchImpl: async (url, opts) => { sent = JSON.parse(opts.body); return geminiResponse(JSON.stringify(en)); },
+    sleep: async () => {},
+  }, async (port) => {
+    const res = await request(port, {
+      body: JSON.stringify({ post: vnPlanPost }),
+      headers: { authorization: 'Bearer ' + TOKEN, 'content-type': 'application/json' },
+    });
+    return { res, sent };
+  });
+}
+
+test('vietnameseLeftovers flags Vietnamese letters and unaccented plan words only', () => {
+  assert.ok(vietnameseLeftovers('xem xét hổ trợ').length);
+  assert.ok(vietnameseLeftovers('TP xem xet').length);
+  assert.deepEqual(vietnameseLeftovers('BUY (watch support): 3571-3534-3458-3400 | SL: TBD'), []);
+});
+
+test('translate payload includes the plan lines', async () => {
+  const { res, sent } = await postTranslate(enPlanOk);
+  assert.equal(res.status, 200);
+  const user = JSON.parse(sent.contents[0].parts[0].text);
+  assert.equal(user.plan.buy.zone, 'xem xét hổ trợ : 3571-3534-3458-3400');
+  assert.equal(user.plan.sell.sl, '3860');
+  assert.equal(res.json.translation.plan_en.buy.sl, 'TBD');
+});
+
+test('EN output that still has Vietnamese is rejected with 422 vietnamese', async () => {
+  const bad = { ...enPlanOk, plan_en: { ...enPlanOk.plan_en, buy: { zone: 'xem xét hổ trợ : 3571-3534-3458-3400', sl: 'xem xét', tp: 'xem xet' } } };
+  const { res } = await postTranslate(bad);
+  assert.equal(res.status, 422);
+  assert.equal(res.json.debug.detail, 'vietnamese');
+});
+
+test('dropping the plan translation when the plan has Vietnamese is rejected', async () => {
+  const bad = { ...enPlanOk };
+  delete bad.plan_en;
+  const { res } = await postTranslate(bad);
+  assert.equal(res.status, 422);
+  assert.equal(res.json.debug.detail, 'vietnamese');
+});
+
+test('number check covers the plan fields', async () => {
+  const bad = {
+    ...enPlanOk,
+    sections: [enPlanOk.sections[0], { h: 'Trading plan', p: 'SELL 3811-3830 | SL 3860 | TP 3640-3600-3400\nBUY (watch support): 3571-3534-3400 | SL: TBD | TP: TBD' }],
+    plan_en: { ...enPlanOk.plan_en, buy: { zone: 'watch support: 3571-3534-3400', sl: 'TBD', tp: 'TBD' } },
+  };
+  const { res } = await postTranslate(bad);
+  assert.equal(res.status, 422);
+  assert.equal(res.json.debug.detail, 'numbers');
+  assert.deepEqual(res.json.debug.missing, ['3458']);
+});
