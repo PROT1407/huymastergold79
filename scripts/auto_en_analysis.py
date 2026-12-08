@@ -24,6 +24,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from number_check import missing_numbers, number_values  # noqa: E402
 VN = ZoneInfo("Asia/Ho_Chi_Minh")
 NY = ZoneInfo("America/New_York")
 DISC_EN = "Technical analysis for educational purposes only – not investment advice."
@@ -57,35 +59,6 @@ def en_num(t) -> str:
     s = re.sub(r"(\d),(\d)", r"\1§\2", s)
     s = re.sub(r"(\d)\.(\d{3})(?!\d)", r"\1,\2", s)
     return s.replace("§", ".")
-
-
-def number_values(text: str) -> list[str]:
-    out: list[str] = []
-    for raw in re.findall(r"\d+(?:[.,]\d+)*", text or ""):
-        if re.fullmatch(r"\d{1,3}([.,]\d{3})+", raw):
-            out.append(re.sub(r"[.,]", "", raw))
-        elif re.fullmatch(r"\d+[.,]\d{1,2}", raw):
-            out.append(raw.replace(",", "."))
-        else:
-            out.append(re.sub(r"[.,]", "", raw))
-    out.extend(m.lower() for m in re.findall(r"\d+k\d+", text or "", flags=re.I))
-    return out
-
-
-def missing_numbers(src: str, dst: str) -> list[str]:
-    have = set(number_values(dst))
-    missing: list[str] = []
-    for n in number_values(src):
-        if n in have:
-            continue
-        m = re.fullmatch(r"(\d+)k(\d+)", n, flags=re.I)
-        if m and str(int(m.group(1)) * 1000 + int(m.group(2)) * 100) in have:
-            continue
-        if len(n) < 2:
-            continue
-        if n not in missing:
-            missing.append(n)
-    return missing
 
 
 def en_mode(data: dict) -> str:
@@ -299,7 +272,11 @@ def api_base() -> str:
     return base
 
 
-def call_translate(post: dict, token: str, timeout: int = 120) -> dict:
+# Máy Oregon thử Gemini tối đa 3 lần: 3 × 60s + chờ 15s + 45s = 240s. Chờ 300s để đủ cả khi Gemini chậm.
+TRANSLATE_TIMEOUT_S = 300
+
+
+def call_translate(post: dict, token: str, timeout: int = TRANSLATE_TIMEOUT_S) -> dict:
     # Import wake from h79_publish if available; otherwise just POST.
     base = api_base()
     try:

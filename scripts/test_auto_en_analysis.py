@@ -167,3 +167,33 @@ class Flow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DateTimeUs(unittest.TestCase):
+    def test_us_dates_match(self):
+        for en in ("Thursday, December 10 this week", "Dec 10", "10 December", "12/10"):
+            self.assertEqual(m.missing_numbers("thứ 5 (ngày 10/12 tuần này)", en), [], en)
+        self.assertEqual(m.missing_numbers("ngày 10 tháng 12", "December 10"), [])
+        self.assertEqual(m.missing_numbers("cuộc họp tháng 12", "the December meeting"), [])
+
+    def test_wrong_date_rejected(self):
+        self.assertEqual(m.missing_numbers("ngày 10/12", "December 11"), ["10"])
+        self.assertEqual(m.missing_numbers("ngày 10/12", "October 12"), ["10"])
+
+    def test_us_times_match(self):
+        for en in ("at 8:30 PM", "at 8:30pm", "at 20:30"):
+            self.assertEqual(m.missing_numbers("lúc 20h30", en), [], en)
+            self.assertEqual(m.missing_numbers("lúc 20 giờ 30", en), [], en)
+        self.assertEqual(m.missing_numbers("lúc 20h", "at 8 PM"), [])
+
+    def test_wrong_time_rejected(self):
+        self.assertEqual(m.missing_numbers("lúc 20h30", "at 8:30 AM"), ["20"])
+
+    def test_prices_stay_strict(self):
+        self.assertEqual(m.missing_numbers("BÁN 3811-3830", "SELL 3812-3830"), ["3811"])
+        self.assertEqual(m.missing_numbers("kì vọng 4,25%", "expected 4.5%"), ["4.25"])
+        self.assertEqual(m.missing_numbers("mức 3k2", "the 3300 level"), ["3k2"])
+
+    def test_client_timeout_covers_server_retries(self):
+        # Máy Oregon: 3 lần × 60s + chờ 15s + 45s = 240s.
+        self.assertGreaterEqual(m.TRANSLATE_TIMEOUT_S, 240 + 30)

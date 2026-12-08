@@ -128,3 +128,89 @@ test('POST /api/translate-analysis rejects dropped numbers and leaves caller to 
     assert.equal(res.json.debug.detail, 'numbers');
   });
 });
+
+const { missingNumbers } = require('../src/number-check');
+const { TRANSLATE_PROMPT } = require('../src/gemini');
+
+test('dates written US style count as matching', () => {
+  for (const en of ['Thursday, December 10 this week', 'Dec 10', 'Dec. 10th', '10 December', '12/10']) {
+    assert.deepEqual(missingNumbers('thứ 5 (ngày 10/12 tuần này)', en), [], en);
+  }
+  assert.deepEqual(missingNumbers('ngày 10/12/2026', 'December 10, 2026'), []);
+  assert.deepEqual(missingNumbers('ngày 10 tháng 12', 'December 10'), []);
+  assert.deepEqual(missingNumbers('cuộc họp tháng 12', 'the December meeting'), []);
+  assert.deepEqual(missingNumbers('thấp nhất kể từ tháng 8/2025', 'lowest since August 2025'), []);
+  assert.deepEqual(missingNumbers('Tuần 9/11–13/11/2026', 'Week of November 9–13, 2026'), []);
+});
+
+test('a different date is still rejected', () => {
+  assert.deepEqual(missingNumbers('ngày 10/12', 'December 11'), ['10']);
+  assert.deepEqual(missingNumbers('ngày 10/12', 'October 12'), ['10']);
+  assert.deepEqual(missingNumbers('cuộc họp tháng 12', 'the meeting'), ['12']);
+});
+
+test('times written US style count as matching', () => {
+  for (const en of ['at 8:30 PM', 'at 8:30pm', 'at 8:30 p.m.', 'at 20:30', '8:30 PM (Vietnam time)']) {
+    assert.deepEqual(missingNumbers('lúc 20h30', en), [], en);
+    assert.deepEqual(missingNumbers('lúc 20:30', en), [], en);
+    assert.deepEqual(missingNumbers('lúc 20 giờ 30', en), [], en);
+  }
+  assert.deepEqual(missingNumbers('lúc 20h', 'at 8 PM'), []);
+  assert.deepEqual(missingNumbers('lúc 22:00', 'at 10 PM'), []);
+  assert.deepEqual(missingNumbers('lúc 00:30', 'at 12:30 AM'), []);
+});
+
+test('a changed or dropped time is still rejected', () => {
+  assert.deepEqual(missingNumbers('lúc 20h30', 'at 8:30 AM'), ['20']);
+  assert.deepEqual(missingNumbers('lúc 20h30', 'at 8 PM'), ['20', '30']);
+  assert.deepEqual(missingNumbers('20:30 và 20 điểm', '8:30 PM and 25 points'), ['20']);
+});
+
+test('chart timeframes and durations are not treated as clock times', () => {
+  assert.deepEqual(missingNumbers('khung 12H', 'the daily chart closed at 8 PM'), ['12']);
+  assert.deepEqual(missingNumbers('trong 12 giờ tới', 'in the next hours'), ['12']);
+});
+
+test('prices stay strict', () => {
+  assert.deepEqual(missingNumbers('BÁN 3811-3830 | SL 3860', 'SELL 3812-3830 | SL 3860'), ['3811']);
+  assert.deepEqual(missingNumbers('kì vọng 4,25%', 'expected 4.25%'), []);
+  assert.deepEqual(missingNumbers('kì vọng 4,25%', 'expected 4.5%'), ['4.25']);
+  assert.deepEqual(missingNumbers('mức 3k2', 'the 3200 level'), []);
+  assert.deepEqual(missingNumbers('mức 3k2', 'the 3300 level'), ['3k2']);
+  assert.deepEqual(missingNumbers('vùng 3.800-3.860', 'zone 3,800-3,860'), []);
+});
+
+test('POST /api/translate-analysis accepts tonight-style US date and rejects a changed price', async () => {
+  const vnPost = {
+    title: 'Vàng kỉ thuật vẩn trong khả năng xác lập vùng 3800-3860 vững',
+    summary: { trendText: 'Xem xét và kì vọng bán' },
+    article: { sections: [
+      { h: '', p: 'chờ tin từ fed trong ngày thứ 5 (ngày 10/12 tuần này), mức dự báo 4,25%, kì vọng 3k2' },
+      { h: 'Kế hoạch giao dịch', p: 'BÁN 3811-3830 | SL 3860 | TP 3640-3600-3400' },
+    ] },
+  };
+  const enOk = {
+    title_en: 'Gold is still technically able to lock in a firm 3800-3860 zone',
+    trendText_en: 'Watching for and expecting a sell',
+    sections: [
+      { h: '', p: 'waiting for Fed data on Thursday, December 10 this week; the forecast is 4.25%, with 3k2 expected' },
+      { h: 'Trading plan', p: 'SELL 3811-3830 | SL 3860 | TP 3640-3600-3400' },
+    ],
+  };
+  const enBadPrice = { ...enOk, sections: [enOk.sections[0], { h: 'Trading plan', p: 'SELL 3812-3830 | SL 3860 | TP 3640-3600-3400' }] };
+  for (const [en, status] of [[enOk, 200], [enBadPrice, 422]]) {
+    await withServer({ env: env(), fetchImpl: async () => geminiResponse(JSON.stringify(en)), sleep: async () => {} }, async (port) => {
+      const res = await request(port, {
+        body: JSON.stringify({ post: vnPost }),
+        headers: { authorization: 'Bearer ' + TOKEN, 'content-type': 'application/json' },
+      });
+      assert.equal(res.status, status);
+      if (status === 422) assert.deepEqual(res.json.debug.missing, ['3811']);
+    });
+  }
+});
+
+test('translate prompt asks for US-style dates and AM/PM Vietnam times', () => {
+  assert.match(TRANSLATE_PROMPT, /"Month D" \(December 10/);
+  assert.match(TRANSLATE_PROMPT, /h:mm AM\/PM \(Vietnam time\)/);
+});

@@ -1,0 +1,285 @@
+'use strict';
+
+// Kiểm tra số liệu giữa bài Việt và bản dịch Anh.
+// Giá/số liệu phải khớp y nguyên. Riêng ngày (d/m kiểu Việt) và giờ (24h) được
+// coi là khớp khi bản Anh viết theo kiểu Mỹ/quốc tế: "December 10", "Dec 10",
+// "10 December", "12/10" (m/d), "8:30 PM", "8 PM", ...
+
+const MONTH_NAMES = [
+  ['january', 'jan'], ['february', 'feb'], ['march', 'mar'], ['april', 'apr'], ['may'],
+  ['june', 'jun'], ['july', 'jul'], ['august', 'aug'], ['september', 'sept', 'sep'],
+  ['october', 'oct'], ['november', 'nov'], ['december', 'dec'],
+];
+const MONTH_INDEX = {};
+MONTH_NAMES.forEach((names, i) => names.forEach((n) => { MONTH_INDEX[n] = i + 1; }));
+// "may" viết thường dễ là động từ, chỉ nhận "May".
+const MONTH_WORD = '(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)';
+const DAY_NUM = '(\\d{1,2})(?:st|nd|rd|th)?(?!\\d)';
+
+function normalizeNumber(raw) {
+  if (/^\d{1,3}([.,]\d{3})+$/.test(raw)) return raw.replace(/[.,]/g, '');
+  if (/^\d+[.,]\d{1,2}$/.test(raw)) return raw.replace(',', '.');
+  return raw.replace(/[.,]/g, '');
+}
+
+// Mọi "số" như numberValues cũ, kèm vị trí trong chuỗi.
+function numberSpans(text) {
+  const out = [];
+  const str = String(text || '');
+  const re = /\d+(?:[.,]\d+)*/g;
+  let m;
+  while ((m = re.exec(str))) {
+    out.push({ value: normalizeNumber(m[0]), start: m.index, end: m.index + m[0].length });
+  }
+  const slang = /\d+k\d+/ig;
+  while ((m = slang.exec(str))) {
+    out.push({ value: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length });
+  }
+  return out;
+}
+
+function numberValues(text) {
+  return numberSpans(text).map((x) => x.value);
+}
+
+function overlaps(aStart, aEnd, bStart, bEnd) {
+  return aStart < bEnd && bStart < aEnd;
+}
+
+function validDay(d) { return d >= 1 && d <= 31; }
+function validMonth(mo) { return mo >= 1 && mo <= 12; }
+
+// Ngày kiểu Việt và giờ 24h trong bài Việt.
+function viDateTimes(text) {
+  const str = String(text || '');
+  const found = [];
+  const taken = [];
+  const add = (start, end, item) => {
+    if (taken.some(([s, e]) => overlaps(start, end, s, e))) return;
+    taken.push([start, end]);
+    found.push({ start, end, ...item });
+  };
+  const urlSpans = [];
+  const urlRe = /https?:\/\/\S+/g;
+  let m;
+  while ((m = urlRe.exec(str))) urlSpans.push([m.index, m.index + m[0].length]);
+  const inUrl = (s, e) => urlSpans.some(([a, b]) => overlaps(s, e, a, b));
+
+  // tháng 8/2025 (tháng/năm)
+  const monthYear = /(?<![\p{L}])tháng\s+(\d{1,2})\s*\/\s*(\d{4})(?!\d)/giu;
+  while ((m = monthYear.exec(str))) {
+    const mo = Number(m[1]);
+    if (validMonth(mo)) add(m.index, m.index + m[0].length, { kind: 'month', month: mo, year: Number(m[2]) });
+  }
+  // ngày 10 tháng 12 (năm 2026)
+  const words = /(?<![\p{L}])ngày\s+(\d{1,2})\s+tháng\s+(\d{1,2})(?:\s+năm\s+(\d{4}))?/giu;
+  while ((m = words.exec(str))) {
+    const d = Number(m[1]);
+    const mo = Number(m[2]);
+    if (validDay(d) && validMonth(mo)) add(m.index, m.index + m[0].length, { kind: 'date', day: d, month: mo, year: m[3] ? Number(m[3]) : null });
+  }
+  // d/m/yyyy
+  const dmy = /(?<![\d/.,])(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})(?![\d/])/g;
+  while ((m = dmy.exec(str))) {
+    const d = Number(m[1]);
+    const mo = Number(m[2]);
+    if (inUrl(m.index, m.index + m[0].length)) continue;
+    if (validDay(d) && validMonth(mo)) add(m.index, m.index + m[0].length, { kind: 'date', day: d, month: mo, year: Number(m[3].length === 2 ? '20' + m[3] : m[3]) });
+  }
+  // d/m (không phải tháng/năm 4 chữ số)
+  const dm = /(?<![\d/.,])(\d{1,2})\/(\d{1,2})(?![\d/])/g;
+  while ((m = dm.exec(str))) {
+    const d = Number(m[1]);
+    const mo = Number(m[2]);
+    if (inUrl(m.index, m.index + m[0].length)) continue;
+    if (validDay(d) && validMonth(mo)) add(m.index, m.index + m[0].length, { kind: 'date', day: d, month: mo, year: null });
+  }
+  // tháng 12
+  const monthOnly = /(?<![\p{L}])tháng\s+(\d{1,2})(?![\d/])/giu;
+  while ((m = monthOnly.exec(str))) {
+    const mo = Number(m[1]);
+    if (validMonth(mo)) add(m.index, m.index + m[0].length, { kind: 'month', month: mo, year: null });
+  }
+  // 20h30, 20h, 20g30
+  // Chỉ "h"/"g" viết thường (khung nến "1H", "4H" không phải giờ) và không phải khoảng thời gian ("3h sau").
+  const hTime = /(?<![\d.,:k\p{L}])(\d{1,2})\s*[hg]\s*(\d{2})?(?![\d\p{L}])(?!\s*(?:sau|qua|trước|nữa|liền|liên tục)(?!\p{L}))/gu;
+  while ((m = hTime.exec(str))) {
+    const h = Number(m[1]);
+    const mi = m[2] !== undefined ? Number(m[2]) : null;
+    if (h <= 23 && (mi === null || mi <= 59)) add(m.index, m.index + m[0].length, { kind: 'time', hour: h, minute: mi });
+  }
+  // 20 giờ 30, 20 giờ
+  // "5 giờ sau", "trong 2 giờ qua", "khoảng 5 giờ" là khoảng thời gian, không phải giờ đồng hồ.
+  const gio = /(?<![\d.,:])(?<!(?:khoảng|trong|suốt|sau|hơn|gần|tầm|chừng|mất)\s{1,3})(\d{1,2})\s*giờ(?:\s*(\d{1,2})(?:\s*phút)?)?(?!\d)(?!\s*(?:sau|qua|trước|nữa|liền|liên tục|đồng hồ|là)(?!\p{L}))/giu;
+  while ((m = gio.exec(str))) {
+    const h = Number(m[1]);
+    const mi = m[2] !== undefined ? Number(m[2]) : null;
+    if (h <= 23 && (mi === null || mi <= 59)) add(m.index, m.index + m[0].length, { kind: 'time', hour: h, minute: mi });
+  }
+  // 20:30 (không kèm AM/PM thì hiểu là 24h)
+  const colon = /(?<![\d.,:])(\d{1,2}):(\d{2})(?!\d)(?!\s*[ap]\.?\s*m)/gi;
+  while ((m = colon.exec(str))) {
+    const h = Number(m[1]);
+    const mi = Number(m[2]);
+    if (h <= 23 && mi <= 59) add(m.index, m.index + m[0].length, { kind: 'time', hour: h, minute: mi });
+  }
+  return found.sort((a, b) => a.start - b.start);
+}
+
+function hour12to24(h, ampm) {
+  const pm = /^p/i.test(ampm);
+  if (h < 1 || h > 12) return null;
+  if (pm) return h === 12 ? 12 : h + 12;
+  return h === 12 ? 0 : h;
+}
+
+// Ngày/giờ kiểu Mỹ trong bản Anh.
+function enDateTimes(text) {
+  const str = String(text || '');
+  const out = [];
+  let m;
+  // December 10, Dec. 10th, December 10, 2026
+  const md = new RegExp('\\b(' + MONTH_WORD + ')\\.?\\s+' + DAY_NUM + '(?:,?\\s+(\\d{4})\\b)?', 'g');
+  while ((m = md.exec(str))) {
+    const mo = MONTH_INDEX[m[1].toLowerCase()];
+    const d = Number(m[2]);
+    if (validDay(d)) out.push({ kind: 'date', day: d, month: mo, year: m[3] ? Number(m[3]) : null });
+  }
+  // 10 December, 10th of Dec
+  const dm = new RegExp('(?<![\\d.,/])' + DAY_NUM + '\\s+(?:of\\s+)?(' + MONTH_WORD + ')\\b\\.?(?:,?\\s+(\\d{4})\\b)?', 'g');
+  while ((m = dm.exec(str))) {
+    const d = Number(m[1]);
+    const mo = MONTH_INDEX[m[2].toLowerCase()];
+    if (validDay(d)) out.push({ kind: 'date', day: d, month: mo, year: m[3] ? Number(m[3]) : null });
+  }
+  // December, Dec 2026 (chỉ tháng)
+  const mo = new RegExp('\\b(' + MONTH_WORD + ')\\b\\.?(?:\\s+(\\d{4})\\b)?', 'g');
+  while ((m = mo.exec(str))) {
+    out.push({ kind: 'month', month: MONTH_INDEX[m[1].toLowerCase()], year: m[2] ? Number(m[2]) : null });
+  }
+  // 12/10, 12/10/2026 theo kiểu Mỹ m/d
+  const us = /(?<![\d/.,])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d/])/g;
+  while ((m = us.exec(str))) {
+    const month = Number(m[1]);
+    const d = Number(m[2]);
+    if (validMonth(month) && validDay(d)) out.push({ kind: 'date', day: d, month, year: m[3] ? Number(m[3].length === 2 ? '20' + m[3] : m[3]) : null });
+  }
+  // Giờ có AM/PM: "8:30 PM", "8:30pm", "8 PM", "8 p.m.", khoảng "3:00–4:00 PM" (cả hai vế cùng buổi).
+  const AMPM = '([ap])\\.?\\s*m\\.?(?![a-z])';
+  const range = new RegExp('(?<![\\d.,:])(\\d{1,2})(?::(\\d{2}))?\\s*(?:[–—-]|to|and)\\s*(\\d{1,2})(?::(\\d{2}))?\\s*' + AMPM, 'gi');
+  const spans = [];
+  while ((m = range.exec(str))) {
+    spans.push([m.index, m.index + m[0].length]);
+    for (const [hh, mm] of [[m[1], m[2]], [m[3], m[4]]]) {
+      const h = hour12to24(Number(hh), m[5]);
+      const mi = mm !== undefined ? Number(mm) : null;
+      if (h !== null && (mi === null || mi <= 59)) out.push({ kind: 'time', hour: h, minute: mi, ampm: true });
+    }
+  }
+  const inRange = (i) => spans.some(([a, b]) => i >= a && i < b);
+  const ampm = new RegExp('(?<![\\d.,:])(\\d{1,2})(?:[:.](\\d{2}))?\\s*' + AMPM, 'gi');
+  const ampmSpans = spans.slice();
+  while ((m = ampm.exec(str))) {
+    if (inRange(m.index)) continue;
+    ampmSpans.push([m.index, m.index + m[0].length]);
+    const h = hour12to24(Number(m[1]), m[3]);
+    const mi = m[2] !== undefined ? Number(m[2]) : null;
+    if (h !== null && (mi === null || mi <= 59)) out.push({ kind: 'time', hour: h, minute: mi, ampm: true });
+  }
+  // 20:30, 20h30 (24h). Bỏ qua nếu đã đọc kèm AM/PM ("8:30 PM" không phải 8:30 sáng).
+  const h24 = /(?<![\d.,:])(\d{1,2})[:h](\d{2})(?!\d)/g;
+  while ((m = h24.exec(str))) {
+    if (ampmSpans.some(([a, b]) => m.index >= a && m.index < b)) continue;
+    const h = Number(m[1]);
+    const mi = Number(m[2]);
+    if (h <= 23 && mi <= 59) out.push({ kind: 'time', hour: h, minute: mi });
+  }
+  return out;
+}
+
+function sameYear(src, dst) {
+  return src.year == null || dst.year == null || src.year === dst.year;
+}
+
+// Giá trị số (chuỗi) nào của một mốc ngày/giờ Việt được bản Anh diễn đạt lại.
+function coveredBy(viItem, enItems) {
+  const covered = new Set();
+  const monthNamed = (mo) => enItems.some((e) => (e.kind === 'month' || e.kind === 'date') && e.month === mo);
+  if (viItem.kind === 'date') {
+    const sameDate = enItems.some((e) => e.kind === 'date' && e.day === viItem.day && e.month === viItem.month && sameYear(viItem, e));
+    // Ngày chỉ được bỏ qua khi bản Anh ghi đúng ngày đó cùng tháng (tên tháng).
+    if (sameDate) covered.add('day');
+    // Tháng được bỏ qua khi bản Anh có tên tháng đó (kể cả trong khoảng "November 9–13").
+    if (sameDate || monthNamed(viItem.month)) covered.add('month');
+  } else if (viItem.kind === 'month') {
+    if (monthNamed(viItem.month)) covered.add('month');
+  } else if (viItem.kind === 'time') {
+    const same = enItems.filter((e) => e.kind === 'time' && e.hour === viItem.hour);
+    if (viItem.minute === null) {
+      if (same.length) covered.add('hour');
+    } else {
+      if (same.some((e) => e.minute === viItem.minute)) { covered.add('hour'); covered.add('minute'); }
+      else if (viItem.minute === 0 && same.some((e) => e.minute === null)) { covered.add('hour'); covered.add('minute'); }
+    }
+  }
+  return covered;
+}
+
+function componentRole(viItem, span) {
+  // Xác định con số này là ngày, tháng, năm, giờ hay phút trong mốc.
+  const raw = span.raw;
+  const n = Number(raw);
+  if (viItem.kind === 'date') {
+    if (viItem.year != null && raw.length === 4 && n === viItem.year) return 'year';
+    if (n === viItem.day && n !== viItem.month) return 'day';
+    if (n === viItem.month && n !== viItem.day) return 'month';
+    return n === viItem.day ? 'day' : 'month';
+  }
+  if (viItem.kind === 'month') {
+    if (viItem.year != null && raw.length === 4 && n === viItem.year) return 'year';
+    return 'month';
+  }
+  if (viItem.kind === 'time') {
+    if (n === viItem.hour && !(viItem.minute !== null && n === viItem.minute)) return 'hour';
+    if (viItem.minute !== null && n === viItem.minute) return 'minute';
+    return 'hour';
+  }
+  return null;
+}
+
+function missingNumbers(src, dst) {
+  const srcStr = String(src || '');
+  const dstStr = String(dst || '');
+  const have = new Set(numberValues(dstStr));
+  const srcNums = numberSpans(srcStr).map((s) => ({ ...s, raw: srcStr.slice(s.start, s.end) }));
+  const vi = viDateTimes(srcStr);
+  const en = vi.length ? enDateTimes(dstStr) : [];
+
+  // Với mỗi mốc Việt: vai trò nào đã được bản Anh thể hiện.
+  const spansCovered = [];
+  vi.forEach((item) => {
+    const covered = coveredBy(item, en);
+    const inside = srcNums.filter((s) => s.start >= item.start && s.end <= item.end);
+    inside.forEach((s) => {
+      const role = componentRole(item, s);
+      if (role && covered.has(role)) spansCovered.push(s);
+    });
+  });
+
+  const missing = [];
+  srcNums.forEach((n) => {
+    if (have.has(n.value)) return;
+    if (/^\d+k\d+$/i.test(n.value)) {
+      const exp = String(Number(n.value[0]) * 1000 + Number(n.value.slice(2)) * 100);
+      if (have.has(exp)) return;
+    }
+    if (n.value.length < 2) return;
+    // Bỏ qua nếu mọi lần xuất hiện của số này đều nằm trong mốc ngày/giờ đã khớp.
+    const occurrences = srcNums.filter((s) => s.value === n.value);
+    if (occurrences.every((s) => spansCovered.includes(s))) return;
+    if (!missing.includes(n.value)) missing.push(n.value);
+  });
+  return missing;
+}
+
+module.exports = { numberValues, missingNumbers, viDateTimes, enDateTimes };

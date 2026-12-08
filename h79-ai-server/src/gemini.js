@@ -253,6 +253,8 @@ Rules:
 - sections must have the same length and order as the input. Keep h empty when the source heading is empty.
 - Keep every number, price, zone, stop (SL) and target (TP) exactly. Do not add, drop, round or reorder figures. Keep forms like 3k8 if the source uses them. You may only change thousand or decimal separators to English style (3.677 → 3,677).
 - Keep every URL exactly as given.
+- Dates: Vietnamese dates are day/month ("ngày 10/12", "10/12/2026", "ngày 10 tháng 12", "tháng 12"). Write them in US/international style as "Month D" (December 10, December 10, 2026) or the month name alone (December). Keep the same day and month.
+- Times: Vietnamese times are 24-hour ("20h30", "20h", "20:30", "20 giờ 30"). Write them as "h:mm AM/PM (Vietnam time)" (8:30 PM (Vietnam time)). Keep the same clock time; do not convert to another time zone.
 - Never mention BB90, MA34, MA89 or any similar private indicator names.
 - Never write "according to Huy's documents" or any equivalent of "Theo tài liệu của Huy".
 - No AI meta language, no translator notes, no markdown fences.
