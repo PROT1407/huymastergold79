@@ -1,6 +1,64 @@
 {
  "strategies": [
   {
+   "id": "2026-12-08-tong-quan-2037",
+   "date": "2026-12-08",
+   "time": "20:37",
+   "session": "Tổng quan",
+   "url": "bai/2026-12-08-nhan-dinh-vang-tong-quan-2037.html",
+   "headline": "Vàng kỉ thuật vẩn trong khả năng xác lập vùng 3800-3860 vững",
+   "title": "Vàng kỉ thuật vẩn trong khả năng xác lập vùng 3800-3860 vững",
+   "image": "img/charts/gold-2026-12-08-outlook-2037.jpg",
+   "image_alt": "vẩn mô hình trend rớt",
+   "og_style": "style-a",
+   "trend": "Xem xét và kì vọng bán",
+   "trendType": "down",
+   "support": [],
+   "resistance": [],
+   "entryZones": [
+    "Mua xem xét hổ trợ : 3571-3534-3458-3400 | SL xem xét | TP xem xet"
+   ],
+   "sellZones": [
+    "Bán 3811-3830 | SL 3860 | TP 3640-3600-3400"
+   ],
+   "scenarios": [
+    "Kế hoạch: BÁN 3811-3830 | SL 3860 | TP 3640-3600-3400 · MUA xem xét hổ trợ : 3571-3534-3458-3400 | SL xem xét | TP xem xet"
+   ],
+   "macro": [],
+   "physicalAdvice": "Làm theo kế hoạch, đừng chạy theo nến tin.",
+   "dataTime": "Đăng lúc 20:37 ngày 08/12/2026 giờ VN (Tổng quan).",
+   "disclaimer": "Nhận định kỹ thuật tham khảo, không phải lời khuyên đầu tư.",
+   "brief": true,
+   "summary": {
+    "trend": "down",
+    "trendText": "Xem xét và kì vọng bán",
+    "buy": {
+     "zone": "xem xét hổ trợ : 3571-3534-3458-3400",
+     "sl": "xem xét",
+     "tp": "xem xet"
+    },
+    "sell": {
+     "zone": "3811-3830",
+     "sl": "3860",
+     "tp": "3640-3600-3400"
+    }
+   },
+   "article": {
+    "sections": [
+     {
+      "h": "",
+      "p": "Vàng đang đi trong  ngưởng cửa của tâm lí thận trọng khi chờ tin cũng như các dữ liệu từ fed trong ngày thứ 5 (ngày 10/12  tuần này) với dự báo kì vọng fed tăng 25 điểm nâng lên,mức dự báo được kì vọng 4,25% gây áp lực cho vàng , trong xu hướng chốt lời ngắn hạn trước đó , Vàng có lẻ lấy lại được thê chủ động trước đó của phe bán , và dần đi vào trong khả năng kỉ thuật cao để rớt kì võng dài trong trend dài hạn sắp tới , mức kì vọng lần này sẽ là 3k2 trước nhất"
+     },
+     {
+      "h": "Kế hoạch giao dịch",
+      "p": "🔴 BÁN 3811-3830 | SL 3860 | TP 3640-3600-3400\n🟢 MUA xem xét hổ trợ : 3571-3534-3458-3400 | SL xem xét | TP xem xet"
+     }
+    ]
+   },
+   "vi_only": true,
+   "telegram_send": true
+  },
+  {
    "id": "2026-12-04-tong-quan-1152",
    "date": "2026-12-04",
    "time": "11:52",
