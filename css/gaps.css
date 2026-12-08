@@ -1,7 +1,7 @@
 /* Lấp khoảng trống – mỗi mục chỉ hiện khi <html> có class fg-<mục> (js/gaps.js thêm theo data/features.json hoặc ?h79preview=1).
-   Mục: homeOrders, cptCard, newsSidebar, stickyCard, mobileLayout. Tắt hết = không quy tắc nào ảnh hưởng bố cục. */
+   Mục: homeOrders, homeOrdersEn, cptCard, newsSidebar, stickyCard, mobileLayout. Tắt hết = không quy tắc nào ảnh hưởng bố cục. */
 .plan-box,.side-sticky,.gp-cpt{display:none}
-html.fg-homeOrders .plan-box{display:block;margin-top:14px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--bg2);border-radius:10px;padding:12px 14px;font-size:.9rem;line-height:1.5}
+html:not(:lang(en)).fg-homeOrders .plan-box,html:lang(en).fg-homeOrdersEn .plan-box{display:block;margin-top:14px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--bg2);border-radius:10px;padding:12px 14px;font-size:.9rem;line-height:1.5}
 html.fillgaps .plan-box[hidden]{display:none}
 html.fillgaps .plan-box h3{margin:0 0 2px;font-size:.98rem}
 html.fillgaps .plan-box .pb-meta{color:var(--muted);font-size:.78rem}
@@ -46,6 +46,8 @@ html.fillgaps #macro-chips{scroll-margin-top:108px}
 @media(min-width:1241px) and (min-height:700px){
   /* trang chủ: thẻ hero bên phải dính cạnh thẻ biểu đồ cao */
   html.fg-stickyCard .g-hero>.card:not(#quick){position:sticky;top:108px;align-self:start}
+  /* EN: cột phải là khung bọc (thẻ CPT + hộp H79 plan on watch) */
+  html.fg-stickyCard .g-hero>#en-cpt{position:sticky;top:108px;align-self:start}
 }
 @media(max-width:1020px){
   /* điện thoại/tablet: thẻ phụ lên ngay dưới hàng chip lọc, thành dải cuộn ngang gọn */

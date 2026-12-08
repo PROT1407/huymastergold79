@@ -6,7 +6,7 @@
      Mục mới thêm sau này mặc định false. Xem thử riêng: ?h79preview=1 (lưu localStorage) bật TẤT CẢ mục kể cả mục đang tắt; ?h79preview=0 xoá.
      Không mục nào bật -> file này không thêm class nào, trang giữ nguyên như cũ. Trang quản lý: h79-admin.html. */
   const KEY = 'h79_preview', qs = new URLSearchParams(location.search), pv = qs.get('h79preview');
-  const KNOWN = ['homeOrders', 'cptCard', 'newsSidebar', 'stickyCard', 'mobileLayout'];
+  const KNOWN = ['homeOrders', 'homeOrdersEn', 'cptCard', 'newsSidebar', 'stickyCard', 'mobileLayout'];
   try {
     if (pv === '1') localStorage.setItem(KEY, '1'); else if (pv === '0') localStorage.removeItem(KEY);
     if (pv === '0' || pv === '1') { qs.delete('h79preview'); const q = qs.toString(); history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); }
@@ -87,6 +87,23 @@
     return latest(list, s => isPlan(s) && s.session === 'Nhận định chung');
   };
 
+  /* EN: chữ vùng/SL/TP lấy từ bản dịch (*_en). Còn sót tiếng Việt (hoặc thiếu bản dịch mà bản Việt có chữ) -> chỉ giữ các con số có sẵn trong bài. */
+  const VI_MARKS = /[\u0300\u0301\u0302\u0303\u0306\u0309\u031b\u0323]/;
+  const plain = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd');
+  const VI_WORDS = /\bxem\s*xet\b|\bho\s*tro\b|\bkhong\b|\bmuc\b|\bvung\b|\bnen\b|\bhoi\b|\bban\b|\bmua\b|\btren\b|\bduoi\b|\bcho\b|\bkhi\b|\bsau\b|\bgia\b/i;
+  const hasVi = t => VI_MARKS.test(String(t || '').normalize('NFD')) || /[đĐ]/.test(String(t || '')) || VI_WORDS.test(plain(t));
+  const numsOnly = t => (String(t || '').match(/\d[\d.,]*\d|\d/g) || []).join('-');
+  const enText = (en, vi) => {
+    const e = en == null ? '' : String(en).trim(), v = vi == null ? '' : String(vi).trim();
+    if (e && !hasVi(e)) return e;
+    if (!e && v && !hasVi(v)) return v;
+    return numsOnly(/\d/.test(e) ? e : v);
+  };
+  const SESS_EN = { 'Nhận định chung': 'Daily Outlook', 'Phiên Á': 'Asia Session', 'Phiên Âu': 'Europe Session', 'Phiên Mỹ': 'US Session', 'Tổng quan': 'Market Overview' };
+  const sessEn = s => { if (SESS_EN[s.session]) return SESS_EN[s.session]; const e = String(s.session_en || '').trim(); return e && !hasVi(e) ? e : T.plan; };
+  /* Giờ VN 24h "20:37" -> "8:37 PM" */
+  const t12 = t => { const m = String(t || '').match(/^(\d{1,2}):(\d{2})/); if (!m) return ''; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h >= 12 ? 'PM' : 'AM'}`; };
+
   const legs = s => ['sell', 'buy'].filter(k => s.summary[k] && s.summary[k].zone).map(k => {
     const o = s.summary[k], z = EN ? (o.zone_en || o.zone) : o.zone, sl = EN ? (o.sl_en || o.sl) : o.sl, tp = EN ? (o.tp_en || o.tp) : o.tp;
     const zn = nums(z), sln = nums(sl);
@@ -105,22 +122,33 @@
 
   const dShort = d => { const [y, m, dd] = d.split('-'); return EN ? new Date(Date.UTC(+y, +m - 1, +dd)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) : dd + '/' + m; };
 
-  let PLAN = null, HOME = null;
+  let PLAN = null, HOME = null, HOME_EN = null;
   const link = s => (EN ? s.url_en : s.url) || s.url;
   const planTitle = s => (EN ? (s.headline_en || s.title_en) : (s.headline || s.title)) || '';
 
+  /* Cùng cách chọn bài như VN (homeOrdersSource / homeOrdersPin), chỉ bỏ bài vi_only. */
+  const pickHomeEn = (list, src, pin) => pickHome((list || []).filter(s => !s.vi_only), src, pin);
+  const legsEn = s => ['sell', 'buy'].filter(k => { const o = s.summary && s.summary[k]; return o && (o.zone || o.zone_en); }).map(k => {
+    const o = s.summary[k];
+    const z = enText(o.zone_en, o.zone), sl = enText(o.sl_en, o.sl), zn = nums(z), sln = nums(sl);
+    return { k, z, sl, tp: enText(o.tp_en, o.tp), lo: zn.length >= 2 ? Math.min(zn[0], zn[1]) : NaN, hi: zn.length >= 2 ? Math.max(zn[0], zn[1]) : NaN, slNum: /^[\d.,\s]+$/.test(String(sl || '')) && sln.length === 1 ? sln[0] : NaN };
+  });
+
   function drawHome() {
-    const box = $('h79-plan'); if (!box || !on('homeOrders')) return;
-    if (!HOME) { box.hidden = true; return; }
-    const D = H.data, p = D && D.xau, L = hasLegs(HOME) ? legs(HOME) : [];
-    const meta = `${E(HOME.session || T.plan)} ${dShort(HOME.date)}${HOME.time ? ' ' + HOME.time : ''}${p ? ` · ${T.price} $${f1(p)}` : ''}`;
+    const box = $('h79-plan'); if (!box || !on(EN ? 'homeOrdersEn' : 'homeOrders')) return;
+    const S = EN ? HOME_EN : HOME;
+    if (!S || (EN && !S.url_en)) { box.hidden = true; return; }
+    const D = H.data, p = D && D.xau, L = EN ? legsEn(S) : (hasLegs(S) ? legs(S) : []);
+    const meta = EN
+      ? `${E(sessEn(S))} ${dShort(S.date)}${t12(S.time) ? ' ' + t12(S.time) : ''}${p ? ` · ${T.price} $${f1(p)}` : ''}`
+      : `${E(S.session || T.plan)} ${dShort(S.date)}${S.time ? ' ' + S.time : ''}${p ? ` · ${T.price} $${f1(p)}` : ''}`;
     const rows = L.length
       ? L.map(l => {
           const st = status(l, p);
           return `<div class="pb-row"><b class="${l.k}">${l.k === 'sell' ? T.sell : T.buy}</b> ${E(l.z)}${l.sl ? ` · ${T.sl} ${E(l.sl)}` : ''}${l.tp ? ` · ${T.tp} ${E(l.tp)}` : ''}${st ? `<br><span class="pb-st ${st[0]}">${E(st[1])}</span>` : ''}</div>`;
         }).join('')
       : `<p class="pb-meta" style="margin:8px 0 0">${EN ? 'This post has no buy/sell zone yet.' : 'Bài này chưa có vùng BÁN/MUA.'}</p>`;
-    box.innerHTML = `<h3>🎯 ${T.title}</h3><div class="pb-meta">${meta}</div>${rows}<a class="pb-link" href="${E(link(HOME))}">${T.open}</a>`;
+    box.innerHTML = `<h3>🎯 ${T.title}</h3><div class="pb-meta">${meta}</div>${rows}<a class="pb-link" href="${E(EN ? S.url_en : link(S))}">${T.open}</a>`;
     box.hidden = false;
   }
 
@@ -153,12 +181,13 @@
     const src = srcOf(feat);
     PLAN = pick(list);
     HOME = pickHome(list, src.source, src.pin);
+    HOME_EN = EN ? pickHomeEn(list, src.source, src.pin) : null;
     drawHome(); drawSide();
   };
   Promise.all([
     H.getJSON(H.ROOT + 'data/strategies.json'),
     H.getJSON(H.ROOT + 'data/features.json').catch(() => ({}))
-  ]).then(([d, j]) => applyPlans(d.strategies, j)).catch(() => { PLAN = null; HOME = null; drawHome(); drawSide(); });
+  ]).then(([d, j]) => applyPlans(d.strategies, j)).catch(() => { PLAN = null; HOME = null; HOME_EN = null; drawHome(); drawSide(); });
   if (H) { H.pickHome = pickHome; H.srcOf = srcOf; }
   H.sub(() => { drawHome(); drawSide(); drawPrice(); });
   }
