@@ -94,7 +94,7 @@ class AdminUi(unittest.TestCase):
         self.assertIn("zalo.me/share?u=", js)
         self.assertIn("navigator.share", js)
         self.assertIn('id="zalo-share-box"', html)
-        self.assertIn("admin.js?v=3", html)
+        self.assertIn("admin.js?v=4", html)
 
 
 if __name__ == "__main__":

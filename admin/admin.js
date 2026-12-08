@@ -6,7 +6,7 @@
   'use strict';
   const OWNER = 'PROT1407', REPO = 'huymastergold79', BRANCH = 'main', API = 'https://api.github.com';
   const SITE = 'https://h79gold.com/';
-  function zoneLine(label, o) {
+  function zaloZoneLine(label, o) {
     if (!o || !o.zone) return '';
     const p = [label + ' ' + String(o.zone).trim()];
     if (o.sl) p.push('SL ' + String(o.sl).trim());
@@ -18,8 +18,8 @@
     const m = (s && s.summary) || {};
     const lines = [];
     if (title) lines.push(title);
-    const sell = zoneLine('BÁN', m.sell);
-    const buy = zoneLine('MUA', m.buy);
+    const sell = zaloZoneLine('BÁN', m.sell);
+    const buy = zaloZoneLine('MUA', m.buy);
     if (sell) lines.push(sell);
     if (buy) lines.push(buy);
     const path = (s && s.url) || '';
