@@ -7,6 +7,7 @@ const { spdrSource } = require('./spdr');
 const { digitSignature, forbiddenTranslate, generateBoard, parseTranslateJson, proofreadBoard, rewriteSentences, translateAnalysis } = require('./gemini');
 const { gate, isFigureGateFailure, parseBoard, quotesBefore, renderText, replaceFlagged, salvageFigureBoard, sanitizePrevious } = require('./quality');
 const { resolveClock } = require('./time');
+const { missingNumbers } = require('./number-check');
 
 const BODY_LIMIT = 256 * 1024;
 const DEFAULT_RATE = { windowMs: 10 * 60 * 1000, max: 20 };
@@ -136,38 +137,6 @@ function createServer(options = {}) {
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const now = options.now || (() => new Date());
   const limited = createRateLimiter(options.rateLimit || DEFAULT_RATE);
-
-  function numberValues(text) {
-    const out = [];
-    const str = String(text || '');
-    const re = /\d+(?:[.,]\d+)*/g;
-    let m;
-    while ((m = re.exec(str))) {
-      const raw = m[0];
-      if (/^\d{1,3}([.,]\d{3})+$/.test(raw)) out.push(raw.replace(/[.,]/g, ''));
-      else if (/^\d+[.,]\d{1,2}$/.test(raw)) out.push(raw.replace(',', '.'));
-      else out.push(raw.replace(/[.,]/g, ''));
-    }
-    const slang = str.match(/\d+k\d+/ig) || [];
-    slang.forEach((t) => out.push(t.toLowerCase()));
-    return out;
-  }
-
-  function missingNumbers(src, dst) {
-    const have = new Set(numberValues(dst));
-    const need = numberValues(src);
-    const missing = [];
-    need.forEach((n) => {
-      if (have.has(n)) return;
-      if (/^\d+k\d+$/i.test(n)) {
-        const exp = String(Number(n[0]) * 1000 + Number(n.slice(2)) * 100);
-        if (have.has(exp)) return;
-      }
-      if (n.length < 2) return;
-      if (!missing.includes(n)) missing.push(n);
-    });
-    return missing;
-  }
 
   async function handleTranslate(req, res) {
     if (req.method !== 'POST') {
