@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,113 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-09",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng lùi nhẹ dưới vùng 3,8 USD/oz khi thị trường chờ quyết định lãi suất của Fed",
+   "summary": "Giá vàng giao ngay giao dịch quanh mức 3.763,80 USD/oz, giảm 16,30 USD tương đương 0,43% trong phiên giao dịch ngày thứ Ba khi giới đầu tư thu hẹp vị thế trước thềm công bố chính sách tiền tệ của Cục Dự trữ Liên bang Mỹ (Fed). Cùng lúc, quỹ SPDR Gold Trust nắm giữ 1.034,43 tấn vàng tính đến ngày 7/12/2026, không đổi so với phiên trước. Theo Kitco (11:42 EST 8/12), xác suất CME FedWatch cho một lần tăng tháng 12 là 100%.",
+   "reason": "Ngắn hạn, việc giới đầu tư thận trọng giảm bớt trạng thái trước quyết định lãi suất của Fed và các dữ liệu kinh tế quan trọng gây áp lực điều chỉnh lên giá vàng. Dù vậy, dài hạn, các yếu tố rủi ro từ thị trường tín dụng, nhu cầu mua vàng từ ngân hàng trung ương và lực cầu theo mùa vụ vẫn tạo nền tảng hỗ trợ vững chắc cho kim loại quý.",
+   "source": {
+    "name": "Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report | Kitco News",
+    "name_en": "Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-08/gold-silver-slip-ahead-fed-productivity-gains-ease-labor-cost-pressures"
+   },
+   "time_vn": "Thứ Tư 09/12/2026 03:57 giờ VN",
+   "title_en": "Gold dips below $3,800 as markets await Fed rate decision",
+   "summary_en": "Spot gold traded near $3,763.80 an ounce, down $16.30 or 0.43% on Tuesday as investors trimmed positions ahead of the Federal Reserve's monetary policy announcement. Meanwhile, SPDR Gold Trust held 1,034.43 tonnes of gold as of December 7, 2026, unchanged from the previous session.",
+   "reason_en": "In the short term, investor caution ahead of the Fed's rate decision and key economic data pressures gold prices. Over the long term, however, credit market risks, central bank demand, and bullish seasonal factors continue to provide a solid underlying foundation for the precious metal.",
+   "time_en": "Tuesday, December 8, 2026, 15:57 EST",
+   "source2": {
+    "name": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+    "name_en": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-08/michael-oliver-gold-and-silver-hit-first-buy-signal-and-stock-market-break"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-09 03:57",
+   "slug": "2026-12-09-vang-lui-nhe-duoi-vung-3-8-usd-oz-khi-thi-truong-cho-quyet",
+   "slug_en": "2026-12-09-gold-dips-below-3-800-as-markets-await-fed-rate-decision"
+  },
+  {
+   "date": "2026-12-09",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Thị trường định giá 100% khả năng Fed tăng lãi suất trong cuộc họp tháng 12",
+   "summary": "Theo công cụ CME FedWatch, thị trường ghi nhận xác suất 100% rằng Cục Dự trữ Liên bang Mỹ (Fed) sẽ tiến hành tăng lãi suất trong cuộc họp diễn ra vào thứ Tư, đi kèm với kỳ vọng về một đợt điều chỉnh 25 điểm cơ bản.",
+   "reason": "Ngắn hạn, kỳ vọng tăng lãi suất tạo áp lực đè nặng lên các tài sản không sinh lời như vàng. Tuy nhiên, nếu chu kỳ thắt chặt này sắp đi đến hồi kết hoặc thị trường nhận thấy đây là đợt nâng lãi suất cuối cùng, vàng có dư địa phục hồi mạnh mẽ trở lại.",
+   "source": {
+    "name": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+    "name_en": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-08/michael-oliver-gold-and-silver-hit-first-buy-signal-and-stock-market-break"
+   },
+   "time_vn": "Thứ Tư 09/12/2026 03:57 giờ VN",
+   "title_en": "Markets price in 100% odds of a December Fed rate hike",
+   "summary_en": "According to the CME FedWatch tool, markets priced in 100% odds that the Federal Reserve will deliver an interest rate hike on Wednesday, with expectations leaning toward a 25-basis point increase.",
+   "reason_en": "In the short term, rate-hike expectations weigh on non-yielding assets like gold. However, if this tightening cycle is nearing its end or markets view it as the final hike, gold retains strong room for a recovery.",
+   "time_en": "Tuesday, December 8, 2026, 15:57 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-09 03:57",
+   "slug": "2026-12-09-thi-truong-dinh-gia-100-kha-nang-fed-tang-lai-suat-trong",
+   "slug_en": "2026-12-09-markets-price-in-100-odds-of-a-december-fed-rate-hike"
+  },
+  {
+   "date": "2026-12-09",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Năng suất lao động Mỹ tăng mạnh giúp hạ nhiệt áp lực chi phí nhân công",
+   "summary": "Bộ Lao động Mỹ ghi nhận tăng trưởng năng suất lao động phi nông nghiệp trong quý 3 được điều chỉnh lên mức 4,9% theo năm, cao hơn mức sơ tính 3,6% và là mức tăng mạnh nhất kể từ quý 3 năm 2020. Trong khi đó, chi phí lao động đơn vị giảm với tốc độ 2,0%.",
+   "reason": "Ngắn hạn, số liệu năng suất cải thiện giúp xoa dịu lo ngại về lạm phát chi phí đẩy, làm giảm bớt nhu cầu phải thắt chặt chính sách quá mức. Dài hạn, sự cân bằng tốt hơn trên thị trường lao động hỗ trợ triển vọng kinh tế ổn định và giảm thiểu rủi ro suy thoái.",
+   "source": {
+    "name": "Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report | Kitco News",
+    "name_en": "Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-08/gold-silver-slip-ahead-fed-productivity-gains-ease-labor-cost-pressures"
+   },
+   "time_vn": "Thứ Tư 09/12/2026 03:57 giờ VN",
+   "title_en": "U.S. productivity gains ease labor-cost pressures",
+   "summary_en": "The U.S. Bureau of Labor Statistics revised nonfarm business labor productivity growth to an annualized 4.9% in the third quarter, up from the preliminary estimate of 3.6% and the strongest increase since Q3 2020. Meanwhile, unit labor costs declined at an annualized rate of 2.0%.",
+   "reason_en": "In the short term, improved productivity alleviates concerns over cost-push inflation, reducing the necessity for overly aggressive policy tightening. Over the long term, a better-balanced labor market supports economic stability and mitigates recession risks.",
+   "time_en": "Tuesday, December 8, 2026, 15:57 EST",
+   "source2": {
+    "name": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+    "name_en": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-08/michael-oliver-gold-and-silver-hit-first-buy-signal-and-stock-market-break"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-09 03:57",
+   "slug": "2026-12-09-nang-suat-lao-dong-my-tang-manh-giup-ha-nhiet-ap-luc-chi",
+   "slug_en": "2026-12-09-u-s-productivity-gains-ease-labor-cost-pressures"
+  },
+  {
+   "date": "2026-12-09",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Thị trường dầu mỏ chịu áp lực giảm trước kỳ vọng nguồn cung phục hồi",
+   "summary": "Giá dầu thế giới duy trì xu hướng giảm khi kỳ vọng gia tăng về nguồn cung dầu toàn cầu và việc các lô hàng xuất khẩu từ Trung Đông hồi phục mạnh mẽ, vượt mốc 80% so với mức trước chiến tranh trong tháng 11.",
+   "reason": "Ngắn hạn, giá năng lượng thấp hơn giúp kìm hãm áp lực lạm phát chung, qua đó ảnh hưởng trực tiếp đến phản ứng của các ngân hàng trung ương. Dài hạn, thị trường dầu ổn định giúp giảm bớt các cú sốc chi phí đối với nền kinh tế toàn cầu.",
+   "source": {
+    "name": "Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report | Kitco News",
+    "name_en": "Gold, silver slip ahead of Fed as productivity gains ease labor-cost pressures - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-08/gold-silver-slip-ahead-fed-productivity-gains-ease-labor-cost-pressures"
+   },
+   "time_vn": "Thứ Tư 09/12/2026 03:57 giờ VN",
+   "title_en": "Crude oil under pressure amid expectations of supply recovery",
+   "summary_en": "Global crude prices remained under pressure as expectations mounted for increasing global petroleum supplies and recovering Middle Eastern oil exports, which reached over 80% of prewar levels in November.",
+   "reason_en": "In the short term, lower energy prices help restrain headline inflation pressures, directly influencing central bank responses. Over the long term, a stable oil market helps cushion the global economy against cost shocks.",
+   "time_en": "Tuesday, December 8, 2026, 15:57 EST",
+   "source2": {
+    "name": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+    "name_en": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-08/michael-oliver-gold-and-silver-hit-first-buy-signal-and-stock-market-break"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-09 03:57",
+   "slug": "2026-12-09-thi-truong-dau-mo-chiu-ap-luc-giam-truoc-ky-vong-nguon-cung",
+   "slug_en": "2026-12-09-crude-oil-under-pressure-amid-expectations-of-supply"
+  },
   {
    "date": "2026-12-08",
    "category": "Vàng",

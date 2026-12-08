@@ -1,7 +1,7 @@
 {
  "_ghi_chu": "Xác suất lãi suất Fed theo CME FedWatch (suy ra từ giá hợp đồng tương lai Fed Funds 30 ngày). CME chặn truy cập tự động (403, điều khoản cấm scraping) nên số liệu được nhập TAY từ bài báo trích dẫn CME FedWatch – ghi rõ nguồn. Không tự bịa số. Để trống 'meetings' → web hiện trạng thái 'đang cập nhật'. Đơn vị: %, khoảng lãi suất theo điểm cơ bản (bps).",
- "updated_vn": "23:33 08/12/2026 (UTC+7)",
- "as_of_note": "“With growth disproportionately driven by AI-related investment and the wealth created by it, concern about the sustainability of that part of the American economy is paramount to markets and economic health, and recent trends suggest caution is warranted.” As of Tuesday morning, the CME FedWatch tool still shows markets almost fully priced in for a 25-basis point hike, with around a 5% chance of  CME FedWatch showed a roughly 10% chance of a 50-basis point Fed rate hike in December.",
+ "updated_vn": "03:57 09/12/2026 (UTC+7)",
+ "as_of_note": "Traders put the odds of a rate hike on Wednesday at 100% as of Monday, according to the CME FedWatch tool. “With growth disproportionately driven by AI-related investment and the wealth created by it, concern about the sustainability of that part of the American economy is paramount to markets and economic health, and recent trends suggest caution is warranted.” As of Tuesday morning, the CME FedWatch tool still shows markets almost fully priced in for a 25-basis point hike, with around a 5% chance of  CME FedWatch showed a roughly 10% chance of a 50-basis point Fed rate hike in December.",
  "current_range": [
   375,
   400
@@ -12,9 +12,9 @@
   "name_en": "Federal Reserve – FOMC statement, Sep 16, 2026 (hike to 3.75%–4.00%)"
  },
  "source": {
-  "name": "Fed will deliver 25bps hike, economic weakness could make December the end of the cycle - Natixis | Kitco News",
-  "url": "https://www.kitco.com/news/article/2026-12-08/fed-will-deliver-25bps-hike-economic-weakness-could-make-december-end-cycle",
-  "name_en": "Fed will deliver 25bps hike, economic weakness could make December the end of the cycle - Natixis | Kitco News"
+  "name": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News",
+  "url": "https://www.kitco.com/news/article/2026-12-08/michael-oliver-gold-and-silver-hit-first-buy-signal-and-stock-market-break",
+  "name_en": "Michael Oliver: Gold and silver hit a first buy signal, and a stock market break is the spark | Kitco News"
  },
  "source_alt": {
   "name": "CNBC – Vàng cao nhất hơn 2 tuần; CME FedWatch ~66% cửa tăng tháng 12 (trong phiên)",
