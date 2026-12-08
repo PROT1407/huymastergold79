@@ -1,7 +1,7 @@
 {
  "_ghi_chu": "Xác suất lãi suất Fed theo CME FedWatch (suy ra từ giá hợp đồng tương lai Fed Funds 30 ngày). CME chặn truy cập tự động (403, điều khoản cấm scraping) nên số liệu được nhập TAY từ bài báo trích dẫn CME FedWatch – ghi rõ nguồn. Không tự bịa số. Để trống 'meetings' → web hiện trạng thái 'đang cập nhật'. Đơn vị: %, khoảng lãi suất theo điểm cơ bản (bps).",
- "updated_vn": "05:09 08/12/2026 (UTC+7)",
- "as_of_note": "I think if they do raise a quarter – I know it&#x27;s factored into the market – but that&#x27;s just a wet blanket on the gold market right now.” As of Monday afternoon, the CME FedWatch tool still shows markets almost fully priced in for a 25-basis point hike, with around a 5% chance of a larger 50bps hike, and no chance of a hold at current levels. 8-9 meeting, with futures markets indicating approximately a 97% probability of a 25-basis point increase and a 3% probability of a larger 50-basis point move.",
+ "updated_vn": "20:27 08/12/2026 (UTC+7)",
+ "as_of_note": "Fed funds futures are pricing ​about a 65% chance of a new hike in January, according to CME Group's FedWatch tool. I think if they do raise a quarter – I know it&#x27;s factored into the market – but that&#x27;s just a wet blanket on the gold market right now.” As of Monday afternoon, the CME FedWatch tool still shows markets almost fully priced in for a 25-basis point hike, with around a 5% chance of a larger 50bps hike, and no chance of a hold at current levels. 8-9 meeting, with futures markets indicating approximately a 97% probability of a 25-basis point increase and a 3% probability of a larger 50-basis point move.",
  "current_range": [
   375,
   400
@@ -12,9 +12,9 @@
   "name_en": "Federal Reserve – FOMC statement, Sep 16, 2026 (hike to 3.75%–4.00%)"
  },
  "source": {
-  "name": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News",
-  "url": "https://www.kitco.com/news/article/2026-12-07/us-economy-near-cliff-next-fed-hike-could-be-pushing-us-over-edge-phoenix",
-  "name_en": "U.S. economy ‘near a cliff’, next Fed hike ‘could be pushing us over the edge’ – Phoenix Futures’ Grady | Kitco News"
+  "name": "Dollar near 21-month high as risk appetite stays fragile, Fed awaited | Kitco News",
+  "url": "https://www.kitco.com/news/off-the-wire/2026-12-08/dollar-near-21-month-high-risk-appetite-stays-fragile-fed-awaited",
+  "name_en": "Dollar near 21-month high as risk appetite stays fragile, Fed awaited | Kitco News"
  },
  "source_alt": {
   "name": "CNBC – Vàng cao nhất hơn 2 tuần; CME FedWatch ~66% cửa tăng tháng 12 (trong phiên)",

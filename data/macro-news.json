@@ -61,6 +61,62 @@
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
+   "title": "USD tiến sát đỉnh 21 tháng, thị trường thận trọng chờ quyết định từ Fed",
+   "summary": "Đồng USD tăng trong phiên giao dịch ngày 8/12/2026, tiệm cận đỉnh 21 tháng khi chỉ số US Dollar Index đứng ở mức 104,88, tăng 0,20% trong bối cảnh nhà đầu tư tìm đến tài sản trú ẩn an toàn trước thềm cuộc họp chính sách của Cục Dự trữ Liên bang Mỹ (Fed). Theo Kitco (08:17 EST 8/12), xác suất CME FedWatch cho một lần tăng tháng 12 là 65%. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 7/12/2026, không đổi so với phiên trước (4/12/2026).",
+   "reason": "Đồng USD mạnh lên và neo ở vùng đỉnh tạo áp lực đè nặng lên giá vàng ngắn hạn, do chi phí nắm giữ tài sản định giá bằng USD trở nên đắt đỏ hơn. Về dài hạn, tâm lý thận trọng của thị trường trước quyết định lãi suất cuối năm của Fed vẫn duy trì nhu cầu phòng thủ.",
+   "source": {
+    "name": "Dollar near 21-month high as risk appetite stays fragile, Fed awaited | Kitco News",
+    "name_en": "Dollar near 21-month high as risk appetite stays fragile, Fed awaited | Kitco News",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-08/dollar-near-21-month-high-risk-appetite-stays-fragile-fed-awaited"
+   },
+   "time_vn": "Thứ Ba 08/12/2026 20:27 giờ VN",
+   "title_en": "Dollar near 21-month high as risk appetite stays fragile, Fed awaited",
+   "summary_en": "The US dollar rose on Tuesday, approaching a 21-month high as investors stuck to safe-haven assets while bracing for the Federal Reserve's policy decision later this week, with the US dollar index up 0.20% at 104.88. SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 7/12/2026, unchanged from the previous session (4/12/2026).",
+   "reason_en": "A stronger US dollar puts short-term downward pressure on gold prices by making dollar-denominated assets costlier, while longer-term defensive demand remains supported ahead of the Fed's final policy decision.",
+   "time_en": "Tuesday, December 8, 2026, 08:27 EST",
+   "source2": {
+    "name": "China extends gold-buying streak to 25 months as central bank demand remains strong | Kitco News",
+    "name_en": "China extends gold-buying streak to 25 months as central bank demand remains strong | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-08 20:27",
+   "slug": "2026-12-08-usd-tien-sat-dinh-21-thang-thi-truong-than-trong-cho-quyet",
+   "slug_en": "2026-12-08-dollar-near-21-month-high-as-risk-appetite-stays-fragile"
+  },
+  {
+   "date": "2026-12-08",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng lùi dưới mốc 3.800 USD/oz khi Phố Wall bán tháo và thị trường chờ Fed",
+   "summary": "Giá vàng giao ngay (vàng giao ngay) giao dịch quanh mức 3.777,30 USD/oz, giảm 16,80 USD tương đương 0,44% trong phiên gần nhất, khi làn sóng bán tháo cổ phiếu công nghệ và khẩu vị rủi ro suy yếu trên Phố Wall gây áp lực lên kim loại quý trước thềm quyết định lãi suất ngày 9/12.",
+   "reason": "Việc các quỹ và nhà đầu tư thu hẹp danh mục rủi ro, bán tháo cổ phiếu và tài sản để lấy tiền mặt đã kéo giá vàng và bạc sụt giảm trong ngắn hạn dù lợi suất trái phiếu và USD có biến động trái chiều. Về dài hạn, nhu cầu phòng ngừa rủi ro vĩ mô vẫn hiện hữu.",
+   "source": {
+    "name": "Gold retreats below $3,800, silver slides as Wall Street selloff deepens - Kitco PM Report | Kitco News",
+    "name_en": "Gold retreats below $3,800, silver slides as Wall Street selloff deepens - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/gold-retreats-below-3800-silver-slides-wall-street-selloff-deepens-kitco-pm"
+   },
+   "time_vn": "Thứ Ba 08/12/2026 20:27 giờ VN",
+   "title_en": "Gold retreats below $3,800, silver slides as Wall Street selloff deepens",
+   "summary_en": "Spot gold traded near $3,777.30 an ounce, down $16.80 or 0.44%, as a broad selloff in technology shares and weakening investor risk appetite pressured precious metals ahead of the Federal Reserve's interest rate decision on December 9.",
+   "reason_en": "Broad portfolio liquidation and equity selloffs pressured gold and silver in the near term as investors raised cash, while structural macroeconomic hedging demand remains intact over the long term.",
+   "time_en": "Tuesday, December 8, 2026, 08:27 EST",
+   "source2": {
+    "name": "China extends gold-buying streak to 25 months as central bank demand remains strong | Kitco News",
+    "name_en": "China extends gold-buying streak to 25 months as central bank demand remains strong | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-08 20:27",
+   "slug": "2026-12-08-vang-lui-duoi-moc-3-800-usd-oz-khi-pho-wall-ban-thao-va-thi",
+   "slug_en": "2026-12-08-gold-retreats-below-3-800-silver-slides-as-wall-street"
+  },
+  {
+   "date": "2026-12-08",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
    "title": "Vàng giao ngay lùi nhẹ đầu tuần khi thị trường chờ quyết định lãi suất của Fed",
    "summary": "Giá vàng giao ngay giao dịch quanh mức 3.763,32 USD/oz, giảm 0,84% trên biểu đồ ngày khi chịu áp lực từ đồng USD mạnh và tâm lý thận trọng trước cuộc họp chính sách của Fed. Theo Kitco (13:12 EST 7/12), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 5%. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 4/12/2026, tăng 1,71 tấn so với phiên trước (3/12/2026).",
    "reason": "Trong ngắn hạn, áp lực chốt lời và đồng USD duy trì ở mức cao quanh 104,7 đè nặng lên kim loại quý. Tuy nhiên, về dài hạn, việc kinh tế phát tín hiệu chậm lại cùng nhu cầu từ các ngân hàng trung ương vẫn tạo nền tảng hỗ trợ phòng thủ cho vàng.",
