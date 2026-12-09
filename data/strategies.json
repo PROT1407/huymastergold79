@@ -98,31 +98,31 @@
           "zone": "3.710 – 3.743",
           "sl": "dưới 3.703",
           "tp": "3.878–3.980",
-          "zone_en": "3.710 – 3.743",
-          "sl_en": "below 3.703",
-          "tp_en": "3.878–3.980"
+          "zone_en": "3,710 – 3,743",
+          "sl_en": "below 3,703",
+          "tp_en": "3,878–3,980"
         },
         "note": "Fed bồ câu hoặc tạm dừng: bật lên 3.878–3.980. Fed diều hâu: ép về 3.703, thủng 3.703 thì đứng ngoài. Không bán đuổi theo tin tăng lãi suất.",
         "price": "spot",
         "priceNote": "Giá giao ngay XAU/USD",
-        "trendText_en": "Gold is supported at 3,710–3,743 – leaning BUY toward 3,878–3,980 following the Fed decision",
-        "note_en": "Dovish or pause by Fed: rally to 3,878–3,980. Hawkish Fed: pressure down to 3,703; if 3,703 breaks, stay on the sidelines. Do not chase shorts on rate hike news."
+        "trendText_en": "Gold finds support at the 3,710–3,743 zone – leaning toward BUY targeting 3,878–3,980 following the Fed rate decision.",
+        "note_en": "If the Fed turns dovish or pauses: expect a bounce to 3,878–3,980. If the Fed is hawkish: look for a drop toward 3,703; if 3,703 breaks, step aside. Do not chase the market on rate hike news."
       },
-      "title_en": "Gold Dec 9 Market Overview: Fed at 2:00 AM Dec 10, support at 3,710–3,743, targeting 3,878–3,980",
-      "headline_en": "Gold Dec 9 Market Overview: Fed at 2:00 AM Dec 10, support at 3,710–3,743, targeting 3,878–3,980",
+      "title_en": "Gold Market Outlook for December 9: Fed Decision at 2:00 AM (Vietnam time) on December 10, Support Zone 3,710–3,743, Targeting 3,878–3,980",
+      "headline_en": "Gold Market Outlook for December 9: Fed Decision at 2:00 AM (Vietnam time) on December 10, Support Zone 3,710–3,743, Targeting 3,878–3,980",
       "session_en": "Daily Outlook",
       "url_en": "en/posts/2026-12-09-gold-plan-daily-outlook-1152.html",
       "physicalAdvice_en": "Wait for prices to pull back to the support zone before buying; do not chase news candles.",
-      "image_alt_en": "4-hour gold chart Dec 9: BUY support 3,710–3,743, resistance 3,800, target 3,878–3,980, SL below 3.703, base 3,500–3,570; Fed event at 2:00 AM Dec 10 (Vietnam time)",
+      "image_alt_en": "4-hour gold chart for December 9: BUY support zone 3,710–3,743, resistance at 3,800, targets 3,878–3,980, SL below 3,703, base at 3,500–3,570; Fed event at 2:00 AM (Vietnam time) on December 10.",
       "image_en": "img/charts/gold-2026-12-09-nhan-dinh-chung.jpg",
       "disclaimer_en": "Technical analysis for educational purposes only – not investment advice.",
       "dataTime_en": "Posted Dec 8, 2026, 11:52 PM ET (Daily Outlook).",
-      "trend_en": "Gold is supported at 3,710–3,743 – leaning BUY toward 3,878–3,980 following the Fed decision",
+      "trend_en": "Gold finds support at the 3,710–3,743 zone – leaning toward BUY targeting 3,878–3,980 following the Fed rate decision.",
       "entryZones_en": [
-        "Buy 3.710 – 3.743 | SL below 3.703 | TP 3.878–3.980"
+        "Buy 3,710 – 3,743 | SL below 3,703 | TP 3,878–3,980"
       ],
       "scenarios_en": [
-        "Plan: BUY 3.710 – 3.743 | SL below 3.703 | TP 3.878–3.980"
+        "Plan: BUY 3,710 – 3,743 | SL below 3,703 | TP 3,878–3,980"
       ],
       "article_en": {
         "sections": [
@@ -141,7 +141,7 @@
         }
       },
       "market_picture_en": {
-        "text": "The Fed will announce its decision at 2:00 AM Dec 10 (Vietnam time). The market has priced in roughly a 95% probability of a 25bp hike, so the impact from this hike is largely already reflected: this morning gold traded around 3.755–3.782 after failing several times to clear 3.800. The deciding factors will be the 2027 dot plot and whether a further hike occurs in January, which fed futures are currently pricing at about 67%. Underlying support remains intact: China's central bank (PBOC) bought gold for the 25th consecutive month, and with gold down 37% from its January peak of 5,602 to 3,530 on Nov 20, the 3,500–3,570 area is widely viewed by market participants as a major support floor.",
+        "text": "The Fed will announce its rate decision at 2:00 AM (Vietnam time) on December 10. The market has priced in roughly a 95% probability of a 25bp hike, meaning the pressure from this move is largely priced in: this morning, gold hovers around 3,755–3,782 after failing several times to clear 3,800. The determining factors will be the 2027 dot plot and whether another hike comes in January, which fed funds futures currently price at about 67%. Underlying support remains intact: China's central bank (PBOC) bought gold for the 25th consecutive month, and with gold having retreated 37% from its record high of 5,602 in January down to 3,530 on November 20, the 3,500–3,570 area is widely viewed as a major support floor.",
         "chips": [
           {
             "k": "XAU",
@@ -161,7 +161,7 @@
         ],
         "sources": [
           {
-            "name": "Kitco PM – Gold, silver pull back ahead of Fed decision; market prices ~95% chance of 25bp hike (Dec 8)",
+            "name": "Kitco PM – Gold, silver pull back ahead of Fed decision; market prices in ~95% chance of 25bp hike (Dec 8)",
             "url": "https://www.kitco.com/news/article/2026-12-08/gold-silver-retreat-ahead-fed-decision-wall-street-rebounds-kitco-pm-report"
           },
           {
@@ -169,11 +169,11 @@
             "url": "https://www.kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
           },
           {
-            "name": "Helious – Rate probabilities via futures: Jan 2027 25bp hike at 67% (Dec 9)",
+            "name": "Helious – Rate probabilities from futures: January 2027 25bp hike at 67% (Dec 9)",
             "url": "https://helious.io/fomc"
           },
           {
-            "name": "APMEX – Gold historic peak of $5,602.22 (Jan 28, 2026)",
+            "name": "APMEX – Gold historic peak at $5,602.22 (January 28, 2026)",
             "url": "https://www.apmex.com/gold-price"
           },
           {
