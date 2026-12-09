@@ -444,3 +444,12 @@ test('brackets the model copies from the ET markers are stripped from the output
   assert.equal(res.status, 200, res.raw);
   assert.equal(res.json.translation.title_en, 'Gold Dec 9: Fed at 2:00 PM ET on December 9, support 3,710–3,743');
 });
+
+test('bare "4h"/"1h" chart timeframes are not converted to ET, clock "Nh" with context is', () => {
+  const tfs = ['nến 4h', 'khung 1h', 'biểu đồ 4h', 'chart 4h', '4h', 'khung 4h, 1h'];
+  for (const t of tfs) assert.equal(convertVnToEt(t, '2026-12-09').expected.length, 0, t);
+  const clocks = { 'vào lúc 2h': '⟦2:00 PM ET⟧', 'lúc 20h': '⟦8:00 AM ET⟧', '2h sáng 10/12': '⟦2:00 PM ET on December 9⟧', 'mốc 8h tối': '⟦8:00 AM ET⟧', '20h30': '⟦8:30 AM ET⟧' };
+  for (const [t, want] of Object.entries(clocks)) assert.ok(convertVnToEt(t, '2026-12-09').text.includes(want), t);
+  assert.equal(convertVnToEt('nến 4h và lúc 2h sáng 10/12', '2026-12-09').text, 'nến 4h và lúc ⟦2:00 PM ET on December 9⟧');
+  assert.deepEqual(missingNumbers('nến 4h', 'the 4h candle', WINTER), []);
+});
