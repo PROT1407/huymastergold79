@@ -1,6 +1,111 @@
 {
   "strategies": [
     {
+      "id": "2026-12-09-nhan-dinh-chung",
+      "date": "2026-12-09",
+      "time": "11:52",
+      "session": "Nhận định chung",
+      "url": "bai/2026-12-09-nhan-dinh-vang-nhan-dinh-chung-1152.html",
+      "headline": "Vàng 9/12 nhận định chung: Fed 2h sáng 10/12, vùng đỡ 3.710–3.743, hướng tới 3.878–3.980",
+      "title": "Vàng 9/12 nhận định chung: Fed 2h sáng 10/12, vùng đỡ 3.710–3.743, hướng tới 3.878–3.980",
+      "image": "img/charts/gold-2026-12-09-nhan-dinh-chung.jpg",
+      "image_alt": "Biểu đồ vàng 4 giờ 9/12: vùng đỡ MUA 3.710–3.743, cản 3.800, mục tiêu 3.878–3.980, SL dưới 3.703, đáy 3.500–3.570; mốc Fed 02:00 ngày 10/12 giờ VN",
+      "article": {
+        "sections": [
+          {
+            "h": "Kế hoạch giao dịch",
+            "p": "🟢 MUA 3.710–3.743 | SL dưới 3.703 | TP 3.878–3.980"
+          }
+        ]
+      },
+      "trend": "Vàng được đỡ ở vùng 3.710–3.743 – nghiêng về MUA hướng tới 3.878–3.980 sau tin Fed",
+      "trendType": "up",
+      "support": [
+        3743,
+        3710,
+        3703,
+        3570,
+        3500
+      ],
+      "resistance": [
+        3800
+      ],
+      "entryZones": [
+        "Mua 3.710 – 3.743 | SL dưới 3.703 | TP 3.878–3.980"
+      ],
+      "sellZones": [],
+      "scenarios": [
+        "Kế hoạch: MUA 3.710–3.743 | SL dưới 3.703 | TP 3.878–3.980.",
+        "Fed bồ câu hoặc tạm dừng (sau 2h sáng): vàng được đỡ ở 3.710–3.743 rồi bật lên 3.878–3.980. Mua khi giá hồi về vùng đỡ, không mua đuổi.",
+        "Fed diều hâu: giá bị ép xuống thử 3.710, thủng thì về 3.703. Thủng 3.703 là kịch bản mua hỏng, đứng ngoài.",
+        "Đừng bán đuổi theo tin tăng lãi suất: cú tăng 25bp thị trường đã tính từ lâu, cái cần nghe là Fed nói gì về năm 2027.",
+        "3.710 là nền bứt phá tối 4/12 (đáy nến H1 3.706,6 lúc 21:00); sáng nay giá chạm 3.737,8 trong vùng đỡ rồi bật lại. Cản gần là 3.800.",
+        "Trung hạn: vàng còn chịu áp lực của chu kỳ tăng lãi suất nhưng có ngân hàng trung ương đỡ, nhiều khả năng đi ngang biên rộng chứ không rơi một chiều. Giá từng chọc xuống 3.430,1 (25/11) rồi bật lại.",
+        "Lịch (giờ VN): quyết định Fed 02:00 thứ 5 (10/12), họp báo 02:30; CPI Mỹ tháng 11 lúc 20:30 thứ 5 (10/12). Vào nhỏ quanh tin."
+      ],
+      "macro": [],
+      "market_picture": {
+        "text": "Fed công bố quyết định lúc 2h sáng 10/12 giờ VN. Thị trường đã tính gần 95% khả năng tăng 25bp, nên áp lực từ cú tăng này phần lớn đã xảy ra: sáng nay vàng quanh 3.755–3.782 sau mấy lần không qua nổi 3.800. Điều quyết định là dot plot 2027 và việc tháng 1 có tăng tiếp không, futures đang gán khoảng 67%. Lực đỡ vẫn còn: Trung Quốc (PBOC) mua vàng tháng thứ 25 liên tiếp, và vàng đã giảm 37% từ đỉnh 5.602 hồi tháng 1 về 3.530 ngày 20/11, nên vùng 3.500–3.570 nhiều bên xem là vùng đỡ lớn.",
+        "chips": [
+          {
+            "k": "XAU",
+            "v": "3.783 +0,70%",
+            "dir": "up"
+          },
+          {
+            "k": "DXY",
+            "v": "104,73",
+            "dir": "down"
+          },
+          {
+            "k": "US10Y",
+            "v": "5,00%",
+            "dir": "down"
+          }
+        ],
+        "sources": [
+          {
+            "name": "Kitco PM – Vàng, bạc lùi trước quyết định của Fed; thị trường tính ~95% tăng 25bp (08/12)",
+            "url": "https://www.kitco.com/news/article/2026-12-08/gold-silver-retreat-ahead-fed-decision-wall-street-rebounds-kitco-pm-report"
+          },
+          {
+            "name": "Kitco – Trung Quốc mua vàng tháng thứ 25 liên tiếp (07/12)",
+            "url": "https://www.kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
+          },
+          {
+            "name": "Helious – Xác suất lãi suất theo futures: tháng 1/2027 tăng 25bp 67% (09/12)",
+            "url": "https://helious.io/fomc"
+          },
+          {
+            "name": "APMEX – Đỉnh lịch sử của vàng 5.602,22 USD (28/01/2026)",
+            "url": "https://www.apmex.com/gold-price"
+          },
+          {
+            "name": "CNBC – Vàng giao ngay (XAU=)",
+            "url": "https://www.cnbc.com/quotes/XAU="
+          }
+        ]
+      },
+      "physicalAdvice": "Chờ giá hồi về vùng đỡ rồi mới mua, đừng đuổi theo nến tin.",
+      "notes": "Các mốc là giá giao ngay XAU/USD (CNBC XAU=), giờ VN. Nến H4. Nền bứt phá 4/12: đáy H1 3.706,6 (21:00) và 3.712,2 (22:00). Sáng 9/12 thấp nhất 3.737,8 (09:45), cao nhất 3.783,6 (11:10). Đáy 20/11 3.503,0; đáy 25/11 3.430,1.",
+      "dataTime": "Cập nhật ~11:50 ngày 09/12/2026 giờ VN. Nến giao ngay CNBC XAU=; DXY, US10Y từ CNBC; tin từ Kitco; xác suất lãi suất từ Helious.",
+      "disclaimer": "Nhận định kỹ thuật tham khảo, không phải lời khuyên đầu tư.",
+      "telegram_send": true,
+      "brief": true,
+      "summary": {
+        "trend": "up",
+        "trendText": "Vàng được đỡ ở vùng 3.710–3.743 – nghiêng về MUA hướng tới 3.878–3.980 sau tin Fed",
+        "buy": {
+          "zone": "3.710 – 3.743",
+          "sl": "dưới 3.703",
+          "tp": "3.878–3.980"
+        },
+        "note": "Fed bồ câu hoặc tạm dừng: bật lên 3.878–3.980. Fed diều hâu: ép về 3.703, thủng 3.703 thì đứng ngoài. Không bán đuổi theo tin tăng lãi suất.",
+        "price": "spot",
+        "priceNote": "Giá giao ngay XAU/USD"
+      }
+    },
+    {
       "id": "2026-12-08-tong-quan-2037",
       "date": "2026-12-08",
       "time": "20:37",
