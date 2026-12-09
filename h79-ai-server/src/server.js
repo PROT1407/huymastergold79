@@ -159,6 +159,14 @@ async function resolvePrevious(body, fetchImpl, dateVn, override) {
   }
 }
 
+// Dấu ⟦ ⟧ chỉ để máy dịch chép nguyên giờ ET; nếu máy chép cả dấu thì bỏ dấu ở đây.
+function stripMarkers(v) {
+  if (typeof v === 'string') return v.replace(/[⟦⟧]/g, '');
+  if (Array.isArray(v)) return v.map(stripMarkers);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, stripMarkers(x)]));
+  return v;
+}
+
 function createServer(options = {}) {
   const env = options.env || process.env;
   const fetchImpl = options.fetchImpl || globalThis.fetch;
@@ -238,7 +246,7 @@ function createServer(options = {}) {
       send(res, 502, { ok: false, error: 'Không dịch được lúc này. Vui lòng thử lại sau.', debug: { detail: 'gemini_failed', status: error && error.geminiStatus } });
       return;
     }
-    const parsed = parseTranslateJson(text);
+    const parsed = stripMarkers(parseTranslateJson(text));
     if (!parsed || typeof parsed.title_en !== 'string' || !parsed.title_en.trim()) {
       send(res, 422, { ok: false, error: 'Bản dịch không đúng định dạng.', debug: { detail: 'bad_json' } });
       return;

@@ -213,6 +213,9 @@ class DateTimeUs(unittest.TestCase):
         self.assertEqual(m.missing_numbers("lúc 20:30 ngày 15/7", "at 9:30 AM ET on July 15", ref="2026-07-15"), [])
         self.assertEqual(m.missing_numbers("lúc 20:30 ngày 15/7", "at 8:30 AM ET on July 15", ref="2026-07-15"), ["9:30 AM ET on July 15"])
 
+    def test_markers_stripped(self):
+        self.assertEqual(m.strip_markers({"a": ["at ⟦2:00 PM ET on December 9⟧"]}), {"a": ["at 2:00 PM ET on December 9"]})
+
     def test_vietnam_guard(self):
         from vi_guard import vietnam_mentions
         for bad in ("at 2:00 AM (Vietnam time)", "20:30 VN time", "at 8:30 PM VN", "UTC+7", "Hanoi", "giờ VN"):

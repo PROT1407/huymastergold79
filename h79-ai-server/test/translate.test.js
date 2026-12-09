@@ -437,3 +437,10 @@ test('vietnamMentions finds Vietnam wording and ignores normal words', () => {
   for (const bad of ['(Vietnam time)', '8:30 PM VN time', 'Hanoi', 'UTC+7', 'giờ VN']) assert.ok(vietnamMentions(bad).length, bad);
   for (const ok of ['2:00 PM ET on December 9', 'ENVY', 'CNN']) assert.deepEqual(vietnamMentions(ok), [], ok);
 });
+
+test('brackets the model copies from the ET markers are stripped from the output', async () => {
+  const withBrackets = { ...fedEnOk, title_en: 'Gold Dec 9: Fed at ⟦2:00 PM ET on December 9⟧, support 3,710–3,743' };
+  const { res } = await postMp(fedPost, withBrackets);
+  assert.equal(res.status, 200, res.raw);
+  assert.equal(res.json.translation.title_en, 'Gold Dec 9: Fed at 2:00 PM ET on December 9, support 3,710–3,743');
+});
