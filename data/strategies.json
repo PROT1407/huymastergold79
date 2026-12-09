@@ -98,11 +98,40 @@
         "buy": {
           "zone": "3.710 – 3.743",
           "sl": "dưới 3.703",
-          "tp": "3.878–3.980"
+          "tp": "3.878–3.980",
+          "zone_en": "3,710 – 3,743",
+          "sl_en": "below 3,703",
+          "tp_en": "3,878–3,980"
         },
         "note": "Fed bồ câu hoặc tạm dừng: bật lên 3.878–3.980. Fed diều hâu: ép về 3.703, thủng 3.703 thì đứng ngoài. Không bán đuổi theo tin tăng lãi suất.",
         "price": "spot",
-        "priceNote": "Giá giao ngay XAU/USD"
+        "priceNote": "Giá giao ngay XAU/USD",
+        "trendText_en": "Gold finds support at 3,710–3,743 — biased toward BUY targeting 3,878–3,980 following the Fed rate decision.",
+        "note_en": "Dovish or pause Fed: rallies to 3,878–3,980. Hawkish Fed: dips toward 3,703; if 3,703 breaks, stay sidelined. Do not chase shorts on a rate hike."
+      },
+      "title_en": "Gold Market Outlook for December 9: Fed Decision at 2:00 AM (Vietnam time) on December 10, Support at 3,710–3,743, Targeting 3,878–3,980",
+      "headline_en": "Gold Market Outlook for December 9: Fed Decision at 2:00 AM (Vietnam time) on December 10, Support at 3,710–3,743, Targeting 3,878–3,980",
+      "session_en": "Daily Outlook",
+      "url_en": "en/posts/2026-12-09-gold-plan-daily-outlook-1152.html",
+      "physicalAdvice_en": "Wait for prices to pull back to support before buying, and avoid chasing news candles.",
+      "image_alt_en": "4-hour gold chart for December 9: BUY support zone 3,710–3,743, resistance at 3,800, targets 3,878–3,980, SL below 3,703, base at 3,500–3,570; Fed milestone at 2:00 AM (Vietnam time) on December 10",
+      "image_en": "img/charts/gold-2026-12-09-nhan-dinh-chung.jpg",
+      "disclaimer_en": "Technical analysis for educational purposes only – not investment advice.",
+      "dataTime_en": "Posted Dec 8, 2026, 11:52 PM ET (Daily Outlook).",
+      "trend_en": "Gold finds support at 3,710–3,743 — biased toward BUY targeting 3,878–3,980 following the Fed rate decision.",
+      "entryZones_en": [
+        "Buy 3,710 – 3,743 | SL below 3,703 | TP 3,878–3,980"
+      ],
+      "scenarios_en": [
+        "Plan: BUY 3,710 – 3,743 | SL below 3,703 | TP 3,878–3,980"
+      ],
+      "article_en": {
+        "sections": [
+          {
+            "h": "Trading Plan",
+            "p": "🟢 BUY 3,710–3,743 | SL below 3,703 | TP 3,878–3,980"
+          }
+        ]
       }
     },
     {
