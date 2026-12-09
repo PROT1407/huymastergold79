@@ -277,6 +277,12 @@ class MarketPicture(unittest.TestCase):
         self.assertEqual(mp["chips"][0]["dir"], "up")
         self.assertEqual(MP_POST["market_picture"]["chips"][0]["v"], "3.783 +0,70%")  # VN untouched
 
+    def test_vietnamese_style_thousands_in_market_picture_become_us_style(self):
+        tr = json.loads(json.dumps(MP_EN_OK))
+        tr["market_picture_en"]["text"] = "Gold traded around 3.755–3.782 and the 5,602 peak."
+        out = m.apply_translation(MP_POST, tr)
+        self.assertEqual(out["market_picture_en"]["text"], "Gold traded around 3,755–3,782 and the 5,602 peak.")
+
     def test_missing_market_picture_is_fine(self):
         self.assertEqual(m.validate_translation(VN_PLAN_POST, EN_PLAN_OK), [])
         self.assertNotIn("market_picture_en", m.apply_translation(VN_PLAN_POST, EN_PLAN_OK))
