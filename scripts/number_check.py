@@ -185,6 +185,31 @@ def convert_vn_to_et(text: str, ref=None) -> dict:
             "expected": [e for x in lines for e in x["expected"]]}
 
 
+
+# "4h", "1h" có thể là khung nến. Chỉ coi là giờ đồng hồ khi có phút (20h30) hoặc ngữ cảnh giờ (lúc, sáng/chiều/tối/đêm, giờ VN, ngày đi liền).
+_TF_BEFORE = re.compile(r"(?<!" + L + r")(?:nến|khung|biểu\s*đồ|chart|timeframe|H)\s*(?:\d+\s*[hg]\s*[,/&–—-]?\s*)*$", re.I)
+_TF_AFTER = re.compile(r"^\s*(?:nến|khung|timeframe|candle)(?!" + L + r")", re.I)
+_CTX_BEFORE = re.compile(r"(?<!" + L + r")(?:lúc|vào|từ|đến|tới|sau|trước|rạng\s+sáng|sáng|trưa|chiều|tối|đêm|giờ\s*(?:VN|Việt\s*Nam))\s*[\s,:–—-]*$", re.I)
+_CTX_AFTER = re.compile(r"^\s*(?:rạng\s+sáng|sáng|trưa|chiều|tối|đêm)(?!" + L + r")|^\s*[,(]?\s*(?:giờ\s*(?:VN|Việt\s*Nam)|(?:VN|Vietnam)\s*time)", re.I)
+_DATE_BEFORE = re.compile(r"(?<![\d/.,])\d{1,2}/\d{1,2}(?:/\d{2,4})?\s*[\s,:–—-]*(?:lúc\s*)?$")
+
+
+def _is_timeframe_label(s: str, t: dict, dates: list) -> bool:
+    raw = s[t["start"]:t["end"]]
+    if not re.fullmatch(r"\s*\d{1,2}\s*[hg]\s*", raw, flags=re.I):
+        return False
+    before = s[max(0, t["start"] - 30):t["start"]]
+    after = s[t["end"]:t["end"] + 20]
+    if _TF_BEFORE.search(before) or _TF_AFTER.match(after):
+        return True
+    if _CTX_BEFORE.search(before) or _CTX_AFTER.match(after) or _DATE_BEFORE.search(before):
+        return False
+    for d in dates:
+        if (d["start"] >= t["end"] and d["start"] - t["end"] <= 20) or (d["end"] <= t["start"] and t["start"] - d["end"] <= 20):
+            return False
+    return True
+
+
 def _convert_vn_line(text: str, ref=None) -> dict:
     """Thay mỗi giờ VN (kèm ngày đi liền, "giờ VN") bằng dấu ⟦giờ ET⟧.
     Trả về {text (có dấu), stripped (bỏ mốc), expected (các mốc ET bản Anh phải có)}."""
@@ -201,6 +226,8 @@ def _convert_vn_line(text: str, ref=None) -> dict:
         if any(_overlaps(t["start"], t["end"], a, b) for a, b in urls):
             continue
         if _ET_TAIL.match(s[t["end"]:]):
+            continue
+        if _is_timeframe_label(s, t, dates):
             continue
         start, end, mod = t["start"], t["end"], None
         m = _MOD_AFTER.match(s[end:])

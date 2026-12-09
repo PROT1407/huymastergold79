@@ -174,6 +174,27 @@ function convertVnToEt(text, ref) {
   return { text: lines.map((x) => x.text).join('\n'), stripped: lines.map((x) => x.stripped).join('\n'), expected: [].concat(...lines.map((x) => x.expected)) };
 }
 
+
+// "4h", "1h" có thể là khung nến. Chỉ coi là giờ đồng hồ khi có phút (20h30) hoặc ngữ cảnh giờ (lúc, sáng/chiều/tối/đêm, giờ VN, ngày đi liền).
+const TF_BEFORE = /(?<![\p{L}])(?:nến|khung|biểu\s*đồ|chart|timeframe|H)\s*(?:\d+\s*[hg]\s*[,/&–—-]?\s*)*$/iu;
+const TF_AFTER = /^\s*(?:nến|khung|timeframe|candle)(?![\p{L}])/iu;
+const CTX_BEFORE = /(?<![\p{L}])(?:lúc|vào|từ|đến|tới|sau|trước|rạng\s+sáng|sáng|trưa|chiều|tối|đêm|giờ\s*(?:VN|Việt\s*Nam))\s*[\s,:–—-]*$/iu;
+const CTX_AFTER = /^\s*(?:rạng\s+sáng|sáng|trưa|chiều|tối|đêm)(?![\p{L}])|^\s*[,(]?\s*(?:giờ\s*(?:VN|Việt\s*Nam)|(?:VN|Vietnam)\s*time)/iu;
+const DATE_BEFORE = /(?<![\d\/.,])\d{1,2}\/\d{1,2}(?:\/\d{2,4})?\s*[\s,:–—-]*(?:lúc\s*)?$/;
+
+function isTimeframeLabel(str, t, dates) {
+  const raw = str.slice(t.start, t.end);
+  if (!/^\s*\d{1,2}\s*[hg]\s*$/i.test(raw)) return false; // có phút -> giờ đồng hồ
+  const before = str.slice(Math.max(0, t.start - 30), t.start);
+  const after = str.slice(t.end, t.end + 20);
+  if (TF_BEFORE.test(before) || TF_AFTER.test(after)) return true;
+  if (CTX_BEFORE.test(before) || CTX_AFTER.test(after) || DATE_BEFORE.test(before)) return false;
+  for (const d of dates) {
+    if ((d.start >= t.end && d.start - t.end <= 20) || (d.end <= t.start && t.start - d.end <= 20)) return false;
+  }
+  return true; // "4h" đứng một mình, không có ngữ cảnh giờ
+}
+
 function convertVnLine(text, ref) {
   const str = String(text || '');
   const r = parseRef(ref);
@@ -190,6 +211,7 @@ function convertVnLine(text, ref) {
   for (const t of items.filter((x) => x.kind === 'time')) {
     if (urls.some(([a, b]) => overlaps(t.start, t.end, a, b))) continue;
     if (ET_TAIL.test(str.slice(t.end))) continue;
+    if (isTimeframeLabel(str, t, dates)) continue;
     let start = t.start;
     let end = t.end;
     let mod = null;

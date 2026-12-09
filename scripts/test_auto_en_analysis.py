@@ -213,6 +213,14 @@ class DateTimeUs(unittest.TestCase):
         self.assertEqual(m.missing_numbers("lúc 20:30 ngày 15/7", "at 9:30 AM ET on July 15", ref="2026-07-15"), [])
         self.assertEqual(m.missing_numbers("lúc 20:30 ngày 15/7", "at 8:30 AM ET on July 15", ref="2026-07-15"), ["9:30 AM ET on July 15"])
 
+    def test_timeframe_labels(self):
+        from number_check import convert_vn_to_et
+        for t in ("nến 4h", "khung 1h", "biểu đồ 4h", "chart 4h", "4h", "khung 4h, 1h"):
+            self.assertEqual(convert_vn_to_et(t, "2026-12-09")["expected"], [], t)
+        self.assertEqual(convert_vn_to_et("vào lúc 2h", "2026-12-09")["text"], "vào lúc ⟦2:00 PM ET⟧")
+        self.assertEqual(convert_vn_to_et("lúc 20h", "2026-12-09")["text"], "lúc ⟦8:00 AM ET⟧")
+        self.assertEqual(convert_vn_to_et("nến 4h và lúc 2h sáng 10/12", "2026-12-09")["text"], "nến 4h và lúc ⟦2:00 PM ET on December 9⟧")
+
     def test_markers_stripped(self):
         self.assertEqual(m.strip_markers({"a": ["at ⟦2:00 PM ET on December 9⟧"]}), {"a": ["at 2:00 PM ET on December 9"]})
 
