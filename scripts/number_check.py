@@ -1,12 +1,16 @@
 """Kiểm tra số liệu giữa bài Việt và bản dịch Anh (bản Python của h79-ai-server/src/number-check.js).
 
-Giá/số liệu phải khớp y nguyên. Riêng ngày (d/m kiểu Việt) và giờ (24h) được
-coi là khớp khi bản Anh viết theo kiểu Mỹ/quốc tế: "December 10", "Dec 10",
-"10 December", "12/10" (m/d), "8:30 PM", "8 PM", ...
+Giá/số liệu phải khớp y nguyên. Ngày (d/m kiểu Việt) khớp khi bản Anh viết kiểu Mỹ/quốc tế:
+"December 10", "Dec 10", "10 December", "12/10" (m/d).
+GIỜ: bài Việt luôn là giờ VN (UTC+7). Bản Anh dùng giờ New York (ET, tự tính DST), nên mọi giờ
+trong bài Việt được đổi sang ET (kèm ngày nếu bài ghi ngày đi liền) và bản Anh phải chứa đúng
+giờ ET đó: 02:00 10/12 giờ VN -> "2:00 PM ET" ngày "December 9".
 """
 from __future__ import annotations
 
 import re
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 MONTH_NAMES = [
     ["january", "jan"], ["february", "feb"], ["march", "mar"], ["april", "apr"], ["may"],
@@ -118,6 +122,148 @@ def vi_date_times(text: str) -> list[dict]:
         if h <= 23 and mi <= 59:
             add(m.start(), m.end(), kind="time", hour=h, minute=mi)
     return sorted(found, key=lambda x: x["start"])
+
+
+
+# ---------- Đổi giờ VN -> ET (America/New_York, có DST) ----------
+MONTH_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+_ET = ZoneInfo("America/New_York")
+_ET_TAIL = re.compile(r"^\s*(?:ET|EST|EDT|GMT|UTC|CET|CEST)(?!" + L + r")", re.I)
+_MOD_AFTER = re.compile(r"^\s*(rạng\s+sáng|sáng|trưa|chiều|tối|đêm)(?!" + L + r")(?!\s*(?:nay|qua|mai|hôm)(?!" + L + r"))", re.I)
+_MOD_BEFORE = re.compile(r"(?<!" + L + r")(rạng\s+sáng|sáng|trưa|chiều|tối|đêm)\s*$", re.I)
+_VN_TAG = re.compile(r"^\s*[,(]?\s*(?:theo\s+)?(?:giờ\s*(?:VN|Việt\s*Nam)|(?:VN|Vietnam)\s*time)\s*\)?", re.I)
+_DATE_LEAD = re.compile(r"(?<!" + L + r")(?:ngày|vào\s+ngày|vào|lúc)\s+$", re.I)
+_GAP_AFTER = re.compile(
+    r"^[\s,:–—\-(]*(?:(?:lúc|vào|ngày|rạng\s+sáng|sáng|trưa|chiều|tối|đêm)\s*)*"
+    r"(?:thứ\s*(?:\d|hai|ba|tư|năm|sáu|bảy)\s*|chủ\s*nhật\s*)?[\s,:–—\-(]*$", re.I)
+
+
+def _parse_ref(ref):
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", str(ref or ""))
+    if m:
+        return int(m.group(1)), int(m.group(2)), int(m.group(3))
+    n = datetime.now(timezone.utc)
+    return n.year, n.month, n.day
+
+
+def _apply_day_part(h: int, mod) -> int:
+    w = re.sub(r"\s+", " ", str(mod or "").lower())
+    if not w:
+        return h
+    if w in ("chiều", "tối") and h < 12:
+        return h + 12
+    if w == "trưa" and 1 <= h <= 4:
+        return h + 12
+    if w == "đêm":
+        if h == 12:
+            return 0
+        if 6 <= h < 12:
+            return h + 12
+    if w in ("sáng", "rạng sáng") and h == 12:
+        return 0
+    return h
+
+
+def vn_to_et(year, month, day, hour, minute) -> dict:
+    vn = datetime(year, month, day, tzinfo=timezone.utc) + timedelta(hours=hour - 7, minutes=minute)
+    et = vn.astimezone(_ET)
+    return {"year": et.year, "month": et.month, "day": et.day, "hour": et.hour, "minute": et.minute}
+
+
+def et_label(et: dict, with_date: bool) -> str:
+    h12 = et["hour"] % 12 or 12
+    ap = "AM" if et["hour"] < 12 else "PM"
+    out = f"{h12}:{et['minute']:02d} {ap} ET"
+    if with_date:
+        out += f" on {MONTH_FULL[et['month'] - 1]} {et['day']}"
+    return out
+
+
+def convert_vn_to_et(text: str, ref=None) -> dict:
+    lines = [_convert_vn_line(ln, ref) for ln in str(text or "").split("\n")]
+    return {"text": "\n".join(x["text"] for x in lines), "stripped": "\n".join(x["stripped"] for x in lines),
+            "expected": [e for x in lines for e in x["expected"]]}
+
+
+def _convert_vn_line(text: str, ref=None) -> dict:
+    """Thay mỗi giờ VN (kèm ngày đi liền, "giờ VN") bằng dấu ⟦giờ ET⟧.
+    Trả về {text (có dấu), stripped (bỏ mốc), expected (các mốc ET bản Anh phải có)}."""
+    s = str(text or "")
+    ry, rm, rd = _parse_ref(ref)
+    items = vi_date_times(s)
+    urls = [(m.start(), m.end()) for m in re.finditer(r"https?://\S+", s)]
+    dates = [x for x in items if x["kind"] == "date"]
+    used: set[int] = set()
+    edits: list[dict] = []
+    expected: list[dict] = []
+    last_end = 0
+    for t in [x for x in items if x["kind"] == "time"]:
+        if any(_overlaps(t["start"], t["end"], a, b) for a, b in urls):
+            continue
+        if _ET_TAIL.match(s[t["end"]:]):
+            continue
+        start, end, mod = t["start"], t["end"], None
+        m = _MOD_AFTER.match(s[end:])
+        if m:
+            mod = m.group(1)
+            end += m.end()
+        else:
+            b = _MOD_BEFORE.search(s[:start])
+            if b and start - len(b.group(0)) >= last_end:
+                mod = b.group(1)
+                start -= len(b.group(0))
+        hour = _apply_day_part(t["hour"], mod)
+        minute = t["minute"] or 0
+        m = _VN_TAG.match(s[end:])
+        if m:
+            end += m.end()
+        date = None
+        for d in dates:
+            if id(d) in used:
+                continue
+            if d["start"] >= end and d["start"] - end <= 20 and _GAP_AFTER.match(s[end:d["start"]]):
+                opened = "(" in s[end:d["start"]]
+                date, end = d, d["end"]
+                if opened and s[end:end + 1] == ")":
+                    end += 1
+                tg = _VN_TAG.match(s[end:])
+                if tg:
+                    end += tg.end()
+                break
+        if date is None:
+            for d in dates:
+                if id(d) in used:
+                    continue
+                if d["end"] <= start and start - d["end"] <= 20 and d["start"] >= last_end and _GAP_AFTER.match(s[d["end"]:start]):
+                    date, start = d, d["start"]
+                    lead = _DATE_LEAD.search(s[last_end:start])
+                    if lead:
+                        start -= len(lead.group(0))
+                    break
+        if start < last_end:
+            continue
+        y, mo, dd = ry, rm, rd
+        if date:
+            mo, dd = date["month"], date["day"]
+            if date.get("year") is not None:
+                y = date["year"]
+            else:
+                y = ry + 1 if mo < rm - 6 else ry - 1 if mo > rm + 6 else ry
+            used.add(id(date))
+        et = vn_to_et(y, mo, dd, hour, minute)
+        label = et_label(et, bool(date))
+        edits.append({"start": start, "end": end, "label": label})
+        expected.append({"hour": et["hour"], "minute": et["minute"],
+                         "month": et["month"] if date else None, "day": et["day"] if date else None, "label": label})
+        last_end = end
+    marked, stripped, pos = "", "", 0
+    for e in edits:
+        marked += s[pos:e["start"]] + "⟦" + e["label"] + "⟧"
+        stripped += s[pos:e["start"]] + " "
+        pos = e["end"]
+    marked += s[pos:]
+    stripped += s[pos:]
+    return {"text": marked, "stripped": stripped, "expected": expected}
 
 
 def _hour12to24(h: int, ampm: str):
@@ -233,12 +379,29 @@ def _component_role(vi_item: dict, span: dict):
     return None
 
 
-def missing_numbers(src: str, dst: str) -> list[str]:
-    src_s, dst_s = str(src or ""), str(dst or "")
+def missing_et_times(src: str, dst: str, ref=None) -> list[str]:
+    """Kiểm riêng từng cặp trường: giờ ET phải có ngay trong trường đó."""
+    conv = convert_vn_to_et(src, ref)
+    if not conv["expected"]:
+        return []
+    en = en_date_times(str(dst or ""))
+    out: list[str] = []
+    for e in conv["expected"]:
+        time_ok = any(x["kind"] == "time" and x["hour"] == e["hour"]
+                      and (x["minute"] == e["minute"] or (e["minute"] == 0 and x["minute"] is None)) for x in en)
+        date_ok = e["day"] is None or any(x["kind"] == "date" and x["day"] == e["day"] and x["month"] == e["month"] for x in en)
+        if not (time_ok and date_ok) and e["label"] not in out:
+            out.append(e["label"])
+    return out
+
+
+def missing_numbers(src: str, dst: str, ref=None) -> list[str]:
+    conv = convert_vn_to_et(src, ref)
+    src_s, dst_s = conv["stripped"], str(dst or "")
     have = set(number_values(dst_s))
     src_nums = number_spans(src_s)
     vi = vi_date_times(src_s)
-    en = en_date_times(dst_s) if vi else []
+    en = en_date_times(dst_s) if (vi or conv["expected"]) else []
     covered_ids: set[int] = set()
     for item in vi:
         covered = _covered_by(item, en)
@@ -262,4 +425,10 @@ def missing_numbers(src: str, dst: str) -> list[str]:
             continue
         if v not in missing:
             missing.append(v)
+    for e in conv["expected"]:
+        time_ok = any(x["kind"] == "time" and x["hour"] == e["hour"]
+                      and (x["minute"] == e["minute"] or (e["minute"] == 0 and x["minute"] is None)) for x in en)
+        date_ok = e["day"] is None or any(x["kind"] == "date" and x["day"] == e["day"] and x["month"] == e["month"] for x in en)
+        if not (time_ok and date_ok) and e["label"] not in missing:
+            missing.append(e["label"])
     return missing

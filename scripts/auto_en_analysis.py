@@ -25,8 +25,8 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from number_check import missing_numbers, number_values  # noqa: E402
-from vi_guard import vietnamese_leftovers  # noqa: E402
+from number_check import missing_et_times, missing_numbers, number_values  # noqa: E402
+from vi_guard import vietnam_mentions, vietnamese_leftovers  # noqa: E402
 VN = ZoneInfo("Asia/Ho_Chi_Minh")
 NY = ZoneInfo("America/New_York")
 DISC_EN = "Technical analysis for educational purposes only – not investment advice."
@@ -346,9 +346,31 @@ def validate_translation(src: dict, trans: dict) -> list[str]:
             errors.append("market_picture_sources")
     if FORBIDDEN.search(dest_text(trans) or ""):
         errors.append("forbidden")
-    miss = missing_numbers(source_text(src), dest_text(trans))
+    miss = missing_numbers(source_text(src), dest_text(trans), ref=src.get("date"))
+    ref = src.get("date")
+    s_art = ((src.get("summary") or {}))
+    pairs = [(src.get("title") or "", trans.get("title_en") or ""),
+             (s_art.get("trendText") or "", trans.get("trendText_en") or ""),
+             (s_art.get("note") or "", trans.get("note_en") or ""),
+             (src.get("physicalAdvice") or "", trans.get("physicalAdvice_en") or ""),
+             (src.get("image_alt") or "", trans.get("image_alt_en") or "")]
+    for a, b in zip(src_secs, dst_secs):
+        pairs.append(((a.get("h") or "") + " " + (a.get("p") or ""), (b.get("h") or "") + " " + (b.get("p") or "")))
+    if src_mp and isinstance(trans.get("market_picture_en"), dict):
+        pairs.append((src_mp.get("text") or "", trans["market_picture_en"].get("text") or ""))
+    for a, b in pairs:
+        for lab in missing_et_times(a, b, ref):
+            if lab not in miss:
+                miss.append(lab)
     if miss:
         errors.append("numbers:" + ",".join(miss))
+    vn = vietnam_mentions(dest_text(trans))
+    try:
+        vn += [w for w in vietnam_mentions(published_en_text(apply_translation(src, trans))) if w not in vn]
+    except ValueError:
+        pass
+    if vn:
+        errors.append("vietnam:" + ",".join(vn[:10]))
     vi = vietnamese_leftovers(dest_text(trans))
     plan_en = trans.get("plan_en") if isinstance(trans.get("plan_en"), dict) else {}
     for side in ("sell", "buy"):

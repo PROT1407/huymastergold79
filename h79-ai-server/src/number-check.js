@@ -1,9 +1,11 @@
 'use strict';
 
 // Kiểm tra số liệu giữa bài Việt và bản dịch Anh.
-// Giá/số liệu phải khớp y nguyên. Riêng ngày (d/m kiểu Việt) và giờ (24h) được
-// coi là khớp khi bản Anh viết theo kiểu Mỹ/quốc tế: "December 10", "Dec 10",
-// "10 December", "12/10" (m/d), "8:30 PM", "8 PM", ...
+// Giá/số liệu phải khớp y nguyên. Ngày (d/m kiểu Việt) khớp khi bản Anh viết kiểu Mỹ/quốc tế:
+// "December 10", "Dec 10", "10 December", "12/10" (m/d).
+// GIỜ: bài Việt luôn là giờ VN (UTC+7). Bản Anh dùng giờ New York (ET, tự tính DST), nên mọi giờ
+// trong bài Việt được đổi sang ET (kèm ngày nếu bài ghi ngày đi liền) và bản Anh phải chứa đúng
+// giờ ET đó: 02:00 10/12 giờ VN → "2:00 PM ET" ngày "December 9".
 
 const MONTH_NAMES = [
   ['january', 'jan'], ['february', 'feb'], ['march', 'mar'], ['april', 'apr'], ['may'],
@@ -124,6 +126,131 @@ function viDateTimes(text) {
     if (h <= 23 && mi <= 59) add(m.index, m.index + m[0].length, { kind: 'time', hour: h, minute: mi });
   }
   return found.sort((a, b) => a.start - b.start);
+}
+
+
+// ---------- Đổi giờ VN -> ET (America/New_York, có DST) ----------
+const MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ET_FMT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+const ET_TAIL = /^\s*(?:ET|EST|EDT|GMT|UTC|CET|CEST)(?![\p{L}])/iu;
+const MOD_AFTER = /^\s*(rạng\s+sáng|sáng|trưa|chiều|tối|đêm)(?![\p{L}])(?!\s*(?:nay|qua|mai|hôm)(?![\p{L}]))/iu;
+const MOD_BEFORE = /(?<![\p{L}])(rạng\s+sáng|sáng|trưa|chiều|tối|đêm)\s*$/iu;
+const VN_TAG = /^\s*[,(]?\s*(?:theo\s+)?(?:giờ\s*(?:VN|Việt\s*Nam)|(?:VN|Vietnam)\s*time)\s*\)?/iu;
+const DATE_LEAD = /(?<![\p{L}])(?:ngày|vào\s+ngày|vào|lúc)\s+$/iu;
+const GAP_AFTER = /^[\s,:–—\-(]*(?:(?:lúc|vào|ngày|rạng\s+sáng|sáng|trưa|chiều|tối|đêm)\s*)*(?:thứ\s*(?:\d|hai|ba|tư|năm|sáu|bảy)\s*|chủ\s*nhật\s*)?[\s,:–—\-(]*$/iu;
+
+function parseRef(ref) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ref || ''));
+  if (m) return { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) };
+  const n = new Date();
+  return { year: n.getUTCFullYear(), month: n.getUTCMonth() + 1, day: n.getUTCDate() };
+}
+
+function applyDayPart(h, mod) {
+  const w = String(mod || '').toLowerCase().replace(/\s+/g, ' ');
+  if (!w) return h;
+  if ((w === 'chiều' || w === 'tối') && h < 12) return h + 12;
+  if (w === 'trưa' && h >= 1 && h <= 4) return h + 12;
+  if (w === 'đêm') { if (h === 12) return 0; if (h >= 6 && h < 12) return h + 12; }
+  if ((w === 'sáng' || w === 'rạng sáng') && h === 12) return 0;
+  return h;
+}
+
+function vnToEt(year, month, day, hour, minute) {
+  const t = new Date(Date.UTC(year, month - 1, day, hour - 7, minute));
+  const p = Object.fromEntries(ET_FMT.formatToParts(t).filter((x) => x.type !== 'literal').map((x) => [x.type, Number(x.value)]));
+  return { year: p.year, month: p.month, day: p.day, hour: p.hour % 24, minute: p.minute };
+}
+
+function etLabel(et, withDate) {
+  const h12 = et.hour % 12 || 12;
+  const ap = et.hour < 12 ? 'AM' : 'PM';
+  return `${h12}:${String(et.minute).padStart(2, '0')} ${ap} ET` + (withDate ? ` on ${MONTH_FULL[et.month - 1]} ${et.day}` : '');
+}
+
+// Thay mỗi giờ VN (kèm ngày đi liền, "giờ VN") bằng dấu ⟦giờ ET⟧. Trả về văn bản có dấu, văn bản đã bỏ mốc, và danh sách mốc ET cần có.
+function convertVnToEt(text, ref) {
+  const lines = String(text || '').split('\n').map((ln) => convertVnLine(ln, ref));
+  return { text: lines.map((x) => x.text).join('\n'), stripped: lines.map((x) => x.stripped).join('\n'), expected: [].concat(...lines.map((x) => x.expected)) };
+}
+
+function convertVnLine(text, ref) {
+  const str = String(text || '');
+  const r = parseRef(ref);
+  const items = viDateTimes(str);
+  const urls = [];
+  const ure = /https?:\/\/\S+/g;
+  let um;
+  while ((um = ure.exec(str))) urls.push([um.index, um.index + um[0].length]);
+  const dates = items.filter((x) => x.kind === 'date');
+  const usedDates = new Set();
+  const edits = [];
+  const expected = [];
+  let lastEnd = 0;
+  for (const t of items.filter((x) => x.kind === 'time')) {
+    if (urls.some(([a, b]) => overlaps(t.start, t.end, a, b))) continue;
+    if (ET_TAIL.test(str.slice(t.end))) continue;
+    let start = t.start;
+    let end = t.end;
+    let mod = null;
+    let m = MOD_AFTER.exec(str.slice(end));
+    if (m) { mod = m[1]; end += m[0].length; } else {
+      const b = MOD_BEFORE.exec(str.slice(0, start));
+      if (b && start - b[0].length >= lastEnd) { mod = b[1]; start -= b[0].length; }
+    }
+    const hour = applyDayPart(t.hour, mod);
+    const minute = t.minute == null ? 0 : t.minute;
+    m = VN_TAG.exec(str.slice(end));
+    if (m) end += m[0].length;
+    let date = null;
+    for (const d of dates) {
+      if (usedDates.has(d)) continue;
+      if (d.start >= end && d.start - end <= 20 && GAP_AFTER.test(str.slice(end, d.start))) {
+        const open = str.slice(end, d.start).includes('(');
+        date = d; end = d.end;
+        if (open && str[end] === ')') end += 1;
+        const tg = VN_TAG.exec(str.slice(end));
+        if (tg) end += tg[0].length;
+        break;
+      }
+    }
+    if (!date) {
+      for (const d of dates) {
+        if (usedDates.has(d)) continue;
+        if (d.end <= start && start - d.end <= 20 && d.start >= lastEnd && GAP_AFTER.test(str.slice(d.end, start))) {
+          date = d; start = d.start;
+          const lead = DATE_LEAD.exec(str.slice(lastEnd, start));
+          if (lead) start -= lead[0].length;
+          break;
+        }
+      }
+    }
+    if (start < lastEnd) continue;
+    let y = r.year;
+    let mo = r.month;
+    let dd = r.day;
+    if (date) {
+      mo = date.month; dd = date.day;
+      y = date.year != null ? date.year : (mo < r.month - 6 ? r.year + 1 : mo > r.month + 6 ? r.year - 1 : r.year);
+      usedDates.add(date);
+    }
+    const et = vnToEt(y, mo, dd, hour, minute);
+    const label = etLabel(et, !!date);
+    edits.push({ start, end, label });
+    expected.push({ hour: et.hour, minute: et.minute, month: date ? et.month : null, day: date ? et.day : null, label });
+    lastEnd = end;
+  }
+  let marked = '';
+  let stripped = '';
+  let pos = 0;
+  for (const e of edits) {
+    marked += str.slice(pos, e.start) + '⟦' + e.label + '⟧';
+    stripped += str.slice(pos, e.start) + ' ';
+    pos = e.end;
+  }
+  marked += str.slice(pos);
+  stripped += str.slice(pos);
+  return { text: marked, stripped, expected };
 }
 
 function hour12to24(h, ampm) {
@@ -247,13 +374,28 @@ function componentRole(viItem, span) {
   return null;
 }
 
-function missingNumbers(src, dst) {
-  const srcStr = String(src || '');
+// Kiểm riêng từng cặp trường (tiêu đề ↔ title_en, đoạn ↔ đoạn…): giờ ET phải có ngay trong trường đó.
+function missingEtTimes(src, dst, ref) {
+  const conv = convertVnToEt(src, ref);
+  if (!conv.expected.length) return [];
+  const en = enDateTimes(String(dst || ''));
+  const out = [];
+  conv.expected.forEach((e) => {
+    const timeOk = en.some((x) => x.kind === 'time' && x.hour === e.hour && (x.minute === e.minute || (e.minute === 0 && x.minute === null)));
+    const dateOk = e.day == null || en.some((x) => x.kind === 'date' && x.day === e.day && x.month === e.month);
+    if (!(timeOk && dateOk) && !out.includes(e.label)) out.push(e.label);
+  });
+  return out;
+}
+
+function missingNumbers(src, dst, opts) {
+  const conv = convertVnToEt(src, opts && opts.ref);
+  const srcStr = conv.stripped;
   const dstStr = String(dst || '');
   const have = new Set(numberValues(dstStr));
   const srcNums = numberSpans(srcStr).map((s) => ({ ...s, raw: srcStr.slice(s.start, s.end) }));
   const vi = viDateTimes(srcStr);
-  const en = vi.length ? enDateTimes(dstStr) : [];
+  const en = vi.length || conv.expected.length ? enDateTimes(dstStr) : [];
 
   // Với mỗi mốc Việt: vai trò nào đã được bản Anh thể hiện.
   const spansCovered = [];
@@ -279,7 +421,13 @@ function missingNumbers(src, dst) {
     if (occurrences.every((s) => spansCovered.includes(s))) return;
     if (!missing.includes(n.value)) missing.push(n.value);
   });
+  // Giờ VN đã đổi sang ET: bản Anh phải có đúng giờ ET (và ngày ET nếu bài ghi ngày).
+  conv.expected.forEach((e) => {
+    const timeOk = en.some((x) => x.kind === 'time' && x.hour === e.hour && (x.minute === e.minute || (e.minute === 0 && x.minute === null)));
+    const dateOk = e.day == null || en.some((x) => x.kind === 'date' && x.day === e.day && x.month === e.month);
+    if (!(timeOk && dateOk) && !missing.includes(e.label)) missing.push(e.label);
+  });
   return missing;
 }
 
-module.exports = { numberValues, missingNumbers, viDateTimes, enDateTimes };
+module.exports = { numberValues, missingNumbers, missingEtTimes, viDateTimes, enDateTimes, convertVnToEt };

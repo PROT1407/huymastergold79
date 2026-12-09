@@ -22,3 +22,18 @@ def vietnamese_leftovers(text: str) -> list[str]:
         if w not in out:
             out.append(w)
     return out
+
+
+# Bản Anh quốc tế không được nhắc Việt Nam hay giờ VN (mọi giờ đã đổi sang New York ET).
+_VN_CS = re.compile(r"(?<![^\W\d_0-9])(?<!\d)(?:UTC\s*\+\s*7|GMT\s*\+\s*7|giờ\s*VN|VN(?:\s*time)?)(?![^\W\d_]|\d)")
+_VN_CI = re.compile(r"(?<![^\W_])(?:Vietnam(?:ese)?|Viet\s*Nam|Hanoi|Ha\s*Noi|Saigon|Ho\s*Chi\s*Minh)(?![^\W_])", re.I)
+
+
+def vietnam_mentions(text: str) -> list[str]:
+    s = unicodedata.normalize("NFC", str(text or ""))
+    out: list[str] = []
+    for rx in (_VN_CS, _VN_CI):
+        for m in rx.finditer(s):
+            if m.group(0) not in out:
+                out.append(m.group(0))
+    return out

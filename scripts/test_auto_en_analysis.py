@@ -182,14 +182,43 @@ class DateTimeUs(unittest.TestCase):
         self.assertEqual(m.missing_numbers("ngày 10/12", "December 11"), ["10"])
         self.assertEqual(m.missing_numbers("ngày 10/12", "October 12"), ["10"])
 
-    def test_us_times_match(self):
-        for en in ("at 8:30 PM", "at 8:30pm", "at 20:30"):
-            self.assertEqual(m.missing_numbers("lúc 20h30", en), [], en)
-            self.assertEqual(m.missing_numbers("lúc 20 giờ 30", en), [], en)
-        self.assertEqual(m.missing_numbers("lúc 20h", "at 8 PM"), [])
+    def test_vn_times_become_et(self):
+        # Giờ trong bài Việt là giờ VN; bản Anh phải là giờ New York ET (EST = UTC-5 vào mùa đông).
+        for en in ("at 8:30 AM ET", "at 8:30am ET", "at 08:30"):
+            self.assertEqual(m.missing_numbers("lúc 20h30", en, ref="2026-12-09"), [], en)
+            self.assertEqual(m.missing_numbers("lúc 20 giờ 30", en, ref="2026-12-09"), [], en)
+        self.assertEqual(m.missing_numbers("lúc 20h", "at 8 AM ET", ref="2026-12-09"), [])
 
     def test_wrong_time_rejected(self):
-        self.assertEqual(m.missing_numbers("lúc 20h30", "at 8:30 AM"), ["20"])
+        # Chép nguyên 8:30 PM (giờ VN) sang bản Anh là sai: phải là 8:30 AM ET.
+        self.assertEqual(m.missing_numbers("lúc 20h30", "at 8:30 PM", ref="2026-12-09"), ["8:30 AM ET"])
+        self.assertEqual(m.missing_numbers("lúc 20h30", "at 8:30 PM ET", ref="2026-12-09"), ["8:30 AM ET"])
+
+    def test_et_conversion_and_date_shift(self):
+        # 2h sáng 10/12 giờ VN = 2:00 PM ET ngày 9/12.
+        src = "Fed công bố lúc 2h sáng 10/12 giờ VN"
+        self.assertEqual(m.missing_numbers(src, "Fed decision at 2:00 PM ET on December 9", ref="2026-12-09"), [])
+        self.assertEqual(m.missing_numbers(src, "Fed decision at 2:00 AM on December 10", ref="2026-12-09"), ["2:00 PM ET on December 9"])
+        self.assertEqual(m.missing_numbers(src, "Fed decision at 2:00 PM ET on December 10", ref="2026-12-09"), ["2:00 PM ET on December 9"])
+        # 20:30 VN = 8:30 AM ET cùng ngày; 02:30 VN = 2:30 PM ET ngày hôm trước.
+        self.assertEqual(m.missing_numbers("CPI 20:30 ngày 10/12", "CPI at 8:30 AM ET on December 10", ref="2026-12-09"), [])
+        self.assertEqual(m.missing_numbers("họp báo 02:30 ngày 10/12", "press conference 2:30 PM ET on December 9", ref="2026-12-09"), [])
+        self.assertEqual(m.missing_numbers("họp báo 02:30 ngày 10/12", "press conference 2:30 PM ET on December 10", ref="2026-12-09"), ["2:30 PM ET on December 9"])
+
+    def test_et_dst(self):
+        from number_check import convert_vn_to_et
+        # Mùa hè New York dùng EDT (UTC-4): 20:30 VN ngày 15/7 = 9:30 AM ET cùng ngày; 02:00 16/7 = 3:00 PM ET ngày 15/7.
+        self.assertEqual(convert_vn_to_et("ngày 15/7 lúc 20:30", "2026-07-14")["expected"][0]["label"], "9:30 AM ET on July 15")
+        self.assertEqual(convert_vn_to_et("2h sáng 16/7", "2026-07-15")["expected"][0]["label"], "3:00 PM ET on July 15")
+        self.assertEqual(m.missing_numbers("lúc 20:30 ngày 15/7", "at 9:30 AM ET on July 15", ref="2026-07-15"), [])
+        self.assertEqual(m.missing_numbers("lúc 20:30 ngày 15/7", "at 8:30 AM ET on July 15", ref="2026-07-15"), ["9:30 AM ET on July 15"])
+
+    def test_vietnam_guard(self):
+        from vi_guard import vietnam_mentions
+        for bad in ("at 2:00 AM (Vietnam time)", "20:30 VN time", "at 8:30 PM VN", "UTC+7", "Hanoi", "giờ VN"):
+            self.assertTrue(vietnam_mentions(bad), bad)
+        for ok in ("at 2:00 PM ET on December 9", "ENVY", "CNN"):
+            self.assertEqual(vietnam_mentions(ok), [], ok)
 
     def test_prices_stay_strict(self):
         self.assertEqual(m.missing_numbers("BÁN 3811-3830", "SELL 3812-3830"), ["3811"])
