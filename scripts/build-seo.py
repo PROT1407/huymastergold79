@@ -544,6 +544,15 @@ SES_EN = {"Phiên Á": "Asian session (ET evening)", "Phiên Âu": "London sessi
           "Night session": "New York morning session (US open)", "NY session": "New York session", "Asian session": "Asian session (ET evening)", "Asian session (Tokyo)": "Asian session (ET evening)",
           "London session": "London session (ET early morning)", "New York session": "New York session", "European session": "London session (ET early morning)"}
 
+# Bài không thuộc một phiên (Nhận định chung, Tổng quan): nhãn cố định, không suy từ giờ ET.
+POST_TYPE_EN = {"Nhận định chung": "Daily Outlook", "Tổng quan": "Market Overview"}
+
+def en_session_label(s, t):
+    """Nhãn phiên EN của một bài. Nhận định chung/Tổng quan = nhãn cố định; bài theo phiên giữ nhãn tính từ giờ ET như cũ."""
+    fixed = POST_TYPE_EN.get(s.get("session") or "")
+    if fixed: return fixed
+    return et_session_label(t) if s.get("time") else (SES_EN.get(s.get("session_en")) or SES_EN.get(s.get("session")) or s.get("session_en") or "")
+
 def et_session_label(t):
     """EN session label from US Eastern clock (DST via America/New_York). Never use VN-centric names like Night session.
     before 9:30 ET = New York pre-market (from 8:00); 9:30–11:30 = NY morning (US open); 11:30–14:00 = midday;
@@ -714,7 +723,7 @@ def build_en(arts):
                 made.append(x)
                 continue
             # Always derive EN session label from ET clock (fixes Phiên đêm → NY morning, etc.)
-            ses = et_session_label(t) if s.get("time") else (SES_EN.get(s.get("session_en")) or SES_EN.get(s.get("session")) or s.get("session_en") or "")
+            ses = en_session_label(s, t)
             title = s.get("headline_en") or s.get("title_en") or f"H79 Gold Plan – {ses}, {et_str(t, False)}"
             lv = "".join(f'<span class="s">S {en_num(num(x))}</span>' for x in s.get("support", [])) + "".join(f'<span class="r">R {en_num(num(x))}</span>' for x in s.get("resistance", []))
             body = (card("📊 Trend read", f'<p>{e(s["trend_en"])}</p>' if s.get("trend_en") else "")

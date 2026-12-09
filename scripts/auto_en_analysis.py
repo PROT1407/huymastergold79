@@ -222,6 +222,9 @@ def apply_translation(entry: dict, trans: dict) -> dict:
     if parts:
         s["scenarios_en"] = ["Plan: " + " · ".join(parts)]
     s["summary"] = sm
+    mp_en = market_picture_en_for(s.get("market_picture"), trans.get("market_picture_en"))
+    if mp_en:
+        s["market_picture_en"] = mp_en
     secs = trans.get("sections") or []
     if secs:
         s["article_en"] = {"sections": [{"h": x.get("h") or "", "p": x.get("p") or ""} for x in secs]}
@@ -239,6 +242,31 @@ def plan_bits(plan: dict | None) -> list[str]:
     return out
 
 
+def mp_bits(mp: dict | None) -> list[str]:
+    """Chữ của hộp Bức tranh chung (text + tên nguồn) – cũng phải được dịch và kiểm số."""
+    if not isinstance(mp, dict) or not (mp.get("text") or "").strip():
+        return []
+    return [str(mp.get("text") or "")] + [str((x or {}).get("name") or "") for x in (mp.get("sources") or []) if isinstance(x, dict)]
+
+
+def market_picture_en_for(src_mp: dict | None, trans_mp: dict | None) -> dict | None:
+    """market_picture_en: text + tên nguồn từ máy dịch; link và chip lấy từ bài Việt (chip đổi số kiểu Mỹ)."""
+    if not isinstance(src_mp, dict) or not (src_mp.get("text") or "").strip() or not isinstance(trans_mp, dict):
+        return None
+    text = (trans_mp.get("text") or "").strip()
+    if not text:
+        return None
+    srcs = [x for x in (src_mp.get("sources") or []) if isinstance(x, dict)]
+    names = [str(x or "").strip() for x in (trans_mp.get("sources") or [])]
+    out: dict = {"text": text}
+    chips = [{**c, "v": en_num(c.get("v"))} for c in (src_mp.get("chips") or []) if isinstance(c, dict)]
+    if chips:
+        out["chips"] = chips
+    if srcs and len(names) == len(srcs):
+        out["sources"] = [{"name": n, "url": x.get("url")} for n, x in zip(names, srcs)]
+    return out
+
+
 def source_text(s: dict) -> str:
     art = s.get("article") or {}
     secs = art.get("sections") or []
@@ -248,6 +276,7 @@ def source_text(s: dict) -> str:
     for x in secs:
         bits.append((x.get("h") or "") + " " + (x.get("p") or ""))
     bits.extend(plan_bits(s.get("summary")))
+    bits.extend(mp_bits(s.get("market_picture")))
     return "\n".join(bits)
 
 
@@ -257,6 +286,10 @@ def dest_text(trans: dict) -> str:
     for x in trans.get("sections") or []:
         bits.append((x.get("h") or "") + " " + (x.get("p") or ""))
     bits.extend(plan_bits(trans.get("plan_en")))
+    mp = trans.get("market_picture_en")
+    if isinstance(mp, dict):
+        bits.append(str(mp.get("text") or ""))
+        bits.extend(str(x or "") for x in (mp.get("sources") or []))
     return "\n".join(bits)
 
 
@@ -287,6 +320,13 @@ def validate_translation(src: dict, trans: dict) -> list[str]:
     dst_secs = trans.get("sections") or []
     if len(dst_secs) != len(src_secs):
         errors.append("section_count")
+    src_mp = src.get("market_picture") if isinstance(src.get("market_picture"), dict) else None
+    if src_mp and (src_mp.get("text") or "").strip():
+        t_mp = trans.get("market_picture_en")
+        if not isinstance(t_mp, dict) or not (t_mp.get("text") or "").strip():
+            errors.append("market_picture")
+        elif len(t_mp.get("sources") or []) != len([x for x in (src_mp.get("sources") or []) if isinstance(x, dict)]):
+            errors.append("market_picture_sources")
     if FORBIDDEN.search(dest_text(trans) or ""):
         errors.append("forbidden")
     miss = missing_numbers(source_text(src), dest_text(trans))

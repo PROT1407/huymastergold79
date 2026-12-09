@@ -252,3 +252,54 @@ class PlanTranslation(unittest.TestCase):
 
     def test_force_with_id_retranslates_existing_en(self):
         self.assertFalse(m.needs_en(dict(VN_PLAN_POST, title_en="x")))
+
+
+MP_POST = dict(VN_PLAN_POST, market_picture={
+    "text": "Thị trường đã tính gần 95% khả năng tăng 25bp. Vàng đã giảm 37% từ đỉnh 5.602 về 3.530 ngày 20/11.",
+    "chips": [{"k": "XAU", "v": "3.783 +0,70%", "dir": "up"}, {"k": "US10Y", "v": "5,00%", "dir": "down"}],
+    "sources": [{"name": "Kitco PM – Vàng lùi (08/12)", "url": "https://www.kitco.com/x"},
+                {"name": "CNBC – Vàng giao ngay", "url": "https://www.cnbc.com/quotes/XAU="}],
+})
+MP_EN_OK = dict(EN_PLAN_OK, market_picture_en={
+    "text": "The market has priced in nearly a 95% chance of a 25bp hike. Gold is down 37% from the 5,602 peak to 3,530 on November 20.",
+    "sources": ["Kitco PM – Gold slips (Dec 8)", "CNBC – Spot gold"],
+})
+
+
+class MarketPicture(unittest.TestCase):
+    def test_market_picture_en_built_with_links_and_us_chips(self):
+        self.assertEqual(m.validate_translation(MP_POST, MP_EN_OK), [])
+        out = m.apply_translation(MP_POST, MP_EN_OK)
+        mp = out["market_picture_en"]
+        self.assertEqual(mp["sources"][0], {"name": "Kitco PM – Gold slips (Dec 8)", "url": "https://www.kitco.com/x"})
+        self.assertEqual(mp["chips"][0]["v"], "3,783 +0.70%")
+        self.assertEqual(mp["chips"][1]["v"], "5.00%")
+        self.assertEqual(mp["chips"][0]["dir"], "up")
+        self.assertEqual(MP_POST["market_picture"]["chips"][0]["v"], "3.783 +0,70%")  # VN untouched
+
+    def test_missing_market_picture_is_fine(self):
+        self.assertEqual(m.validate_translation(VN_PLAN_POST, EN_PLAN_OK), [])
+        self.assertNotIn("market_picture_en", m.apply_translation(VN_PLAN_POST, EN_PLAN_OK))
+
+    def test_translation_without_market_picture_rejected(self):
+        errs = m.validate_translation(MP_POST, EN_PLAN_OK)
+        self.assertIn("market_picture", errs)
+
+    def test_number_mismatch_and_vietnamese_in_market_picture_rejected(self):
+        bad = json.loads(json.dumps(MP_EN_OK))
+        bad["market_picture_en"]["text"] = bad["market_picture_en"]["text"].replace("5,602", "5,620")
+        self.assertTrue(any(e.startswith("numbers:") and "5.602" in e or "5602" in e for e in m.validate_translation(MP_POST, bad)))
+        bad2 = json.loads(json.dumps(MP_EN_OK))
+        bad2["market_picture_en"]["sources"][0] = "Kitco PM – Vàng lùi (Dec 8)"
+        self.assertTrue(any(e.startswith("vietnamese:") for e in m.validate_translation(MP_POST, bad2)))
+
+
+class SessionLabel(unittest.TestCase):
+    def test_fixed_labels_for_non_session_posts(self):
+        import importlib.util, sys
+        spec = importlib.util.spec_from_file_location("build_seo_t", Path(__file__).with_name("build-seo.py"))
+        b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
+        t = datetime(2026, 12, 9, 11, 52, tzinfo=b.ZoneInfo("Asia/Ho_Chi_Minh"))
+        self.assertEqual(b.en_session_label({"session": "Nhận định chung", "time": "11:52"}, t), "Daily Outlook")
+        self.assertEqual(b.en_session_label({"session": "Tổng quan", "time": "11:52"}, t), "Market Overview")
+        self.assertEqual(b.en_session_label({"session": "Phiên Á", "time": "11:52"}, t), b.et_session_label(t))

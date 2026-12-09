@@ -213,6 +213,11 @@ function createServer(options = {}) {
       sections,
       plan: planPayload(post),
     };
+    // Hộp "Bức tranh chung" (market_picture): dịch text + tên nguồn; link và chip giữ nguyên ở phía client.
+    const mpIn = post.market_picture && typeof post.market_picture === 'object' ? post.market_picture : null;
+    const mpText = mpIn ? String(mpIn.text || '').trim() : '';
+    const mpSources = mpIn && Array.isArray(mpIn.sources) ? mpIn.sources.map((x) => String((x && x.name) || '')) : [];
+    if (mpText) payload.market_picture = { text: mpText, sources: mpSources };
     let text;
     try {
       text = await translateAnalysis({ fetchImpl, apiKey, model, payload, sleep: options.sleep });
@@ -231,10 +236,21 @@ function createServer(options = {}) {
       return;
     }
     const planEn = cleanPlanEn(parsed.plan_en);
+    let mpOut = null;
+    if (payload.market_picture) {
+      const m = parsed.market_picture_en;
+      const t = m && typeof m.text === 'string' ? m.text.trim() : '';
+      const names = m && Array.isArray(m.sources) ? m.sources.map((x) => String(x || '').trim()) : [];
+      if (!t || names.length !== mpSources.length) {
+        send(res, 422, { ok: false, error: 'Bản dịch thiếu hoặc lệch hộp Bức tranh chung. Không đăng bản Anh.', debug: { detail: 'market_picture' } });
+        return;
+      }
+      mpOut = { text: t, sources: names };
+    }
     const srcText = [payload.title, payload.trendText, payload.note, payload.physicalAdvice, payload.image_alt]
-      .concat(sections.map((x) => x.h + ' ' + x.p), planTexts(payload.plan)).join('\n');
+      .concat(sections.map((x) => x.h + ' ' + x.p), planTexts(payload.plan), payload.market_picture ? [mpText, ...mpSources] : []).join('\n');
     const dstText = [parsed.title_en, parsed.trendText_en, parsed.note_en, parsed.physicalAdvice_en, parsed.image_alt_en]
-      .concat(outSections.map((x) => x.h + ' ' + x.p), planTexts(planEn)).join('\n');
+      .concat(outSections.map((x) => x.h + ' ' + x.p), planTexts(planEn), mpOut ? [mpOut.text, ...mpOut.sources] : []).join('\n');
     if (forbiddenTranslate(dstText)) {
       send(res, 422, { ok: false, error: 'Bản dịch chứa nội dung không được phép. Không đăng bản Anh.', debug: { detail: 'forbidden' } });
       return;
@@ -267,6 +283,7 @@ function createServer(options = {}) {
         image_alt_en: String(parsed.image_alt_en || '').trim(),
         sections: outSections,
         plan_en: planEn,
+        ...(mpOut ? { market_picture_en: mpOut } : {}),
       },
     });
   }

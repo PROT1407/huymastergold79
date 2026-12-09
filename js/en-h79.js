@@ -29,7 +29,8 @@
   const hasVi = t => /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(t || '');
   const pick = (o, k) => o[k + '_en'];
   const when = s => `<time datetime="${vnDate(s).toISOString()}"${tip(s)}>${E(etTime(s))}</time>`;
-  const ses = s => E(s.time ? etSessionLabel(vnDate(s)) : (s.session_en || ''));
+  const POST_TYPE_EN = { 'Nhận định chung': 'Daily Outlook', 'Tổng quan': 'Market Overview' }; // bài không theo phiên: nhãn cố định
+  const ses = s => E(POST_TYPE_EN[s.session] || (s.time ? etSessionLabel(vnDate(s)) : (s.session_en || '')));
   const zoneTxt = o => o.zone_en || (hasVi(o.zone) ? num(o.zone.replace(/\s*\(.*?\)\s*/g, ' ').trim()) : num(o.zone));
   function mpHTML(s) {
     const m = s.market_picture_en, X = H.esc; if (!m || !m.text) return '';
