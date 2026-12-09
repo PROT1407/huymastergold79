@@ -283,6 +283,12 @@ class MarketPicture(unittest.TestCase):
         out = m.apply_translation(MP_POST, tr)
         self.assertEqual(out["market_picture_en"]["text"], "Gold traded around 3,755–3,782 and the 5,602 peak.")
 
+    def test_vietnamese_style_thousands_in_other_fields_become_us_style(self):
+        tr = json.loads(json.dumps(MP_EN_OK))
+        tr["sections"][1]["p"] = "BUY 3.710–3.743 | SL below 3.703 | TP 3.878–3.980"
+        out = m.apply_translation(MP_POST, tr)
+        self.assertEqual(out["article_en"]["sections"][1]["p"], "BUY 3,710–3,743 | SL below 3,703 | TP 3,878–3,980")
+
     def test_missing_market_picture_is_fine(self):
         self.assertEqual(m.validate_translation(VN_PLAN_POST, EN_PLAN_OK), [])
         self.assertNotIn("market_picture_en", m.apply_translation(VN_PLAN_POST, EN_PLAN_OK))

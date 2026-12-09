@@ -172,6 +172,7 @@ def zone_en(obj: dict | None, translated: dict | None = None) -> dict | None:
 def apply_translation(entry: dict, trans: dict) -> dict:
     """Gắn trường *_en vào bản sao bài. Vùng/SL/TP lấy từ bài Việt qua en_num, không lấy từ máy dịch."""
     s = json.loads(json.dumps(entry))
+    trans = normalize_us_numbers(trans)
     meta = SESSION.get(s.get("session") or "", ("Gold Outlook", "outlook"))
     title = (trans.get("title_en") or "").strip()
     if not title:
@@ -252,6 +253,17 @@ def mp_bits(mp: dict | None) -> list[str]:
 def us_thousands(t: str) -> str:
     """Chỉ đổi 3.755 (kiểu Việt) → 3,755 trong chữ đã dịch; số kiểu Mỹ (5,602 / 0.70) giữ nguyên."""
     return re.sub(r"(?<![\d,.])(\d{1,3}(?:\.\d{3})+)(?!\d|[.,]\d)", lambda m: m.group(1).replace(".", ","), t)
+
+
+def normalize_us_numbers(obj):
+    """Mọi chữ trong bản dịch: 3.755 (kiểu Việt) → 3,755. Số kiểu Mỹ giữ nguyên."""
+    if isinstance(obj, str):
+        return us_thousands(obj)
+    if isinstance(obj, list):
+        return [normalize_us_numbers(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: normalize_us_numbers(v) for k, v in obj.items()}
+    return obj
 
 
 def market_picture_en_for(src_mp: dict | None, trans_mp: dict | None) -> dict | None:
