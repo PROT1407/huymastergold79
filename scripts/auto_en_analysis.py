@@ -249,15 +249,20 @@ def mp_bits(mp: dict | None) -> list[str]:
     return [str(mp.get("text") or "")] + [str((x or {}).get("name") or "") for x in (mp.get("sources") or []) if isinstance(x, dict)]
 
 
+def us_thousands(t: str) -> str:
+    """Chỉ đổi 3.755 (kiểu Việt) → 3,755 trong chữ đã dịch; số kiểu Mỹ (5,602 / 0.70) giữ nguyên."""
+    return re.sub(r"(?<![\d,.])(\d{1,3}(?:\.\d{3})+)(?!\d|[.,]\d)", lambda m: m.group(1).replace(".", ","), t)
+
+
 def market_picture_en_for(src_mp: dict | None, trans_mp: dict | None) -> dict | None:
     """market_picture_en: text + tên nguồn từ máy dịch; link và chip lấy từ bài Việt (chip đổi số kiểu Mỹ)."""
     if not isinstance(src_mp, dict) or not (src_mp.get("text") or "").strip() or not isinstance(trans_mp, dict):
         return None
-    text = en_num((trans_mp.get("text") or "").strip())  # máy dịch đôi khi để 3.755 kiểu Việt → 3,755
+    text = us_thousands((trans_mp.get("text") or "").strip())  # máy dịch đôi khi để 3.755 kiểu Việt → 3,755
     if not text:
         return None
     srcs = [x for x in (src_mp.get("sources") or []) if isinstance(x, dict)]
-    names = [en_num(str(x or "").strip()) for x in (trans_mp.get("sources") or [])]
+    names = [us_thousands(str(x or "").strip()) for x in (trans_mp.get("sources") or [])]
     out: dict = {"text": text}
     chips = [{**c, "v": en_num(c.get("v"))} for c in (src_mp.get("chips") or []) if isinstance(c, dict)]
     if chips:
