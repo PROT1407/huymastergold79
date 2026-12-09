@@ -149,21 +149,48 @@ test('a different date is still rejected', () => {
   assert.deepEqual(missingNumbers('cuộc họp tháng 12', 'the meeting'), ['12']);
 });
 
-test('times written US style count as matching', () => {
-  for (const en of ['at 8:30 PM', 'at 8:30pm', 'at 8:30 p.m.', 'at 20:30', '8:30 PM (Vietnam time)']) {
-    assert.deepEqual(missingNumbers('lúc 20h30', en), [], en);
-    assert.deepEqual(missingNumbers('lúc 20:30', en), [], en);
-    assert.deepEqual(missingNumbers('lúc 20 giờ 30', en), [], en);
+const WINTER = { ref: '2026-12-09' };
+
+test('Vietnam clock times must appear as New York ET times (winter, EST = UTC-5)', () => {
+  for (const en of ['at 8:30 AM ET', 'at 8:30am ET', 'at 8:30 a.m.', 'at 08:30']) {
+    assert.deepEqual(missingNumbers('lúc 20h30', en, WINTER), [], en);
+    assert.deepEqual(missingNumbers('lúc 20:30', en, WINTER), [], en);
+    assert.deepEqual(missingNumbers('lúc 20 giờ 30', en, WINTER), [], en);
   }
-  assert.deepEqual(missingNumbers('lúc 20h', 'at 8 PM'), []);
-  assert.deepEqual(missingNumbers('lúc 22:00', 'at 10 PM'), []);
-  assert.deepEqual(missingNumbers('lúc 00:30', 'at 12:30 AM'), []);
+  assert.deepEqual(missingNumbers('lúc 20h', 'at 8 AM ET', WINTER), []);
+  assert.deepEqual(missingNumbers('lúc 22:00', 'at 10 AM ET', WINTER), []);
+  assert.deepEqual(missingNumbers('lúc 00:30', 'at 12:30 PM ET', WINTER), []);
+});
+
+test('2:00 AM Vietnam on Dec 10 is 2:00 PM ET on Dec 9; 20:30 and 02:30 shift correctly', () => {
+  const src = 'Fed công bố quyết định lúc 2h sáng 10/12 giờ VN';
+  assert.deepEqual(missingNumbers(src, 'Fed decision at 2:00 PM ET on December 9', WINTER), []);
+  assert.deepEqual(missingNumbers(src, 'Fed decision at 2:00 AM on December 10', WINTER), ['2:00 PM ET on December 9']);
+  assert.deepEqual(missingNumbers(src, 'Fed decision at 2:00 PM ET on December 10', WINTER), ['2:00 PM ET on December 9']);
+  assert.deepEqual(missingNumbers('CPI 20:30 ngày 10/12', 'CPI at 8:30 AM ET on December 10', WINTER), []);
+  assert.deepEqual(missingNumbers('họp báo 02:30 ngày 10/12', 'press conference at 2:30 PM ET on December 9', WINTER), []);
+  assert.deepEqual(missingNumbers('họp báo 02:30 thứ 5 (10/12)', 'press conference at 2:30 PM ET on December 9', WINTER), []);
+  assert.deepEqual(missingNumbers('họp báo 02:30 ngày 10/12', 'press conference at 2:30 PM ET on December 10', WINTER), ['2:30 PM ET on December 9']);
+});
+
+test('summer time uses EDT (UTC-4)', () => {
+  const ref = { ref: '2026-07-15' };
+  assert.deepEqual(missingNumbers('lúc 20:30 ngày 15/7', 'at 9:30 AM ET on July 15', ref), []);
+  assert.deepEqual(missingNumbers('lúc 20:30 ngày 15/7', 'at 8:30 AM ET on July 15', ref), ['9:30 AM ET on July 15']);
+  assert.deepEqual(missingNumbers('2h sáng 16/7', '3:00 PM ET on July 15', ref), []);
+});
+
+test('convertVnToEt wraps ET times in markers and drops giờ VN labels', () => {
+  const c = convertVnToEt('Fed lúc 2h sáng 10/12 giờ VN, CPI 20:30 thứ 5 (10/12), khung 4H', '2026-12-09');
+  assert.equal(c.text, 'Fed lúc ⟦2:00 PM ET on December 9⟧, CPI ⟦8:30 AM ET on December 10⟧, khung 4H');
+  assert.equal(convertVnToEt('9:30 AM ET', '2026-12-09').expected.length, 0);
 });
 
 test('a changed or dropped time is still rejected', () => {
-  assert.deepEqual(missingNumbers('lúc 20h30', 'at 8:30 AM'), ['20']);
-  assert.deepEqual(missingNumbers('lúc 20h30', 'at 8 PM'), ['20', '30']);
-  assert.deepEqual(missingNumbers('20:30 và 20 điểm', '8:30 PM and 25 points'), ['20']);
+  assert.deepEqual(missingNumbers('lúc 20h30', 'at 8:30 PM', WINTER), ['8:30 AM ET']);
+  assert.deepEqual(missingNumbers('lúc 20h30', 'at 8:30 PM ET', WINTER), ['8:30 AM ET']);
+  assert.deepEqual(missingNumbers('lúc 20h30', 'at 8 AM ET', WINTER), ['8:30 AM ET']);
+  assert.deepEqual(missingNumbers('lúc 20h30 và 20 điểm', '8:30 AM ET and 25 points', WINTER), ['20']);
 });
 
 test('chart timeframes and durations are not treated as clock times', () => {
@@ -210,12 +237,15 @@ test('POST /api/translate-analysis accepts tonight-style US date and rejects a c
   }
 });
 
-test('translate prompt asks for US-style dates and AM/PM Vietnam times', () => {
+test('translate prompt asks for US-style dates and ET markers, never Vietnam time', () => {
   assert.match(TRANSLATE_PROMPT, /"Month D" \(December 10/);
-  assert.match(TRANSLATE_PROMPT, /h:mm AM\/PM \(Vietnam time\)/);
+  assert.match(TRANSLATE_PROMPT, /⟦2:00 PM ET on December 9⟧/);
+  assert.match(TRANSLATE_PROMPT, /NEVER mention Vietnam/);
+  assert.doesNotMatch(TRANSLATE_PROMPT, /write them as .*\(Vietnam time\)/i);
 });
 
-const { vietnameseLeftovers } = require('../src/vi-guard');
+const { vietnameseLeftovers, vietnamMentions } = require('../src/vi-guard');
+const { convertVnToEt } = require('../src/number-check');
 
 const vnPlanPost = {
   title: 'Vàng kỉ thuật vẩn trong khả năng xác lập vùng 3800-3860 vững',
@@ -357,4 +387,53 @@ test('market_picture number mismatch and Vietnamese leftovers are rejected', asy
   r = await postMp(vnMpPost, badVi);
   assert.equal(r.res.status, 422);
   assert.equal(r.res.json.debug.detail, 'vietnamese');
+});
+
+const fedPost = {
+  date: '2026-12-09',
+  title: 'Vàng 9/12: Fed lúc 2h sáng 10/12 giờ VN, vùng đỡ 3.710–3.743',
+  physicalAdvice: '',
+  image_alt: 'Biểu đồ vàng 9/12, mốc Fed 02:00 ngày 10/12',
+  summary: { trendText: 'giữ vùng đỡ 3.710–3.743', note: '' },
+  article: { sections: [{ h: '', p: 'Quyết định Fed công bố lúc 2h sáng 10/12 giờ VN. Vùng đỡ 3.710–3.743.' }] },
+};
+const fedEnOk = {
+  title_en: 'Gold Dec 9: Fed at 2:00 PM ET on December 9, support 3,710–3,743',
+  trendText_en: 'hold support at 3,710–3,743',
+  note_en: '',
+  physicalAdvice_en: '',
+  image_alt_en: 'Gold chart Dec 9, Fed at 2:00 PM ET on December 9',
+  sections: [{ h: '', p: 'The Fed decision lands at 2:00 PM ET on December 9. Support 3,710–3,743.' }],
+};
+
+test('server converts VN times to ET markers before calling the model and accepts a correct ET translation', async () => {
+  const { res, sent } = await postMp(fedPost, fedEnOk);
+  assert.equal(res.status, 200, res.raw);
+  const user = JSON.parse(sent.contents[0].parts[0].text);
+  assert.match(user.title, /⟦2:00 PM ET on December 9⟧/);
+  assert.doesNotMatch(JSON.stringify(user), /giờ VN/);
+  assert.match(user.image_alt, /⟦2:00 PM ET on December 9⟧/);
+  assert.match(user.sections[0].p, /⟦2:00 PM ET on December 9⟧/);
+});
+
+test('English output mentioning Vietnam or Vietnam time is rejected (422 vietnam)', async () => {
+  const bad = { ...fedEnOk, title_en: 'Gold Dec 9: Fed at 2:00 PM ET on December 9 (Vietnam time), support 3,710–3,743' };
+  const { res } = await postMp(fedPost, bad);
+  assert.equal(res.status, 422);
+  assert.equal(res.json.debug.detail, 'vietnam');
+  const bad2 = { ...fedEnOk, sections: [{ h: '', p: 'The Fed decision lands at 2:00 PM ET on December 9, VN time. Support 3,710–3,743.' }] };
+  assert.equal((await postMp(fedPost, bad2)).res.json.debug.detail, 'vietnam');
+});
+
+test('English output that keeps the Vietnam clock time instead of ET is rejected (422 numbers)', async () => {
+  const bad = { ...fedEnOk, title_en: 'Gold Dec 9: Fed at 2:00 AM on December 10, support 3,710–3,743' };
+  const { res } = await postMp(fedPost, bad);
+  assert.equal(res.status, 422);
+  assert.equal(res.json.debug.detail, 'numbers');
+  assert.deepEqual(res.json.debug.missing, ['2:00 PM ET on December 9']);
+});
+
+test('vietnamMentions finds Vietnam wording and ignores normal words', () => {
+  for (const bad of ['(Vietnam time)', '8:30 PM VN time', 'Hanoi', 'UTC+7', 'giờ VN']) assert.ok(vietnamMentions(bad).length, bad);
+  for (const ok of ['2:00 PM ET on December 9', 'ENVY', 'CNN']) assert.deepEqual(vietnamMentions(ok), [], ok);
 });

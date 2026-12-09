@@ -7,8 +7,8 @@ const { spdrSource } = require('./spdr');
 const { digitSignature, forbiddenTranslate, generateBoard, parseTranslateJson, proofreadBoard, rewriteSentences, translateAnalysis } = require('./gemini');
 const { gate, isFigureGateFailure, parseBoard, quotesBefore, renderText, replaceFlagged, salvageFigureBoard, sanitizePrevious } = require('./quality');
 const { resolveClock } = require('./time');
-const { missingNumbers } = require('./number-check');
-const { vietnameseLeftovers } = require('./vi-guard');
+const { missingNumbers, missingEtTimes, convertVnToEt } = require('./number-check');
+const { vietnameseLeftovers, vietnamMentions } = require('./vi-guard');
 
 // Dòng kế hoạch (vùng MUA/BÁN, SL, TP) cũng phải được dịch, không để sót chữ Việt trên trang EN.
 function planSide(o) {
@@ -218,9 +218,22 @@ function createServer(options = {}) {
     const mpText = mpIn ? String(mpIn.text || '').trim() : '';
     const mpSources = mpIn && Array.isArray(mpIn.sources) ? mpIn.sources.map((x) => String((x && x.name) || '')) : [];
     if (mpText) payload.market_picture = { text: mpText, sources: mpSources };
+    // Giờ trong bài Việt luôn là giờ VN. Đổi sẵn sang New York ET (có DST) bằng code, máy dịch chỉ chép nguyên dấu ⟦…⟧.
+    const postDate = String(post.date || '').slice(0, 10);
+    const toEt = (v) => convertVnToEt(String(v || ''), postDate).text;
+    const modelPayload = {
+      ...payload,
+      title: toEt(payload.title),
+      trendText: toEt(payload.trendText),
+      note: toEt(payload.note),
+      physicalAdvice: toEt(payload.physicalAdvice),
+      image_alt: toEt(payload.image_alt),
+      sections: sections.map((x) => ({ h: toEt(x.h), p: toEt(x.p) })),
+      ...(payload.market_picture ? { market_picture: { text: toEt(mpText), sources: mpSources.map(toEt) } } : {}),
+    };
     let text;
     try {
-      text = await translateAnalysis({ fetchImpl, apiKey, model, payload, sleep: options.sleep });
+      text = await translateAnalysis({ fetchImpl, apiKey, model, payload: modelPayload, sleep: options.sleep });
     } catch (error) {
       send(res, 502, { ok: false, error: 'Không dịch được lúc này. Vui lòng thử lại sau.', debug: { detail: 'gemini_failed', status: error && error.geminiStatus } });
       return;
@@ -255,9 +268,19 @@ function createServer(options = {}) {
       send(res, 422, { ok: false, error: 'Bản dịch chứa nội dung không được phép. Không đăng bản Anh.', debug: { detail: 'forbidden' } });
       return;
     }
-    const missing = missingNumbers(srcText, dstText);
+    const missing = missingNumbers(srcText, dstText, { ref: postDate });
+    // Giờ ET phải đúng ngay trong từng trường, không chỉ ở đâu đó trong bài.
+    const pairs = [[payload.title, parsed.title_en], [payload.trendText, parsed.trendText_en], [payload.note, parsed.note_en],
+      [payload.physicalAdvice, parsed.physicalAdvice_en], [payload.image_alt, parsed.image_alt_en]]
+      .concat(sections.map((x, i) => [x.h + ' ' + x.p, outSections[i].h + ' ' + outSections[i].p]), mpOut ? [[mpText, mpOut.text]] : []);
+    pairs.forEach(([a, b]) => missingEtTimes(a, b, postDate).forEach((l) => { if (!missing.includes(l)) missing.push(l); }));
     if (missing.length) {
       send(res, 422, { ok: false, error: 'Bản dịch lệch số liệu. Không đăng bản Anh, bài Việt giữ nguyên.', debug: { detail: 'numbers', missing } });
+      return;
+    }
+    const vnWords = vietnamMentions(dstText);
+    if (vnWords.length) {
+      send(res, 422, { ok: false, error: 'Bản Anh quốc tế không được nhắc Việt Nam hay giờ VN (phải đổi sang giờ New York ET). Không đăng bản Anh.', debug: { detail: 'vietnam', words: vnWords.slice(0, 20) } });
       return;
     }
     const viLeft = vietnameseLeftovers(dstText);

@@ -21,4 +21,17 @@ function vietnameseLeftovers(text) {
   return out;
 }
 
-module.exports = { vietnameseLeftovers };
+// Bản Anh quốc tế không được nhắc Việt Nam hay giờ VN (mọi giờ đã đổi sang New York ET).
+const VN_MENTION = /(?<![\p{L}\d])(?:Vietnam(?:ese)?|Viet\s*Nam|Hanoi|Ha\s*Noi|Saigon|Ho\s*Chi\s*Minh|(?:UTC|GMT)\s*\+\s*7|giờ\s*VN|VN(?:\s*time)?)(?![\p{L}\d])/giu;
+const VN_MENTION_CI = /(?<![\p{L}\d])(?:Vietnam(?:ese)?|Viet\s*Nam|Hanoi|Ha\s*Noi|Saigon|Ho\s*Chi\s*Minh)(?![\p{L}\d])/giu;
+
+function vietnamMentions(text) {
+  const s = String(text || '').normalize('NFC');
+  const out = [];
+  const add = (w) => { if (!out.includes(w)) out.push(w); };
+  (s.match(VN_MENTION) || []).forEach((w) => { if (/^VN/i.test(w) && !/^VN/.test(w)) return; add(w); });
+  (s.match(VN_MENTION_CI) || []).forEach(add);
+  return out;
+}
+
+module.exports = { vietnameseLeftovers, vietnamMentions };
