@@ -248,7 +248,7 @@ async function rewriteSentences({ fetchImpl, apiKey, model, sentences, sleep }) 
 }
 
 const TRANSLATE_PROMPT = `You translate H79 gold (XAUUSD) analysis from Vietnamese into natural, concise English, as a market analyst would write it.
-Return ONLY JSON with keys: title_en, trendText_en, note_en, physicalAdvice_en, image_alt_en, sections (an array of {h, p}), plan_en (an object {sell: {zone, sl, tp}, buy: {zone, sl, tp}} mirroring the input plan; use null for a side or field that is empty in the input).
+Return ONLY JSON with keys: title_en, trendText_en, note_en, physicalAdvice_en, image_alt_en, sections (an array of {h, p}), plan_en (an object {sell: {zone, sl, tp}, buy: {zone, sl, tp}} mirroring the input plan; use null for a side or field that is empty in the input), and market_picture_en ONLY when the input has market_picture (an object {text, sources}: text is the translated paragraph(s), sources is the array of translated source titles with the same length and order as the input sources; keep line breaks in text).
 Rules:
 - sections must have the same length and order as the input. Keep h empty when the source heading is empty.
 - Keep every number, price, zone, stop (SL) and target (TP) exactly. Do not add, drop, round or reorder figures. Keep forms like 3k8 if the source uses them. You may only change thousand or decimal separators to English style (3.677 → 3,677).
@@ -259,13 +259,14 @@ Rules:
 - Never write "according to Huy's documents" or any equivalent of "Theo tài liệu của Huy".
 - No AI meta language, no translator notes, no markdown fences.
 - In plan lines use BUY/SELL, SL and TP.
+- market_picture is the "Market Picture" box: write it like a US market wire/analyst note. Keep every number exact (95%, 67%, 5.602 → 5,602, 3.530 → 3,530, 25bp stays 25bp). Source titles keep outlet names (Kitco, CNBC, APMEX, Helious) and translate the rest; dates in source titles become US style (08/12 → Dec 8).
 - The English must read as if a native US gold trader wrote it. Translate EVERY Vietnamese word, including labels and notes inside the plan (for example "xem xét", "xem xét hỗ trợ", "xem xet" → "watch" / "watch support", or "TBD" when it means the level is not set yet). Never leave Vietnamese words or Vietnamese diacritics in any output field.`;
 
 async function translateAnalysis({ fetchImpl, apiKey, model, payload, sleep }) {
   const body = {
     systemInstruction: { parts: [{ text: TRANSLATE_PROMPT }] },
     contents: [{ role: 'user', parts: [{ text: JSON.stringify(payload) }] }],
-    generationConfig: { maxOutputTokens: 4096 },
+    generationConfig: { maxOutputTokens: 6144 },
   };
   return callGemini({ fetchImpl, apiKey, model, body, sleep });
 }

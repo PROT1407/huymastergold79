@@ -299,3 +299,62 @@ test('number check covers the plan fields', async () => {
   assert.equal(res.json.debug.detail, 'numbers');
   assert.deepEqual(res.json.debug.missing, ['3458']);
 });
+
+const vnMpPost = {
+  ...vnPlanPost,
+  market_picture: {
+    text: 'Thị trường đã tính gần 95% khả năng tăng 25bp. Vàng đã giảm 37% từ đỉnh 5.602 hồi tháng 1 về 3.530 ngày 20/11.',
+    chips: [{ k: 'XAU', v: '3.783 +0,70%', dir: 'up' }],
+    sources: [
+      { name: 'Kitco PM – Vàng lùi trước quyết định của Fed (08/12)', url: 'https://www.kitco.com/x' },
+      { name: 'CNBC – Vàng giao ngay (XAU=)', url: 'https://www.cnbc.com/quotes/XAU=' },
+    ],
+  },
+};
+const enMpOk = {
+  ...enPlanOk,
+  market_picture_en: {
+    text: 'The market has priced in nearly a 95% chance of a 25bp hike. Gold is down 37% from the 5,602 peak in January to 3,530 on November 20.',
+    sources: ['Kitco PM – Gold slips ahead of the Fed decision (Dec 8)', 'CNBC – Spot gold (XAU=)'],
+  },
+};
+async function postMp(post, en) {
+  let sent;
+  return withServer({ env: env(), fetchImpl: async (url, opts) => { sent = JSON.parse(opts.body); return geminiResponse(JSON.stringify(en)); }, sleep: async () => {} }, async (port) => {
+    const res = await request(port, { body: JSON.stringify({ post }), headers: { authorization: 'Bearer ' + TOKEN, 'content-type': 'application/json' } });
+    return { res, sent };
+  });
+}
+
+test('market_picture is sent, translated and returned', async () => {
+  const { res, sent } = await postMp(vnMpPost, enMpOk);
+  assert.equal(res.status, 200);
+  const user = JSON.parse(sent.contents[0].parts[0].text);
+  assert.equal(user.market_picture.sources.length, 2);
+  assert.match(user.market_picture.text, /95%/);
+  assert.deepEqual(res.json.translation.market_picture_en.sources, enMpOk.market_picture_en.sources);
+});
+
+test('post without market_picture works as before and returns no market_picture_en', async () => {
+  const { res, sent } = await postMp(vnPlanPost, enPlanOk);
+  assert.equal(res.status, 200);
+  assert.equal(JSON.parse(sent.contents[0].parts[0].text).market_picture, undefined);
+  assert.equal(res.json.translation.market_picture_en, undefined);
+});
+
+test('market_picture missing from the translation is rejected', async () => {
+  const { res } = await postMp(vnMpPost, enPlanOk);
+  assert.equal(res.status, 422);
+  assert.equal(res.json.debug.detail, 'market_picture');
+});
+
+test('market_picture number mismatch and Vietnamese leftovers are rejected', async () => {
+  const badNum = { ...enMpOk, market_picture_en: { ...enMpOk.market_picture_en, text: enMpOk.market_picture_en.text.replace('5,602', '5,620') } };
+  let r = await postMp(vnMpPost, badNum);
+  assert.equal(r.res.status, 422);
+  assert.equal(r.res.json.debug.detail, 'numbers');
+  const badVi = { ...enMpOk, market_picture_en: { ...enMpOk.market_picture_en, sources: ['Kitco PM – Vàng lùi (Dec 8)', 'CNBC – Spot gold (XAU=)'] } };
+  r = await postMp(vnMpPost, badVi);
+  assert.equal(r.res.status, 422);
+  assert.equal(r.res.json.debug.detail, 'vietnamese');
+});
