@@ -50,6 +50,13 @@ document.addEventListener('DOMContentLoaded', function () {
           if (!el.children.length) el.innerHTML = parts.map(p => `<div><b></b><small>${p[1]}</small></div>`).join('');
           el.querySelectorAll('b').forEach((b, i) => { const v = String(parts[i][0]).padStart(2, '0'); if (b.textContent !== v) { b.textContent = v; b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); } });
         });
+        { const nx = n && m.find(x => new Date(x.decision).getTime() === n.getTime());
+          if (nx) {
+            const v = new Date(n.getTime() + 7 * 36e5), p2 = x => String(x).padStart(2, '0'), H2 = v.getUTCHours();
+            const w = '≈' + p2(H2) + ':' + p2(v.getUTCMinutes()) + ' ' + (H2 < 12 ? 'sáng ' : '') + p2(v.getUTCDate()) + '/' + p2(v.getUTCMonth() + 1) + ' giờ VN';
+            document.querySelectorAll('[data-fomc-dates]').forEach(el => { if (el.textContent !== nx.dates) el.textContent = nx.dates; });
+            document.querySelectorAll('[data-fomc-when]').forEach(el => { if (el.textContent !== w) el.textContent = w; });
+          } }
         const pct = n && prev ? Math.min(100, (nowF() - prev) / (n - prev) * 100) : 0;
         document.querySelectorAll('[data-fomc-bar]').forEach(el => el.style.width = pct.toFixed(2) + '%');
         if (box) box.querySelectorAll('tr[data-t]').forEach(r => { const t = +r.dataset.t; r.querySelector('.st').innerHTML = t < nowF() ? '<span class="muted small">Đã họp</span>' : (n && t === n.getTime() ? '<span class="badge ex">Tiếp theo</span>' : ''); r.style.opacity = t < nowF() ? .55 : 1; });
