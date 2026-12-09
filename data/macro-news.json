@@ -60,6 +60,57 @@
    "date": "2026-12-09",
    "category": "Vàng",
    "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng hồi phục hướng mốc 3,8 USD trước giờ công bố quyết định lãi suất của Fed",
+   "summary": "Giá vàng giao ngay giao dịch gần 3.780,40 USD/oz, tăng 22,10 USD (tương đương 0,59%), trong bối cảnh nhà đầu tư chuẩn bị cho thông báo chính sách tiền tệ và dự báo kinh tế cập nhật từ Cục Dự trữ Liên bang Mỹ (Fed). Lợi suất trái phiếu chính phủ kỳ hạn 10 năm dao động quanh 5,00% và chỉ số USD giữ ở mức khoảng 104,7. Theo Kitco (09:03 EST 9/12), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 95%. Quỹ SPDR Gold Trust nắm 1.033,01 tấn vàng tính đến ngày 8/12/2026, giảm 1,42 tấn so với phiên trước (7/12/2026).",
+   "reason": "Ngắn hạn, lực mua bắt đáy và hoạt động tái định vị trạng thái giúp vàng phục hồi trước thềm quyết định của Fed. Tuy nhiên, lợi suất cao và đồng USD mạnh vẫn là những yếu tố kìm hãm đà tăng. Dài hạn, căng thẳng địa chính trị và rủi ro nợ công củng cố vai trò tài sản trú ẩn của vàng.",
+   "source": {
+    "name": "Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement - Kitco AM Report | Kitco News",
+    "name_en": "Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-rebounds-toward-3800-silver-jumps-over-1-fed-rate-announcement-kitco"
+   },
+   "time_vn": "Thứ Tư 09/12/2026 22:07 giờ VN",
+   "title_en": "Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement",
+   "summary_en": "Spot gold was trading near $3,780.40 an ounce, up $22.10, or 0.59%, while silver was trading near $45.590 an ounce, up $0.626, or 1.39%. The benchmark 10-year Treasury yield traded near 5.00% in early Wednesday dealings, while the U.S. dollar index held around 104.7. SPDR Gold Trust (GLD) held 1,033.01 tonnes of gold as of 8/12/2026, down 1.42 tonnes from the previous session (7/12/2026).",
+   "reason_en": "In the short term, bargain hunting and positioning ahead of the Fed meeting supported gold, while high yields and a strong dollar cap gains. Long-term, geopolitical risks and fiscal concerns reinforce gold's safe-haven appeal.",
+   "time_en": "Wednesday, December 9, 2026, 10:07 EST",
+   "slot": "toi",
+   "published_vn": "2026-12-09 22:07",
+   "slug": "2026-12-09-vang-hoi-phuc-huong-moc-3-8-usd-truoc-gio-cong-bo-quyet",
+   "slug_en": "2026-12-09-gold-rebounds-toward-3-800-silver-jumps-over-1-before-fed"
+  },
+  {
+   "date": "2026-12-09",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Ngân hàng Trung ương Canada tăng lãi suất lên 2,75% trong bối cảnh kinh tế vững vàng",
+   "summary": "Ngân hàng Trung ương Canada đã nâng lãi suất chuẩn qua đêm lên 2,75% trong ngày thứ Tư như dự kiến, trong khi lãi suất ngân hàng tăng lên 3,00% và lãi suất tiền gửi lên 2,70%. Lạm phát CPI tại Canada ghi nhận mức 3,1% trong tháng 10, nhưng nếu loại trừ xăng dầu thì ở mức 2,2%.",
+   "reason": "Ngắn hạn, việc các ngân hàng trung ương duy trì lập trường thắt chặt để chế ngự lạm phát gây sức ép lên các tài sản không sinh lời như vàng. Dài hạn, các động thái chính sách toàn cầu phản ánh cuộc chiến chống lạm phát chưa hoàn tất.",
+   "source": {
+    "name": "Gold price at CAD$5,418/oz after Bank of Canada raises 25 bps, sees stronger growth in early 2028 | Kitco News",
+    "name_en": "Gold price at CAD$5,418/oz after Bank of Canada raises 25 bps, sees stronger growth in early 2028 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-price-cad5418oz-after-bank-canada-raises-25-bps-sees-stronger-growth"
+   },
+   "time_vn": "Thứ Tư 09/12/2026 22:07 giờ VN",
+   "title_en": "Bank of Canada (BoC) raises key overnight rate to 2.75%",
+   "summary_en": "The Bank of Canada (BoC) raised its key overnight rate to 2.75% on Wednesday, as expected, with the bank rate rising to 3.00% and the deposit rate rising to 2.70%. The BoC noted that CPI inflation was 3.1% in October, but excluding gasoline it was 2.2%.",
+   "reason_en": "Short-term tightening by major central banks pressures non-yielding assets like gold, while long-term inflation battles continue to dictate monetary paths.",
+   "time_en": "Wednesday, December 9, 2026, 10:07 EST",
+   "source2": {
+    "name": "Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement - Kitco AM Report | Kitco News",
+    "name_en": "Gold rebounds toward $3,800, silver jumps over 1% before Fed rate announcement - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-rebounds-toward-3800-silver-jumps-over-1-fed-rate-announcement-kitco"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-09 22:07",
+   "slug": "2026-12-09-ngan-hang-trung-uong-canada-tang-lai-suat-len-2-75-trong",
+   "slug_en": "2026-12-09-bank-of-canada-boc-raises-key-overnight-rate-to-2-75"
+  },
+  {
+   "date": "2026-12-09",
+   "category": "Vàng",
+   "priority": 1,
    "impact": "giảm",
    "title": "Quỹ SPDR Gold Trust giảm nhẹ lượng nắm giữ vàng",
    "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.033,01 tấn vàng tính đến ngày 8/12/2026, giảm 1,42 tấn so với phiên trước đó ngày 7/12/2026.",
