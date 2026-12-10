@@ -60,6 +60,34 @@
    "date": "2026-12-10",
    "category": "Fed",
    "priority": 1,
+   "impact": "giảm",
+   "title": "CPI tháng 11 giảm 0,1%, lạm phát cơ bản tăng 2,9% trong bối cảnh Fed duy trì lập trường thắt chặt",
+   "summary": "Bộ Lao động Mỹ công bố chỉ số giá tiêu dùng (CPI) tháng 11 giảm 0,1% theo tháng sau khi tăng 0,4% trong tháng 10, trong khi tỷ lệ lạm phát hàng năm giảm về 3,7% từ khoảng 4,0%. Sự sụt giảm theo tháng chủ yếu do chi phí năng lượng giảm, với chỉ số năng lượng giảm 4,6% và giá xăng sụt 8,6%. Tuy nhiên, giá thực phẩm tăng 0,5% và chỉ số nhà ở tăng 0,4%. Lạm phát lõi - loại trừ thực phẩm và năng lượng - tăng 0,2% trong tháng 11 và tăng 2,9% so với cùng kỳ năm trước, cao hơn mức tăng 2,8% của tháng 10 nhưng sát với dự báo của giới chuyên gia. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 9/12/2026, tăng 1,42 tấn so với phiên trước (8/12/2026).",
+   "reason": "Báo cáo lạm phát cho thấy áp lực giá cả cơ bản vẫn dai dẳng dù năng lượng giúp hạ nhiệt chỉ số chung. Điều này củng cố quyết định của Cục Dự trữ Liên bang Mỹ (Fed) trong việc duy trì lập trường chính sách tiền tệ thắt chặt và định hướng nâng lãi suất thêm trong năm 2027, gây áp lực điều chỉnh lên giá vàng trong ngắn hạn và dài hạn khi chi phí đi vay duy trì ở mức cao.",
+   "source": {
+    "name": "Gold falls below $3,800, silver tumbles as Fed signals more rate hikes - Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,800, silver tumbles as Fed signals more rate hikes - Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-10/gold-falls-below-3800-silver-tumbles-fed-signals-more-rate-hikes-kitco-am"
+   },
+   "time_vn": "Thứ Năm 10/12/2026 21:48 giờ VN",
+   "title_en": "November CPI Declines 0.1%, Core CPI Rises 2.9% as Fed Maintains Hawkish Stance",
+   "summary_en": "The U.S. Consumer Price Index declined 0.1% on the month following a 0.4% increase in October, while the annual inflation rate eased to 3.7% from approximately 4.0%. The monthly decline was driven largely by falling energy costs, with the energy index dropping 4.6% and gasoline prices declining 8.6%. However, food prices increased 0.5%, while the shelter index advanced 0.4%. Core CPI increased 0.2% during November and 2.9% from a year earlier, compared with October's 2.8% annual increase, coming in line with forecasts. SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 9/12/2026, up 1.42 tonnes from the previous session (8/12/2026).",
+   "reason_en": "The inflation report indicates persistent underlying price pressures despite headline moderation from falling energy costs. This reinforces the Federal Reserve's hawkish policy stance and expectations for further tightening, creating short- and long-term headwinds for gold as borrowing costs remain elevated.",
+   "time_en": "Thursday, December 10, 2026, 09:48 EST",
+   "source2": {
+    "name": "Gold price sees further selling pressure as U.S. inflation remains stubbornly elevated | Kitco News",
+    "name_en": "Gold price sees further selling pressure as U.S. inflation remains stubbornly elevated | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-10/gold-price-sees-further-selling-pressure-us-inflation-remains-stubbornly"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-10 21:48",
+   "slug": "2026-12-10-cpi-thang-11-giam-0-1-lam-phat-co-ban-tang-2-9-trong-boi",
+   "slug_en": "2026-12-10-november-cpi-declines-0-1-core-cpi-rises-2-9-as-fed"
+  },
+  {
+   "date": "2026-12-10",
+   "category": "Fed",
+   "priority": 1,
    "impact": "trung lập",
    "title": "Chủ tịch Fed Kevin Warsh khẳng định nền kinh tế mạnh và lạm phát vẫn ở mức cao",
    "summary": "Trong cuộc họp báo sau quyết định của FOMC, Chủ tịch Fed Kevin Warsh nhấn mạnh nền kinh tế Mỹ tiếp tục duy trì sức mạnh với GDP quý 3 tăng trưởng vượt 4% và tỷ lệ thất nghiệp ổn định quanh mức 4%. Tuy nhiên, ông cho rằng lạm phát vẫn còn quá cao và Fed sẵn sàng tiếp tục hành động.",
