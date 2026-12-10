@@ -42,5 +42,92 @@ class BigNewsTrigger(unittest.TestCase):
         self.assertEqual(bnt.pick_target(self.targets, utc('2026-12-10T05:00:00')), (None, None))
 
 
+SPEECH_XML = """<rss><channel>
+<item><title>Waller, The Economic Outlook and Monetary Policy</title>
+<link><![CDATA[https://www.federalreserve.gov/newsevents/speech/waller20261211a.htm]]></link>
+<pubDate><![CDATA[Fri, 11 Dec 2026 14:00:00 GMT]]></pubDate></item>
+<item><title>Bowman, Modernizing Banking Supervision</title>
+<link><![CDATA[https://www.federalreserve.gov/newsevents/speech/bowman20261211a.htm]]></link>
+<pubDate><![CDATA[Fri, 11 Dec 2026 15:00:00 GMT]]></pubDate></item>
+<item><title>Barr, American Inequality and the Future of AI</title>
+<link><![CDATA[https://www.federalreserve.gov/newsevents/speech/barr20261211a.htm]]></link>
+<pubDate><![CDATA[Fri, 11 Dec 2026 16:00:00 GMT]]></pubDate></item>
+<item><title>Warsh, Opening Remarks</title>
+<link><![CDATA[https://www.federalreserve.gov/newsevents/speech/warsh20261211a.htm]]></link>
+<pubDate><![CDATA[Fri, 11 Dec 2026 17:00:00 GMT]]></pubDate></item>
+<item><title>Powell, Inflation and the Path of Policy</title>
+<link><![CDATA[https://www.federalreserve.gov/newsevents/speech/powell20261212a.htm]]></link>
+<pubDate><![CDATA[Sat, 12 Dec 2026 15:00:00 GMT]]></pubDate></item>
+</channel></rss>"""
+
+
+class FakeRes:
+    def __init__(self, raw):
+        self.raw = raw
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self, n=-1):
+        return self.raw.encode()
+
+
+class Speeches(unittest.TestCase):
+    def test_only_policy_speeches_count(self):
+        got = bnt.fetch_speeches(lambda req, timeout=0: FakeRes(SPEECH_XML))
+        titles = [s['title'] for s in got]
+        self.assertIn('Waller, The Economic Outlook and Monetary Policy', titles)
+        self.assertIn('Powell, Inflation and the Path of Policy', titles)
+        self.assertNotIn('Bowman, Modernizing Banking Supervision', titles)
+        self.assertNotIn('Barr, American Inequality and the Future of AI', titles)
+        self.assertNotIn('Warsh, Opening Remarks', titles)
+        self.assertEqual(got[-1]['speaker'], 'Waller')
+
+    def test_feed_failure_is_quiet(self):
+        def boom(req, timeout=0):
+            raise OSError('down')
+        self.assertEqual(bnt.fetch_speeches(boom), [])
+
+    def test_speech_triggers_macro_20_and_50_min_later(self):
+        speeches = bnt.fetch_speeches(lambda req, timeout=0: FakeRes(SPEECH_XML))
+        found = bnt.targets({}, speeches)
+        self.assertIn(utc('2026-12-11T14:20:00'), found)
+        self.assertIn(utc('2026-12-11T14:50:00'), found)
+        self.assertNotIn(utc('2026-12-11T15:20:00'), found)  # Bowman supervision speech
+        self.assertEqual(bnt.pick_target(found, utc('2026-12-11T14:31:00')), ('now', utc('2026-12-11T14:20:00')))
+
+
+class PostEvent(unittest.TestCase):
+    def test_after_fomc_is_post_event_mode(self):
+        # 11:46 VN 10/12 = 04:46 UTC, about 10 hours after the 02:00 VN decision.
+        ctx = bnt.post_event_context(CAL, {'fomc': {'meetings': [{'decision': '2026-12-09T19:00:00Z', 'sep': True}]}}, utc('2026-12-10T04:46:00'))
+        self.assertEqual(ctx['kind'], 'fomc')
+        self.assertEqual(ctx['time_utc'], '2026-12-09T19:00:00Z')
+        self.assertTrue(ctx['sep'])
+        self.assertIn('FOMC Press Conference', ctx['titles'])
+        self.assertIn('2:00 PM ET Dec 9', ctx['time_et'])
+        self.assertNotIn('VN', ctx['time_et'])
+
+    def test_cpi_after_release_wins_over_old_fomc(self):
+        ctx = bnt.post_event_context(CAL, MACRO, utc('2026-12-10T14:00:00'))
+        self.assertEqual(ctx['kind'], 'data')
+        self.assertEqual(ctx['titles'], ['CPI m/m'])
+        self.assertIn('8:30 AM ET Dec 10', ctx['time_et'])
+
+    def test_before_release_or_long_after_is_normal_mode(self):
+        self.assertIsNone(bnt.post_event_context(CAL, MACRO, utc('2026-12-09T18:00:00')))
+        self.assertIsNone(bnt.post_event_context(CAL, MACRO, utc('2026-12-11T06:00:00')))
+
+    def test_new_speech_is_post_event_mode(self):
+        speeches = bnt.fetch_speeches(lambda req, timeout=0: FakeRes(SPEECH_XML))
+        ctx = bnt.post_event_context({}, {}, utc('2026-12-11T14:40:00'), speeches)
+        self.assertEqual(ctx['kind'], 'speech')
+        self.assertEqual(ctx['speaker'], 'Waller')
+        self.assertTrue(ctx['url'].endswith('waller20261211a.htm'))
+
+
 if __name__ == '__main__':
     unittest.main()

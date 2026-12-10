@@ -299,6 +299,39 @@ test('macro happy path returns an article source and fixes the ET year', async (
   });
 });
 
+test('post_event: macro writes in "sau tin" mode and drops FedWatch from before the decision', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    const target = String(url);
+    calls.push({ url: target, init });
+    if (target.includes('generativelanguage.googleapis.com')) return geminiResponse(macroDraft());
+    if (target === ARTICLE) return articlePage();
+    if (target.includes('cnbc.com') || target.includes('investing.com')) return indexPage([ARTICLE, 'https://www.cnbc.com/gold/']);
+    return new Response('down', { status: 503, headers: { 'content-type': 'text/html' } });
+  };
+  await withServer({ env: env(), fetchImpl }, async (port) => {
+    const res = await request(port, {
+      method: 'POST',
+      path: '/api/boards',
+      headers: authHeaders(),
+      body: JSON.stringify({
+        task: 'macro',
+        datetime_vn: '2026-11-10 06:37',
+        post_event: { kind: 'fomc', time_utc: '2026-11-09T23:30:00Z', time_vn: '06:30 10/11 giờ VN', time_et: '6:30 PM ET Nov 9, 2026', titles: ['FOMC Statement'], sep: false },
+      }),
+    });
+    assert.equal(res.status, 200, JSON.stringify(res.json));
+    assert.equal(res.json.post_event.kind, 'fomc');
+    assert.equal(res.json.fedwatch.stated, false);
+    assert.doesNotMatch(JSON.stringify(res.json.board.items), /60,3%|60\.3%/);
+    assert.match(res.json.board.items[0].summary, /4\.087 USD/);
+    const gemini = calls.find((call) => call.url.includes('generativelanguage.googleapis.com'));
+    const user = JSON.parse(gemini.init.body).contents[0].parts[0].text;
+    assert.match(user, /CHẾ ĐỘ SAU TIN/);
+    assert.equal(user.includes('Câu FedWatch trong bài báo'), false);
+  });
+});
+
 test('homepage-only indexes are rejected before Gemini', async () => {
   let gemini = false;
   const fetchImpl = async (url) => {

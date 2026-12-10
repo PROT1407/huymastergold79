@@ -232,13 +232,15 @@ POST_RETRY_WAITS = (60, 90, 150, 180)
 POST_TIMEOUT_S = 360
 
 
-def post_board(base, task, datetime_vn, opener=None, previous=None, sleep=time.sleep):
+def post_board(base, task, datetime_vn, opener=None, previous=None, sleep=time.sleep, event=None):
     token = os.environ.get('H79_RUN_TOKEN') or ''
     if not token:
         raise SystemExit('H79_RUN_TOKEN is not set')
     body_payload = {'task': task, 'datetime_vn': datetime_vn}
     if previous:
         body_payload['previous'] = previous
+    if event:
+        body_payload['post_event'] = event
     body = json.dumps(body_payload).encode()
     open_url = opener or urllib.request.urlopen
     last = 'unreachable'
@@ -406,6 +408,7 @@ NEWS_INDEXES = (
     ('FXStreet', 'https://www.fxstreet.com/news/latest'),
     ('FXStreet RSS', 'https://www.fxstreet.com/rss/news'),
     ('Fed press', 'https://www.federalreserve.gov/feeds/press_all.xml'),
+    ('Fed speeches', 'https://www.federalreserve.gov/feeds/speeches.xml'),
     ('Yahoo Finance S&P', 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US'),
     ('Yahoo Finance Gold', 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F&region=US&lang=en-US'),
 )
@@ -421,7 +424,7 @@ ARTICLE_HOSTS = {
 HOMEPAGE_PATHS = {
     '/gold', '/markets', '/news', '/news/commodities-news', '/news/latest', '/news/rss',
     '/rss/news', '/markets/commodities', '/monetarypolicy/openmarket.htm',
-    '/feeds/press_all.xml', '/feeds/press_monetary.xml',
+    '/feeds/press_all.xml', '/feeds/press_monetary.xml', '/feeds/speeches.xml',
 }
 PRECHECK_TIMEOUT_S = 8
 PRECHECK_UA = 'Mozilla/5.0 (compatible; H79BoardBot/1.0; +https://h79gold.com/)'
@@ -474,7 +477,7 @@ def is_article_url(url):
         return True
     if host.endswith('reuters.com') and len([part for part in path.split('/') if part]) >= 3:
         return True
-    if host.endswith('federalreserve.gov') and re.search(r'/newsevents/pressreleases/', path, re.I):
+    if host.endswith('federalreserve.gov') and re.search(r'/newsevents/(pressreleases|speech)/', path, re.I):
         return True
     if host.endswith('fxstreet.com') and re.search(r'/news/[^/]+', path, re.I) and not re.search(r'/news/latest/?$', path, re.I):
         return True
@@ -488,7 +491,11 @@ def article_date(url):
     if slash:
         return f'{slash.group(1)}-{slash.group(2)}-{slash.group(3)}'
     dash = re.search(r'(20\d{2})-(\d{2})-(\d{2})', url or '')
-    return f'{dash.group(1)}-{dash.group(2)}-{dash.group(3)}' if dash else ''
+    if dash:
+        return f'{dash.group(1)}-{dash.group(2)}-{dash.group(3)}'
+    # Fed pages: /newsevents/pressreleases/monetary20261209a.htm, /newsevents/speech/bowman20261125a.htm
+    fed = re.search(r'federalreserve\.gov/newsevents/(?:pressreleases|speech)/[a-z-]*?(20\d{2})(\d{2})(\d{2})[a-z]?\.htm', url or '', re.I)
+    return f'{fed.group(1)}-{fed.group(2)}-{fed.group(3)}' if fed else ''
 
 
 def in_precheck_window(day, date_vn):
@@ -1113,6 +1120,24 @@ def finish_board(task, date, payload, slot='', published_vn=''):
     return 0
 
 
+def macro_post_event(now, opener=None):
+    """'Sau tin' context for the macro writer: the newest Fed/FOMC decision, red US data or
+    policy speech by a Fed official already out within the last few hours, else None."""
+    try:
+        import big_news_trigger as bnt
+    except Exception:
+        return None
+    try:
+        from datetime import timezone
+        current = now.astimezone(timezone.utc) if now.tzinfo else now.replace(tzinfo=VN).astimezone(timezone.utc)
+        calendar = read_json(ROOT / 'data' / 'calendar-us.json', {})
+        macro = read_json(ROOT / 'data' / 'macro-news.json', {})
+        speeches = bnt.fetch_speeches(opener)
+        return bnt.post_event_context(calendar, macro, current, speeches)
+    except Exception:
+        return None
+
+
 def publish_macro(now, datetime_vn, date):
     slot = macro_slot(now) or 'dem'
     go, _first, reason = macro_gate(ROOT, date, datetime_vn, slot)
@@ -1125,9 +1150,12 @@ def publish_macro(now, datetime_vn, date):
         return 0
     if status == 'error':
         print(f'macro {date} {slot}: precheck failed, calling generator')
+    event = macro_post_event(now)
+    if event:
+        print(f"macro {date} {slot}: post-event mode ({event['kind']}, {event['time_vn']})")
     wake(api_base())
     try:
-        payload = post_board(api_base(), 'macro', datetime_vn)
+        payload = post_board(api_base(), 'macro', datetime_vn, event=event)
     except SystemExit as exc:
         if exc.code == 'no articles':
             print(f'macro {date} {slot}: no articles, skip')

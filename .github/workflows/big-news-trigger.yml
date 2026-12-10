@@ -3,6 +3,9 @@ name: big-news-trigger
 # Mỗi 10 phút đọc lịch data/calendar-us.json và fomc.meetings; nếu vừa qua mốc T+20/T+50
 # (FOMC thêm T+95) thì gọi h79-publish task=macro. Cron trễ thì vẫn gọi tới 30 phút sau mốc;
 # cron tới sớm thì giữ job tới đúng mốc (tối đa 12 phút). Ngoài các mốc này job thoát ngay.
+# Phát biểu quan chức Fed (feed speeches.xml) về chính sách tiền tệ, kinh tế, lạm phát, lãi suất
+# cũng gọi bảng ở T+20/T+50 sau pubDate; phát biểu về giám sát ngân hàng, thanh toán, AI thì bỏ qua.
+# Bảng chạy trong ~12 giờ sau tin ở chế độ "sau tin": tin đầu tóm tắt nội dung đã công bố.
 # h79-publish tự kiểm tra bài mới trước: không có bài mới thì không đánh thức Render, không commit.
 # Xem scripts/big_news_trigger.py
 on:

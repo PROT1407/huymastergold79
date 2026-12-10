@@ -1,5 +1,7 @@
 'use strict';
 
+const { dropPreRelease } = require('./post-event');
+
 const { isArticleUrl, isHomepageUrl } = require('./collect');
 
 function parseBoard(text) {
@@ -925,17 +927,28 @@ function cleanVnField(text) {
     .trim();
 }
 
-function applyFedwatch(board, fedwatch) {
+const MONTH_NUM = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
+
+function fedwatchMonth(sentence, postEvent) {
+  const text = String(sentence || '');
+  const en = text.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/i);
+  if (en) return `tháng ${MONTH_NUM[en[1].toLowerCase()]} `;
+  const vn = text.match(/tháng\s*(\d{1,2})\b/i);
+  if (vn) return `tháng ${Number(vn[1])} `;
+  return postEvent ? '' : 'tháng 12 ';
+}
+
+function applyFedwatch(board, fedwatch, postEvent) {
   const items = (fedwatch && fedwatch.items) || [];
   if (!items.length) {
-    if (!board.fedwatch_note) board.fedwatch_note = 'Chưa có xác suất FedWatch trong nguồn.';
+    if (!board.fedwatch_note) board.fedwatch_note = postEvent ? 'Chưa có xác suất FedWatch mới sau giờ công bố.' : 'Chưa có xác suất FedWatch trong nguồn.';
     return false;
   }
   const item = [...items].sort((a, b) => String(b.published || '').localeCompare(String(a.published || '')))[0];
   const percent = ((normalizeArticleText(item.sentence || '').match(/(\d{1,3}(?:[.,]\d+)?)%/) || [])[1] || '').replace(',', '.');
   const basis = /25[-\s]*basis point|25\s*bp|25 điểm/i.test(item.sentence || '') ? '25 điểm cơ bản ' : '';
   const when = estStamp(item.published);
-  const line = `Theo ${sourceLabel(item.url)} (${when || 'không rõ giờ'}), xác suất CME FedWatch cho một lần tăng ${basis}tháng 12 là ${percent.replace('.', ',')}%.`;
+  const line = `Theo ${sourceLabel(item.url)} (${when || 'không rõ giờ'}), xác suất CME FedWatch cho một lần tăng ${basis}${fedwatchMonth(item.sentence, postEvent)}là ${percent.replace('.', ',')}%.`;
   board.fedwatch_note = line;
   if (Array.isArray(board.items)) {
     for (const entry of board.items) {
@@ -1097,7 +1110,8 @@ function gate(input) {
       }
       stampItems(board.items, clock);
       const fedwatchRequired = Boolean(input.fedwatch && input.fedwatch.stated && (input.fedwatch.items || []).length);
-      applyFedwatch(board, input.fedwatch);
+      applyFedwatch(board, input.fedwatch, input.postEvent);
+      if (input.postEvent) dropPreRelease(board, input.postEvent, { freshFedwatch: fedwatchRequired });
       applySpdr(board, input.spdr);
       styleVnFields(board, corpus);
       alignTitlePercents(board);

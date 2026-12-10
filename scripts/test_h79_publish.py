@@ -461,6 +461,34 @@ class PostRetryTests(unittest.TestCase):
         self.assertTrue(got['ok'])
         self.assertIn('board', got)
 
+    def test_post_event_is_sent_to_the_generator(self):
+        import io
+        sent = []
+
+        class Body(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def opener(req, timeout=0):
+            sent.append(json.loads(req.data))
+            return Body(json.dumps(payload()).encode())
+
+        event = {'kind': 'fomc', 'time_utc': '2026-12-09T19:00:00Z', 'titles': ['FOMC Statement']}
+        pub.post_board('https://h79.example', 'macro', '2026-12-10 11:46', opener=opener, sleep=lambda s: None, event=event)
+        pub.post_board('https://h79.example', 'macro', '2026-12-10 11:46', opener=opener, sleep=lambda s: None)
+        self.assertEqual(sent[0]['post_event'], event)
+        self.assertNotIn('post_event', sent[1])
+
+    def test_fed_speech_pages_are_articles_with_dates(self):
+        url = 'https://www.federalreserve.gov/newsevents/speech/bowman20261125a.htm'
+        self.assertTrue(pub.is_article_url(url))
+        self.assertEqual(pub.article_date(url), '2026-11-25')
+        self.assertEqual(pub.article_date('https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm'), '2026-12-09')
+        self.assertFalse(pub.is_article_url('https://www.federalreserve.gov/feeds/speeches.xml'))
+
     def test_422_fails_immediately_and_three_503s_give_up(self):
         import urllib.error
         calls = []

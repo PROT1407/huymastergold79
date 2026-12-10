@@ -9,6 +9,7 @@ const { gate, isFigureGateFailure, isSalvageable, parseBoard, quotesBefore, rend
 const { resolveClock } = require('./time');
 const { missingNumbers, missingEtTimes, convertVnToEt } = require('./number-check');
 const { vietnameseLeftovers, vietnamMentions } = require('./vi-guard');
+const { cleanPostEvent, freshFedwatch } = require('./post-event');
 
 // Dòng kế hoạch (vùng MUA/BÁN, SL, TP) cũng phải được dịch, không để sót chữ Việt trên trang EN.
 function planSide(o) {
@@ -399,7 +400,10 @@ function createServer(options = {}) {
       send(res, 400, { ok: false, error: 'datetime_vn phải là YYYY-MM-DD HH:MM.' });
       return;
     }
-    const collected = await collect(body.task, fetchImpl, clock);
+    const clockMs = Date.parse(`${clock.datetimeVn.replace(' ', 'T')}:00+07:00`);
+    const postEvent = body.task === 'macro' ? cleanPostEvent(body.post_event, clockMs) : null;
+    const collected = await collect(body.task, fetchImpl, clock, postEvent);
+    if (postEvent) collected.fedwatch = freshFedwatch(collected.fedwatch, postEvent);
     const previous = await resolvePrevious(body, fetchImpl, clock.dateVn, options.previousQuotes);
     if ((body.task === 'macro' || body.task === 'weekly') && !collected.sources.length) {
       send(res, 422, { ok: false, error: 'Không có bài báo cùng ngày hoặc gần đây. Không dùng trang chủ làm nguồn.', debug: { failedNumbers: [], missingFacts: [], detail: 'no articles' } });
@@ -431,6 +435,7 @@ function createServer(options = {}) {
       pricePath: collected.pricePath || '',
       priceLines: collected.priceLines || [],
       spdr,
+      postEvent,
       sleep: options.sleep,
     };
     let rewrotePhrases = false;
@@ -448,6 +453,7 @@ function createServer(options = {}) {
       sourceTime: collected.sourceTime || '',
       previous,
       week: collected.week,
+      postEvent,
       final,
     });
     async function rewritePhrases(current) {
@@ -524,6 +530,7 @@ function createServer(options = {}) {
         timeEn: clock.timeEn,
         year: clock.year,
       },
+      post_event: postEvent ? { kind: postEvent.kind, time_utc: postEvent.timeUtc, titles: postEvent.titles } : null,
       fedwatch: {
         stated: Boolean(collected.fedwatch && collected.fedwatch.stated),
         note: checked.board.fedwatch_note || (collected.fedwatch && collected.fedwatch.note) || '',
