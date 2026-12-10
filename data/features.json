@@ -20,5 +20,5 @@
   "xPostLang": "en",
   "homeOrdersSource": "auto",
   "homeOrdersPin": "",
-  "dataSummaryReview": false
+  "dataSummaryReview": true
 }
