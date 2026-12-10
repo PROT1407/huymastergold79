@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Chạy thêm bảng tin vĩ mô ngay sau tin đỏ Mỹ và FOMC (Fed, dot plot, họp báo).
 
-Chạy bởi .github/workflows/big-news-trigger.yml mỗi 10 phút. Đọc data/calendar-us.json
+Chạy bởi .github/workflows/big-news-trigger.yml. GitHub hầu như không chạy cron */10 của repo này
+(và red-news-alert */5 chỉ 1–3 lần/ngày), nên job là một "watcher": khi được gọi, nó giữ job
+(tối đa BUDGET phút) tới từng mốc trong WATCH_MAX phút tới, gọi bảng đúng mốc, hết giờ thì tự gọi một
+watcher mới (workflow_dispatch). Người khởi động watcher: `--kick` ở cuối mỗi lượt h79-publish và
+đầu/cuối red-news-alert (các job GitHub thực sự chạy); --kick không ngủ, chỉ gọi watcher khi có mốc
+sắp tới/vừa qua và chưa có watcher đang chạy. Đọc data/calendar-us.json
 (tin impact High có time_utc) và data/macro-news.json fomc.meetings (giờ công bố quyết định).
 Với mỗi tin lớn lúc T, gọi h79-publish (task=macro) ở các mốc:
   - mọi tin đỏ: T+50 và T+95 phút (bỏ T+20 vì báo thường chưa có đủ nội dung)
@@ -11,8 +16,8 @@ Với mỗi tin lớn lúc T, gọi h79-publish (task=macro) ở các mốc:
     AI... thì bỏ qua (lọc theo tiêu đề).
 post_event_context() cho h79_publish biết bảng đang ở "sau tin" (sự kiện đã công bố trong
 POST_WINDOW_H giờ trước) để máy viết tóm tắt nội dung đã công bố thay vì dự đoán trước tin.
-Cron GitHub hay trễ nên: mốc đã qua tối đa LATE_MAX phút vẫn gọi; mốc sắp tới trong HOLD_MAX
-phút thì giữ job ngủ tới đúng mốc rồi gọi. Chống trùng: bỏ qua nếu đã có lượt h79-publish
+Mốc đã qua tối đa LATE_MAX phút vẫn gọi. Trễ hơn nữa thì h79-publish chạy lịch tự bù (chế độ sau
+tin, gọi máy viết dù precheck không thấy bài mới nếu bảng chưa cập nhật sau tin). Chống trùng: bỏ qua nếu đã có lượt h79-publish
 workflow_dispatch tạo sau (mốc - 2 phút). h79-publish vẫn tự kiểm tra trước: không có bài mới
 thì không đánh thức Render, không commit. Không in token.
 Env: GH_TOKEN (GITHUB_TOKEN của workflow), GITHUB_REPOSITORY, NOW_UTC (test), DRY_RUN=1.
@@ -33,6 +38,11 @@ FOMC_OFFSETS = (50, 95)
 LATE_MAX = float(os.environ.get('LATE_MAX_MIN', '30'))
 HOLD_MAX = float(os.environ.get('HOLD_MAX_MIN', '12'))
 WORKFLOW = 'h79-publish.yml'
+SELF = 'big-news-trigger.yml'
+# Watcher job: holds up to BUDGET min (job timeout 355) for targets within WATCH_MAX min.
+WATCH_MAX = float(os.environ.get('WATCH_MAX_MIN', '330'))
+BUDGET = float(os.environ.get('JOB_BUDGET_MIN', '340'))
+STEP_MAX = float(os.environ.get('STEP_MAX_MIN', '10'))
 SPEECH_OFFSETS = (50, 95)
 SPEECH_FEED = 'https://www.federalreserve.gov/feeds/speeches.xml'
 POST_WINDOW_H = float(os.environ.get('POST_WINDOW_H', '12'))
@@ -243,31 +253,122 @@ def vn_label(t):
     return (t + timedelta(hours=7)).strftime('%H:%M %d/%m giờ VN')
 
 
-def main():
-    now = parse_utc(os.environ.get('NOW_UTC')) or datetime.now(timezone.utc)
+ACTIVE = ('queued', 'in_progress', 'waiting', 'pending', 'requested')
+
+
+def all_targets(now, speeches=None):
     releases = release_times(read_json(ROOT / 'data' / 'calendar-us.json', {}), read_json(ROOT / 'data' / 'macro-news.json', {}))
-    speeches = fetch_speeches()
+    if speeches is None:
+        speeches = fetch_speeches()
     fresh = [s for s in speeches if timedelta(0) <= now - s['time'] <= timedelta(hours=3)]
     if fresh:
         print('policy speech: ' + '; '.join(f"{s['title'][:80]} ({vn_label(s['time'])})" for s in fresh[:3]))
-    action, target = pick_target(targets(releases, speeches), now)
-    if not action:
-        print('no big-news target now')
-        return 0
-    if action == 'hold':
-        wait = (target - now).total_seconds()
-        print(f'hold {int(wait)}s until {vn_label(target)}')
-        if os.environ.get('DRY_RUN') != '1':
-            time.sleep(max(0, wait))
-    if os.environ.get('DRY_RUN') == '1':
-        print(f'dry run: would dispatch macro for {vn_label(target)}')
-        return 0
+    return targets(releases, speeches)
+
+
+def next_target(found, now, horizon_min=None):
+    horizon = timedelta(minutes=WATCH_MAX if horizon_min is None else horizon_min)
+    soon = [t for t in found if timedelta(0) < t - now <= horizon]
+    return soon[0] if soon else None
+
+
+def watch_step(found, now, started, handled, budget_min=None):
+    """One decision of the watcher job.
+
+    ('dispatch', t): target t passed at most LATE_MAX min ago and this job has not handled it.
+    ('sleep', seconds): next target is inside this job's time budget; sleep (max STEP_MAX min,
+    so new Fed speeches are picked up while waiting).
+    ('chain', t): next target is beyond this job's budget but within WATCH_MAX; start a fresh
+    watcher run (workflow_dispatch) and end this one.
+    ('done', None): nothing within WATCH_MAX.
+    """
+    budget = timedelta(minutes=BUDGET if budget_min is None else budget_min)
+    due = [t for t in found if timedelta(0) <= now - t <= timedelta(minutes=LATE_MAX) and t not in handled]
+    if due:
+        return 'dispatch', due[-1]
+    nxt = next_target(found, now)
+    if nxt is None:
+        return 'done', None
+    remaining = (started + budget - now).total_seconds()
+    wait = (nxt - now).total_seconds()
+    if wait > remaining:
+        return 'chain', nxt
+    return 'sleep', max(1, min(wait, STEP_MAX * 60))
+
+
+def dispatch_macro(target):
     if already_dispatched(target):
         print(f'macro already dispatched for {vn_label(target)}')
-        return 0
+        return
     api(f'actions/workflows/{WORKFLOW}/dispatches', 'POST', {'ref': 'main', 'inputs': {'task': 'macro'}})
     print(f'dispatched macro for {vn_label(target)}')
+
+
+def watcher_active():
+    data = api(f'actions/workflows/{SELF}/runs?per_page=10')
+    return any(run.get('status') in ACTIVE for run in data.get('workflow_runs') or [])
+
+
+def kick(now, found):
+    """Called by jobs that GitHub really runs (h79-publish, red-news-alert). Starts the watcher
+    when a T+50/T+95 target is coming within WATCH_MAX and no watcher run is active.
+    Cheap: no sleeping, never dispatches h79-publish itself (a target already passed is
+    covered by the calling h79-publish run or its post-event catch-up)."""
+    nxt = next_target(found, now)
+    if nxt is None:
+        print('kick: no big-news target within watch window')
+        return 0
+    if os.environ.get('DRY_RUN') == '1':
+        print(f'kick dry run: would start watcher for {vn_label(nxt)}')
+        return 0
+    if watcher_active():
+        print(f'kick: watcher already active (next {vn_label(nxt)})')
+        return 0
+    api(f'actions/workflows/{SELF}/dispatches', 'POST', {'ref': 'main'})
+    print(f'kick: started watcher for {vn_label(nxt)}')
     return 0
+
+
+def watch(now_fn=None, sleep=time.sleep):
+    now_fn = now_fn or (lambda: parse_utc(os.environ.get('NOW_UTC')) or datetime.now(timezone.utc))
+    dry = os.environ.get('DRY_RUN') == '1'
+    started = now_fn()
+    handled = set()
+    while True:
+        now = now_fn()
+        found = all_targets(now)
+        action, value = watch_step(found, now, started, handled)
+        if action == 'dispatch':
+            handled.update(t for t in found if t <= now)
+            if dry:
+                print(f'dry run: would dispatch macro for {vn_label(value)}')
+            else:
+                dispatch_macro(value)
+            continue
+        if action == 'done':
+            print('no big-news target within watch window')
+            return 0
+        if action == 'chain':
+            if dry:
+                print(f'dry run: would start a fresh watcher for {vn_label(value)}')
+            else:
+                api(f'actions/workflows/{SELF}/dispatches', 'POST', {'ref': 'main'})
+                print(f'budget used, started a fresh watcher for {vn_label(value)}')
+            return 0
+        nxt = next_target(found, now)
+        print(f'wait {int(value)}s (next target {vn_label(nxt)})'); sys.stdout.flush()
+        if dry:
+            print('dry run: not sleeping')
+            return 0
+        sleep(value)
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == '--kick':
+        now = parse_utc(os.environ.get('NOW_UTC')) or datetime.now(timezone.utc)
+        return kick(now, all_targets(now))
+    return watch()
 
 
 if __name__ == '__main__':

@@ -1,12 +1,15 @@
 name: big-news-trigger
-# Tin lớn (tin đỏ Mỹ, Fed/FOMC, dot plot, họp báo) lên bảng vĩ mô trong 30–60 phút.
-# Mỗi 10 phút đọc lịch data/calendar-us.json và fomc.meetings; nếu vừa qua mốc T+50/T+95 thì gọi h79-publish task=macro. Cron trễ thì vẫn gọi tới 30 phút sau mốc;
-# cron tới sớm thì giữ job tới đúng mốc (tối đa 12 phút). Ngoài các mốc này job thoát ngay.
-# Phát biểu quan chức Fed (feed speeches.xml) về chính sách tiền tệ, kinh tế, lạm phát, lãi suất
-# cũng gọi bảng ở T+50/T+95 sau pubDate; phát biểu về giám sát ngân hàng, thanh toán, AI thì bỏ qua.
+# Tin lớn (tin đỏ Mỹ, Fed/FOMC, dot plot, họp báo, phát biểu chính sách của quan chức Fed) lên bảng vĩ mô
+# ở T+50 và T+95 phút. GitHub gần như không chạy cron dày của repo này (cron */10 dưới đây chưa từng chạy),
+# nên job này là "watcher": được khởi động bởi --kick ở cuối mỗi lượt h79-publish và đầu/cuối red-news-alert
+# (các job GitHub thực sự chạy), rồi giữ job tới từng mốc trong ~5,5 giờ tới, gọi h79-publish task=macro
+# đúng mốc; hết giờ job (340 phút) mà còn mốc thì tự gọi watcher mới. Không có mốc thì thoát ngay.
+# Phát biểu quan chức Fed (feed speeches.xml) về chính sách tiền tệ, kinh tế, lạm phát, lãi suất được đọc lại
+# mỗi ~10 phút khi watcher đang chạy; phát biểu về giám sát ngân hàng, thanh toán, AI thì bỏ qua.
 # Bảng chạy trong ~12 giờ sau tin ở chế độ "sau tin": tin đầu tóm tắt nội dung đã công bố.
-# h79-publish tự kiểm tra bài mới trước: không có bài mới thì không đánh thức Render, không commit.
-# Xem scripts/big_news_trigger.py
+# h79-publish tự kiểm tra bài mới trước: không có bài mới thì không đánh thức Render, không commit
+# (trừ khi có tin lớn đã ra ≥45 phút mà bảng chưa cập nhật sau tin: chạy bù).
+# Không gửi Telegram. Xem scripts/big_news_trigger.py
 on:
   schedule:
     - cron: '*/10 * * * *'
@@ -20,11 +23,14 @@ concurrency:
 jobs:
   trigger:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            .github/workflows/big-news-trigger.yml
+            .github/workflows/h79-publish.yml
+            .github/workflows/red-news-alert.yml
             data/calendar-us.json
             data/macro-news.json
             scripts/big_news_trigger.py

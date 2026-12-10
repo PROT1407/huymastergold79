@@ -1138,6 +1138,29 @@ def macro_post_event(now, opener=None):
         return None
 
 
+CATCHUP_MIN = 45   # big release this many minutes ago and no board update after it → run anyway
+POST_UPDATE_MIN = 30  # a board published at least this long after the release counts as "after"
+
+
+def needs_post_event_update(root, event, now):
+    """True when a big release (event from macro_post_event) is CATCHUP_MIN+ minutes old and no
+    macro item was published POST_UPDATE_MIN+ minutes after it. Lets a late scheduled run still
+    write the post-event board even when the precheck finds no new article links."""
+    if not event or not event.get('time_utc'):
+        return False
+    try:
+        from datetime import datetime as real_datetime, timezone, timedelta
+        released = real_datetime.fromisoformat(event['time_utc'].replace('Z', '+00:00'))
+        current = now.astimezone(timezone.utc) if now.tzinfo else now.replace(tzinfo=VN).astimezone(timezone.utc)
+        if (current - released).total_seconds() < CATCHUP_MIN * 60:
+            return False
+        cutoff = (released + timedelta(minutes=POST_UPDATE_MIN)).astimezone(VN).strftime('%Y-%m-%d %H:%M')
+    except Exception:
+        return False
+    items = read_json(Path(root) / 'data' / 'macro-news.json', {'items': []}).get('items', [])
+    return not any(item_published(item) >= cutoff for item in items if item.get('date'))
+
+
 def publish_macro(now, datetime_vn, date):
     slot = macro_slot(now) or 'dem'
     go, _first, reason = macro_gate(ROOT, date, datetime_vn, slot)
@@ -1145,12 +1168,14 @@ def publish_macro(now, datetime_vn, date):
     if not go:
         return 0
     _candidates, status = scan_macro_candidates(ROOT, date)
+    event = macro_post_event(now)
     if status == 'none':
-        print(f'macro {date} {slot}: no new candidate stories, skip generator')
-        return 0
+        if not needs_post_event_update(ROOT, event, now):
+            print(f'macro {date} {slot}: no new candidate stories, skip generator')
+            return 0
+        print(f'macro {date} {slot}: catch-up, board not updated since {event["time_vn"]}, calling generator')
     if status == 'error':
         print(f'macro {date} {slot}: precheck failed, calling generator')
-    event = macro_post_event(now)
     if event:
         print(f"macro {date} {slot}: post-event mode ({event['kind']}, {event['time_vn']})")
     wake(api_base())

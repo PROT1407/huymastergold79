@@ -51,6 +51,7 @@ on:
           - domestic
           - weekly
 permissions:
+  actions: write
   contents: write
 concurrency:
   group: h79-publish
@@ -75,3 +76,9 @@ jobs:
           H79_TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || '' }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: python3 scripts/h79_publish.py
+      - name: Start big-news watcher if a T+50/T+95 target is coming
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/big_news_trigger.py --kick

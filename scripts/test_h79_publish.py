@@ -686,10 +686,12 @@ class MacroSlotTests(unittest.TestCase):
         today = [item['title'] for item in data['items'] if item['date'] == '2026-11-10']
         self.assertEqual(today, ['Dầu tăng vọt sau căng thẳng Trung Đông', 'Vàng giữ 4.087 khi lợi suất dịu'])
 
-    def run_main(self, root, stamp, board, schedule='7 5 * * 1-5', precheck=('https://www.cnbc.com/2026/11/24/new.html',), precheck_status='new', domestic_status='none'):
+    def run_main(self, root, stamp, board, schedule='7 5 * * 1-5', precheck=('https://www.cnbc.com/2026/11/24/new.html',), precheck_status='new', domestic_status='none', event=None):
         import io
         from contextlib import redirect_stdout
         saved = (pub.ROOT, pub.wake, pub.post_board, pub.datetime, pub.scan_macro_candidates, pub.scan_domestic_prices, os.environ.get('GITHUB_EVENT_SCHEDULE'), os.environ.get('H79_TASK'))
+        saved_event = pub.macro_post_event
+        pub.macro_post_event = lambda *a, **k: event
         calls = []
         pub.ROOT = root
         pub.wake = lambda *a, **k: calls.append('wake')
@@ -705,12 +707,43 @@ class MacroSlotTests(unittest.TestCase):
                 code = pub.main([])
         finally:
             pub.ROOT, pub.wake, pub.post_board, pub.datetime, pub.scan_macro_candidates, pub.scan_domestic_prices = saved[:6]
+            pub.macro_post_event = saved_event
             for key, value in (('GITHUB_EVENT_SCHEDULE', saved[6]), ('H79_TASK', saved[7])):
                 if value is None:
                     os.environ.pop(key, None)
                 else:
                     os.environ[key] = value
         return code, calls, buf.getvalue()
+
+    CPI = {'kind': 'data', 'time_utc': '2026-12-10T13:30:00Z', 'time_vn': '20:30 10/12 giờ VN', 'titles': ['CPI m/m']}
+
+    def test_needs_post_event_update(self):
+        from datetime import datetime as real_dt
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_macro(root, [{'date': '2026-12-10', 'title': 'a', 'published_vn': '2026-12-10 18:30'}])
+            at = lambda text: real_dt.fromisoformat(text).replace(tzinfo=pub.VN)
+            self.assertFalse(pub.needs_post_event_update(root, None, at('2026-12-10 22:27')))
+            self.assertFalse(pub.needs_post_event_update(root, self.CPI, at('2026-12-10 21:00')))  # only 30 min after
+            self.assertTrue(pub.needs_post_event_update(root, self.CPI, at('2026-12-10 22:27')))
+            self.write_macro(root, [{'date': '2026-12-10', 'title': 'b', 'published_vn': '2026-12-10 21:48'}])
+            self.assertFalse(pub.needs_post_event_update(root, self.CPI, at('2026-12-10 22:27')))
+
+    def test_late_scheduled_run_catches_up_after_big_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.write_macro(root, [{'date': '2026-12-10', 'title': 'Vàng trước CPI', 'slot': 'toi', 'published_vn': '2026-12-10 18:30',
+                                     'source': {'url': 'https://www.kitco.com/news/article/2026-12-10/a'}}])
+            board = story('Vàng trước CPI', 'https://www.kitco.com/news/article/2026-12-10/a')
+            board['clock']['dateVn'] = '2026-12-10'
+            code, calls, log = self.run_main(root, '2026-12-10 22:27', board, schedule='27 15 * * *', precheck=(), precheck_status='none', event=self.CPI)
+            self.assertEqual(code, 0)
+            self.assertEqual(calls[:2], ['wake', 'post'])
+            self.assertIn('catch-up', log)
+            self.assertIn('post-event mode', log)
+            code, calls, log = self.run_main(root, '2026-12-10 22:27', board, schedule='27 15 * * *', precheck=(), precheck_status='none', event=None)
+            self.assertEqual(calls, [])
+            self.assertIn('skip generator', log)
 
     def test_main_noon_run_with_nothing_new_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
