@@ -1,5 +1,7 @@
 'use strict';
 
+const { postEventLines } = require('./post-event');
+
 const GEMINI_TIMEOUT_MS = 60000;
 
 function taskInstruction(task, clock, extra) {
@@ -27,6 +29,7 @@ function taskInstruction(task, clock, extra) {
         ? 'FedWatch: chỉ được dùng các câu đã đánh dấu, kèm nguồn và thời điểm của câu đó.'
         : 'FedWatch: không có câu nào nêu xác suất. Phải ghi rõ chưa có số FedWatch trong nguồn, không điền phần trăm.',
       'Nếu có số liệu quỹ SPDR Gold Trust (GLD), thêm vào bản tin: số tấn đang nắm, thay đổi so với phiên trước, và ngày của số liệu. Chép đúng số từ nguồn quỹ.',
+      ...postEventLines(extra.postEvent),
       'Trả về một khối ```json với khóa items (title, title_en, summary, summary_en, reason, reason_en, category, impact, source_url), fedwatch_note, share_fb, share_zalo.',
       'category: Vàng, Lợi suất, Dầu mỏ, Fed, Tương quan hoặc Ngân hàng TW. impact: tăng, giảm hoặc trung lập.',
     ].join('\n');
@@ -73,9 +76,9 @@ function feedbackText(debug) {
   return lines.join('\n');
 }
 
-function buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback }) {
+function buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback, postEvent }) {
   const lines = [
-    taskInstruction(task, clock, { fedwatch, week }),
+    taskInstruction(task, clock, { fedwatch, week, postEvent: task === 'macro' ? postEvent : null }),
     'Chỉ dùng các dữ kiện và URL đã thu thập bên dưới.',
     'Không bịa số liệu hoặc nguồn.',
     'Số gần đúng hoặc làm tròn từ nguồn thì được. Nguồn contextOnly chỉ dùng làm tiêu đề/ngữ cảnh, không lấy số liệu từ đó.',
@@ -217,10 +220,10 @@ function fail(status, extra) {
   return error;
 }
 
-async function generateBoard({ fetchImpl, apiKey, model, systemPrompt, task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback, sleep }) {
+async function generateBoard({ fetchImpl, apiKey, model, systemPrompt, task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback, postEvent, sleep }) {
   const body = {
     systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: [{ role: 'user', parts: [{ text: buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback }) }] }],
+    contents: [{ role: 'user', parts: [{ text: buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pricePath, priceLines, spdr, feedback, postEvent }) }] }],
     generationConfig: { maxOutputTokens: 8192 },
   };
   return callGemini({ fetchImpl, apiKey, model, body, sleep });

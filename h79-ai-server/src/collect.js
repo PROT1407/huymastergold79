@@ -27,6 +27,7 @@ const NEWS_INDEXES = [
   { name: 'FXStreet', url: 'https://www.fxstreet.com/news/latest' },
   { name: 'FXStreet RSS', url: 'https://www.fxstreet.com/rss/news' },
   { name: 'Fed press', url: 'https://www.federalreserve.gov/feeds/press_all.xml' },
+  { name: 'Fed speeches', url: 'https://www.federalreserve.gov/feeds/speeches.xml' },
   { name: 'Yahoo Finance S&P', url: 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC&region=US&lang=en-US' },
   { name: 'Yahoo Finance Gold', url: 'https://feeds.finance.yahoo.com/rss/2.0/headline?s=GC=F&region=US&lang=en-US' },
 ];
@@ -81,7 +82,7 @@ function isHomepageUrl(urlStr) {
     const sections = new Set([
       '/gold', '/markets', '/news', '/news/commodities-news', '/news/latest', '/news/rss',
       '/rss/news', '/markets/commodities', '/monetarypolicy/openmarket.htm',
-      '/feeds/press_all.xml', '/feeds/press_monetary.xml',
+      '/feeds/press_all.xml', '/feeds/press_monetary.xml', '/feeds/speeches.xml',
     ]);
     return sections.has(path.toLowerCase());
   } catch {
@@ -101,7 +102,7 @@ function isArticleUrl(urlStr) {
   if (host.endsWith('investing.com') && /\/news\/[^/]+\/[^/]+/i.test(path)) return true;
   if (host.endsWith('kitco.com') && /\/news\/article\//i.test(path)) return true;
   if (host.endsWith('reuters.com') && path.split('/').filter(Boolean).length >= 3) return true;
-  if (host.endsWith('federalreserve.gov') && /\/newsevents\/pressreleases\//i.test(path)) return true;
+  if (host.endsWith('federalreserve.gov') && /\/newsevents\/(?:pressreleases|speech)\//i.test(path)) return true;
   if (host.endsWith('fxstreet.com') && /\/news\/[^/]+/i.test(path) && !/\/news\/latest\/?$/i.test(path)) return true;
   if (host.endsWith('finance.yahoo.com') && /\/(news|markets)\/.+\.html$/i.test(path)) return true;
   return false;
@@ -111,7 +112,10 @@ function articleDate(urlStr) {
   const slash = String(urlStr).match(/\/(20\d{2})\/(\d{2})\/(\d{2})\//);
   if (slash) return `${slash[1]}-${slash[2]}-${slash[3]}`;
   const dash = String(urlStr).match(/(20\d{2})-(\d{2})-(\d{2})/);
-  return dash ? `${dash[1]}-${dash[2]}-${dash[3]}` : '';
+  if (dash) return `${dash[1]}-${dash[2]}-${dash[3]}`;
+  // Fed pages: /newsevents/pressreleases/monetary20261209a.htm, /newsevents/speech/bowman20261125a.htm
+  const fed = String(urlStr).match(/federalreserve\.gov\/newsevents\/(?:pressreleases|speech)\/[a-z-]*?(20\d{2})(\d{2})(\d{2})[a-z]?\.htm/i);
+  return fed ? `${fed[1]}-${fed[2]}-${fed[3]}` : '';
 }
 
 function addDays(iso, days) {
@@ -579,7 +583,19 @@ async function collectDomestic(fetchImpl) {
   return { sources, prices, priceLines, market, sourceTime, hasPrices: prices.length > 0, facts: [], pricePath: '', week: null, fedwatch: { stated: false, items: [], note: '' }, spdr: null };
 }
 
-async function collectNews(task, fetchImpl, clock) {
+// In "sau tin" mode the official pages come first: the speech itself, then Fed pages and
+// stories dated on or after the release day (New York date).
+function postEventRank(candidate, postEvent) {
+  if (!postEvent) return 0;
+  if (postEvent.url && candidate.url === postEvent.url) return 3;
+  const releaseDay = new Date(postEvent.timeMs - 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const fed = /federalreserve\.gov\/newsevents\//i.test(candidate.url);
+  if (fed && candidate.dated && candidate.dated >= releaseDay) return 2;
+  if (candidate.dated && candidate.dated >= releaseDay) return 1;
+  return 0;
+}
+
+async function collectNews(task, fetchImpl, clock, postEvent) {
   const window = dateWindow(task, clock);
   const spdrPromise = fetchSpdrHoldings(fetchImpl);
   const indexes = (await Promise.all(NEWS_INDEXES.map((src) => fetchDocument(src, fetchImpl, allowedHosts(src.url))))).filter(Boolean);
@@ -594,7 +610,11 @@ async function collectNews(task, fetchImpl, clock) {
       candidates.push({ url: href, dated });
     }
   }
-  candidates.sort((a, b) => (b.dated || '').localeCompare(a.dated || ''));
+  if (postEvent && postEvent.url && isArticleUrl(postEvent.url) && !seen.has(postEvent.url)) {
+    seen.add(postEvent.url);
+    candidates.push({ url: postEvent.url, dated: articleDate(postEvent.url) });
+  }
+  candidates.sort((a, b) => (postEventRank(b, postEvent) - postEventRank(a, postEvent)) || (b.dated || '').localeCompare(a.dated || ''));
   const chosen = [];
   for (const candidate of candidates) {
     if (chosen.length >= MAX_ARTICLES) break;
@@ -644,14 +664,16 @@ async function collectNews(task, fetchImpl, clock) {
   };
 }
 
-async function collect(task, fetchImpl, clock) {
+async function collect(task, fetchImpl, clock, postEvent) {
   if (task === 'domestic') return collectDomestic(fetchImpl);
-  if (task === 'macro' || task === 'weekly') return collectNews(task, fetchImpl, clock);
+  if (task === 'macro' || task === 'weekly') return collectNews(task, fetchImpl, clock, task === 'macro' ? postEvent : null);
   return { sources: [], prices: [], hasPrices: false, week: null, fedwatch: { stated: false, items: [], note: '' }, spdr: null };
 }
 
 module.exports = {
+  articleDate,
   collect,
+  postEventRank,
   dateWindow,
   weekRange,
   extractFacts,
