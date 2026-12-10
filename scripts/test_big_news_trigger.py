@@ -24,19 +24,20 @@ class BigNewsTrigger(unittest.TestCase):
     def setUp(self):
         self.targets = bnt.targets(bnt.release_times(CAL, MACRO))
 
-    def test_fomc_gets_three_runs_and_red_news_two(self):
-        self.assertIn(utc('2026-12-09T19:20:00'), self.targets)
+    def test_runs_at_50_and_95_min_not_20(self):
+        self.assertNotIn(utc('2026-12-09T19:20:00'), self.targets)
         self.assertIn(utc('2026-12-09T19:50:00'), self.targets)
         self.assertIn(utc('2026-12-09T20:35:00'), self.targets)
-        self.assertIn(utc('2026-12-10T13:50:00'), self.targets)
+        self.assertNotIn(utc('2026-12-10T13:50:00'), self.targets)
         self.assertIn(utc('2026-12-10T14:20:00'), self.targets)
+        self.assertIn(utc('2026-12-10T15:05:00'), self.targets)
         self.assertNotIn(utc('2026-12-10T15:50:00'), self.targets)
 
     def test_late_cron_still_fires(self):
-        self.assertEqual(bnt.pick_target(self.targets, utc('2026-12-09T19:41:00')), ('now', utc('2026-12-09T19:20:00')))
+        self.assertEqual(bnt.pick_target(self.targets, utc('2026-12-09T20:05:00')), ('now', utc('2026-12-09T19:50:00')))
 
     def test_early_cron_holds(self):
-        self.assertEqual(bnt.pick_target(self.targets, utc('2026-12-09T19:12:00')), ('hold', utc('2026-12-09T19:20:00')))
+        self.assertEqual(bnt.pick_target(self.targets, utc('2026-12-09T19:41:00')), ('hold', utc('2026-12-09T19:50:00')))
 
     def test_quiet_time_does_nothing(self):
         self.assertEqual(bnt.pick_target(self.targets, utc('2026-12-10T05:00:00')), (None, None))
@@ -91,13 +92,14 @@ class Speeches(unittest.TestCase):
             raise OSError('down')
         self.assertEqual(bnt.fetch_speeches(boom), [])
 
-    def test_speech_triggers_macro_20_and_50_min_later(self):
+    def test_speech_triggers_macro_50_and_95_min_later(self):
         speeches = bnt.fetch_speeches(lambda req, timeout=0: FakeRes(SPEECH_XML))
         found = bnt.targets({}, speeches)
-        self.assertIn(utc('2026-12-11T14:20:00'), found)
+        self.assertNotIn(utc('2026-12-11T14:20:00'), found)
         self.assertIn(utc('2026-12-11T14:50:00'), found)
+        self.assertIn(utc('2026-12-11T15:35:00'), found)
         self.assertNotIn(utc('2026-12-11T15:20:00'), found)  # Bowman supervision speech
-        self.assertEqual(bnt.pick_target(found, utc('2026-12-11T14:31:00')), ('now', utc('2026-12-11T14:20:00')))
+        self.assertEqual(bnt.pick_target(found, utc('2026-12-11T14:55:00')), ('now', utc('2026-12-11T14:50:00')))
 
 
 class PostEvent(unittest.TestCase):

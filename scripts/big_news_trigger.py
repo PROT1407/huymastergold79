@@ -4,10 +4,10 @@
 Chạy bởi .github/workflows/big-news-trigger.yml mỗi 10 phút. Đọc data/calendar-us.json
 (tin impact High có time_utc) và data/macro-news.json fomc.meetings (giờ công bố quyết định).
 Với mỗi tin lớn lúc T, gọi h79-publish (task=macro) ở các mốc:
-  - mọi tin đỏ: T+20 và T+50 phút
-  - FOMC: T+20 (quyết định + dot plot), T+50 (họp báo bắt đầu T+30), T+95 (tóm tắt họp báo)
+  - mọi tin đỏ: T+50 và T+95 phút (bỏ T+20 vì báo thường chưa có đủ nội dung)
+  - FOMC: T+50 (quyết định, dot plot, họp báo bắt đầu T+30), T+95 (tóm tắt họp báo đầy đủ hơn)
   - phát biểu của quan chức Fed (feed speeches.xml) về chính sách tiền tệ, kinh tế, lạm phát,
-    lãi suất: T+20 và T+50 tính từ pubDate. Phát biểu thuần giám sát ngân hàng, thanh toán,
+    lãi suất: T+50 và T+95 tính từ pubDate. Phát biểu thuần giám sát ngân hàng, thanh toán,
     AI... thì bỏ qua (lọc theo tiêu đề).
 post_event_context() cho h79_publish biết bảng đang ở "sau tin" (sự kiện đã công bố trong
 POST_WINDOW_H giờ trước) để máy viết tóm tắt nội dung đã công bố thay vì dự đoán trước tin.
@@ -28,12 +28,12 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REGULAR_OFFSETS = (20, 50)
-FOMC_OFFSETS = (20, 50, 95)
+REGULAR_OFFSETS = (50, 95)
+FOMC_OFFSETS = (50, 95)
 LATE_MAX = float(os.environ.get('LATE_MAX_MIN', '30'))
 HOLD_MAX = float(os.environ.get('HOLD_MAX_MIN', '12'))
 WORKFLOW = 'h79-publish.yml'
-SPEECH_OFFSETS = (20, 50)
+SPEECH_OFFSETS = (50, 95)
 SPEECH_FEED = 'https://www.federalreserve.gov/feeds/speeches.xml'
 POST_WINDOW_H = float(os.environ.get('POST_WINDOW_H', '12'))
 UA = 'Mozilla/5.0 (compatible; H79BoardBot/1.0; +https://h79gold.com/)'
