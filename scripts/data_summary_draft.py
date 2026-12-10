@@ -125,6 +125,71 @@ def clean_en(item):
     return item
 
 
+# Anh Huy, 00:07 VN Dec 11, 2026: the data-release summary must only be about that release, its
+# components, and the market reaction to it. Side notes such as SPDR Gold Trust holdings are dropped
+# (VI and EN). Mirrors focusDataSummary in h79-ai-server/src/post-event.js. The scheduled macro
+# board (h79_publish.py) is not touched.
+SIDE_NOTE_RE = re.compile(
+    r'\bSPDR\b|\bGLD\b|gold[- ]backed etfs?|etf vàng|central banks? (?:gold )?(?:buying|purchases)'
+    r'|ngân hàng trung ương (?:mua|gom) vàng|bitcoin|crypto|tiền (?:số|điện tử)', re.I)
+TOPIC_GROUPS = (
+    (r'\bcpi\b|consumer price|giá tiêu dùng',
+     r'\bcpi\b|consumer price|giá tiêu dùng|\binflation|lạm phát|energy|năng lượng|gasoline|xăng|\bfood\b|thực phẩm'
+     r'|shelter|nhà ở|\brent|tiền thuê|services|dịch vụ|\bgoods\b|hàng hóa|core|lõi|cơ bản'),
+    (r'\bppi\b|producer price|giá sản xuất',
+     r'\bppi\b|producer price|giá sản xuất|\binflation|lạm phát|energy|năng lượng|\bfood\b|thực phẩm|\bgoods\b|hàng hóa'
+     r'|services|dịch vụ|core|lõi|cơ bản'),
+    (r'\bpce\b', r'\bpce\b|personal (?:income|spending|consumption)|thu nhập cá nhân|chi tiêu|\binflation|lạm phát|core|lõi|cơ bản'),
+    (r'nonfarm|non-farm|payroll|employment|unemployment|jobless|claims|wage|earnings|jolts|việc làm|thất nghiệp',
+     r'nonfarm|non-farm|payroll|bảng lương|việc làm|employment|unemploy|thất nghiệp|jobless|claims|trợ cấp|jolts|wage|lương'
+     r'|earnings|thu nhập|labor|labour|lao động|hiring|tuyển dụng|jobs?\b'),
+    (r'\bgdp\b', r'\bgdp\b|growth|tăng trưởng|kinh tế|economy'),
+    (r'retail sales|bán lẻ', r'retail|bán lẻ|tiêu dùng|consumer spending|chi tiêu'),
+    (r'\bpmi\b|ism', r'\bpmi\b|\bism\b|manufactur|sản xuất|services|dịch vụ'),
+)
+GENERAL_RELEASE_RE = re.compile(
+    r'\bdata\b|dữ liệu|số liệu|báo cáo|\breport\b|release|công bố|bộ lao động|labor department|labour department'
+    r'|bureau|bea\b|census', re.I)
+REACTION_RE = re.compile(
+    r'vàng|\bgold\b|\bxau\b|bạc|\bsilver\b|\busd\b|dollar|đô la|dxy|\byields?\b|lợi suất|treasur|trái phiếu|\bfed\b'
+    r'|federal reserve|cục dự trữ|lãi suất|interest rates?|rate (?:hike|cut)s?|tăng lãi suất|giảm lãi suất|thắt chặt'
+    r'|nới lỏng|hawkish|dovish|thị trường|markets?\b|nhà đầu tư|investors?|traders?', re.I)
+SENTENCE_SPLIT_RE = re.compile(r'(?<=[.!?])\s+(?=[A-ZÀ-Ỹ0-9"“(])')
+FOCUS_FIELDS = ('summary', 'reason', 'summary_en', 'reason_en')
+
+
+def on_topic_data(sentence, titles):
+    text = str(sentence or '')
+    if SIDE_NOTE_RE.search(text):
+        return False
+    if REACTION_RE.search(text) or GENERAL_RELEASE_RE.search(text):
+        return True
+    joined = ' ; '.join(str(t) for t in (titles or []))
+    groups = [words for title, words in TOPIC_GROUPS if re.search(title, joined, re.I)]
+    if any(re.search(words, text, re.I) for words in groups):
+        return True
+    return not groups  # unknown release type: do not guess, keep the sentence
+
+
+def focus_data_item(item, titles):
+    """Drop off-topic sentences from a data-summary draft item. Never empties a field."""
+    if not isinstance(item, dict):
+        return item
+    for key in FOCUS_FIELDS:
+        text = item.get(key)
+        if not isinstance(text, str) or not text.strip():
+            continue
+        lines = []
+        for line in re.split(r'\n+', text):
+            kept = [x.strip() for x in SENTENCE_SPLIT_RE.split(line) if x.strip() and on_topic_data(x, titles)]
+            if kept:
+                lines.append(' '.join(kept))
+        cleaned = '\n'.join(lines).strip()
+        if cleaned:
+            item[key] = cleaned
+    return item
+
+
 def item_from_payload(payload):
     """First story of the generator board, shaped like a macro-news.json item."""
     scratch = {'items': []}
@@ -175,6 +240,7 @@ def approve(pend, macro, now):
         if entry.get('status') != 'approved' or not isinstance(entry.get('item'), dict):
             continue
         item = dict(entry['item'])
+        focus_data_item(item, (entry.get('event') or {}).get('titles'))
         if not item.get('title') or not item.get('summary') or not (item.get('source') or {}).get('url'):
             entry['status'] = 'pending'
             entry['error'] = 'thiếu tiêu đề, nội dung hoặc nguồn'
@@ -249,6 +315,7 @@ def run_draft(now=None, poster=None, waker=None, root=ROOT):
     if not item:
         print('generator board had no usable first story: no draft')
         return 0
+    focus_data_item(item, event['titles'])
 
     def redo():
         fresh = read_json(root / PENDING, {'items': []})

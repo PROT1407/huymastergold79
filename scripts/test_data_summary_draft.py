@@ -217,5 +217,64 @@ class KickAndWatcherTest(Base):
             bnt.ROOT = old
 
 
+SPDR_VI = 'Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 9/12/2026, tăng 1,42 tấn so với phiên trước (8/12/2026).'
+SPDR_EN = 'SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 9/12/2026, up 1.42 tonnes from the previous session (8/12/2026).'
+
+
+def spdr_payload():
+    p = payload()
+    first = p['board']['items'][0]
+    first['summary'] = first['summary'] + ' ' + SPDR_VI
+    first['summary_en'] = 'US consumer prices fell 0.1% in November. ' + SPDR_EN
+    return p
+
+
+class FocusTest(Base):
+    def spdr_poster(self, base, task, datetime_vn, event=None):
+        self.calls.append(event)
+        return spdr_payload()
+
+    def test_draft_drops_spdr_sentence_vi_and_en(self):
+        ds.run_draft(now=utc('2026-12-10T14:12:00'), poster=self.spdr_poster, waker=lambda b: None, root=self.root)
+        item = self.read('macro-pending.json')['items'][0]['item']
+        self.assertNotIn('SPDR', item['summary'])
+        self.assertNotIn('SPDR', item['summary_en'])
+        self.assertIn('Mức giảm chủ yếu do năng lượng.', item['summary'])
+        self.assertIn('fell 0.1%', item['summary_en'])
+
+    def test_refresh_cannot_restore_spdr_or_cleaned_text(self):
+        self.draft('2026-12-10T14:12:00')
+        ds.run_draft(now=utc('2026-12-10T15:02:00'), poster=self.spdr_poster, waker=lambda b: None, root=self.root)
+        entry = self.read('macro-pending.json')['items'][0]
+        self.assertEqual(entry['version'], 2)
+        self.assertNotIn('SPDR', json.dumps(entry['item'], ensure_ascii=False))
+
+    def test_late_first_draft_has_no_refresh_due(self):
+        # The real CPI draft data-20261210-1330 was written at 17:01Z, T+211: no refresh is due.
+        ds.run_draft(now=utc('2026-12-10T17:01:16'), poster=self.spdr_poster, waker=lambda b: None, root=self.root)
+        ds.run_draft(now=utc('2026-12-10T21:00:00'), poster=self.spdr_poster, waker=lambda b: None, root=self.root)
+        self.assertEqual(len(self.calls), 1)
+        self.assertNotIn('SPDR', (self.root / 'data' / 'macro-pending.json').read_text(encoding='utf-8'))
+
+    def test_apply_drops_spdr_before_publishing(self):
+        pend = {'items': [{'id': 'data-20261210-1330', 'status': 'approved', 'version': 1,
+                           'event': {'titles': ['CPI m/m', 'Core CPI m/m']},
+                           'item': {'title': 'CPI tháng 11', 'summary': 'CPI tháng 11 giảm 0,1%. ' + SPDR_VI,
+                                    'summary_en': 'CPI fell 0.1%. ' + SPDR_EN,
+                                    'source': {'name': 'Kitco', 'url': SRC}}}]}
+        self.write('macro-pending.json', pend)
+        ds.run_apply(now=utc('2026-12-10T18:00:00'), root=self.root)
+        top = self.read('macro-news.json')['items'][0]
+        self.assertEqual(top['summary'], 'CPI tháng 11 giảm 0,1%.')
+        self.assertEqual(top['summary_en'], 'CPI fell 0.1%.')
+
+    def test_jobs_release_keeps_jobs_sentences(self):
+        item = {'summary': 'Nền kinh tế Mỹ tạo thêm 180.000 việc làm. Tỷ lệ thất nghiệp tăng lên 4,5%.',
+                'summary_en': 'The U.S. economy added 180,000 jobs. The unemployment rate rose to 4.5%.'}
+        before = dict(item)
+        ds.focus_data_item(item, ['Nonfarm Payrolls', 'Unemployment Rate'])
+        self.assertEqual(item, before)
+
+
 if __name__ == '__main__':
     unittest.main()
