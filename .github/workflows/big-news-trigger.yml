@@ -1,0 +1,36 @@
+name: big-news-trigger
+# Tin lớn (tin đỏ Mỹ, Fed/FOMC, dot plot, họp báo) lên bảng vĩ mô trong 30–60 phút.
+# Mỗi 10 phút đọc lịch data/calendar-us.json và fomc.meetings; nếu vừa qua mốc T+20/T+50
+# (FOMC thêm T+95) thì gọi h79-publish task=macro. Cron trễ thì vẫn gọi tới 30 phút sau mốc;
+# cron tới sớm thì giữ job tới đúng mốc (tối đa 12 phút). Ngoài các mốc này job thoát ngay.
+# h79-publish tự kiểm tra bài mới trước: không có bài mới thì không đánh thức Render, không commit.
+# Xem scripts/big_news_trigger.py
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: big-news-trigger
+  cancel-in-progress: false
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data/calendar-us.json
+            data/macro-news.json
+            scripts/big_news_trigger.py
+            scripts/test_big_news_trigger.py
+          sparse-checkout-cone-mode: false
+      - name: Kiểm tra
+        run: python3 -m unittest scripts/test_big_news_trigger.py
+      - name: Gọi bảng vĩ mô sau tin lớn
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/big_news_trigger.py

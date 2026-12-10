@@ -61,7 +61,22 @@ function normalizeArticleText(text) {
     .trim();
 }
 
-function extractNumbers(text) {
+const SCALE_WORDS = [
+  { re: /(?<![\d.,])(\d{1,3})(?:[.,](\d{1,3}))?\s*triệu|(?<![\d.,])(\d{1,3})(?:\.(\d{1,3}))?\s*million\b/gi, unit: 1e6 },
+];
+
+function scaledAmount(whole, frac, unit) {
+  const digits = frac || '';
+  const value = Number(whole) * unit + (digits ? Math.round(Number(digits) * unit / (10 ** digits.length)) : 0);
+  return Number.isFinite(value) ? String(value) : '';
+}
+
+// "3,49 triệu" and "3.49 million" are the same number (3490000). The old
+// pattern skipped the leading "3," and read "49 triệu" = 49000000.
+// scaled:false keeps the old domestic behavior: a one-digit amount like
+// "1,5 triệu" is consumed but not counted, so a domestic draft cannot fail on it.
+function extractNumbers(text, opts = {}) {
+  const scaled = opts.scaled !== false;
   const percents = new Set();
   const ints = new Set();
   const exact = new Set();
@@ -71,12 +86,20 @@ function extractNumbers(text) {
     if (percent) percents.add(percent);
     return ' ';
   });
-  src = src.replace(/(\d{2,3})(?:[.,](\d))?\s*triệu/gi, (_, whole, frac) => {
-    const amount = String(Number(whole) * 1000000 + (frac ? Number(frac) * 100000 : 0));
-    ints.add(amount);
-    exact.add(amount);
-    return ' ';
-  });
+  for (const scale of SCALE_WORDS) {
+    src = src.replace(scale.re, (...args) => {
+      const whole = args[1] || args[3];
+      const frac = args[1] ? args[2] : args[4];
+      const englishWord = !args[1];
+      if (!scaled && (englishWord || scale.unit !== 1e6 || whole.length < 2)) return ' ';
+      const amount = scaledAmount(whole, frac, scale.unit);
+      if (amount) {
+        ints.add(amount);
+        exact.add(amount);
+      }
+      return ' ';
+    });
+  }
   const re = /\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d{3,9}(?:[.,]\d+)?/g;
   for (const match of src.matchAll(re)) {
     const token = grouped(match[0]);
@@ -129,6 +152,14 @@ function fedwatchPercents(text) {
     if (value) found.push(value);
   }
   return found;
+}
+
+// FedWatch claims are read one sentence at a time, so a "no FedWatch figure"
+// note does not pick up an unrelated percent from the next sentence.
+function fedwatchClaims(text) {
+  return sentencesOf(text)
+    .filter((sentence) => !/chưa có[^.]{0,40}fed\s*watch|no fed\s*watch/i.test(sentence))
+    .flatMap((sentence) => fedwatchPercents(sentence));
 }
 
 function articleSources(sources) {
@@ -238,7 +269,8 @@ function headlineOnly(corpus, pct) {
   return headline && !core;
 }
 
-function coreAttached(sentence, pct) {
+function coreAttached(rawSentence, pct) {
+  const sentence = String(rawSentence || '').replace(/điểm\s+cơ\s+bản/gi, 'điểm BPS');
   const shown = String(pct).replace('.', ',');
   const near = new RegExp(`(?:cơ bản|lõi).{0,48}${shown}\\s*%|${shown}\\s*%.{0,48}(?:cơ bản|lõi)`, 'i');
   if (!near.test(sentence)) return false;
@@ -439,6 +471,7 @@ function approxAmount(value, allowed) {
     const rel = Math.abs(n - m) / m;
     const cap = m >= 1000 ? 20 : 5;
     if (rel <= 0.01 && Math.abs(n - m) <= cap) return true;
+    if (m >= 1000000 && rel <= 0.015) return true;
   }
   return false;
 }
@@ -1068,6 +1101,7 @@ function gate(input) {
       applySpdr(board, input.spdr);
       styleVnFields(board, corpus);
       alignTitlePercents(board);
+      cleanEnFields(board);
       const blob = board.items.map((item) => [item.title, item.title_en, item.summary, item.summary_en, item.reason, item.reason_en, item.time_vn, item.time_en].join('\n')).join('\n');
       if (contradictsClock(blob, clock)) return reject('Bản tin sai thứ hoặc gọi nhầm tuần mới.', { failedNumbers: [], missingFacts: [], detail: 'wrong weekday' }, !input.final);
       const tokens = extractNumbers(blob);
@@ -1080,7 +1114,7 @@ function gate(input) {
         }, !input.final);
       }
       const fedText = `${board.fedwatch_note || ''}\n${blob}`;
-      const fedClaims = fedwatchPercents(fedText);
+      const fedClaims = fedwatchClaims(fedText);
       if (fedClaims.length) {
         const fedAllowed = extractNumbers((input.fedwatch && input.fedwatch.items || []).map((item) => item.sentence).join(' '));
         if (!input.fedwatch || !input.fedwatch.stated || fedClaims.some((value) => !fedAllowed.percents.has(value) && !approxPercent(value, fedAllowed))) {
@@ -1100,6 +1134,7 @@ function gate(input) {
     } else {
       board.sections = (Array.isArray(board.sections) ? board.sections : []).filter((item) => item && item.h !== 'Số liệu trong nguồn' && item.h !== 'Diễn biến và số liệu' && !looksEnglish(item.p) && !NAV_RE.test(item.p || ''));
       tidyWeeklyCopy(board, input.week, corpus);
+      cleanEnFields(board);
       styleVnFields(board, corpus);
       const sections = board.sections.length ? board.sections : [{ h: 'Tuần qua', p: 'Bản tin tuần ghép từ các mốc giá và số liệu đã đọc trong nguồn.' }];
       board.sections = sections;
@@ -1188,7 +1223,7 @@ function gate(input) {
     }, false);
   }
   if (contradictsClock(prose, clock)) return reject('Bản tin sai thứ hoặc gọi nhầm tuần mới.', { failedNumbers: [], missingFacts: [], detail: 'wrong weekday' }, false);
-  const tokens = extractNumbers(prose);
+  const tokens = extractNumbers(prose, { scaled: false });
   const priceInts = new Set(prices.flatMap((row) => [String(row.buy), String(row.sell)]));
   const bad = [];
   let used = false;
@@ -1371,6 +1406,115 @@ function salvageFigureBoard(input) {
   return gate({ ...input, text: JSON.stringify(stripped), board: undefined, final: true, allowMissingFigures: true });
 }
 
+const NOT_SALVAGEABLE = new Set(['no structured draft', 'no items', 'no article urls', 'no articles', 'wrong weekday', 'missing weekly sections', 'trade plan']);
+
+function isSalvageable(result, task) {
+  if (!result || result.ok || (task !== 'macro' && task !== 'weekly')) return false;
+  const detail = String((result.debug && result.debug.detail) || '');
+  return !NOT_SALVAGEABLE.has(detail);
+}
+
+const VIETNAM_EN = /\bVietnam(?:ese)?\b|\bVN\b|\bHanoi\b|\bSaigon\b|Ho Chi Minh|giờ VN/i;
+
+// International (EN) fields never mention Vietnam or Vietnam time.
+function dropVietnamEn(text, keepTitle) {
+  const raw = String(text || '').replace(/\s*\((?:[^()]*?)(?:Vietnam|\bVN\b|giờ VN)(?:[^()]*?)\)/gi, '');
+  if (keepTitle) return raw.replace(/\s{2,}/g, ' ').trim();
+  return sentencesOf(raw).filter((sentence) => !VIETNAM_EN.test(sentence)).join(' ').trim();
+}
+
+function cleanEnFields(board) {
+  for (const item of board.items || []) {
+    if (typeof item.title_en === 'string') item.title_en = dropVietnamEn(item.title_en, true);
+    for (const key of ['summary_en', 'reason_en', 'check_en']) {
+      if (typeof item[key] === 'string') item[key] = dropVietnamEn(item[key], false);
+    }
+  }
+  if (typeof board.title_en === 'string') board.title_en = dropVietnamEn(board.title_en, true);
+  for (const section of board.sections_en || []) {
+    if (section && typeof section.p === 'string') section.p = dropVietnamEn(section.p, false);
+  }
+  return board;
+}
+
+// Fix a Vietnamese sentence so it says what the source says, or drop it.
+// Only words change ("cơ bản" -> "tổng thể" when the source figure is the
+// headline one); numbers are never invented.
+function fixSentence(sentence, ctx) {
+  let out = sentence;
+  if (figureLabelProblems(out, ctx.corpus).length) {
+    out = out.replace(/(?<!điểm\s)(?:cơ bản|lõi)/gi, 'tổng thể');
+    if (figureLabelProblems(out, ctx.corpus).length) return '';
+  }
+  if (predominantlyEnglish(out)) return '';
+  const claims = fedwatchClaims(out);
+  if (claims.length && (!ctx.fedwatchStated || claims.some((value) => !ctx.fedAllowed.percents.has(value) && !approxPercent(value, ctx.fedAllowed)))) return '';
+  return out;
+}
+
+function fixText(text, ctx) {
+  const raw = String(text || '');
+  if (!raw.trim()) return raw;
+  return raw.split(/\n+/).map((line) => sentencesOf(line).map((sentence) => fixSentence(sentence, ctx)).filter(Boolean).join(' ')).filter(Boolean).join('\n');
+}
+
+function fixBoardContent(board, input) {
+  const corpus = [
+    ...(input.sources || []).map((src) => src.normalized || src.excerpt || ''),
+    ...((input.fedwatch && input.fedwatch.items) || []).map((item) => item.sentence || ''),
+    ...((input.facts || []).map((fact) => fact.sentence)),
+    ...((input.spdr && [input.spdr.sentence, input.spdr.sentenceEn]) || []).filter(Boolean),
+  ].join('\n');
+  const ctx = {
+    corpus,
+    fedwatchStated: Boolean(input.fedwatch && input.fedwatch.stated),
+    fedAllowed: extractNumbers(((input.fedwatch && input.fedwatch.items) || []).map((item) => item.sentence || '').join(' ')),
+  };
+  for (const item of board.items || []) {
+    for (const key of ['summary', 'reason']) {
+      if (typeof item[key] === 'string') item[key] = fixText(item[key], ctx);
+    }
+    if (typeof item.title === 'string') {
+      item.title = item.title.replace(/(?<!điểm\s)(?:cơ bản|lõi)(?=[^%]{0,48}\d\s*%)/gi, (word) => (figureLabelProblems(item.title, corpus).length ? 'tổng thể' : word));
+      const body = new Set(percentsIn([item.summary, item.reason, board.fedwatch_note].filter(Boolean).join(' ')));
+      item.title = item.title.replace(/\s*(?:\(|-|–)?\s*(\d{1,3}(?:[.,]\d+)?)\s*%\)?/g, (full, raw) => (body.has(normPercent(raw)) ? full : '')).replace(/\s{2,}/g, ' ').trim();
+    }
+  }
+  if (typeof board.fedwatch_note === 'string' && board.fedwatch_note) {
+    board.fedwatch_note = fixText(board.fedwatch_note, ctx) || 'Chưa có xác suất FedWatch trong nguồn.';
+  }
+  for (const section of board.sections || []) {
+    if (section && typeof section.p === 'string') section.p = fixText(section.p, ctx);
+  }
+  if (Array.isArray(board.sections)) board.sections = board.sections.filter((section) => section && String(section.p || '').trim());
+  if (Array.isArray(board.items)) board.items = board.items.filter((item) => String(item.title || item.summary || '').trim());
+  cleanEnFields(board);
+  return board;
+}
+
+// Smarter fallback for macro and weekly boards: instead of blocking the whole
+// board, (1) drop only sentences whose number is not in the sources, (2) fix
+// or drop sentences that fail the content check, then run the full gate again.
+function salvageBoard(input) {
+  const first = salvageFigureBoard(input);
+  if (first && first.ok) return first;
+  const board = input && input.board ? JSON.parse(JSON.stringify(input.board)) : parseBoard(input && input.text);
+  if (!board) return first || { ok: false };
+  const allowed = extractNumbers([
+    ...((input.sources || []).filter((src) => !src.contextOnly).map((src) => src.normalized || src.excerpt || '')),
+    ...((input.fedwatch && input.fedwatch.items) || []).map((item) => item.sentence || ''),
+    ...(input.priceLines || []),
+    ...((input.facts || []).map((fact) => fact.sentence)),
+    ...((input.spdr && [input.spdr.sentence, input.spdr.sentenceEn]) || []).filter(Boolean),
+    String(input.clock && input.clock.year || ''),
+  ].join('\n'));
+  const stripped = stripUnsourcedFigures(board, allowed);
+  if (!stripped) return first || { ok: false };
+  const fixed = fixBoardContent(stripped, input);
+  if (Array.isArray(fixed.items) && !fixed.items.length) return first || { ok: false };
+  return gate({ ...input, text: JSON.stringify(fixed), board: undefined, final: true, allowMissingFigures: true });
+}
+
 function replaceFlagged(board, from, to) {
   if (typeof board.title === 'string' && board.title.includes(from)) board.title = board.title.replace(from, to);
   for (const section of board.sections || []) {
@@ -1387,7 +1531,11 @@ module.exports = {
   gate,
   applySpdr,
   isFigureGateFailure,
+  isSalvageable,
+  salvageBoard,
   salvageFigureBoard,
+  cleanEnFields,
+  fedwatchClaims,
   stripUnsourcedFigures,
   learnNumberRoles,
   lockDomesticBoard,

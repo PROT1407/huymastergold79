@@ -20,6 +20,9 @@ function taskInstruction(task, clock, extra) {
       'Giữ đúng nhãn của số trong nguồn: headline không gọi là cơ bản hay lõi; số theo tháng không gọi là theo năm.',
       'Giá USD viết 4.150 USD/oz, không viết $4,650 hay $4.650.',
       'Tiêu đề chép đúng phần trăm đã có trong bài. Không làm tròn, ví dụ không viết 80% khi bài nói 82,2%.',
+      'Số triệu viết đủ phần nguyên và thập phân, ví dụ 3.49 million viết 3,49 triệu, không viết 49 triệu.',
+      'Ưu tiên tin lớn mới nhất: quyết định lãi suất Fed, dot plot (dự phóng FOMC), họp báo của Chủ tịch Fed, và phản ứng của vàng, USD, lợi suất sau tin. Mỗi ý lấy đúng số trong bài.',
+      'Các trường _en viết cho độc giả quốc tế: không nhắc Việt Nam hay giờ Việt Nam; giờ nếu có thì đổi sang giờ New York (ET).',
       extra.fedwatch && extra.fedwatch.stated
         ? 'FedWatch: chỉ được dùng các câu đã đánh dấu, kèm nguồn và thời điểm của câu đó.'
         : 'FedWatch: không có câu nào nêu xác suất. Phải ghi rõ chưa có số FedWatch trong nguồn, không điền phần trăm.',
