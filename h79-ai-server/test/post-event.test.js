@@ -132,3 +132,29 @@ test('data release: first story is the three-part summary anh Huy approved', () 
   assert.match(text, /reason: \(3\) phản ứng sau tin: vàng, USD, lợi suất/);
   assert.match(text, /không đoán/);
 });
+
+test('data release summary drops SPDR holdings and other side notes, keeps release and reaction (VI + EN)', () => {
+  const { focusDataSummary } = require('../src/post-event');
+  const cpi = cleanPostEvent({ kind: 'data', time_utc: '2026-12-10T13:30:00Z', titles: ['Core CPI m/m', 'Core CPI y/y', 'CPI m/m', 'CPI y/y'] }, Date.parse('2026-12-10T17:01:00Z'));
+  const board = { items: [{
+    summary: 'Báo cáo từ Bộ Lao động Mỹ cho thấy chỉ số giá tiêu dùng (CPI) tháng 11 giảm 0,1% theo tháng, sau khi tăng 0,4% trong tháng 10. Sự sụt giảm chủ yếu đến từ chi phí năng lượng khi chỉ số năng lượng giảm 4,6%. Trong khi đó, CPI lõi tăng 0,2% trong tháng. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 9/12/2026, tăng 1,42 tấn so với phiên trước (8/12/2026).',
+    reason: 'Sau số liệu, giá vàng giao ngay lùi về quanh mốc 3.771,60 USD/oz.',
+    summary_en: "Core CPI increased 0.2% during November. SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 9/12/2026, up 1.42 tonnes from the previous session (8/12/2026).",
+    reason_en: 'Gold came under selling pressure after the data.',
+  }] };
+  focusDataSummary(board, cpi);
+  const first = board.items[0];
+  assert.doesNotMatch(first.summary, /SPDR/);
+  assert.doesNotMatch(first.summary_en, /SPDR|GLD/);
+  assert.match(first.summary, /chỉ số năng lượng giảm 4,6%/);
+  assert.match(first.summary, /CPI lõi tăng 0,2% trong tháng\.$/);
+  assert.match(first.summary_en, /Core CPI increased 0\.2% during November\.$/);
+  assert.equal(first.reason, 'Sau số liệu, giá vàng giao ngay lùi về quanh mốc 3.771,60 USD/oz.');
+  const nfp = cleanPostEvent({ kind: 'data', time_utc: '2026-12-10T13:30:00Z', titles: ['Nonfarm Payrolls', 'Unemployment Rate'] }, Date.parse('2026-12-10T15:00:00Z'));
+  const jobs = { items: [{ summary: 'Nền kinh tế Mỹ tạo thêm 180.000 việc làm. Tỷ lệ thất nghiệp tăng lên 4,5%. Giá dầu tăng 2% sau khi OPEC+ giữ nguyên sản lượng.' }] };
+  focusDataSummary(jobs, nfp);
+  assert.equal(jobs.items[0].summary, 'Nền kinh tế Mỹ tạo thêm 180.000 việc làm. Tỷ lệ thất nghiệp tăng lên 4,5%.');
+  const fomcBoard = { items: [{ summary: 'Fed tăng lãi suất. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng.' }] };
+  focusDataSummary(fomcBoard, fomc);
+  assert.match(fomcBoard.items[0].summary, /SPDR/);
+});

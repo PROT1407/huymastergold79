@@ -1,6 +1,6 @@
 'use strict';
 
-const { dropPreRelease } = require('./post-event');
+const { dropPreRelease, focusDataSummary } = require('./post-event');
 
 const { isArticleUrl, isHomepageUrl } = require('./collect');
 
@@ -1112,7 +1112,8 @@ function gate(input) {
       const fedwatchRequired = Boolean(input.fedwatch && input.fedwatch.stated && (input.fedwatch.items || []).length);
       applyFedwatch(board, input.fedwatch, input.postEvent);
       if (input.postEvent) dropPreRelease(board, input.postEvent, { freshFedwatch: fedwatchRequired });
-      applySpdr(board, input.spdr);
+      if (!(input.postEvent && input.postEvent.kind === 'data')) applySpdr(board, input.spdr);
+      if (input.postEvent && input.postEvent.kind === 'data') focusDataSummary(board, input.postEvent);
       styleVnFields(board, corpus);
       alignTitlePercents(board);
       cleanEnFields(board);

@@ -28,7 +28,9 @@ function taskInstruction(task, clock, extra) {
       extra.fedwatch && extra.fedwatch.stated
         ? 'FedWatch: chỉ được dùng các câu đã đánh dấu, kèm nguồn và thời điểm của câu đó.'
         : 'FedWatch: không có câu nào nêu xác suất. Phải ghi rõ chưa có số FedWatch trong nguồn, không điền phần trăm.',
-      'Nếu có số liệu quỹ SPDR Gold Trust (GLD), thêm vào bản tin: số tấn đang nắm, thay đổi so với phiên trước, và ngày của số liệu. Chép đúng số từ nguồn quỹ.',
+      extra.postEvent && extra.postEvent.kind === 'data'
+        ? 'Bản tóm tắt sau tin số liệu chỉ viết về đúng số liệu vừa công bố, các thành phần của nó và phản ứng của vàng, USD, lợi suất sau tin đó. Không thêm câu về lượng vàng quỹ SPDR Gold Trust (GLD) nắm giữ hay bất kỳ câu nào không liên quan, cả tiếng Việt lẫn tiếng Anh.'
+        : 'Nếu có số liệu quỹ SPDR Gold Trust (GLD), thêm vào bản tin: số tấn đang nắm, thay đổi so với phiên trước, và ngày của số liệu. Chép đúng số từ nguồn quỹ.',
       ...postEventLines(extra.postEvent),
       'Trả về một khối ```json với khóa items (title, title_en, summary, summary_en, reason, reason_en, category, impact, source_url), fedwatch_note, share_fb, share_zalo.',
       'category: Vàng, Lợi suất, Dầu mỏ, Fed, Tương quan hoặc Ngân hàng TW. impact: tăng, giảm hoặc trung lập.',
@@ -107,7 +109,8 @@ function buildUserText({ task, clock, sources, prices, fedwatch, week, facts, pr
     for (const item of fedwatch.items) lines.push(`- ${item.published || ''} ${item.url}: ${item.sentence}`);
     lines.push('');
   }
-  if (spdr && spdr.sentence) {
+  const dataSummary = task === 'macro' && postEvent && postEvent.kind === 'data';
+  if (spdr && spdr.sentence && !dataSummary) {
     lines.push('Số liệu quỹ SPDR Gold Trust (GLD) lấy trực tiếp từ nguồn chính thức, chép đúng số và ngày:');
     lines.push(`- ${spdr.sentence}`);
     if (spdr.sentenceEn) lines.push(`- ${spdr.sentenceEn}`);
