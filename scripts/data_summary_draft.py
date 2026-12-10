@@ -354,7 +354,7 @@ def run_apply(now=None, root=ROOT):
     if not redo():
         print('no approved draft')
         return 0
-    files = [PENDING, 'data/macro-news.json', 'tin', 'en/stories', 'sitemap.xml', 'robots.txt', 'index.html', 'tin-tuc.html', 'en/news.html']
+    files = [PENDING, 'data/macro-news.json', 'tin', 'en/stories', 'bai', 'en/posts', 'sitemap.xml', 'robots.txt', 'index.html', 'tin-tuc.html', 'en/news.html']
     files = [f for f in files if (root / f).exists()]
     ok = push(files, 'H79 đăng bản tóm tắt sau tin đã duyệt', redo)
     print('published approved draft' if ok else 'approved draft not pushed')
