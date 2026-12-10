@@ -58,6 +58,29 @@
  "items": [
   {
    "date": "2026-12-11",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lạm phát tiêu dùng Mỹ tháng 11 đi ngang ở mức 3,7% nhưng lạm phát lõi nhích lên",
+   "summary": "Bộ Lao động Mỹ công bố chỉ số giá tiêu dùng (CPI) toàn phần tăng 3,7% trong 12 tháng tính đến tháng 11, không đổi so với tháng 10. CPI lõi (loại trừ thực phẩm và năng lượng) tăng 2,9% so với cùng kỳ, cao hơn mức 2,6% của tháng trước.",
+   "reason": "Lạm phát lõi tăng mạnh hơn tạo thêm cơ sở để Fed duy trì chính sách tiền tệ thắt chặt, qua đó đè nặng lên giá vàng trong ngắn hạn. Về dài hạn, áp lực giá cả dai dẳng củng cố vai trò phòng vệ lạm phát của kim loại quý.",
+   "source": {
+    "name": "Gold still looks resilient as some fear the Fed’s hyperfocus on inflation is a mistake | Kitco News",
+    "name_en": "Gold still looks resilient as some fear the Fed’s hyperfocus on inflation is a mistake | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-10/gold-still-looks-resilient-some-fear-feds-hyperfocus-inflation-mistake"
+   },
+   "time_vn": "Thứ Sáu 11/12/2026 03:45 giờ VN",
+   "title_en": "US November CPI Holds at 3.7% While Core Inflation Rises",
+   "summary_en": "The U.S. Bureau of Labor Statistics reported that headline CPI increased 3.7% over the last 12 months in November, unchanged from October. Core CPI rose 2.9% year-over-year, up from 2.6% in October.",
+   "reason_en": "Rising core inflation reinforces the Fed's restrictive stance, weighing on gold near-term, while persistent price pressures support its long-term inflation-hedging role.",
+   "time_en": "Thursday, December 10, 2026, 15:45 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-11 03:45",
+   "slug": "2026-12-11-lam-phat-tieu-dung-my-thang-11-di-ngang-o-muc-3-7-nhung-lam",
+   "slug_en": "2026-12-11-us-november-cpi-holds-at-3-7-while-core-inflation-rises"
+  },
+  {
+   "date": "2026-12-11",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
