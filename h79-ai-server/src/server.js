@@ -409,7 +409,9 @@ function createServer(options = {}) {
       send(res, 422, { ok: false, error: 'Không có bài báo cùng ngày hoặc gần đây. Không dùng trang chủ làm nguồn.', debug: { failedNumbers: [], missingFacts: [], detail: 'no articles' } });
       return;
     }
-    const spdr = collected.spdr || null;
+    // Data-release summaries (admin-review draft) must stay on that release: no SPDR holdings source.
+    const dataSummary = Boolean(postEvent && postEvent.kind === 'data');
+    const spdr = dataSummary ? null : (collected.spdr || null);
     const official = spdrSource(spdr);
     if (official) collected.sources = [...collected.sources, official];
     if (body.task === 'domestic' && !collected.hasPrices) {

@@ -145,6 +145,62 @@ function preRelease(sentence, event, ctx) {
   return false;
 }
 
+// Data-release summary (kind=data, the admin-review draft for CPI, Nonfarm, PPI, PCE...):
+// every sentence must be about that release, its components, or the market reaction to it.
+// Side notes the regular macro board carries, such as SPDR Gold Trust holdings, are dropped
+// from the first story (VI and EN). The regular scheduled board never sends post_event, so it
+// keeps SPDR as before.
+const SIDE_NOTE_RE = /\bSPDR\b|\bGLD\b|(?:quỹ)\s+(?:tín thác\s+)?(?:vàng\s+)?(?:lớn nhất thế giới\s+)?SPDR|gold[- ]backed etfs?|etf vàng|central banks? (?:gold )?(?:buying|purchases)|ngân hàng trung ương (?:mua|gom) vàng|bitcoin|crypto|tiền (?:số|điện tử)/i;
+
+const TOPIC_GROUPS = [
+  { title: /\bcpi\b|consumer price|giá tiêu dùng/i, words: /\bcpi\b|consumer price|giá tiêu dùng|\binflation|lạm phát|energy|năng lượng|gasoline|xăng|\bfood\b|thực phẩm|shelter|nhà ở|\brent|tiền thuê|services|dịch vụ|\bgoods\b|hàng hóa|core|lõi|cơ bản/i },
+  { title: /\bppi\b|producer price|giá sản xuất/i, words: /\bppi\b|producer price|giá sản xuất|\binflation|lạm phát|energy|năng lượng|\bfood\b|thực phẩm|\bgoods\b|hàng hóa|services|dịch vụ|core|lõi|cơ bản/i },
+  { title: /\bpce\b/i, words: /\bpce\b|personal (?:income|spending|consumption)|thu nhập cá nhân|chi tiêu|\binflation|lạm phát|core|lõi|cơ bản/i },
+  { title: /nonfarm|non-farm|payroll|employment|unemployment|jobless|claims|wage|earnings|jolts|việc làm|thất nghiệp/i,
+    words: /nonfarm|non-farm|payroll|bảng lương|việc làm|employment|unemploy|thất nghiệp|jobless|claims|trợ cấp|jolts|wage|lương|earnings|thu nhập|labor|labour|lao động|hiring|tuyển dụng|jobs?\b/i },
+  { title: /\bgdp\b/i, words: /\bgdp\b|growth|tăng trưởng|kinh tế|economy/i },
+  { title: /retail sales|bán lẻ/i, words: /retail|bán lẻ|tiêu dùng|consumer spending|chi tiêu/i },
+  { title: /\bpmi\b|ism/i, words: /\bpmi\b|\bism\b|manufactur|sản xuất|services|dịch vụ/i },
+];
+const GENERAL_RELEASE_RE = /\bdata\b|dữ liệu|số liệu|báo cáo|\breport\b|release|công bố|bộ lao động|labor department|labour department|bureau|bea\b|census/i;
+const REACTION_RE = /vàng|\bgold\b|\bxau\b|bạc|\bsilver\b|\busd\b|dollar|đô la|dxy|\byields?\b|lợi suất|treasur|trái phiếu|\bfed\b|federal reserve|cục dự trữ|lãi suất|interest rates?|rate (?:hike|cut)s?|tăng lãi suất|giảm lãi suất|thắt chặt|nới lỏng|hawkish|dovish|thị trường|markets?\b|nhà đầu tư|investors?|traders?/i;
+
+function releaseWords(event) {
+  const titles = (event && event.titles ? event.titles : []).join(' ; ');
+  const res = TOPIC_GROUPS.filter((g) => g.title.test(titles)).map((g) => g.words);
+  return res;
+}
+
+function onTopicData(sentence, event) {
+  const text = String(sentence || '');
+  if (SIDE_NOTE_RE.test(text)) return false;
+  if (REACTION_RE.test(text) || GENERAL_RELEASE_RE.test(text)) return true;
+  const groups = releaseWords(event);
+  if (groups.some((re) => re.test(text))) return true;
+  // Unknown release type: do not guess, keep the sentence.
+  return groups.length === 0;
+}
+
+function dropOffTopicText(text, event) {
+  const raw = String(text || '');
+  if (!raw.trim()) return raw;
+  const kept = raw.split(/\n+/).map((line) => splitSentences(line).filter((s) => onTopicData(s, event)).join(' ')).filter(Boolean).join('\n');
+  return kept.trim();
+}
+
+function focusDataSummary(board, event) {
+  if (!board || !event || event.kind !== 'data' || !Array.isArray(board.items) || !board.items[0]) return board;
+  const first = { ...board.items[0] };
+  for (const key of ['summary', 'reason', 'summary_en', 'reason_en']) {
+    if (typeof first[key] !== 'string') continue;
+    const cleaned = dropOffTopicText(first[key], event);
+    // Never empty a field completely: if every sentence looked off-topic, leave it for the admin to judge.
+    if (cleaned) first[key] = cleaned;
+  }
+  board.items = [first, ...board.items.slice(1)];
+  return board;
+}
+
 function splitSentences(text) {
   return String(text || '').split(/(?<=[.!?])\s+(?=[A-ZÀ-Ỹ0-9"“(])/u).map((s) => s.trim()).filter(Boolean);
 }
@@ -201,4 +257,4 @@ function freshFedwatch(fedwatch, event) {
   };
 }
 
-module.exports = { awaitRe, cleanPostEvent, dropPreRelease, freshFedwatch, postEventLines, sentenceStamps };
+module.exports = { awaitRe, cleanPostEvent, dropPreRelease, focusDataSummary, freshFedwatch, onTopicData, postEventLines, sentenceStamps };

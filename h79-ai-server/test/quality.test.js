@@ -1197,3 +1197,39 @@ test('macro board adds a sourced SPDR holdings line, and still publishes if SPDR
   applySpdr(once, spdr);
   assert.equal(once.items[0].summary.split('SPDR Gold Trust').length - 1, 1);
 });
+
+test('data-release summary (post_event kind=data) never gets the SPDR holdings line; plain macro board still does', () => {
+  const source = {
+    name: 'Kitco',
+    url: 'https://www.kitco.com/news/article/2026-12-10/cpi',
+    published: '2026-12-10',
+    excerpt: 'US CPI fell 0.1% in November. Spot gold slipped to 3,787.30 dollars.',
+    normalized: 'US CPI fell 0.1% in November. Spot gold slipped to 3,787.30 dollars.',
+    facts: [],
+    contextOnly: false,
+  };
+  const spdr = parseSpdrArchive(spdrFixture);
+  const mk = () => ({
+    items: [{
+      title: 'CPI tháng 11 giảm 0,1%',
+      title_en: 'November CPI falls 0.1%',
+      summary: `CPI tháng 11 giảm 0,1% theo tháng. ${spdr.sentence}`,
+      summary_en: `US CPI fell 0.1% in November. ${spdr.sentenceEn}`,
+      reason: 'Sau số liệu, giá vàng lùi về 3.787,30 USD/oz.',
+      reason_en: 'Gold slipped to 3,787.30 an ounce after the data.',
+      category: 'Vàng',
+      impact: 'giảm',
+      source_url: source.url,
+    }],
+  });
+  const base = { task: 'macro', final: true, clock: clockFromVnString('2026-12-10 23:50'), sources: [source], fedwatch: { stated: false, items: [] }, prices: [], facts: [], priceLines: [] };
+  const dataEvent = { kind: 'data', timeMs: Date.parse('2026-12-10T13:30:00Z'), timeUtc: '2026-12-10T13:30:00Z', titles: ['CPI m/m', 'Core CPI m/m'] };
+  const data = gate({ ...base, spdr, postEvent: dataEvent, text: JSON.stringify(mk()) });
+  assert.equal(data.ok, true, JSON.stringify(data.debug || data.error));
+  assert.doesNotMatch(data.board.items[0].summary, /SPDR/);
+  assert.doesNotMatch(data.board.items[0].summary_en || '', /SPDR|GLD/);
+  assert.match(data.board.items[0].summary, /CPI tháng 11 giảm 0,1%/);
+  const plain = gate({ ...base, spdr, text: JSON.stringify({ items: [{ ...mk().items[0], summary: 'CPI tháng 11 giảm 0,1% theo tháng.', summary_en: 'US CPI fell 0.1% in November.' }] }) });
+  assert.equal(plain.ok, true, JSON.stringify(plain.debug || plain.error));
+  assert.match(plain.board.items[0].summary, /SPDR Gold Trust/);
+});
