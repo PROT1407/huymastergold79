@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,169 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-10",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Fed nâng lãi suất 25 điểm cơ sở, phát tín hiệu thắt chặt trong năm 2027",
+   "summary": "Cục Dự trữ Liên bang Mỹ (Fed) đã nhất trí nâng lãi suất liên bang thêm 25 điểm cơ sở lên biên độ 4,00% - 4,25%. Biểu dot plot cập nhật cho thấy phần lớn quan chức dự báo lãi suất đạt 4,6% vào cuối năm 2027, tăng so với mức 4,1% trong dự báo tháng 9. Theo Kitco (09:03 EST 9/12), xác suất CME FedWatch cho một lần tăng 25 điểm cơ bản tháng 12 là 95%. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 9/12/2026, tăng 1,42 tấn so với phiên trước (8/12/2026).",
+   "reason": "Việc Fed tăng lãi suất và phát tín hiệu diều hâu tạo áp lực giảm giá ngắn hạn cho vàng do chi phí cơ hội tăng. Tuy nhiên, việc thị trường đã định giá trước thông tin giúp vàng bật tăng mạnh trở lại sau đó.",
+   "source": {
+    "name": "Gold jumps nearly 2%, silver surges over 4% after Fed rate hike - Kitco PM Report | Kitco News",
+    "name_en": "Gold jumps nearly 2%, silver surges over 4% after Fed rate hike - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-jumps-nearly-2-silver-surges-over-4-after-fed-rate-hike-kitco-pm"
+   },
+   "time_vn": "Thứ Năm 10/12/2026 11:46 giờ VN",
+   "title_en": "Fed Raises Rates by 25 Basis Points and Signals Further Tightening in 2027",
+   "summary_en": "The Federal Reserve unanimously approved a 25-basis point interest rate increase, raising the target range to 4.00% to 4.25%. The updated dot plot indicated a median federal funds rate projection of 4.6% at the end of 2027, up from 4.1% in September. SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 9/12/2026, up 1.42 tonnes from the previous session (8/12/2026).",
+   "reason_en": "The rate hike and hawkish outlook initially pressured gold in the short term due to higher opportunity costs, but the fully anticipated move allowed the metal to stage a strong rebound as markets bought the news.",
+   "time_en": "Wednesday, December 9, 2026, 23:46 EST",
+   "source2": {
+    "name": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "name_en": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-and-silver-can-rally-quite-quickly-once-fed-turns-says-bnp-paribas"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-10 11:46",
+   "slug": "2026-12-10-fed-nang-lai-suat-25-diem-co-so-phat-tin-hieu-that-chat",
+   "slug_en": "2026-12-10-fed-raises-rates-by-25-basis-points-and-signals-further"
+  },
+  {
+   "date": "2026-12-10",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng gần 2% sau cuộc họp FOMC và họp báo của Chủ tịch Fed Kevin Warsh",
+   "summary": "Giá vàng giao ngay từng sụt giảm xuống mức thấp 3.717,10 USD/oz sau quyết định của Fed, nhưng sau đó đã đảo chiều mạnh mẽ khi Chủ tịch Fed Kevin Warsh phát biểu trong cuộc họp báo, đạt đỉnh phiên 3.834,80 USD/oz và chốt phiên quanh 3.832,30 USD/oz, tăng 2% trong ngày.",
+   "reason": "Ngắn hạn, phản ứng \"bán tin đồn, mua sự thật\" cùng lợi suất trái phiếu kho bạc giảm đã giúp lực cầu bắt đáy quay lại mạnh mẽ, hỗ trợ vàng bứt phá.",
+   "source": {
+    "name": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "name_en": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-and-silver-can-rally-quite-quickly-once-fed-turns-says-bnp-paribas"
+   },
+   "time_vn": "Thứ Năm 10/12/2026 11:46 giờ VN",
+   "title_en": "Gold Jumps Nearly 2% Following FOMC Meeting and Chair Warsh's Press Conference",
+   "summary_en": "Spot gold initially dropped to a low of $3,717.10 an ounce following the Fed's decision, but sharply rebounded during Fed Chair Kevin Warsh's press conference to reach a session high of $3,834.80, closing near $3,832.30 for a 2% daily gain.",
+   "reason_en": "In the short term, a classic 'buy the news' reaction and declining Treasury yields drove robust bargain-hunting, lifting gold prices significantly.",
+   "time_en": "Wednesday, December 9, 2026, 23:46 EST",
+   "slot": "trua",
+   "published_vn": "2026-12-10 11:46",
+   "slug": "2026-12-10-vang-bat-tang-gan-2-sau-cuoc-hop-fomc-va-hop-bao-cua-chu",
+   "slug_en": "2026-12-10-gold-jumps-nearly-2-following-fomc-meeting-and-chair-warsh"
+  },
+  {
+   "date": "2026-12-10",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Lợi suất trái phiếu kho bạc Mỹ sụt giảm, hỗ trợ kim loại quý",
+   "summary": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm đã lùi về gần 4,95% và lợi suất kỳ hạn 2 năm giảm xuống gần 4,79% sau thông báo chính sách của Fed.",
+   "reason": "Lợi suất trái phiếu giảm làm giảm chi phí cơ hội của việc nắm giữ tài sản không sinh lời như vàng, tạo động lực tăng giá trong ngắn hạn và dài hạn.",
+   "source": {
+    "name": "Gold jumps nearly 2%, silver surges over 4% after Fed rate hike - Kitco PM Report | Kitco News",
+    "name_en": "Gold jumps nearly 2%, silver surges over 4% after Fed rate hike - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-jumps-nearly-2-silver-surges-over-4-after-fed-rate-hike-kitco-pm"
+   },
+   "time_vn": "Thứ Năm 10/12/2026 11:46 giờ VN",
+   "title_en": "U.S. Treasury Yields Decline, Supporting Precious Metals",
+   "summary_en": "The benchmark 10-year U.S. Treasury yield retreated toward 4.95%, while the two-year yield fell near 4.79% following the central bank's policy announcement.",
+   "reason_en": "Lower Treasury yields reduce the opportunity cost of holding non-yielding assets like gold, providing positive momentum over both short and long horizons.",
+   "time_en": "Wednesday, December 9, 2026, 23:46 EST",
+   "source2": {
+    "name": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "name_en": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-and-silver-can-rally-quite-quickly-once-fed-turns-says-bnp-paribas"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-10 11:46",
+   "slug": "2026-12-10-loi-suat-trai-phieu-kho-bac-my-sut-giam-ho-tro-kim-loai-quy",
+   "slug_en": "2026-12-10-u-s-treasury-yields-decline-supporting-precious-metals"
+  },
+  {
+   "date": "2026-12-10",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Doanh số bán nhà hiện tại của Mỹ giảm 6,2% trong tháng 11",
+   "summary": "Hiệp hội Môi giới Bất động sản Quốc gia Mỹ cho biết tổng doanh số bán nhà hiện tại đã giảm 6,2% xuống tốc độ hàng năm đã điều chỉnh theo mùa là 3,49 triệu căn trong tháng 11.",
+   "reason": "Thị trường nhà ở chững lại phản ánh tác động của lãi suất cao, củng cố nhu cầu trú ẩn an toàn vào vàng khi rủi ro kinh tế gia tăng.",
+   "source": {
+    "name": "Gold price pushes above $3,800 as US existing home sales drops 6.2% in November | Kitco News",
+    "name_en": "Gold price pushes above $3,800 as US existing home sales drops 6.2% in November | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-price-pushes-above-3800-us-existing-home-sales-drops-62-november"
+   },
+   "time_vn": "Thứ Năm 10/12/2026 11:46 giờ VN",
+   "title_en": "U.S. Existing Home Sales Fall 6.2% in November",
+   "summary_en": "The National Association of Realtors (NAR) announced that total existing-home sales fell 6.2% to a seasonally adjusted annual rate of 3.49 million in November.",
+   "reason_en": "The cooling housing sector reflects high borrowing costs, bolstering safe-haven demand for gold amid rising economic uncertainties.",
+   "time_en": "Wednesday, December 9, 2026, 23:46 EST",
+   "source2": {
+    "name": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "name_en": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-and-silver-can-rally-quite-quickly-once-fed-turns-says-bnp-paribas"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-10 11:46",
+   "slug": "2026-12-10-doanh-so-ban-nha-hien-tai-cua-my-giam-6-2-trong-thang-11",
+   "slug_en": "2026-12-10-u-s-existing-home-sales-fall-6-2-in-november"
+  },
+  {
+   "date": "2026-12-10",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Giá dầu thô hạ nhiệt khi tồn kho dầu thương mại Mỹ tăng",
+   "summary": "Hợp đồng tương lai dầu WTI giao tháng 1 giảm khoảng 0,3% xuống chốt ở mức 82,01 USD/thùng, trong khi dầu Brent giao tháng 2 giảm khoảng 1,2% xuống 89,70 USD/thùng sau khi EIA báo cáo tồn kho dầu thô tăng 2,4 triệu thùng.",
+   "reason": "Giá năng lượng hạ nhiệt giúp xoa dịu phần nào lo ngại lạm phát ngắn hạn, nhưng những rủi ro địa chính trị tại Trung Đông vẫn duy trì lực hỗ trợ dài hạn cho vàng.",
+   "source": {
+    "name": "Gold jumps nearly 2%, silver surges over 4% after Fed rate hike - Kitco PM Report | Kitco News",
+    "name_en": "Gold jumps nearly 2%, silver surges over 4% after Fed rate hike - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-jumps-nearly-2-silver-surges-over-4-after-fed-rate-hike-kitco-pm"
+   },
+   "time_vn": "Thứ Năm 10/12/2026 11:46 giờ VN",
+   "title_en": "Crude Oil Prices Ease as U.S. Commercial Inventories Rise",
+   "summary_en": "January Nymex WTI crude futures declined approximately 0.3% to settle at $82.01 a barrel, while February Brent crude fell about 1.2% to $89.70 after the EIA reported a 2.4 million barrel increase in commercial crude inventories.",
+   "reason_en": "Cooling energy prices moderate near-term inflation concerns, though ongoing geopolitical risks in the Middle East continue to provide long-term underlying support for gold.",
+   "time_en": "Wednesday, December 9, 2026, 23:46 EST",
+   "source2": {
+    "name": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "name_en": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-and-silver-can-rally-quite-quickly-once-fed-turns-says-bnp-paribas"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-10 11:46",
+   "slug": "2026-12-10-gia-dau-tho-ha-nhiet-khi-ton-kho-dau-thuong-mai-my-tang",
+   "slug_en": "2026-12-10-crude-oil-prices-ease-as-u-s-commercial-inventories-rise"
+  },
+  {
+   "date": "2026-12-10",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Quỹ SPDR Gold Trust tăng nắm giữ vàng",
+   "summary": "Quỹ SPDR Gold Trust nắm giữ 1.034,43 tấn vàng tính đến ngày 9/12/2026, tăng 1,42 tấn so với phiên trước (8/12/2026).",
+   "reason": "Động thái mua ròng của quỹ ETF lớn nhất thế giới cho thấy dòng tiền tổ chức tiếp tục quay lại củng cố vị thế, hỗ trợ xu hướng tăng giá của vàng.",
+   "source": {
+    "name": "Gold jumps nearly 2%, silver surges over 4% after Fed rate hike - Kitco PM Report | Kitco News",
+    "name_en": "Gold jumps nearly 2%, silver surges over 4% after Fed rate hike - Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-jumps-nearly-2-silver-surges-over-4-after-fed-rate-hike-kitco-pm"
+   },
+   "time_vn": "Thứ Năm 10/12/2026 11:46 giờ VN",
+   "title_en": "SPDR Gold Trust Increases Gold Holdings",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 9/12/2026, up 1.42 tonnes from the previous session (8/12/2026).",
+   "reason_en": "Net buying by the world's largest gold ETF indicates institutional capital returning to reinforce positions, supporting the upward trend in gold.",
+   "time_en": "Wednesday, December 9, 2026, 23:46 EST",
+   "source2": {
+    "name": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "name_en": "Gold and silver can ‘rally quite quickly’ once the Fed turns, says BNP Paribas Fortis&#x27; Gijsels | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-09/gold-and-silver-can-rally-quite-quickly-once-fed-turns-says-bnp-paribas"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-10 11:46",
+   "slug": "2026-12-10-quy-spdr-gold-trust-tang-nam-giu-vang",
+   "slug_en": "2026-12-10-spdr-gold-trust-increases-gold-holdings"
+  },
   {
    "date": "2026-12-09",
    "category": "Vàng",
