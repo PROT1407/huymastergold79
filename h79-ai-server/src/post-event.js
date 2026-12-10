@@ -54,8 +54,12 @@ function postEventLines(event) {
   } else if (event.kind === 'data') {
     lines.push(
       `Số liệu Mỹ đã công bố lúc ${when}: ${event.titles.join('; ')}.`,
-      'Tin thứ nhất (items[0]) tóm tắt số vừa công bố theo bài nguồn: số thực tế, so với dự báo và kỳ trước nếu nguồn có, headline và lõi ghi đúng nhãn.',
-      'Các tin sau: vàng, USD, lợi suất và kỳ vọng lãi suất phản ứng thế nào sau số liệu, chỉ dùng số trong nguồn.',
+      'Tin thứ nhất (items[0]) là bản tóm tắt sau tin, viết ngắn, giọng tự nhiên, ba phần:',
+      '- title: tên số liệu + kỳ + con số chính, chỉ số chung và chỉ số lõi nếu có. Ví dụ: "CPI tháng 11: chỉ số chung giảm 0,1%, lạm phát lõi vẫn 2,9%".',
+      '- summary: (1) số vừa công bố theo bài nguồn: số thực tế, so với dự báo và kỳ trước nếu nguồn có; chỉ số chung (headline) và chỉ số lõi ghi đúng nhãn, theo tháng/theo năm ghi rõ. (2) vì sao ra như vậy: thành phần nào kéo lên hoặc kéo xuống (năng lượng, xăng, thực phẩm, nhà ở, dịch vụ; với việc làm: ngành nào thêm/bớt việc, tỷ lệ thất nghiệp, lương giờ), chỉ khi nguồn nêu.',
+      '- reason: (3) phản ứng sau tin: vàng, USD, lợi suất đi thế nào sau số liệu (chỉ số có trong nguồn), và điều đó nói gì về hướng lãi suất của Fed. Hai đến ba câu.',
+      'Nguồn chưa nêu phần nào thì bỏ phần đó, không đoán. Số nào không chắc thì sửa theo nguồn hoặc bỏ câu đó.',
+      'Các tin sau (nếu có): tin khác liên quan vàng, chỉ dùng số trong nguồn.',
     );
   } else {
     lines.push(

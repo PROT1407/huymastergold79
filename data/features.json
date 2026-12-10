@@ -19,5 +19,6 @@
   "xEnPost": false,
   "xPostLang": "en",
   "homeOrdersSource": "auto",
-  "homeOrdersPin": ""
+  "homeOrdersPin": "",
+  "dataSummaryReview": false
 }

@@ -9,6 +9,8 @@ name: big-news-trigger
 # Bảng chạy trong ~12 giờ sau tin ở chế độ "sau tin": tin đầu tóm tắt nội dung đã công bố.
 # h79-publish tự kiểm tra bài mới trước: không có bài mới thì không đánh thức Render, không commit
 # (trừ khi có tin lớn đã ra ≥45 phút mà bảng chưa cập nhật sau tin: chạy bù).
+# Tóm tắt sau tin số liệu Mỹ chờ duyệt (CPI, Nonfarm, PPI...): chỉ khi features.json dataSummaryReview bật,
+# watcher gọi macro-data-draft.yml ở T+40/T+90 (bản nháp vào admin, không lên bảng). Tắt = như cũ.
 # Không gửi Telegram. Xem scripts/big_news_trigger.py
 on:
   schedule:
@@ -32,6 +34,7 @@ jobs:
             .github/workflows/h79-publish.yml
             .github/workflows/red-news-alert.yml
             data/calendar-us.json
+            data/features.json
             data/macro-news.json
             scripts/big_news_trigger.py
             scripts/test_big_news_trigger.py

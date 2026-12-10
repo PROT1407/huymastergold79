@@ -88,3 +88,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/big_news_trigger.py --kick
+      - name: Data-summary draft catch-up (only when dataSummaryReview is on)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/data_summary_draft.py --kick

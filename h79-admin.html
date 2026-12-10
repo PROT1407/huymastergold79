@@ -72,6 +72,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
 <button class="save" id="saveBtn" type="button">Lưu lên web</button>
 <div id="msg" role="status" aria-live="polite"></div>
 <div id="pendBox"></div>
+<div id="dsBox"></div>
 <div id="zaloBox"></div>
 <p class="note">Sau khi lưu, web cập nhật sau khoảng 1–2 phút (có khi lâu hơn một chút). “Xem thử” mở trang với chế độ xem thử: hiện tất cả mục, kể cả mục đang tắt.</p>
 
@@ -103,6 +104,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     { key: 'telegramEnPost', name: 'Gửi bản tiếng Anh lên nhóm Telegram quốc tế', desc: 'Khi bản tiếng Anh lên bảng quốc tế (đăng luôn hoặc anh bấm Đăng sau khi chờ duyệt), máy gửi tin sang nhóm Telegram quốc tế. Cần mã nhóm TELEGRAM_EN_CHAT_ID trong GitHub Secrets. Tắt = không tự gửi.', page: 'en/index.html' },
     { key: 'telegramButtons', name: 'Nút bấm dưới tin Telegram', desc: 'Thêm hai nút dưới tin: “Xem chi tiết” (mở bài trên web) và “Follow H79” (trang theo dõi CPT Markets). Nhóm quốc tế hiện “View details” / “Follow H79”. Không đổi nội dung chữ của tin. Tắt = không có nút.', page: 'index.html' },
     { key: 'telegramPin', name: 'Tự ghim bài nhận định trên Telegram', desc: 'Sau khi gửi tin, máy ghim bài mới (không kêu thông báo) và bỏ ghim bài nhận định mà máy đã ghim trước đó. Không đụng ghim do người khác đặt. Cần cấp quyền ghim cho bot trong nhóm. Ghim lỗi thì tin vẫn gửi bình thường. Tắt = không ghim.', page: 'index.html' },
+    { key: 'dataSummaryReview', name: 'Tóm tắt sau tin số liệu Mỹ (chờ duyệt)', desc: 'Sau CPI, CPI lõi, Nonfarm, PPI, PCE lõi và các tin đỏ số liệu Mỹ khác (không phải Fed), máy tự viết bản tóm tắt ba phần: số vừa công bố, vì sao, phản ứng của vàng/USD/lợi suất. Bản nháp đầu khoảng 40 phút sau giờ công bố, viết lại đầy đủ hơn khoảng 90 phút nếu anh chưa sửa. Bản nháp chỉ hiện ở mục “Tóm tắt sau tin chờ duyệt” bên dưới, anh sửa rồi bấm Đăng thì mới lên đầu bảng tin vĩ mô. Không đổi bảng tin vĩ mô theo giờ, không gửi Telegram. Tắt = máy không viết bản nháp nào.', page: 'tin-tuc.html' },
     { key: 'telegramRedNewsAlert', name: 'Báo tin đỏ lên Telegram trước giờ ra tin', desc: 'Trước giờ ra tin đỏ Mỹ khoảng 10–15 phút, máy gửi một tin ngắn vào nhóm Telegram @HTFXGROUP, cùng kiểu dòng cảnh báo trên web. Nhiều tin cùng một giờ thì gom một tin. Không gửi trùng. Tắt = không gửi.', page: 'lich-kinh-te.html' },
     { key: 'xEnPost', name: 'Tự đăng bài lên X', desc: 'Khi bài lên web, máy đăng một bài ngắn lên tài khoản X của anh (tiêu đề hoặc tóm tắt có sẵn, link bài, hashtag). Chọn ngôn ngữ ở danh sách bên dưới; mặc định là bản tiếng Anh (bảng quốc tế). Cần 4 mã X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET trong GitHub Secrets. Thiếu mã thì bỏ qua, không đánh dấu đã gửi. Đăng X hiện tính phí theo lượt (bài có link khoảng 0,20 USD/bài), không có gói miễn phí. Tắt = không đăng.', page: 'en/index.html' },
     { key: 'mobileLayout', name: 'Thẻ phụ trên điện thoại (Tin tức)', desc: 'Thẻ lướt ngang ngay dưới hàng chip lọc chủ đề.', page: 'tin-tuc.html' }
@@ -328,7 +330,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
   $('tokenSave').addEventListener('click', function () {
     var v = $('tokenIn').value.trim();
     if (!/^[A-Za-z0-9_\-]{20,}$/.test(v)) { msg('err', 'Token không đúng dạng. Dán lại toàn bộ chuỗi token (bắt đầu bằng github_pat_).'); return; }
-    setTok(v); $('tokenIn').value = ''; load().then(pendLoad);
+    setTok(v); $('tokenIn').value = ''; load().then(function () { pendLoad(); dsLoad(); });
   });
   $('forget').addEventListener('click', function () {
     setTok(''); token = ''; sha = null; $('tokenIn').value = ''; $('tokenBox').hidden = false;
@@ -385,6 +387,91 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
         if (!r.ok) throw { status: r.status };
         msg('ok', status === 'approved' ? 'Đã gửi lệnh đăng. Khoảng 1–3 phút bản tiếng Anh lên bảng quốc tế.' : 'Đã bỏ bản tiếng Anh. Bài Việt giữ nguyên.');
         pendRender((d.items || []).map(function (x) { return x; }));
+      });
+    }).catch(function (e) { msg('err', errText(e, 'Không gửi được.')); });
+  }
+  /* ---- Tóm tắt sau tin số liệu Mỹ chờ duyệt (data/macro-pending.json). Lưu sửa / Đăng / Bỏ = sửa file này bằng token của anh;
+     Đăng (status=approved) làm workflow macro-data-draft thêm tin lên đầu data/macro-news.json, tin cũ giữ nguyên. ---- */
+  var DS = 'data/macro-pending.json';
+  var DS_FIELDS = [
+    { k: 'title', t: 'Tiêu đề', rows: 2 }, { k: 'summary', t: 'Số vừa công bố và vì sao', rows: 7 }, { k: 'reason', t: 'Phản ứng sau tin', rows: 4 },
+    { k: 'title_en', t: 'Title (EN)', rows: 2 }, { k: 'summary_en', t: 'Summary (EN)', rows: 7 }, { k: 'reason_en', t: 'Reaction (EN)', rows: 4 }
+  ];
+  function dsRender(items) {
+    var box = $('dsBox'); if (!box) return; box.textContent = '';
+    var wrap = document.createElement('div'); wrap.className = 'box';
+    var h = document.createElement('b'); h.textContent = 'Tóm tắt sau tin chờ duyệt (CPI, Nonfarm, PPI…)'; wrap.appendChild(h);
+    var hint = document.createElement('small'); hint.style.cssText = 'display:block;color:var(--muted);margin-top:4px';
+    hint.textContent = 'Máy tự viết sau tin số liệu Mỹ khi công tắc “Tóm tắt sau tin số liệu Mỹ” bật. Anh sửa chữ nếu cần rồi bấm Đăng: tin thêm lên đầu bảng tin vĩ mô sau khoảng 1–3 phút, tin cũ giữ nguyên. Bấm Lưu sửa thì máy không viết đè bản nháp nữa.';
+    wrap.appendChild(hint);
+    var shown = (items || []).filter(function (i) { return (i.status === 'pending' || i.status === 'approved') && i.item; });
+    if (!shown.length) {
+      var e = document.createElement('small'); e.style.cssText = 'display:block;color:var(--muted);margin-top:8px'; e.textContent = 'Không có bản nào đang chờ.'; wrap.appendChild(e);
+    }
+    shown.forEach(function (it) {
+      var r = document.createElement('div'); r.className = 'opts';
+      var cap = document.createElement('div'); cap.style.fontWeight = '700';
+      cap.textContent = ((it.event && it.event.titles) || []).join(', ') + ' · ra lúc ' + ((it.event && it.event.time_vn) || '') + ' · bản nháp ' + (it.drafted_vn || '') + (it.edited ? ' · anh đã sửa' : '');
+      r.appendChild(cap);
+      if (it.error) { var er = document.createElement('small'); er.style.color = 'var(--down)'; er.textContent = 'Chưa đăng được: ' + it.error; r.appendChild(er); }
+      if (it.status === 'approved') {
+        var w = document.createElement('small'); w.style.color = 'var(--muted)'; w.textContent = 'Đã bấm Đăng, đang lên bảng tin (1–3 phút).'; r.appendChild(w);
+        wrap.appendChild(r); return;
+      }
+      var inputs = {};
+      DS_FIELDS.forEach(function (f) {
+        var lb = document.createElement('label'); lb.textContent = f.t;
+        var ta = document.createElement('textarea'); ta.rows = f.rows; ta.value = it.item[f.k] || '';
+        lb.appendChild(ta); r.appendChild(lb); inputs[f.k] = ta;
+      });
+      var lbi = document.createElement('label'); lbi.textContent = 'Tác động lên vàng';
+      var sel = document.createElement('select');
+      ['tăng', 'giảm', 'trung lập'].forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; if (v === (it.item.impact || 'trung lập')) o.selected = true; sel.appendChild(o); });
+      lbi.appendChild(sel); r.appendChild(lbi); inputs.impact = sel;
+      var src = it.item.source || {}, src2 = it.item.source2 || {};
+      [src, src2].forEach(function (s0) {
+        if (!s0.url) return;
+        var a = document.createElement('a'); a.href = s0.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Nguồn: ' + (s0.name || s0.url);
+        a.style.cssText = 'display:block;color:var(--gold);font-size:.84rem;margin-top:6px;word-break:break-word'; r.appendChild(a);
+      });
+      var bar = document.createElement('div'); bar.className = 'zalo-bar';
+      var sv = document.createElement('button'); sv.type = 'button'; sv.className = 'ghost'; sv.textContent = 'Lưu sửa';
+      var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'ghost'; ok.textContent = 'Đăng lên bảng tin'; ok.style.borderColor = 'var(--up)';
+      var no = document.createElement('button'); no.type = 'button'; no.className = 'ghost'; no.textContent = 'Bỏ';
+      function vals() { var o = {}; Object.keys(inputs).forEach(function (k) { o[k] = inputs[k].value.trim(); }); return o; }
+      sv.addEventListener('click', function () { dsAct(it.id, 'save', vals()); });
+      ok.addEventListener('click', function () { if (confirm('Đăng bản tóm tắt này lên đầu bảng tin vĩ mô?')) dsAct(it.id, 'approved', vals()); });
+      no.addEventListener('click', function () { if (confirm('Bỏ bản tóm tắt này? Bảng tin không đổi.')) dsAct(it.id, 'rejected'); });
+      bar.appendChild(sv); bar.appendChild(ok); bar.appendChild(no); r.appendChild(bar);
+      wrap.appendChild(r);
+    });
+    box.appendChild(wrap);
+  }
+  function dsLoad() {
+    var p = token
+      ? apiFile(DS, '?ref=' + BRANCH + '&t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (r.status === 404) return { items: [] }; if (!r.ok) throw { status: r.status }; return r.json().then(function (j) { return JSON.parse(b64d(j.content)); }); })
+      : fetch(DS + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { items: [] }; });
+    p.then(function (d) { dsRender((d && d.items) || []); }).catch(function () { dsRender([]); });
+  }
+  function dsAct(id, action, v) {
+    if (!token) { $('tokenBox').hidden = false; $('tokenIn').focus(); msg('err', 'Cần nhập token trước.'); return; }
+    if (v && (!v.title || !v.summary)) { msg('err', 'Tiêu đề và nội dung không được để trống.'); return; }
+    msg('info', 'Đang gửi…');
+    apiFile(DS, '?ref=' + BRANCH + '&t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw { status: r.status };
+      return r.json();
+    }).then(function (cur) {
+      var d = JSON.parse(b64d(cur.content)), it = (d.items || []).filter(function (x) { return x.id === id && x.status === 'pending'; })[0];
+      if (!it) { msg('info', 'Bản này không còn chờ nữa. Đã tải lại danh sách.'); return dsLoad(); }
+      if (v) { Object.keys(v).forEach(function (k) { it.item[k] = v[k]; }); it.edited = true; }
+      if (action === 'approved' || action === 'rejected') it.status = action;
+      if (action === 'rejected') delete it.item;
+      var word = action === 'approved' ? 'đăng' : action === 'rejected' ? 'bỏ' : 'sửa';
+      var body = { message: 'Admin: ' + word + ' bản tóm tắt sau tin ' + id, content: b64e(JSON.stringify(d, null, 2) + '\n'), sha: cur.sha, branch: BRANCH, committer: WHO, author: WHO };
+      return apiFile(DS, '', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
+        if (!r.ok) throw { status: r.status };
+        msg('ok', action === 'approved' ? 'Đã gửi lệnh đăng. Khoảng 1–3 phút tin lên đầu bảng tin vĩ mô.' : action === 'rejected' ? 'Đã bỏ bản tóm tắt. Bảng tin không đổi.' : 'Đã lưu bản sửa. Máy sẽ không viết đè bản này.');
+        dsRender(d.items || []);
       });
     }).catch(function (e) { msg('err', errText(e, 'Không gửi được.')); });
   }
@@ -474,7 +561,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       zaloRender();
     }).catch(function () { zaloRender(); });
   }
-  load().then(pendLoad);
+  load().then(function () { pendLoad(); dsLoad(); });
   loadPins();
 })();
 </script>

@@ -121,3 +121,14 @@ test('Fed speech pages are articles, dated, and ranked first after the event', (
   assert.ok(postEventRank(press, fomc) > postEventRank(old, fomc));
   assert.equal(postEventRank(press, null), 0);
 });
+
+test('data release: first story is the three-part summary anh Huy approved', () => {
+  const { postEventLines } = require('../src/post-event');
+  const cpi = cleanPostEvent({ kind: 'data', time_utc: '2026-12-10T13:30:00Z', time_vn: '20:30 10/12 giờ VN', time_et: '8:30 AM ET Dec 10, 2026', titles: ['Core CPI m/m', 'CPI y/y'] }, Date.parse('2026-12-10T14:15:00Z'));
+  const text = postEventLines(cpi).join('\n');
+  assert.match(text, /Core CPI m\/m; CPI y\/y/);
+  assert.match(text, /summary: \(1\) số vừa công bố/);
+  assert.match(text, /\(2\) vì sao ra như vậy/);
+  assert.match(text, /reason: \(3\) phản ứng sau tin: vàng, USD, lợi suất/);
+  assert.match(text, /không đoán/);
+});

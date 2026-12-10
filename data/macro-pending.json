@@ -1,0 +1,4 @@
+{
+  "_ghi_chu": "Bản tóm tắt sau tin số liệu Mỹ (CPI, Nonfarm, PPI...) chờ anh duyệt trong h79-admin. Máy ghi status=pending; anh bấm Đăng → approved → workflow macro-data-draft thêm tin lên đầu data/macro-news.json rồi ghi published. Công tắc: features.json dataSummaryReview.",
+  "items": []
+}

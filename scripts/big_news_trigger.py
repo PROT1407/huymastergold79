@@ -41,6 +41,11 @@ LATE_MAX = float(os.environ.get('LATE_MAX_MIN', '30'))
 HOLD_MAX = float(os.environ.get('HOLD_MAX_MIN', '12'))
 WORKFLOW = 'h79-publish.yml'
 SELF = 'big-news-trigger.yml'
+# Tóm tắt sau tin số liệu Mỹ CHỜ DUYỆT (scripts/data_summary_draft.py), chỉ khi features.json
+# dataSummaryReview = true: gọi macro-data-draft.yml (không phải h79-publish) ở T+40 và T+90.
+DRAFT_WORKFLOW = 'macro-data-draft.yml'
+DRAFT_FEATURE = 'dataSummaryReview'
+DRAFT_OFFSETS = (40, 90)
 # Watcher job: holds up to BUDGET min (job timeout 355) for targets within WATCH_MAX min.
 WATCH_MAX = float(os.environ.get('WATCH_MAX_MIN', '330'))
 BUDGET = float(os.environ.get('JOB_BUDGET_MIN', '340'))
@@ -158,6 +163,32 @@ def targets(releases, speeches=()):
     return sorted(found)
 
 
+DATA_FED_RE = re.compile(r'FOMC|Federal Funds|\bFed\b')
+
+
+def data_events(calendar):
+    """High-impact US data releases that are not Fed/FOMC (CPI, core CPI, NFP, PPI, PCE...),
+    grouped by release time: [{'time', 'titles'}], oldest first."""
+    grouped = {}
+    for event in (calendar or {}).get('events', []):
+        if event.get('impact') != 'High':
+            continue
+        when = parse_utc(event.get('time_utc'))
+        title = str(event.get('title') or '').strip()
+        if not when or not title:
+            continue
+        grouped.setdefault(when, []).append(title)
+    return [{'time': when, 'titles': titles[:6]} for when, titles in sorted(grouped.items())
+            if not any(DATA_FED_RE.search(t) for t in titles)]
+
+
+def draft_targets(calendar, features):
+    """T+40 and T+90 after each US data release, only while dataSummaryReview is on."""
+    if (features or {}).get(DRAFT_FEATURE) is not True:
+        return []
+    return sorted({e['time'] + timedelta(minutes=m) for e in data_events(calendar) for m in DRAFT_OFFSETS})
+
+
 def et_label(t):
     """New York time, the international board's standard (EST/EDT handled by zoneinfo)."""
     from zoneinfo import ZoneInfo
@@ -266,12 +297,26 @@ ACTIVE = ('queued', 'in_progress', 'waiting', 'pending', 'requested')
 
 def all_targets(now, speeches=None):
     releases = release_times(read_json(ROOT / 'data' / 'calendar-us.json', {}), read_json(ROOT / 'data' / 'macro-news.json', {}))
+    return sorted(target_kinds(now, speeches, releases))
+
+
+def target_kinds(now, speeches=None, releases=None):
+    """{target time: {'macro'} | {'draft'} | both}. 'macro' = h79-publish post-event run (Fed only),
+    'draft' = data-summary draft for admin review (only while dataSummaryReview is on)."""
+    calendar = read_json(ROOT / 'data' / 'calendar-us.json', {})
+    if releases is None:
+        releases = release_times(calendar, read_json(ROOT / 'data' / 'macro-news.json', {}))
     if speeches is None:
         speeches = fetch_speeches()
     fresh = [s for s in speeches if timedelta(0) <= now - s['time'] <= timedelta(hours=3)]
     if fresh:
         print('policy speech: ' + '; '.join(f"{s['title'][:80]} ({vn_label(s['time'])})" for s in fresh[:3]))
-    return targets(releases, speeches)
+    out = {}
+    for t in targets(releases, speeches):
+        out.setdefault(t, set()).add('macro')
+    for t in draft_targets(calendar, read_json(ROOT / 'data' / 'features.json', {})):
+        out.setdefault(t, set()).add('draft')
+    return out
 
 
 def next_target(found, now, horizon_min=None):
@@ -313,6 +358,16 @@ def dispatch_macro(target):
     print(f'dispatched macro for {vn_label(target)}')
 
 
+def dispatch_draft(target):
+    since = (target - timedelta(minutes=2)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    data = api(f'actions/workflows/{DRAFT_WORKFLOW}/runs?event=workflow_dispatch&created=%3E%3D{since}&per_page=5')
+    if data.get('workflow_runs'):
+        print(f'data draft already dispatched for {vn_label(target)}')
+        return
+    api(f'actions/workflows/{DRAFT_WORKFLOW}/dispatches', 'POST', {'ref': 'main', 'inputs': {'mode': 'draft'}})
+    print(f'dispatched data draft for {vn_label(target)}')
+
+
 def watcher_active():
     data = api(f'actions/workflows/{SELF}/runs?per_page=10')
     return any(run.get('status') in ACTIVE for run in data.get('workflow_runs') or [])
@@ -345,14 +400,20 @@ def watch(now_fn=None, sleep=time.sleep):
     handled = set()
     while True:
         now = now_fn()
-        found = all_targets(now)
+        kinds = target_kinds(now)
+        found = sorted(kinds)
         action, value = watch_step(found, now, started, handled)
         if action == 'dispatch':
+            due = [t for t in found if t <= now and t not in handled and now - t <= timedelta(minutes=LATE_MAX)]
+            todo = set().union(*(kinds[t] for t in due)) if due else kinds.get(value, {'macro'})
             handled.update(t for t in found if t <= now)
-            if dry:
-                print(f'dry run: would dispatch macro for {vn_label(value)}')
-            else:
-                dispatch_macro(value)
+            for kind in sorted(todo):
+                if dry:
+                    print(f'dry run: would dispatch {kind} for {vn_label(value)}')
+                elif kind == 'draft':
+                    dispatch_draft(value)
+                else:
+                    dispatch_macro(value)
             continue
         if action == 'done':
             print('no big-news target within watch window')
