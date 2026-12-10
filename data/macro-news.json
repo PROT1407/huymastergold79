@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-10",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Số đơn xin trợ cấp thất nghiệp lần đầu của Mỹ tăng lên 193.000 trong tuần kết thúc ngày 5/12",
+   "summary": "Bộ Lao động Mỹ công bố số đơn xin trợ cấp thất nghiệp ban đầu ở mức đã điều chỉnh theo mùa là 193.000 cho tuần kết thúc vào ngày 5 tháng 12, cao hơn mức dự báo đồng thuận của các nhà kinh tế là 191.000.",
+   "reason": "Ngắn hạn, số liệu việc làm kém khả quan hơn dự báo tạo lực đỡ nhẹ cho vàng nhờ kỳ vọng thị trường lao động dần hạ nhiệt. Dài hạn, các biến động rời rạc của đơn xin trợ cấp ít thay đổi xu hướng vĩ mô tổng thể.",
+   "source": {
+    "name": "Gold price below $3,800/oz after U.S. weekly jobless claims rise to 193k | Kitco News",
+    "name_en": "Gold price below $3,800/oz after U.S. weekly jobless claims rise to 193k | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-10/gold-price-below-3800oz-after-us-weekly-jobless-claims-rise-193k"
+   },
+   "time_vn": "Thứ Năm 10/12/2026 23:59 giờ VN",
+   "title_en": "U.S. initial jobless claims rise to 193,000 for the week ending December 5",
+   "summary_en": "Initial claims for state unemployment benefits came in at a seasonally adjusted 193,000 for the week ending December 5, coming in above economists' forecasts of 191,000.",
+   "reason_en": "In the short term, weaker-than-expected labor data provides mild support for gold amid expectations of a cooling labor market. Over the long term, weekly claims volatility has limited impact on the broader macroeconomic trend.",
+   "time_en": "Thursday, December 10, 2026, 11:59 EST",
+   "source2": {
+    "name": "Gold price sees further selling pressure as U.S. inflation remains stubbornly elevated | Kitco News",
+    "name_en": "Gold price sees further selling pressure as U.S. inflation remains stubbornly elevated | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-10/gold-price-sees-further-selling-pressure-us-inflation-remains-stubbornly"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-10 23:59",
+   "slug": "2026-12-10-so-don-xin-tro-cap-that-nghiep-lan-dau-cua-my-tang-len-193",
+   "slug_en": "2026-12-10-u-s-initial-jobless-claims-rise-to-193-000-for-the-week"
+  },
+  {
+   "date": "2026-12-10",
    "category": "Fed",
    "priority": 1,
    "impact": "giảm",
