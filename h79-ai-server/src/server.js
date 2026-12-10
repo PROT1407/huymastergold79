@@ -5,7 +5,7 @@ const { readBearer, tokensMatch } = require('./auth');
 const { collect } = require('./collect');
 const { spdrSource } = require('./spdr');
 const { digitSignature, forbiddenTranslate, generateBoard, parseTranslateJson, proofreadBoard, rewriteSentences, translateAnalysis } = require('./gemini');
-const { gate, isFigureGateFailure, parseBoard, quotesBefore, renderText, replaceFlagged, salvageFigureBoard, sanitizePrevious } = require('./quality');
+const { gate, isFigureGateFailure, isSalvageable, parseBoard, quotesBefore, renderText, replaceFlagged, salvageBoard, salvageFigureBoard, sanitizePrevious } = require('./quality');
 const { resolveClock } = require('./time');
 const { missingNumbers, missingEtTimes, convertVnToEt } = require('./number-check');
 const { vietnameseLeftovers, vietnamMentions } = require('./vi-guard');
@@ -491,9 +491,13 @@ function createServer(options = {}) {
       checked = gate(gateInput(text, true));
     }
     checked = await rewritePhrases(checked);
-    if (!checked.ok && isFigureGateFailure(checked)) {
-      const salvaged = salvageFigureBoard({ ...gateInput(text, true), board: checked.board });
-      if (salvaged && salvaged.ok) checked = salvaged;
+    if (!checked.ok && (isFigureGateFailure(checked) || isSalvageable(checked, body.task))) {
+      const salvage = body.task === 'macro' || body.task === 'weekly' ? salvageBoard : salvageFigureBoard;
+      const salvaged = salvage({ ...gateInput(text, true), board: checked.board });
+      if (salvaged && salvaged.ok) {
+        salvaged.salvagedFrom = checked.debug && checked.debug.detail;
+        checked = salvaged;
+      }
     }
     if (!checked.ok) {
       send(res, checked.status || 422, { ok: false, error: checked.error, debug: checked.debug || { failedNumbers: [], missingFacts: [] } });
