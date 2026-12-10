@@ -686,7 +686,7 @@ class MacroSlotTests(unittest.TestCase):
         today = [item['title'] for item in data['items'] if item['date'] == '2026-11-10']
         self.assertEqual(today, ['Dầu tăng vọt sau căng thẳng Trung Đông', 'Vàng giữ 4.087 khi lợi suất dịu'])
 
-    def run_main(self, root, stamp, board, schedule='7 5 * * 1-5', precheck=('https://www.cnbc.com/2026/11/24/new.html',), precheck_status='new', domestic_status='none', event=None):
+    def run_main(self, root, stamp, board, schedule='7 5 * * 1-5', precheck=('https://www.cnbc.com/2026/11/24/new.html',), precheck_status='new', domestic_status='none', event=None, task=None):
         import io
         from contextlib import redirect_stdout
         saved = (pub.ROOT, pub.wake, pub.post_board, pub.datetime, pub.scan_macro_candidates, pub.scan_domestic_prices, os.environ.get('GITHUB_EVENT_SCHEDULE'), os.environ.get('H79_TASK'))
@@ -695,12 +695,15 @@ class MacroSlotTests(unittest.TestCase):
         calls = []
         pub.ROOT = root
         pub.wake = lambda *a, **k: calls.append('wake')
-        pub.post_board = lambda *a, **k: (calls.append('post'), board)[1]
+        self.post_kwargs = []
+        pub.post_board = lambda *a, **k: (calls.append('post'), self.post_kwargs.append(k), board)[2]
         pub.scan_macro_candidates = lambda *a, **k: (list(precheck), precheck_status)
         pub.scan_domestic_prices = lambda *a, **k: (domestic_status == 'changed', domestic_status)
         pub.datetime = FixedNow(stamp)
         os.environ['GITHUB_EVENT_SCHEDULE'] = schedule
         os.environ.pop('H79_TASK', None)
+        if task:
+            os.environ['H79_TASK'] = task
         buf = io.StringIO()
         try:
             with redirect_stdout(buf):
@@ -716,6 +719,15 @@ class MacroSlotTests(unittest.TestCase):
         return code, calls, buf.getvalue()
 
     CPI = {'kind': 'data', 'time_utc': '2026-12-10T13:30:00Z', 'time_vn': '20:30 10/12 giờ VN', 'titles': ['CPI m/m']}
+    FOMC = {'kind': 'fomc', 'time_utc': '2026-12-10T13:30:00Z', 'time_vn': '20:30 10/12 giờ VN', 'titles': ['FOMC Statement']}
+    SPEECH = {'kind': 'speech', 'time_utc': '2026-12-10T13:30:00Z', 'time_vn': '20:30 10/12 giờ VN', 'titles': ['Powell, Inflation']}
+
+    def run_watcher(self, root, stamp, board, event, **kw):
+        os.environ['H79_POST_EVENT'] = '1'
+        try:
+            return self.run_main(root, stamp, board, **kw, event=event, schedule='', task='macro')
+        finally:
+            os.environ.pop('H79_POST_EVENT', None)
 
     def test_needs_post_event_update(self):
         from datetime import datetime as real_dt
@@ -729,21 +741,57 @@ class MacroSlotTests(unittest.TestCase):
             self.write_macro(root, [{'date': '2026-12-10', 'title': 'b', 'published_vn': '2026-12-10 21:48'}])
             self.assertFalse(pub.needs_post_event_update(root, self.CPI, at('2026-12-10 22:27')))
 
-    def test_late_scheduled_run_catches_up_after_big_release(self):
+    def macro_fixture(self, root):
+        self.write_macro(root, [{'date': '2026-12-10', 'title': 'Vàng trước CPI', 'slot': 'toi', 'published_vn': '2026-12-10 18:30',
+                                 'source': {'url': 'https://www.kitco.com/news/article/2026-12-10/a'}}])
+        board = story('Vàng trước CPI', 'https://www.kitco.com/news/article/2026-12-10/a')
+        board['clock']['dateVn'] = '2026-12-10'
+        return board
+
+    def test_scheduled_run_never_uses_post_event_or_catches_up(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self.write_macro(root, [{'date': '2026-12-10', 'title': 'Vàng trước CPI', 'slot': 'toi', 'published_vn': '2026-12-10 18:30',
-                                     'source': {'url': 'https://www.kitco.com/news/article/2026-12-10/a'}}])
-            board = story('Vàng trước CPI', 'https://www.kitco.com/news/article/2026-12-10/a')
-            board['clock']['dateVn'] = '2026-12-10'
-            code, calls, log = self.run_main(root, '2026-12-10 22:27', board, schedule='27 15 * * *', precheck=(), precheck_status='none', event=self.CPI)
-            self.assertEqual(code, 0)
-            self.assertEqual(calls[:2], ['wake', 'post'])
-            self.assertIn('catch-up', log)
-            self.assertIn('post-event mode', log)
-            code, calls, log = self.run_main(root, '2026-12-10 22:27', board, schedule='27 15 * * *', precheck=(), precheck_status='none', event=None)
+            board = self.macro_fixture(root)
+            for event in (self.CPI, self.FOMC, self.SPEECH):
+                code, calls, log = self.run_main(root, '2026-12-10 22:27', board, schedule='27 15 * * *', precheck=(), precheck_status='none', event=event)
+                self.assertEqual(calls, [])
+                self.assertIn('skip generator', log)
+                self.assertNotIn('catch-up', log)
+                # with new articles the scheduled run writes the old way: no post_event sent
+                code, calls, log = self.run_main(root, '2026-12-10 22:27', board, schedule='27 15 * * *', event=event)
+                self.assertEqual(calls[:2], ['wake', 'post'])
+                self.assertIsNone(self.post_kwargs[0].get('event'))
+                self.assertNotIn('post-event mode', log)
+
+    def test_watcher_run_after_fomc_catches_up_in_post_event_mode(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            board = self.macro_fixture(root)
+            for event in (self.FOMC, self.SPEECH):
+                code, calls, log = self.run_watcher(root, '2026-12-10 22:27', board, event, precheck=(), precheck_status='none')
+                self.assertEqual(code, 0)
+                self.assertEqual(calls[:2], ['wake', 'post'])
+                self.assertIn('catch-up', log)
+                self.assertIn('post-event mode', log)
+                self.assertEqual(self.post_kwargs[0]['event'], event)
+
+    def test_watcher_run_ignores_red_data_event(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            board = self.macro_fixture(root)
+            code, calls, log = self.run_watcher(root, '2026-12-10 22:27', board, self.CPI, precheck=(), precheck_status='none')
             self.assertEqual(calls, [])
-            self.assertIn('skip generator', log)
+            self.assertNotIn('post-event mode', log)
+
+    def test_manual_dispatch_without_flag_is_not_post_event(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            board = self.macro_fixture(root)
+            code, calls, log = self.run_main(root, '2026-12-10 22:27', board, schedule='', task='macro', precheck=(), precheck_status='none', event=self.FOMC)
+            self.assertEqual(calls, [])
+            self.assertNotIn('post-event mode', log)
+            code, calls, log = self.run_main(root, '2026-12-10 22:27', board, schedule='', task='macro', event=self.FOMC)
+            self.assertIsNone(self.post_kwargs[0].get('event'))
 
     def test_main_noon_run_with_nothing_new_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:

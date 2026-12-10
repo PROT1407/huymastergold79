@@ -1143,9 +1143,9 @@ POST_UPDATE_MIN = 30  # a board published at least this long after the release c
 
 
 def needs_post_event_update(root, event, now):
-    """True when a big release (event from macro_post_event) is CATCHUP_MIN+ minutes old and no
-    macro item was published POST_UPDATE_MIN+ minutes after it. Lets a late scheduled run still
-    write the post-event board even when the precheck finds no new article links."""
+    """True when a Fed release (event from macro_post_event) is CATCHUP_MIN+ minutes old and no
+    macro item was published POST_UPDATE_MIN+ minutes after it. Used only by watcher-started
+    post-event runs (never scheduled runs), so they still write even when the precheck finds no new links."""
     if not event or not event.get('time_utc'):
         return False
     try:
@@ -1161,14 +1161,18 @@ def needs_post_event_update(root, event, now):
     return not any(item_published(item) >= cutoff for item in items if item.get('date'))
 
 
-def publish_macro(now, datetime_vn, date):
+def publish_macro(now, datetime_vn, date, allow_post_event=False):
+    """allow_post_event is True only for the extra run the big-news watcher dispatches
+    (H79_POST_EVENT=1 on a workflow_dispatch). Scheduled and manual runs write the board the old way."""
     slot = macro_slot(now) or 'dem'
     go, _first, reason = macro_gate(ROOT, date, datetime_vn, slot)
     print(reason)
     if not go:
         return 0
     _candidates, status = scan_macro_candidates(ROOT, date)
-    event = macro_post_event(now)
+    event = macro_post_event(now) if allow_post_event else None
+    if event and event.get('kind') not in ('fomc', 'speech'):
+        event = None  # red US data never gets a post-event summary
     if status == 'none':
         if not needs_post_event_update(ROOT, event, now):
             print(f'macro {date} {slot}: no new candidate stories, skip generator')
@@ -1252,7 +1256,8 @@ def main(argv=None):
     datetime_vn, date = vn_now(now)
     print(f'{task} datetime_vn={datetime_vn}')
     if task == 'macro':
-        code = publish_macro(now, datetime_vn, date)
+        allow_post = (not schedule) and os.environ.get('H79_POST_EVENT') == '1'
+        code = publish_macro(now, datetime_vn, date, allow_post_event=allow_post)
         if not manual and should_follow_with_domestic(schedule, now):
             print(f'domestic follow after macro {date}')
             dcode = publish_domestic(datetime_vn, date)

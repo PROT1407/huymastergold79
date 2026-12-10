@@ -50,6 +50,11 @@ on:
           - macro
           - domestic
           - weekly
+      post_event:
+        description: Only the big-news watcher sets this (1) for the post-Fed-news run
+        required: false
+        default: ''
+        type: string
 permissions:
   actions: write
   contents: write
@@ -74,6 +79,7 @@ jobs:
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
           H79_API_URL: https://h79-ai-server-oregon.onrender.com
           H79_TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || '' }}
+          H79_POST_EVENT: ${{ github.event_name == 'workflow_dispatch' && inputs.post_event || '' }}
           GITHUB_EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: python3 scripts/h79_publish.py
       - name: Start big-news watcher if a T+50/T+95 target is coming

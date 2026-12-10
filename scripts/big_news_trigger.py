@@ -33,7 +33,9 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REGULAR_OFFSETS = (50, 95)
+# Red US data (CPI, NFP, PPI...) no longer triggers extra board runs (anh Huy, Dec 10 2026):
+# only FOMC and Fed policy speeches do.
+REGULAR_OFFSETS = ()
 FOMC_OFFSETS = (50, 95)
 LATE_MAX = float(os.environ.get('LATE_MAX_MIN', '30'))
 HOLD_MAX = float(os.environ.get('HOLD_MAX_MIN', '12'))
@@ -56,6 +58,7 @@ POLICY_RE = re.compile(
     r'demand|supply|consumer|neutral|r-star|dual mandate|central bank', re.I)
 CHAIR_RE = re.compile(r'^\s*(chair|powell|warsh|hassett)\b', re.I)
 REMARKS_ONLY_RE = re.compile(r'^\s*(opening|welcoming|closing|introductory|brief)\s+(remarks|comments)\s*$', re.I)
+FED_WORD_RE = re.compile(r'\bFed\b')
 ITEM_RE = re.compile(r'<item\b[^>]*>(.*?)</item>', re.I | re.S)
 
 
@@ -74,7 +77,8 @@ def read_json(path, default):
 
 
 def release_times(calendar, macro):
-    """Return {release time: is_fomc} for High-impact US events and FOMC decisions."""
+    """Return {release time: is_fomc} for High-impact US events and FOMC decisions.
+    Non-Fed releases are included with False; targets() ignores them (no extra run after CPI etc.)."""
     out = {}
     for event in (calendar or {}).get('events', []):
         if event.get('impact') != 'High':
@@ -144,7 +148,9 @@ def fetch_speeches(open_url=None, timeout=10):
 def targets(releases, speeches=()):
     found = set()
     for when, fomc in releases.items():
-        for offset in (FOMC_OFFSETS if fomc else REGULAR_OFFSETS):
+        if not fomc:
+            continue  # red US data (CPI, NFP, PPI...) gets no extra run
+        for offset in FOMC_OFFSETS:
             found.add(when + timedelta(minutes=offset))
     for speech in speeches or ():
         for offset in SPEECH_OFFSETS:
@@ -162,9 +168,9 @@ def et_label(t):
 def post_event_context(calendar, macro, now, speeches=(), window_h=None):
     """The newest big release already out within window_h hours before now, or None.
 
-    kind: 'fomc' (Fed decision, statement, dot plot, Chair press conference), 'data' (red US
-    data such as CPI) or 'speech' (policy speech by a Fed official). Titles only, no figures:
-    the generator takes every number from its own sources.
+    kind: 'fomc' (Fed decision, statement, dot plot, Chair press conference) or 'speech'
+    (policy speech by a Fed official). Red US data such as CPI/NFP/PPI never counts: it gets no
+    post-event summary. Titles only, no figures: the generator takes every number from its own sources.
     """
     window = timedelta(hours=POST_WINDOW_H if window_h is None else window_h)
     events = []
@@ -191,7 +197,9 @@ def post_event_context(calendar, macro, now, speeches=(), window_h=None):
         events.append({'kind': 'fomc', 'time': when, 'titles': titles, 'sep': sep})
     for when, titles in grouped.items():
         fed = any(('FOMC' in t or 'Federal Funds' in t) for t in titles)
-        events.append({'kind': 'fomc' if fed else 'data', 'time': when, 'titles': [t for t in titles if t][:6], 'sep': False})
+        fed_speech = any(FED_WORD_RE.search(t) for t in titles)
+        if fed or fed_speech:
+            events.append({'kind': 'fomc' if fed else 'speech', 'time': when, 'titles': [t for t in titles if t][:6], 'sep': False})
     for speech in speeches or ():
         events.append({'kind': 'speech', 'time': speech['time'], 'titles': [speech['title']], 'speaker': speech.get('speaker', ''), 'url': speech.get('url', '')})
     recent = [e for e in events if timedelta(0) <= now - e['time'] <= window]
@@ -300,7 +308,8 @@ def dispatch_macro(target):
     if already_dispatched(target):
         print(f'macro already dispatched for {vn_label(target)}')
         return
-    api(f'actions/workflows/{WORKFLOW}/dispatches', 'POST', {'ref': 'main', 'inputs': {'task': 'macro'}})
+    # post_event=1 marks this run as watcher-started: only such runs may use post-event mode.
+    api(f'actions/workflows/{WORKFLOW}/dispatches', 'POST', {'ref': 'main', 'inputs': {'task': 'macro', 'post_event': '1'}})
     print(f'dispatched macro for {vn_label(target)}')
 
 

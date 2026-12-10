@@ -24,14 +24,14 @@ class BigNewsTrigger(unittest.TestCase):
     def setUp(self):
         self.targets = bnt.targets(bnt.release_times(CAL, MACRO))
 
-    def test_runs_at_50_and_95_min_not_20(self):
+    def test_runs_at_50_and_95_min_after_fomc_only(self):
         self.assertNotIn(utc('2026-12-09T19:20:00'), self.targets)
         self.assertIn(utc('2026-12-09T19:50:00'), self.targets)
         self.assertIn(utc('2026-12-09T20:35:00'), self.targets)
-        self.assertNotIn(utc('2026-12-10T13:50:00'), self.targets)
-        self.assertIn(utc('2026-12-10T14:20:00'), self.targets)
-        self.assertIn(utc('2026-12-10T15:05:00'), self.targets)
-        self.assertNotIn(utc('2026-12-10T15:50:00'), self.targets)
+        # CPI (red US data) gets no extra run at all
+        for t in ('2026-12-10T13:50:00', '2026-12-10T14:20:00', '2026-12-10T15:05:00', '2026-12-10T15:50:00'):
+            self.assertNotIn(utc(t), self.targets)
+        self.assertEqual(len(self.targets), 2)
 
     def test_late_cron_still_fires(self):
         self.assertEqual(bnt.pick_target(self.targets, utc('2026-12-09T20:05:00')), ('now', utc('2026-12-09T19:50:00')))
@@ -113,11 +113,20 @@ class PostEvent(unittest.TestCase):
         self.assertIn('2:00 PM ET Dec 9', ctx['time_et'])
         self.assertNotIn('VN', ctx['time_et'])
 
-    def test_cpi_after_release_wins_over_old_fomc(self):
-        ctx = bnt.post_event_context(CAL, MACRO, utc('2026-12-10T14:00:00'))
-        self.assertEqual(ctx['kind'], 'data')
-        self.assertEqual(ctx['titles'], ['CPI m/m'])
-        self.assertIn('8:30 AM ET Dec 10', ctx['time_et'])
+    def test_cpi_gets_no_post_event(self):
+        # CPI out 30 min ago and no Fed news in the window: no summary mode at all.
+        self.assertIsNone(bnt.post_event_context(CAL, {}, utc('2026-12-10T14:00:00')))
+        # with an older FOMC still inside the window, FOMC stays the event, never CPI
+        ctx = bnt.post_event_context(CAL, {'fomc': {'meetings': [{'decision': '2026-12-10T10:00:00Z'}]}}, utc('2026-12-10T14:00:00'))
+        self.assertEqual(ctx['kind'], 'fomc')
+        self.assertNotIn('CPI m/m', ctx['titles'])
+
+    def test_calendar_fed_speaker_counts_as_speech(self):
+        cal = {'events': [{'title': 'Fed Chair Powell Speaks', 'impact': 'High', 'time_utc': '2026-12-11T15:00:00Z'},
+                          {'title': 'Core PPI m/m', 'impact': 'High', 'time_utc': '2026-12-11T15:20:00Z'}]}
+        ctx = bnt.post_event_context(cal, {}, utc('2026-12-11T15:40:00'))
+        self.assertEqual(ctx['kind'], 'speech')
+        self.assertEqual(ctx['titles'], ['Fed Chair Powell Speaks'])
 
     def test_before_release_or_long_after_is_normal_mode(self):
         self.assertIsNone(bnt.post_event_context(CAL, MACRO, utc('2026-12-09T18:00:00')))
@@ -136,7 +145,24 @@ class Watcher(unittest.TestCase):
     red-news-alert (18:08 VN) or h79-publish must hold and dispatch at 21:20 and 22:05 VN."""
 
     def setUp(self):
-        self.found = bnt.targets(bnt.release_times(CAL, {}))
+        # The same 13:30 UTC timing, as an FOMC-type release (CPI itself no longer triggers runs).
+        fed_cal = {'events': [{'title': 'FOMC Statement', 'impact': 'High', 'time_utc': '2026-12-10T13:30:00Z'}]}
+        self.found = bnt.targets(bnt.release_times(fed_cal, {}))
+
+    def test_cpi_alone_starts_no_watcher_target(self):
+        cpi_only = {'events': [{'title': 'CPI m/m', 'impact': 'High', 'time_utc': '2026-12-10T13:30:00Z'}]}
+        self.assertEqual(bnt.targets(bnt.release_times(cpi_only, {})), [])
+
+    def test_dispatch_marks_run_as_post_event(self):
+        calls = []
+        old_api, old_already = bnt.api, bnt.already_dispatched
+        bnt.api = lambda path, method='GET', body=None: calls.append((path, method, body)) or {}
+        bnt.already_dispatched = lambda target: False
+        try:
+            bnt.dispatch_macro(utc('2026-12-10T14:20:00'))
+        finally:
+            bnt.api, bnt.already_dispatched = old_api, old_already
+        self.assertEqual(calls[0][2]['inputs'], {'task': 'macro', 'post_event': '1'})
 
     def test_holds_from_red_alert_start_until_t50(self):
         start = utc('2026-12-10T11:08:00')
