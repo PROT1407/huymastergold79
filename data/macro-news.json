@@ -60,6 +60,34 @@
    "date": "2026-12-12",
    "category": "Vàng",
    "priority": 1,
+   "impact": "trung lập",
+   "title": "Quỹ SPDR Gold Trust giữ nguyên lượng nắm giữ vàng ở mức 1.034,43 tấn",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.034,43 tấn vàng tính đến ngày 10/12/2026, không thay đổi so với phiên giao dịch trước đó vào ngày 9/12/2026.",
+   "reason": "Ngắn hạn, trạng thái đi ngang của quỹ lớn phản ánh tâm lý thận trọng của dòng vốn tổ chức trước các dữ liệu kinh tế và động thái lãi suất của Fed.",
+   "source": {
+    "name": "Gold price holding $3,700 support, but strong U.S. dollar remains biggest obstacle to recovery | Kitco News",
+    "name_en": "Gold price holding $3,700 support, but strong U.S. dollar remains biggest obstacle to recovery | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/gold-price-holding-3700-support-strong-us-dollar-remains-biggest-obstacle"
+   },
+   "time_vn": "Thứ Bảy 12/12/2026 04:52 giờ VN",
+   "title_en": "SPDR Gold Trust Maintained Gold Holdings at 1,034.43 Tonnes",
+   "summary_en": "The world's largest gold ETF, SPDR Gold Trust (GLD), held 1,034.43 tonnes of gold as of December 10, 2026, unchanged from the previous session on December 9, 2026.",
+   "reason_en": "In the short term, the steady holdings of the major ETF reflect institutional caution ahead of economic data and Fed rate decisions.",
+   "time_en": "Friday, December 11, 2026, 16:52 EST",
+   "source2": {
+    "name": "Texas buys $500 million in gold bullion; comptroller says U.S. fiat currency can’t be trusted | Kitco News",
+    "name_en": "Texas buys $500 million in gold bullion; comptroller says U.S. fiat currency can’t be trusted | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/texas-buys-500-million-gold-bullion-comptroller-says-us-fiat-currency-cant"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-12 04:52",
+   "slug": "2026-12-12-quy-spdr-gold-trust-giu-nguyen-luong-nam-giu-vang-o-muc-1",
+   "slug_en": "2026-12-12-spdr-gold-trust-maintained-gold-holdings-at-1-034-43-tonnes"
+  },
+  {
+   "date": "2026-12-12",
+   "category": "Vàng",
+   "priority": 1,
    "impact": "tăng",
    "title": "Vàng bật tăng khi đồng USD và lợi suất trái phiếu hạ nhiệt",
    "summary": "Giá vàng giao ngay đứng ở mức 3.726,70 USD/oz, tăng 44,50 USD tương ứng, 1,21%, trong bối cảnh đồng USD hạ nhiệt từ đỉnh 21 tháng và lợi suất trái phiếu chính phủ Mỹ sụt giảm. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 10/12/2026, không đổi so với phiên trước.",
