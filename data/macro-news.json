@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,108 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-12",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng khi đồng USD và lợi suất trái phiếu hạ nhiệt",
+   "summary": "Giá vàng giao ngay đứng ở mức 3.726,70 USD/oz, tăng 44,50 USD tương ứng, 1,21%, trong bối cảnh đồng USD hạ nhiệt từ đỉnh 21 tháng và lợi suất trái phiếu chính phủ Mỹ sụt giảm. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 10/12/2026, không đổi so với phiên trước.",
+   "reason": "Việc USD và lợi suất trái phiếu giảm giúp giảm chi phí cơ hội ngắn hạn cho việc nắm giữ vàng, tạo đà hồi phục kỹ thuật sau đợt bán tháo mạnh trước đó. Về dài hạn, triển vọng chính sách thắt chặt của Fed vẫn duy trì áp lực, nhưng các lực cầu trú ẩn và đa dạng hóa danh mục tiếp tục đóng vai trò nâng đỡ.",
+   "source": {
+    "name": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/gold-and-silver-rebound-crude-oil-us-dollar-and-treasury-yields-retreat"
+   },
+   "time_vn": "Thứ Bảy 12/12/2026 01:25 giờ VN",
+   "title_en": "Gold and Silver Rebound as Crude Oil, U.S. Dollar and Treasury Yields Retreat",
+   "summary_en": "Spot gold was last trading at $3,726.70 an ounce, up $44.50, or 1.21%, as the U.S. dollar retreated from a 21-month high and Treasury yields eased. SPDR Gold Trust held 1,034.43 tonnes of gold as of 10/12/2026, unchanged from the previous session.",
+   "reason_en": "Lower dollar and yields reduce short-term opportunity costs, triggering a technical rebound for gold following recent steep losses. Over the long term, the Fed's tightening bias maintains pressure, while safe-haven demand and portfolio diversification continue to provide solid support.",
+   "time_en": "Friday, December 11, 2026, 13:25 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-12 01:25",
+   "slug": "2026-12-12-vang-bat-tang-khi-dong-usd-va-loi-suat-trai-phieu-ha-nhiet",
+   "slug_en": "2026-12-12-gold-and-silver-rebound-as-crude-oil-u-s-dollar-and"
+  },
+  {
+   "date": "2026-12-12",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Bang Texas chi 500 triệu USD mua vàng vật chất làm tài sản dự trữ",
+   "summary": "Bang Texas đã mua 500 triệu USD vàng vật chất từ quỹ bình ổn kinh tế, tương đương chưa tới 2% số dư 27,5 tỷ USD của quỹ, với hơn 133.000 troy ounce vàng được giao qua 5 lô hàng bọc thép và lưu trữ tại Kho lưu trữ vàng bang Texas.",
+   "reason": "Động thái này mang ý nghĩa biểu tượng lớn về việc các bang lớn tại Mỹ lựa chọn vàng vật chất để phòng ngừa rủi ro đồng tiền pháp định suy yếu, củng cố thêm dòng tiền và niềm tin vào kim loại quý trong dài hạn.",
+   "source": {
+    "name": "Texas buys $500 million in gold bullion; comptroller says U.S. fiat currency can’t be trusted | Kitco News",
+    "name_en": "Texas buys $500 million in gold bullion; comptroller says U.S. fiat currency can’t be trusted | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/texas-buys-500-million-gold-bullion-comptroller-says-us-fiat-currency-cant"
+   },
+   "time_vn": "Thứ Bảy 12/12/2026 01:25 giờ VN",
+   "title_en": "Texas Buys $500 Million in Gold Bullion; Comptroller Says U.S. Fiat Currency Can’t Be Trusted",
+   "summary_en": "Texas has purchased $500 million worth of physical bullion using money from its rainy-day fund, representing less than 2% of the fund’s $27.5 billion balance, containing more than 133,000 troy ounces stored at the Texas Bullion Depository.",
+   "reason_en": "This move carries profound symbolic significance as a major U.S. state chooses physical gold to hedge against fiat currency debasement, reinforcing long-term confidence and official-sector demand for precious metals.",
+   "time_en": "Friday, December 11, 2026, 13:25 EST",
+   "source2": {
+    "name": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/gold-and-silver-rebound-crude-oil-us-dollar-and-treasury-yields-retreat"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-12 01:25",
+   "slug": "2026-12-12-bang-texas-chi-500-trieu-usd-mua-vang-vat-chat-lam-tai-san",
+   "slug_en": "2026-12-12-texas-buys-500-million-in-gold-bullion-comptroller-says-u-s"
+  },
+  {
+   "date": "2026-12-12",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Giá dầu thô sụt giảm mạnh gây sức ép giảm lạm phát kỳ vọng",
+   "summary": "Giá dầu thô WTI trên sàn Nymex sụt giảm gần 5% xuống dưới 78 USD/thùng và dầu Brent giảm hơn 4% về quanh mức 86 USD/thùng vào sáng thứ Sáu.",
+   "reason": "Giá năng lượng hạ nhiệt giúp xoa dịu áp lực lạm phát trong những tháng tới, qua đó có thể làm giảm bớt nhu cầu tăng lãi suất bổ sung từ Fed trong dài hạn, dù ngắn hạn có thể làm giảm một phần nhu cầu trú ẩn.",
+   "source": {
+    "name": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/gold-and-silver-rebound-crude-oil-us-dollar-and-treasury-yields-retreat"
+   },
+   "time_vn": "Thứ Bảy 12/12/2026 01:25 giờ VN",
+   "title_en": "Crude Oil Prices Sharply Lower as Geopolitical Pressures Ease",
+   "summary_en": "Nymex WTI crude oil futures fell nearly 5% to below $78 a barrel and Brent crude declined more than 4% to around $86 a barrel Friday morning.",
+   "reason_en": "Lower energy prices help alleviate future inflationary pressures, potentially reducing the need for additional Fed rate hikes over the long term, while short-term safe-haven demand may see slight adjustments.",
+   "time_en": "Friday, December 11, 2026, 13:25 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-12 01:25",
+   "slug": "2026-12-12-gia-dau-tho-sut-giam-manh-gay-suc-ep-giam-lam-phat-ky-vong",
+   "slug_en": "2026-12-12-crude-oil-prices-sharply-lower-as-geopolitical-pressures"
+  },
+  {
+   "date": "2026-12-12",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "WGC công bố báo cáo triển vọng 2027: Vàng đối mặt với các yếu tố vĩ mô chủ chốt",
+   "summary": "Hội đồng Vàng Thế giới (WGC) nhận định môi trường kinh tế vĩ mô toàn cầu sẽ là yếu tố quyết định lớn nhất đối với quỹ đạo giá vàng năm 2027, bên cạnh nhu cầu từ các ngân hàng trung ương và thị trường lớn như Trung Quốc, Ấn Độ.",
+   "reason": "Trong ngắn hạn, chính sách lãi suất cao và đồng USD mạnh tiếp tục tạo áp lực điều chỉnh; tuy nhiên, rủi ro địa chính trị và nhu cầu đa dạng hóa dự trữ dài hạn của các ngân hàng trung ương sẽ tiếp tục là bệ đỡ vững chắc cho vàng.",
+   "source": {
+    "name": "Macro will drive gold prices in 2027, but central banks, China and India will play their part – World Gold Council | Kitco News",
+    "name_en": "Macro will drive gold prices in 2027, but central banks, China and India will play their part – World Gold Council | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-10/macro-will-drive-gold-prices-2027-central-banks-china-and-india-will-play"
+   },
+   "time_vn": "Thứ Bảy 12/12/2026 01:25 giờ VN",
+   "title_en": "World Gold Council Publishes 2027 Outlook: Macro Forces to Drive Gold",
+   "summary_en": "The World Gold Council (WGC) noted that the global macroeconomic environment will be the largest determinant of gold’s price trajectory in 2027, alongside central bank demand and key developments in China and India.",
+   "reason_en": "In the short term, higher interest rates and a strong dollar continue to pose headwinds; however, geopolitical risks and long-term central bank reserve diversification remain solid underlying supports for gold.",
+   "time_en": "Friday, December 11, 2026, 13:25 EST",
+   "source2": {
+    "name": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver rebound as crude oil, U.S. dollar and Treasury yields retreat – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/gold-and-silver-rebound-crude-oil-us-dollar-and-treasury-yields-retreat"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-12 01:25",
+   "slug": "2026-12-12-wgc-cong-bo-bao-cao-trien-vong-2027-vang-doi-mat-voi-cac",
+   "slug_en": "2026-12-12-world-gold-council-publishes-2027-outlook-macro-forces-to"
+  },
   {
    "date": "2026-12-11",
    "category": "Vàng",
