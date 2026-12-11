@@ -671,7 +671,8 @@
  },
  "h79_view_en": [
   "Spot gold fell 2.65% to $3,625.50 on Thursday (Kitco), a 14-month low, and slid further in Asia on Friday to around $3,520–3,530 (CNBC XAU=). Markets price ~96% odds of a December Fed hike (CME FedWatch via CNBC), the dollar is near a 19-month high and 10-year yields sit above 5%.",
-  "The old $3,700–3,600 buy zone has been broken. No bottom-fishing into this selloff; the next reference zone is $3,500, and any buying should be split into small portions."
+  "The old $3,700–3,600 buy zone has been broken. No bottom-fishing into this selloff; the next reference zone is $3,500, and any buying should be split into small portions.",
+  "In the trend ahead, gold is expected to head toward $3,200, and possibly even $2,700."
  ],
  "sjc_compare": {
   "d1": {
@@ -709,5 +710,6 @@
  "official_fail": [],
  "world_news_rules": "Giữ ≥1 mục nguồn quốc tế (CNBC ưu tiên, rồi Reuters/Kitco/Bloomberg), bài trong ngày, link đã kiểm tra, 1 dòng tiếng Việt, không bịa số.",
  "price_time": "09:05 11/12/2026",
- "history_note": "Dữ liệu lưu hằng ngày của H79"
+ "history_note": "Dữ liệu lưu hằng ngày của H79",
+ "advice_outlook": "Giá vàng quốc tế được kỳ vọng có xu hướng về 3.200 USD/oz, thậm chí 2.700 USD/oz trong xu hướng sắp tới. Theo quan điểm của tôi, nhà đầu tư nên chờ đợi thêm. Quy đổi theo tỷ giá hiện tại (26.044 đồng/USD, chưa gồm thuế phí): vàng thế giới 3.200 USD/oz ≈ 100,48 triệu đồng/lượng, 2.700 USD/oz ≈ 84,78 triệu đồng/lượng. Nếu chênh lệch SJC bán ra so với giá thế giới quy đổi giữ như hiện nay (khoảng 20,5 triệu), giá bán SJC tương ứng khoảng 120,98 triệu và 105,28 triệu đồng/lượng."
 }
