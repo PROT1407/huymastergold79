@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-11",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng lao dốc gần sau quyết định của Fed và làn sóng bán tháo cổ phiếu",
+   "summary": "Giá vàng giao ngay (vàng giao ngay) giảm mạnh xuống vùng 3.681,70 USD/oz, mất 150 USD, tương đương 3,91%, trong khi bạc giảm 7,98% xuống 43,14 USD/oz. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 9/12/2026, tăng 1,42 tấn so với phiên trước (8/12/2026).",
+   "reason": "Áp lực thắt chặt từ Fed, kỳ vọng tăng lãi suất trong năm 2027 và làn sóng bán tháo trên thị trường chứng khoán toàn cầu đã châm ngòi cho đợt thanh lý mạnh mẽ các tài sản quý, kéo vàng rời xa mốc 3.800 USD/oz.",
+   "source": {
+    "name": "Gold plunges nearly 4%, silver drops 8% amid Fed fears and equity selloff – Kitco PM Report | Kitco News",
+    "name_en": "Gold plunges nearly 4%, silver drops 8% amid Fed fears and equity selloff – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-10/gold-plunges-nearly-4-silver-drops-8-amid-fed-fears-and-equity-selloff"
+   },
+   "time_vn": "Thứ Sáu 11/12/2026 09:04 giờ VN",
+   "title_en": "Gold Plunges Nearly 4% Amid Fed Fears and Equity Selloff",
+   "summary_en": "Spot gold plunged to near $3,681.70 an ounce, down $150.00 or 3.91%, while silver dropped 7.98% to $43.140 an ounce. SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 9/12/2026, up 1.42 tonnes from the previous session (8/12/2026).",
+   "reason_en": "Persistent inflation pressures, expectations for additional rate hikes in 2027, and a broad-based equity selloff triggered heavy liquidation across precious metals.",
+   "time_en": "Thursday, December 10, 2026, 21:04 EST",
+   "source2": {
+    "name": "Macro will drive gold prices in 2027, but central banks, China and India will play their part – World Gold Council | Kitco News",
+    "name_en": "Macro will drive gold prices in 2027, but central banks, China and India will play their part – World Gold Council | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-10/macro-will-drive-gold-prices-2027-central-banks-china-and-india-will-play"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-11 09:04",
+   "slug": "2026-12-11-vang-lao-doc-gan-sau-quyet-dinh-cua-fed-va-lan-song-ban",
+   "slug_en": "2026-12-11-gold-plunges-nearly-4-amid-fed-fears-and-equity-selloff"
+  },
+  {
+   "date": "2026-12-11",
    "category": "Fed",
    "priority": 1,
    "impact": "giảm",
