@@ -5,9 +5,9 @@
   "url": "https://www.forexfactory.com/calendar",
   "feed": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
  },
- "updated_vn": "15:27 07/12/2026",
- "updated_utc": "2026-12-07T08:27:45Z",
- "has_actual": false,
+ "updated_vn": "13:55 11/12/2026",
+ "updated_utc": "2026-12-11T06:55:21Z",
+ "has_actual": true,
  "events": [
   {
    "title": "Federal Funds Rate",
@@ -72,7 +72,8 @@
    "date_vn": "2026-12-10",
    "forecast": "0.2%",
    "previous": "0.3%",
-   "actual": ""
+   "actual": "0.2%",
+   "actual_src": "CNBC"
   },
   {
    "title": "Core CPI y/y",
@@ -85,7 +86,8 @@
    "date_vn": "2026-12-10",
    "forecast": "2.9%",
    "previous": "2.6%",
-   "actual": ""
+   "actual": "2.9%",
+   "actual_src": "BLS"
   },
   {
    "title": "CPI m/m",
@@ -111,7 +113,8 @@
    "date_vn": "2026-12-10",
    "forecast": "3.7%",
    "previous": "3.7%",
-   "actual": ""
+   "actual": "3.7%",
+   "actual_src": "BLS"
   }
  ]
 }
