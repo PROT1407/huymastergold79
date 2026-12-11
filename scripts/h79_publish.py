@@ -959,6 +959,16 @@ def accepted_refs(board, allowed, dates, year):
     return refs
 
 
+DOMESTIC_EN_RE = re.compile(r"SJC|\bVND\b|Vietnam|Việt|\btaels?\b|Nhẫn|đồng|PNJ|DOJI", re.I)
+
+
+def mentions_domestic(value):
+    """True if an English field carries Vietnamese domestic gold (SJC, VND, Vietnam...)."""
+    if isinstance(value, list):
+        return any(mentions_domestic(v) for v in value)
+    return bool(isinstance(value, str) and DOMESTIC_EN_RE.search(value))
+
+
 def apply_domestic_prose(data, payload, rows):
     board = payload.get('board') or {}
     year = (payload.get('clock') or {}).get('dateVn', '2026-01-01').split('-')[0]
@@ -974,12 +984,10 @@ def apply_domestic_prose(data, payload, rows):
         data['analysis'] = analysis
         data['advice'] = advice
         data['quick_advice'] = quick or analysis[0]
-        if analysis_en:
-            data['analysis_en'] = analysis_en
-        if advice_en:
-            data['advice_en'] = advice_en
-        if quick_en:
-            data['quick_advice_en'] = quick_en
+        # Bảng quốc tế không nhắc SJC/VND/Việt Nam: bản tin vàng trong nước không ghi các trường tiếng Anh này.
+        for key in ('analysis_en', 'advice_en', 'quick_advice_en'):
+            if mentions_domestic(data.get(key)):
+                data.pop(key, None)
         data['refs'] = accepted_refs(board, allowed, dates, year)
     else:
         fallback = domestic_fallback(data, rows)

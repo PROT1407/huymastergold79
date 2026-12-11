@@ -672,8 +672,10 @@ def en_summary(s):
 
 def en_h79_view_block(g):
     """Separate H79 world-gold assessment for EN pages (no SJC/VND/Vietnam)."""
-    bullets = g.get("h79_view_en") or []
+    domestic_en = re.compile(r"SJC|\bVND\b|Vietnam|Việt|\btaels?\b|Nhẫn|đồng|PNJ|DOJI", re.I)
+    bullets = [x for x in (g.get("h79_view_en") or []) if not domestic_en.search(x)]
     tip = (g.get("quick_advice_en") or "").strip()
+    if domestic_en.search(tip): tip = ""
     if not bullets and not tip:
         return ""
     lis = "".join(f"<li>{e(x)}</li>" for x in bullets)

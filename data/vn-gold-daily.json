@@ -669,15 +669,10 @@
   "gold_api": "https://gold-api.com/",
   "fx": "https://open.er-api.com/"
  },
- "analysis_en": [
-  "SJC miếng is bid 132.500.000 and offered 136.500.000 VND per tael as of 19:40. Nhẫn SJC is bid 132.300.000 and offered 136.300.000 VND per tael as of 19:40. Nhẫn trơn 24K is bid 128.000.000 and offered 133.000.000 VND per tael as of 19:40."
- ],
- "advice_en": "SJC miếng is bid 132.500.000 and offered 136.500.000 VND per tael as of 19:40. Nhẫn SJC is bid 132.300.000 and offered 136.300.000 VND per tael as of 19:40. Nhẫn trơn 24K is bid 128.000.000 and offered 133.000.000 VND per tael as of 19:40.",
  "h79_view_en": [
   "Spot gold fell 2.65% to $3,625.50 on Thursday (Kitco), a 14-month low, and slid further in Asia on Friday to around $3,520–3,530 (CNBC XAU=). Markets price ~96% odds of a December Fed hike (CME FedWatch via CNBC), the dollar is near a 19-month high and 10-year yields sit above 5%.",
   "The old $3,700–3,600 buy zone has been broken. No bottom-fishing into this selloff; the next reference zone is $3,500, and any buying should be split into small portions."
  ],
- "quick_advice_en": "SJC miếng is bid 132.500.000 and offered 136.500.000 VND per tael as of 19:40. Nhẫn SJC is bid 132.300.000 and offered 136.300.000 VND per tael as of 19:40. Nhẫn trơn 24K is bid 128.000.000 and offered 133.000.000 VND per tael as of 19:40.",
  "sjc_compare": {
   "d1": {
    "date": "2026-12-10",

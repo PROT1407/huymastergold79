@@ -205,7 +205,9 @@
 
   /* ---------- H79 View (world gold only) – data/vn-gold-daily.json h79_view_en + quick_advice_en ---------- */
   if ($('h79-view-en')) H.getJSON('data/vn-gold-daily.json').then(d => {
-    const bullets = d.h79_view_en || [], tip = (d.quick_advice_en || '').trim();
+    const domesticEn = /SJC|\bVND\b|Vietnam|Việt|\btaels?\b|Nhẫn|đồng|PNJ|DOJI/i;
+    const bullets = (d.h79_view_en || []).filter(x => !domesticEn.test(x));
+    const tipRaw = (d.quick_advice_en || '').trim(), tip = domesticEn.test(tipRaw) ? '' : tipRaw;
     if (!bullets.length && !tip) { $('h79-view-en').hidden = true; return; }
     $('h79-view-en').innerHTML = `<div class="card vg-an"><h3>📝 H79 View</h3>`
       + (bullets.length ? `<ul>${bullets.map(x => `<li>${E(x)}</li>`).join('')}</ul>` : '')
