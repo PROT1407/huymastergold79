@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-12",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Fed tăng lãi suất 25 điểm cơ bản và phát tín hiệu thắt chặt trong năm 2027",
+   "summary": "Cục Dự trữ Liên bang Mỹ (Fed) đã nâng lãi suất 25 điểm cơ bản lên mức 4,00% - 4,25%. Các dự báo kinh tế cập nhật cho thấy Fed phát tín hiệu có thể có thêm ít nhất hai đợt tăng lãi suất nữa trong năm 2027.",
+   "reason": "Quyết định nâng lãi suất và quan điểm diều hâu của Fed tạo áp lực giảm giá mạnh lên các tài sản không sinh lời như vàng trong ngắn hạn.",
+   "source": {
+    "name": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "name_en": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"
+   },
+   "time_vn": "Thứ Bảy 12/12/2026 08:56 giờ VN",
+   "title_en": "Fed Delivers Quarter-Point Rate Hike and Signals Further Tightening in 2027",
+   "summary_en": "The Federal Reserve raised rates by 25 basis points to a 4.00% to 4.25% target range, with updated economic projections signaling at least two additional hikes in 2027.",
+   "reason_en": "The Fed's rate hike and hawkish policy outlook create strong headwinds for non-yielding assets like gold in the near term.",
+   "time_en": "Friday, December 11, 2026, 20:56 EST",
+   "source2": {
+    "name": "Gold reclaims $3,700, silver recovers as falling oil prices temper inflation concerns – Kitco PM Report | Kitco News",
+    "name_en": "Gold reclaims $3,700, silver recovers as falling oil prices temper inflation concerns – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/gold-reclaims-3700-silver-recovers-falling-oil-prices-temper-inflation"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-12 08:56",
+   "slug": "2026-12-12-fed-tang-lai-suat-25-diem-co-ban-va-phat-tin-hieu-that-chat",
+   "slug_en": "2026-12-12-fed-delivers-quarter-point-rate-hike-and-signals-further"
+  },
+  {
+   "date": "2026-12-12",
    "category": "Vàng",
    "priority": 1,
    "impact": "trung lập",
