@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,112 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-13",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Fed tăng lãi suất và phát tín hiệu thắt chặt, vàng chịu áp lực mạnh trước khi hồi phục nhẹ",
+   "summary": "Cục Dự trữ Liên bang Mỹ (Fed) đã nâng lãi suất thêm 25 điểm cơ bản lên vùng mục tiêu 4,00% đến 4,25% trong tuần, đồng thời phát tín hiệu có thể có thêm ít nhất hai đợt tăng nữa trong năm 2027. Động thái này kết hợp với lạm phát tháng 11 giữ ở mức 3,7% theo năm và lạm phát lõi tăng lên 2,9% đã đẩy giá vàng giảm sâu, chạm đáy tuần ở mức 3.640,90 USD/oz trước khi phục hồi về quanh 3.727,10 USD/oz vào cuối tuần. Quỹ SPDR Gold Trust nắm 1.034,43 tấn vàng tính đến ngày 10/12/2026, không đổi so với phiên trước (9/12/2026).",
+   "reason": "Quyết định diều hâu từ Fed và áp lực lạm phát củng cố kỳ vọng lãi suất duy trì ở mức cao trong thời gian dài, hỗ trợ đồng USD mạnh lên và gây áp lực giảm mạnh đối với tài sản không sinh lời như vàng trong ngắn hạn. Về dài hạn, nhu cầu trú ẩn tài sản và đa dạng hóa danh mục trước rủi ro kinh tế vẫn là bệ đỡ vững chắc cho kim loại quý.",
+   "source": {
+    "name": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "name_en": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"
+   },
+   "time_vn": "Chủ Nhật 13/12/2026 00:02 giờ VN",
+   "title_en": "Fed Rate Hike and Hawkish Outlook Weigh on Gold Before Minor Rebound",
+   "summary_en": "The Federal Reserve raised interest rates by 25 basis points to a 4.00% to 4.25% target range and signaled at least two additional hikes in 2027. Combined with November CPI showing annual inflation holding at 3.7% and core inflation rising to 2.9%, gold dropped to a weekly low of $3,640.90 per ounce before recovering to around $3,727.10 per ounce by week's end. SPDR Gold Trust (GLD) held 1,034.43 tonnes of gold as of 10/12/2026, unchanged from the previous session (9/12/2026).",
+   "reason_en": "The hawkish Fed decision and persistent inflation reinforce higher-for-longer interest rate expectations, strengthening the dollar and pressuring non-yielding assets like gold in the short term. Over the long term, safe-haven demand and portfolio diversification continue to support the precious metal.",
+   "time_en": "Saturday, December 12, 2026, 12:02 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-13 00:02",
+   "slug": "2026-12-13-fed-tang-lai-suat-va-phat-tin-hieu-that-chat-vang-chiu-ap",
+   "slug_en": "2026-12-13-fed-rate-hike-and-hawkish-outlook-weigh-on-gold-before"
+  },
+  {
+   "date": "2026-12-13",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Quỹ SPDR Gold Trust giữ nguyên lượng nắm giữ vàng ở mức 1.034,43 tấn",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.034,43 tấn vàng tính đến ngày 10/12/2026, không đổi so với phiên trước ngày 09/12/2026.",
+   "reason": "Việc quỹ lớn giữ nguyên khối lượng nắm giữ cho thấy lực bán tháo từ các nhà đầu tư tổ chức lớn chưa diễn ra mạnh mẽ bất chấp biến động mạnh của thị trường vĩ mô và lãi suất, tạo tâm lý ổn định phần nào cho thị trường vàng.",
+   "source": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html"
+   },
+   "time_vn": "Chủ Nhật 13/12/2026 00:02 giờ VN",
+   "title_en": "SPDR Gold Trust Holds Gold Reserves Steady at 1,034.43 Tonnes",
+   "summary_en": "The world's largest gold ETF, SPDR Gold Trust (GLD), held 1,034.43 tonnes of gold as of December 10, 2026, unchanged from the previous session on December 9, 2026.",
+   "reason_en": "The steady holdings by the major ETF indicate that institutional investors have not engaged in heavy selling despite macroeconomic volatility, providing a measure of stability for the gold market.",
+   "time_en": "Saturday, December 12, 2026, 12:02 EST",
+   "source2": {
+    "name": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "name_en": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-13 00:02",
+   "slug": "2026-12-13-quy-spdr-gold-trust-giu-nguyen-luong-nam-giu-vang-o-muc-1",
+   "slug_en": "2026-12-13-spdr-gold-trust-holds-gold-reserves-steady-at-1-034-43"
+  },
+  {
+   "date": "2026-12-13",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Texas mua 500 triệu USD vàng thỏi làm tài sản dự trữ đối phó rủi ro tiền pháp định",
+   "summary": "Tiểu bang Texas đã mua 500 triệu USD vàng thỏi vật chất từ quỹ ổn định kinh tế, với tổng trọng lượng hơn 133.000 troy ounce vàng, được lưu trữ tại Kho dự trữ vàng Texas ở Leander nhằm bảo vệ tài sản trước rủi ro giảm giá trị của tiền pháp định Mỹ.",
+   "reason": "Động thái từ khu vực chính quyền tiểu bang mang ý nghĩa biểu tượng lớn và phản ánh xu hướng tìm kiếm tài sản bảo chứng thực tế ngoài các ngân hàng trung ương quốc gia, hỗ trợ tâm lý nắm giữ vàng trong dài hạn.",
+   "source": {
+    "name": "Texas buys $500 million in gold bullion; comptroller says U.S. fiat currency can’t be trusted | Kitco News",
+    "name_en": "Texas buys $500 million in gold bullion; comptroller says U.S. fiat currency can’t be trusted | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/texas-buys-500-million-gold-bullion-comptroller-says-us-fiat-currency-cant"
+   },
+   "time_vn": "Chủ Nhật 13/12/2026 00:02 giờ VN",
+   "title_en": "",
+   "summary_en": "The state of Texas purchased $500 million in physical gold bullion from its Economic Stabilization Fund, totaling over 133,000 troy ounces of pure gold, stored at the Texas Bullion Depository in Leander as an insurance hedge against U.S. fiat currency debasement.",
+   "reason_en": "The state-level purchase carries strong symbolic significance and reflects the ongoing trend toward real asset hedging (debasement trade) beyond national central banks, supporting long-term sentiment for gold.",
+   "time_en": "Saturday, December 12, 2026, 12:02 EST",
+   "source2": {
+    "name": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "name_en": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-13 00:02",
+   "slug": "2026-12-13-texas-mua-500-trieu-usd-vang-thoi-lam-tai-san-du-tru-doi"
+  },
+  {
+   "date": "2026-12-13",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Giá dầu giảm mạnh gần 6% giúp hạ nhiệt lo ngại lạm phát và hỗ trợ vàng hồi phục cuối tuần",
+   "summary": "Thị trường năng lượng ghi nhận giá dầu thô Nymex WTI chốt phiên ở mức 77,20 USD/thùng và dầu Brent chốt ở mức 84,77 USD/thùng, cả hai benchmark giảm khoảng 6% trong phiên do kỳ vọng hạ nhiệt căng thẳng địa chính trị và nguồn cung dồi dào.",
+   "reason": "Giá dầu giảm giúp giảm bớt áp lực lạm phát chi phí đẩy trong tương lai, từ đó làm giảm bớt phần nào áp lực buộc Fed phải tiếp tục duy trì chính sách thắt chặt tiền tệ quá gắt gao, giúp vàng có nhịp hồi phục kỹ thuật về cuối tuần.",
+   "source": {
+    "name": "Gold reclaims $3,700, silver recovers as falling oil prices temper inflation concerns – Kitco PM Report | Kitco News",
+    "name_en": "Gold reclaims $3,700, silver recovers as falling oil prices temper inflation concerns – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/gold-reclaims-3700-silver-recovers-falling-oil-prices-temper-inflation"
+   },
+   "time_vn": "Chủ Nhật 13/12/2026 00:02 giờ VN",
+   "title_en": "Crude Oil Prices Drop Nearly 6%, Easing Inflation Concerns and Aiding Gold's Weekend Recovery",
+   "summary_en": "Nymex WTI crude oil futures settled at $77.20 a barrel, while Brent crude settled at $84.77 a barrel, with both benchmarks declining approximately 6% on the session amid easing geopolitical risk premiums.",
+   "reason_en": "Falling oil prices help ease cost-push inflation pressures, potentially reducing the need for the Fed to maintain overly aggressive monetary tightening and aiding gold's technical recovery late in the week.",
+   "time_en": "Saturday, December 12, 2026, 12:02 EST",
+   "source2": {
+    "name": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "name_en": "Wall Street still split on gold’s near-term trajectory after hawkish Fed, Main Street retains bullish bias as gold holds $3,700 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-13 00:02",
+   "slug": "2026-12-13-gia-dau-giam-manh-gan-6-giup-ha-nhiet-lo-ngai-lam-phat-va",
+   "slug_en": "2026-12-13-crude-oil-prices-drop-nearly-6-easing-inflation-concerns"
+  },
   {
    "date": "2026-12-12",
    "category": "Fed",
