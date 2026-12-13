@@ -58,6 +58,33 @@
  "items": [
   {
    "date": "2026-12-13",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm giảm nhẹ",
+   "summary": "",
+   "reason": "Lợi suất trái phiếu giảm là yếu tố hỗ trợ tích cực giúp giảm bớt chi phí cơ hội cho việc nắm giữ tài sản không sinh lời như vàng trong ngắn hạn.",
+   "source": {
+    "name": "Bank of America names the ‘Cloud 9 haven’ stocks that are collectively up 23% this year — nearly 8x the S&P 500",
+    "name_en": "Bank of America names the ‘Cloud 9 haven’ stocks that are collectively up 23% this year — nearly 8x the S&P 500",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bank-america-names-cloud-9-160000076.html?.tsrc=rss"
+   },
+   "time_vn": "Chủ Nhật 13/12/2026 13:00 giờ VN",
+   "title_en": "US 10-Year Treasury Yield Eases Lower",
+   "summary_en": "",
+   "reason_en": "Lower bond yields act as a supportive factor in the short term by reducing the opportunity cost of holding non-yielding assets like gold.",
+   "time_en": "Sunday, December 13, 2026, 01:00 EST",
+   "source2": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-13 13:00",
+   "slug": "2026-12-13-loi-suat-trai-phieu-chinh-phu-my-ky-han-10-nam-giam-nhe"
+  },
+  {
+   "date": "2026-12-13",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
