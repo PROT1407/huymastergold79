@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-13",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Báo cáo CPI tháng 11 của Mỹ ghi nhận lạm phát hàng năm duy trì ở mức 3,7%",
+   "summary": "Số liệu chỉ số giá tiêu dùng (CPI) tháng 11 của Mỹ cho thấy lạm phát hàng năm duy trì ở mức 3,7%, trong khi lạm phát lõi tăng lên 2,9%, củng cố quan điểm thắt chặt của ngân hàng trung ương.",
+   "reason": "Lạm phát dai dẳng thúc đẩy kỳ vọng lãi suất cao hơn trong thời gian dài, nâng đồng USD lên gần đỉnh 21 tháng và gây sức ép đè nặng lên giá vàng ngắn hạn.",
+   "source": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html"
+   },
+   "time_vn": "Chủ Nhật 13/12/2026 07:38 giờ VN",
+   "title_en": "U.S. November CPI Shows Annual Inflation Holding at 3.7%",
+   "summary_en": "November consumer price index showed annual inflation holding at 3.7%, while core inflation rose to 2.9%, reinforcing the central bank's hawkish stance.",
+   "reason_en": "Persistent inflation reinforces expectations for higher-for-longer interest rates, pushing the dollar higher and weighing on gold.",
+   "time_en": "Saturday, December 12, 2026, 19:38 EST",
+   "source2": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-13 07:38",
+   "slug": "2026-12-13-bao-cao-cpi-thang-11-cua-my-ghi-nhan-lam-phat-hang-nam-duy",
+   "slug_en": "2026-12-13-u-s-november-cpi-shows-annual-inflation-holding-at-3-7"
+  },
+  {
+   "date": "2026-12-13",
    "category": "Fed",
    "priority": 1,
    "impact": "giảm",
