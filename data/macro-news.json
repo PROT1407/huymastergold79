@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,89 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-14",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng giao ngay biến động nhẹ trong phiên cuối tuần",
+   "summary": "Quỹ SPDR Gold Trust nắm giữ 1.034,43 tấn vàng tính đến ngày 10/12/2026, không đổi so với phiên trước.",
+   "reason": "Áp lực điều chỉnh ngắn hạn của vàng đến từ sự dịch chuyển của dòng tiền khi thị trường cân nhắc các yếu tố vĩ mô và lợi suất trái phiếu. Dài hạn, vàng vẫn nhận được sự hỗ trợ từ nhu cầu nắm giữ tài sản an toàn.",
+   "source": {
+    "name": "Have $10,000 to invest in 2027? Don't chase the AI trade blindly, strategist says.",
+    "name_en": "Have $10,000 to invest in 2027? Don't chase the AI trade blindly, strategist says.",
+    "url": "https://finance.yahoo.com/markets/article/have-10000-to-invest-in-2027-dont-chase-the-ai-trade-blindly-strategist-says-150242623.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 14/12/2026 02:51 giờ VN",
+   "title_en": "Spot Gold Held Near Recent Levels in Latest Session",
+   "summary_en": "SPDR Gold Trust held 1,034.43 tonnes of gold as of Dec 10, 2026, unchanged from the previous session.",
+   "reason_en": "Short-term pressure on gold stems from shifting capital flows as markets weigh macroeconomic factors and bond yields. Over the long term, gold continues to find support from safe-haven demand.",
+   "time_en": "Sunday, December 13, 2026, 14:51 EST",
+   "source2": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-14 02:51",
+   "slug": "2026-12-14-vang-giao-ngay-bien-dong-nhe-trong-phien-cuoi-tuan",
+   "slug_en": "2026-12-14-spot-gold-held-near-recent-levels-in-latest-session"
+  },
+  {
+   "date": "2026-12-14",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Lợi suất trái phiếu Chính phủ Mỹ kỳ hạn 10 năm giảm nhẹ",
+   "summary": "",
+   "reason": "Lợi suất trái phiếu giảm ngắn hạn tạo động lực hỗ trợ cho các tài sản không sinh lời như vàng, dù xu hướng dài hạn vẫn phụ thuộc vào triển vọng chính sách của Fed.",
+   "source": {
+    "name": "Have $10,000 to invest in 2027? Don't chase the AI trade blindly, strategist says.",
+    "name_en": "Have $10,000 to invest in 2027? Don't chase the AI trade blindly, strategist says.",
+    "url": "https://finance.yahoo.com/markets/article/have-10000-to-invest-in-2027-dont-chase-the-ai-trade-blindly-strategist-says-150242623.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 14/12/2026 02:51 giờ VN",
+   "title_en": "U.S. 10-Year Treasury Yield Eased Lower",
+   "summary_en": "The U.S.",
+   "reason_en": "Declining bond yields provide short-term support for non-yielding assets like gold, although the long-term trend remains tied to Fed policy outlook.",
+   "time_en": "Sunday, December 13, 2026, 14:51 EST",
+   "source2": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-14 02:51",
+   "slug": "2026-12-14-loi-suat-trai-phieu-chinh-phu-my-ky-han-10-nam-giam-nhe",
+   "slug_en": "2026-12-14-u-s-10-year-treasury-yield-eased-lower"
+  },
+  {
+   "date": "2026-12-14",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Giá dầu thô giảm mạnh trong phiên giao dịch cuối tuần",
+   "summary": "",
+   "reason": "Giá năng lượng sụt giảm làm giảm bớt áp lực lạm phát ngắn hạn, qua đó ảnh hưởng đến kỳ vọng về lộ trình lãi suất của Ngân hàng Trung ương.",
+   "source": {
+    "name": "Have $10,000 to invest in 2027? Don't chase the AI trade blindly, strategist says.",
+    "name_en": "Have $10,000 to invest in 2027? Don't chase the AI trade blindly, strategist says.",
+    "url": "https://finance.yahoo.com/markets/article/have-10000-to-invest-in-2027-dont-chase-the-ai-trade-blindly-strategist-says-150242623.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 14/12/2026 02:51 giờ VN",
+   "title_en": "Crude Oil Prices Dropped Sharply in Latest Session",
+   "summary_en": "",
+   "reason_en": "Falling energy prices ease short-term inflation pressures, thereby influencing expectations regarding central bank rate trajectories.",
+   "time_en": "Sunday, December 13, 2026, 14:51 EST",
+   "source2": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-14 02:51",
+   "slug": "2026-12-14-gia-dau-tho-giam-manh-trong-phien-giao-dich-cuoi-tuan"
+  },
   {
    "date": "2026-12-13",
    "category": "Tương quan",
