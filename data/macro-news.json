@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-13",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Cổ phiếu ngân hàng lao dốc và các chỉ báo cảnh báo thị trường gấu thu hút sự chú ý",
+   "summary": "Trong khi đó, chiến lược gia của Bank of America lưu ý rằng 4 trong số 10 cảnh báo thị trường gấu đang phát sáng đỏ.",
+   "reason": "Sự suy yếu của nhóm cổ phiếu ngân hàng cùng những lo ngại về rủi ro tín dụng liên quan đến công nghệ và các vụ tấn công mạng làm gia tăng sự bất ổn hệ thống, qua đó củng cố vai trò phòng thủ dài hạn của vàng.",
+   "source": {
+    "name": "BofA says 4 of 10 bear market warning signs are flashing red: Chart of the Day",
+    "name_en": "BofA says 4 of 10 bear market warning signs are flashing red: Chart of the Day",
+    "url": "https://finance.yahoo.com/markets/article/bofa-says-4-of-10-bear-market-warning-signs-are-flashing-red-chart-of-the-day-140000241.html?.tsrc=rss"
+   },
+   "time_vn": "Chủ Nhật 13/12/2026 17:12 giờ VN",
+   "title_en": "Plunging Bank Stocks and Bear Market Warning Indicators Draw Focus",
+   "summary_en": "Meanwhile, Bank of America strategists noted that 4 of 10 bear market warning signs are flashing red.",
+   "reason_en": "Weakness in bank stocks alongside concerns over tech credit risks and cyberattacks heightens systemic uncertainty, reinforcing gold's long-term defensive role.",
+   "time_en": "Sunday, December 13, 2026, 05:12 EST",
+   "source2": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-13 17:12",
+   "slug": "2026-12-13-co-phieu-ngan-hang-lao-doc-va-cac-chi-bao-canh-bao-thi",
+   "slug_en": "2026-12-13-plunging-bank-stocks-and-bear-market-warning-indicators"
+  },
+  {
+   "date": "2026-12-13",
    "category": "Fed",
    "priority": 1,
    "impact": "giảm",
