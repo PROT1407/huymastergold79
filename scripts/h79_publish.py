@@ -18,7 +18,7 @@ Vietnam is UTC+7 all year. The workflow clocks are:
 - weekly, Sunday 09:00 VN = 02:00 UTC Sunday (`0 2 * * 0`)
 
 The only required secret is the repo secret H79_RUN_TOKEN. RENDER_DEPLOY_HOOK is optional and is never printed. This script never prints either secret.
-It does not post to Telegram. If the generator quality gate fails, nothing is committed.
+It does not post to Telegram itself (the workflow runs scripts/macro_telegram_post.py afterwards, only when features.json telegramMacroPost is true). If the generator quality gate fails, nothing is committed.
 """
 from __future__ import annotations
 

@@ -16,6 +16,7 @@
   "telegramButtons": true,
   "telegramPin": true,
   "telegramRedNewsAlert": true,
+  "telegramMacroPost": false,
   "xEnPost": false,
   "xPostLang": "en",
   "homeOrdersSource": "auto",
