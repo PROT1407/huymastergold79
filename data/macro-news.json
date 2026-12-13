@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-13",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Cục Dự trữ Liên bang Mỹ nâng lãi suất và phát tín hiệu tiếp tục thắt chặt",
+   "summary": "Cục Dự trữ Liên bang Mỹ (Fed) đã quyết định nâng lãi suất chuẩn thêm một phần tư điểm phần trăm trong tuần qua và dự kiến sẽ có thêm hai đợt tăng nữa trong năm 2027 nhằm kiềm chế lạm phát.",
+   "reason": "Chính sách tiền tệ thắt chặt của Fed làm tăng sức hấp dẫn của đồng USD và chi phí vay mượn, tạo áp lực giảm giá lên vàng trong ngắn hạn. Về dài hạn, rủi ro thắt chặt quá mức có thể làm suy yếu nền kinh tế.",
+   "source": {
+    "name": "Plunging Bank Stocks Are a Dangerous Sign for Market and Economy",
+    "name_en": "Plunging Bank Stocks Are a Dangerous Sign for Market and Economy",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/plunging-bank-stocks-dangerous-sign-143000946.html?.tsrc=rss"
+   },
+   "time_vn": "Chủ Nhật 13/12/2026 16:49 giờ VN",
+   "title_en": "Federal Reserve Raises Rates and Signals Further Tightening",
+   "summary_en": "The Federal Reserve raised its benchmark interest rate by a quarter point during the week and penciled in two more increases in 2027 aimed at taming inflation.",
+   "reason_en": "The Fed's tighter monetary policy boosts the dollar's appeal and borrowing costs, exerting downward pressure on gold in the near term. Over the long run, the risk of over-tightening could weigh on the economy.",
+   "time_en": "Sunday, December 13, 2026, 04:49 EST",
+   "source2": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-13 16:49",
+   "slug": "2026-12-13-cuc-du-tru-lien-bang-my-nang-lai-suat-va-phat-tin-hieu-tiep",
+   "slug_en": "2026-12-13-federal-reserve-raises-rates-and-signals-further-tightening"
+  },
+  {
+   "date": "2026-12-13",
    "category": "Lợi suất",
    "priority": 1,
    "impact": "tăng",
