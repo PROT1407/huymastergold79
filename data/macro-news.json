@@ -58,6 +58,33 @@
  "items": [
   {
    "date": "2026-12-14",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Giá dầu thô hướng lên vượt mốc 78 USD/thùng",
+   "summary": "",
+   "reason": "Đà tăng của năng lượng trong ngắn hạn phản ánh các yếu tố cung cầu và dòng tiền đầu cơ trên thị trường hàng hóa. Về dài hạn, biến động giá dầu đóng vai trò là cấu phần chi phí quan trọng tác động vào kỳ vọng lạm phát, qua đó gián tiếp ảnh hưởng đến chiến lược nắm giữ vàng phòng thủ.",
+   "source": {
+    "name": "Stock market today: Dow, S&P 500, Nasdaq futures waver with AI trade in focus",
+    "name_en": "Stock market today: Dow, S&P 500, Nasdaq futures waver with AI trade in focus",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-futures-waver-as-ai-trade-jitters-linger-090000368.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 14/12/2026 17:16 giờ VN",
+   "title_en": "Crude oil prices advance past 78 USD per barrel",
+   "summary_en": "",
+   "reason_en": "Near-term energy gains reflect supply-demand dynamics and speculative flows across commodity markets. Over the long term, oil price trends act as a key cost component influencing inflation expectations, thereby indirectly impacting safe-haven gold strategies.",
+   "time_en": "Monday, December 14, 2026, 05:16 EST",
+   "source2": {
+    "name": "What do Q3 earnings calls reveal about U.S. corporate health?",
+    "name_en": "What do Q3 earnings calls reveal about U.S. corporate health?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/q3-earnings-calls-reveal-u-093213328.html?.tsrc=rss"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-14 17:16",
+   "slug": "2026-12-14-gia-dau-tho-huong-len-vuot-moc-78-usd-thung"
+  },
+  {
+   "date": "2026-12-14",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
