@@ -40,6 +40,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Remember start commit
+        run: echo "BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Kiểm tra
         run: python3 -m unittest scripts/test_data_summary_draft.py
       - name: Viết bản nháp hoặc đăng bản đã duyệt
@@ -49,3 +51,10 @@ jobs:
           H79_API_URL: https://h79-ai-server-oregon.onrender.com
           MODE: ${{ github.event_name == 'push' && 'apply' || inputs.mode || 'draft' }}
         run: python3 scripts/data_summary_draft.py "$MODE"
+      - name: Telegram - new macro stories (only when telegramMacroPost is on)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: '-1001396622973'
+          BASE_SHA: ${{ env.BASE_SHA }}
+        run: python3 scripts/macro_telegram_post.py

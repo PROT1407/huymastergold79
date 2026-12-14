@@ -29,7 +29,10 @@ class Env:
         self.tmp = tempfile.TemporaryDirectory()
         t = Path(self.tmp.name)
         self.feat = t / "features.json"
-        self.feat.write_text(json.dumps({"telegramMacroPost": True} if features is True else ({} if features is None else {"telegramMacroPost": features})))
+        cfg = {"telegramMacroPost": True} if features is True else ({} if features is None else {"telegramMacroPost": features})
+        if features is True:
+            cfg["telegramMacroLang"] = "vi"  # các test cũ kiểm tra bản tiếng Việt
+        self.feat.write_text(json.dumps(cfg))
         self.macro = t / "macro-news.json"
         self.macro.write_text(json.dumps({"items": list(current)}))
         self.state = t / "state.json"
@@ -46,9 +49,9 @@ class Env:
 
 
 class MacroTelegramTests(unittest.TestCase):
-    def test_default_off_in_repo_features(self):
+    def test_switch_is_boolean_in_repo_features(self):
         j = json.loads((ROOT / "data" / "features.json").read_text(encoding="utf-8"))
-        self.assertIs(j.get("telegramMacroPost"), False)
+        self.assertIsInstance(j.get("telegramMacroPost"), bool)
 
     def test_switch_off_sends_nothing(self):
         for v in (False, None):
@@ -66,7 +69,7 @@ class MacroTelegramTests(unittest.TestCase):
         self.assertIn("https://h79gold.com/tin-tuc.html", out)
         self.assertTrue(out.startswith("📰 Bảng tin vĩ mô H79 – 07:38 13/12"))
         commit.assert_called_once()
-        self.assertEqual(sorted(json.loads(e.state.read_text())["ids"]), ["a", "b"])
+        self.assertEqual(sorted(json.loads(e.state.read_text())["vi"]["ids"]), ["a", "b"])
 
     def test_no_spdr_and_max_four_lines(self):
         many = [it(f"n{i}", f"Tin số {i} về vàng") for i in range(6)]
@@ -130,6 +133,99 @@ class MacroTelegramTests(unittest.TestCase):
 
     def test_shorten(self):
         self.assertTrue(len(M.shorten("từ " * 100)) <= M.MAX_LEN + 1)
+
+
+A.update()
+
+
+def en(slug, title_en, **kw):
+    d = it(slug, kw.pop("vi", "Tin " + slug), **kw)
+    d.update({"title_en": title_en, "summary_en": "", "reason_en": ""})
+    d.update({k: v for k, v in kw.items()})
+    return d
+
+
+def set_feat(e, **kw):
+    j = json.loads(e.feat.read_text()); j.update(kw); e.feat.write_text(json.dumps(j))
+
+
+class EnTests(unittest.TestCase):
+    def test_repo_features_on_and_en(self):
+        j = json.loads((ROOT / "data" / "features.json").read_text(encoding="utf-8"))
+        self.assertIs(j.get("telegramMacroPost"), True)
+        self.assertEqual(j.get("telegramMacroLang"), "en")
+
+    def test_default_lang_is_en(self):
+        e = Env(current=[en("a", "U.S. November CPI Shows Annual Inflation Holding at 3.7%"), OLD])
+        j = json.loads(e.feat.read_text()); j.pop("telegramMacroLang", None); e.feat.write_text(json.dumps(j))  # thiếu khóa → en
+        out, send, _ = e.run()
+        send.assert_called_once()
+        self.assertTrue(out.startswith("📰 H79 Macro News – "))
+        self.assertIn("https://h79gold.com/en/news.html", out)
+        self.assertNotIn("tin-tuc.html", out)
+
+    def test_et_conversion_same_day_and_date_shift(self):
+        e = Env(current=[en("a", "Gold slips as stronger dollar weighs"), OLD])
+        self.assertEqual(M.stamp_et(json.loads(e.macro.read_text())["items"][:1]), "07:38 PM ET, Dec 12")  # 07:38 VN Dec 13
+        night = en("b", "Crude oil prices advance", published_vn="2026-12-14 02:51")
+        self.assertEqual(M.stamp_et([night]), "02:51 PM ET, Dec 13")  # lùi ngày
+        summer = en("c", "Fed holds rates", published_vn="2026-07-02 01:30")
+        self.assertEqual(M.stamp_et([summer]), "02:30 PM ET, Jul 1")  # EDT
+
+    def test_en_filters_vietnam_sjc_no_en_spdr_private(self):
+        items = [
+            en("v1", "SJC gold bars rise in Ho Chi Minh City"),
+            en("v2", "Vietnam central bank sells gold"),
+            en("v3", "Gold in VND terms hits record"),
+            en("v4", "Gold price per tael steady"),
+            en("v5", "Vàng tăng giá"),
+            en("n", "", vi="Texas mua vàng"),
+            en("s", "SPDR Gold Trust Holds Gold Reserves Steady"),
+            en("p", "Gold touches BB90 on the H4 chart"),
+            en("ok", "Fed Rate Hike Weighs on Gold"),
+            OLD,
+        ]
+        e = Env(current=items)
+        set_feat(e, telegramMacroLang="en")
+        out, send, _ = e.run()
+        send.assert_called_once()
+        for bad in ("SJC", "Vietnam", "VND", "tael", "Vàng", "Texas", "SPDR", "BB90"):
+            self.assertNotIn(bad, out)
+        self.assertIn("Fed Rate Hike Weighs on Gold", out)
+        self.assertIsNone(M.EN_DOMESTIC.search(out.replace("https://h79gold.com/en/news.html", "")))
+
+    def test_en_nothing_left_sends_nothing(self):
+        e = Env(current=[en("n", ""), en("v", "SJC bars"), OLD])
+        set_feat(e, telegramMacroLang="en")
+        out, send, _ = e.run()
+        self.assertIsNone(out); send.assert_not_called(); self.assertFalse(e.state.exists())
+
+    def test_vi_only(self):
+        e = Env(current=[en("a", "Fed Rate Hike Weighs on Gold"), OLD])
+        set_feat(e, telegramMacroLang="vi")
+        out, send, _ = e.run()
+        send.assert_called_once(); self.assertIn("Bảng tin vĩ mô H79", out); self.assertNotIn("H79 Macro News", out)
+
+    def test_both_sends_one_each_and_dedupes_per_language(self):
+        e = Env(current=[en("a", "Fed Rate Hike Weighs on Gold"), OLD])
+        set_feat(e, telegramMacroLang="both")
+        out, send, commit = e.run()
+        self.assertEqual(send.call_count, 2)
+        self.assertIn("H79 Macro News", out); self.assertIn("Bảng tin vĩ mô H79", out)
+        st = json.loads(e.state.read_text())
+        self.assertEqual(st["en"]["ids"], ["a"]); self.assertEqual(st["vi"]["ids"], ["a"])
+        out2, send2, _ = e.run()
+        self.assertIsNone(out2); send2.assert_not_called()
+        # đã gửi VN trước đó (khóa cũ) vẫn cho gửi EN
+        e2 = Env(current=[en("a", "Fed Rate Hike Weighs on Gold"), OLD], state={"ids": ["a"], "boards": []})
+        set_feat(e2, telegramMacroLang="both")
+        out3, send3, _ = e2.run()
+        self.assertEqual(send3.call_count, 1); self.assertIn("H79 Macro News", out3)
+
+    def test_admin_has_lang_select(self):
+        h = (ROOT / "h79-admin.html").read_text(encoding="utf-8")
+        self.assertIn("telegramMacroLang", h)
+        self.assertIn("Quốc tế (EN)", h)
 
 
 if __name__ == "__main__":

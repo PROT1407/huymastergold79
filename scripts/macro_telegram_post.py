@@ -1,30 +1,42 @@
 #!/usr/bin/env python3
-"""Gửi tin ngắn bảng tin vĩ mô (tin-tuc.html) lên Telegram @HTFXGROUP sau mỗi lượt h79-publish có tin mới thật.
+"""Gửi tin ngắn bảng tin vĩ mô lên Telegram @HTFXGROUP sau mỗi lượt đăng bảng có tin mới thật.
 
-Công tắc: data/features.json "telegramMacroPost" (mặc định tắt). Tắt hoặc thiếu khóa = không gửi gì, không ghi gì.
-Chạy trong h79-publish.yml NGAY SAU bước "Publish board" (chỉ khi bước đó thành công), với
-BASE_SHA = commit main lúc job bắt đầu. Tin mới = tin trong data/macro-news.json hiện tại mà bản ở BASE_SHA chưa có.
+Công tắc: data/features.json "telegramMacroPost". Tắt hoặc thiếu khóa = không gửi gì, không ghi gì.
+Ngôn ngữ: data/features.json "telegramMacroLang": "en" (mặc định: bảng quốc tế), "vi" (bảng tiếng Việt) hoặc "both" (cả hai).
+Chạy trong h79-publish.yml NGAY SAU bước "Publish board" (chỉ khi bước đó thành công) và trong macro-data-draft.yml
+sau khi đăng bản tóm tắt sau tin đã duyệt, với BASE_SHA = commit main lúc job bắt đầu.
+Tin mới = tin trong data/macro-news.json hiện tại mà bản ở BASE_SHA chưa có.
 Không có commit mới / quality gate hỏng / không có tin mới → không gửi. Thiếu BASE_SHA → không gửi (không bao giờ gửi bảng cũ).
-- Nội dung: tiêu đề + 2–4 dòng tiêu điểm lấy nguyên tiêu đề tin vừa lên (cắt gọn nếu dài), link https://h79gold.com/tin-tuc.html.
-  Bỏ dòng quỹ SPDR/GLD nắm giữ và mọi dòng nhắc chỉ báo riêng tư. Không bịa số.
-- Chống trùng: data/telegram-macro-state.json giữ mã slug các tin đã gửi và mã băm của từng bảng đã gửi; chỉ ghi sau khi gửi OK
-  (commit [skip ci], bằng GITHUB_ACTIONS). Telegram lỗi thì ghi log rồi thoát 0, không bao giờ làm hỏng job publish.
+- VN: tiêu đề + 2–4 dòng tiêu điểm lấy nguyên tiêu đề tin vừa lên (cắt gọn nếu dài), link https://h79gold.com/tin-tuc.html.
+- EN: tiêu đề tiếng Anh (title_en) của tin vừa lên, giờ New York (ET) đổi từ giờ VN có tính cả ngày và giờ mùa hè,
+  link https://h79gold.com/en/news.html. Tin chưa có bản Anh, tin có chữ tiếng Việt / Vietnam / SJC / VND / tael,
+  dòng quỹ SPDR/GLD nắm giữ và chỉ báo riêng tư đều bỏ qua. Không còn tin EN nào → không gửi EN.
+- Chống trùng theo từng ngôn ngữ: data/telegram-macro-state.json giữ mã tin đã gửi và mã băm bảng đã gửi riêng cho vi/en
+  (khóa "ids"/"boards" cũ được coi là của bản VN); chỉ ghi sau khi gửi OK (commit [skip ci], trong GITHUB_ACTIONS).
+  Telegram lỗi thì ghi log rồi thoát 0, không bao giờ làm hỏng job publish.
 Env: TELEGRAM_BOT_TOKEN (secret, không in ra), TELEGRAM_CHAT_ID (mặc định -1001396622973), BASE_SHA,
      FEATURES (đường dẫn features.json, để thử), DRY_RUN=1 (chỉ in tin, không gửi, không ghi), DRY_LATEST=1 (chỉ để thử: coi lượt đăng mới nhất là mới).
 """
 import datetime as dt, hashlib, json, os, re, subprocess, sys, urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 FEATURE_KEY = "telegramMacroPost"
+LANG_KEY = "telegramMacroLang"
 BOARD_URL = "https://h79gold.com/tin-tuc.html"
+BOARD_URL_EN = "https://h79gold.com/en/news.html"
 CHAT = os.environ.get("TELEGRAM_CHAT_ID") or "-1001396622973"
 MAX_LINES = 4
 MAX_LEN = 120
 KEEP = 60
 # Dòng không đưa lên Telegram: quỹ SPDR/GLD nắm giữ, chỉ báo riêng tư
 SKIP = re.compile(r"SPDR|\bGLD\b|iShares|IAU|BB\s?90|MA\s?34|MA\s?89|t[àa]i li[eệ]u c[uủ]a Huy", re.I)
-VN_TZ = dt.timezone(dt.timedelta(hours=7))
+# Bản quốc tế: không bao giờ nhắc Việt Nam / vàng trong nước / chữ tiếng Việt
+EN_DOMESTIC = re.compile(r"vi[eệ]t\s*nam|vietnam(ese)?|\bSJC\b|\bPNJ\b|\bDOJI\b|\bVND\b|\bVN\b|taels?|l[ưu][oợ]ng|tri[eệ]u|"
+                         r"[ăâđêôơưĂÂĐÊÔƠƯáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]", re.I)
+VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
+ET_TZ = ZoneInfo("America/New_York")
 
 
 def read_json(path, fallback):
@@ -34,9 +46,18 @@ def read_json(path, fallback):
         return fallback
 
 
-def feature_on(path=None):
+def features_json(path=None):
     j = read_json(path or os.environ.get("FEATURES") or ROOT / "data" / "features.json", {})
-    return isinstance(j, dict) and j.get(FEATURE_KEY) is True
+    return j if isinstance(j, dict) else {}
+
+
+def feature_on(path=None):
+    return features_json(path).get(FEATURE_KEY) is True
+
+
+def lang_setting(path=None):
+    v = features_json(path).get(LANG_KEY)
+    return v if v in ("en", "vi", "both") else "en"
 
 
 def item_id(it):
@@ -74,12 +95,21 @@ def shorten(text, n=MAX_LEN):
     return cut + "…"
 
 
-def pick_lines(items):
+def blob(it, keys):
+    return " ".join(str(it.get(k) or "") for k in keys)
+
+
+def pick_lines(items, lang="vi"):
     out = []
     for it in items:
-        title = (it.get("title") or "").strip()
-        blob = " ".join(str(it.get(k) or "") for k in ("title", "summary", "reason"))
-        if not title or SKIP.search(blob):
+        title = ((it.get("title_en") if lang == "en" else it.get("title")) or "").strip()
+        if not title:
+            continue  # EN: tin chưa có bản tiếng Anh thì bỏ qua
+        if lang == "en":
+            text = blob(it, ("title_en", "summary_en", "reason_en"))
+            if SKIP.search(text) or EN_DOMESTIC.search(text) or SKIP.search(blob(it, ("title", "summary", "reason"))):
+                continue
+        elif SKIP.search(blob(it, ("title", "summary", "reason"))):
             continue
         out.append(it)
         if len(out) == MAX_LINES:
@@ -87,21 +117,37 @@ def pick_lines(items):
     return out
 
 
-def stamp_vn(items):
+def latest_stamp(items):
     stamps = sorted(i.get("published_vn", "") for i in items if i.get("published_vn"))
     if stamps:
         try:
-            d = dt.datetime.strptime(stamps[-1], "%Y-%m-%d %H:%M")
-            return d.strftime("%H:%M %d/%m")
+            return dt.datetime.strptime(stamps[-1], "%Y-%m-%d %H:%M").replace(tzinfo=VN_TZ)
         except ValueError:
             pass
-    return dt.datetime.now(VN_TZ).strftime("%H:%M %d/%m")
+    return dt.datetime.now(VN_TZ)
+
+
+def stamp_vn(items):
+    return latest_stamp(items).strftime("%H:%M %d/%m")
+
+
+def stamp_et(items):
+    """'05:16 AM ET, Dec 14' – đổi từ giờ VN sang New York, có lùi ngày và giờ mùa hè."""
+    e = latest_stamp(items).astimezone(ET_TZ)
+    return f"{e.strftime('%I:%M %p')} ET, {e.strftime('%b')} {e.day}"
 
 
 def build_message(chosen, all_new):
     lines = [f"📰 Bảng tin vĩ mô H79 – {stamp_vn(all_new)} (giờ VN)", ""]
     lines += [f"• {shorten(i['title'])}" for i in chosen]
     lines += ["", f"👉 {BOARD_URL}"]
+    return "\n".join(lines)
+
+
+def build_message_en(chosen, all_new):
+    lines = [f"📰 H79 Macro News – {stamp_et(all_new)}", ""]
+    lines += [f"• {shorten(i['title_en'])}" for i in chosen]
+    lines += ["", f"👉 {BOARD_URL_EN}"]
     return "\n".join(lines)
 
 
@@ -113,9 +159,12 @@ def load_state(path):
     s = read_json(path, {})
     if not isinstance(s, dict):
         s = {}
-    s.setdefault("ids", [])
-    s.setdefault("boards", [])
-    return s
+    # khóa cũ (chỉ bản VN) → vi
+    vi = s.get("vi") if isinstance(s.get("vi"), dict) else {"ids": s.get("ids", []), "boards": s.get("boards", [])}
+    en = s.get("en") if isinstance(s.get("en"), dict) else {}
+    vi.setdefault("ids", []); vi.setdefault("boards", [])
+    en.setdefault("ids", []); en.setdefault("boards", [])
+    return {"vi": vi, "en": en, **{k: v for k, v in s.items() if k not in ("vi", "en", "ids", "boards")}}
 
 
 def tg_send(text):
@@ -154,8 +203,31 @@ def commit_state(path, runner=subprocess.run):
     return False
 
 
+def send_lang(lang, fresh_all, state, state_path, send, dry):
+    st = state[lang]
+    fresh = [i for i in fresh_all if item_id(i) not in set(st["ids"])]
+    chosen = pick_lines(fresh, lang)
+    if not chosen:
+        print(f"[{lang}] Không có tin vĩ mô mới để gửi")
+        return None
+    h = board_hash(chosen)
+    if h in st["boards"]:
+        print(f"[{lang}] Bảng này đã gửi rồi – bỏ qua")
+        return None
+    text = build_message_en(chosen, fresh) if lang == "en" else build_message(chosen, fresh)
+    if dry:
+        print(f"[DRY_RUN {lang}] tin sẽ gửi:\n" + text)
+        return text
+    if not send(text):
+        return None
+    st["ids"] = (st["ids"] + [item_id(i) for i in fresh])[-KEEP * 5:]
+    st["boards"] = (st["boards"] + [h])[-KEEP:]
+    st["last_sent"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return text
+
+
 def run(features=None, macro=None, state_path=None, base_sha=None, send=None, dry=None, latest_only=None, commit=None):
-    """Trả về chuỗi tin đã gửi (hoặc sẽ gửi khi dry), None nếu không gửi. Không bao giờ ném lỗi ra ngoài."""
+    """Trả về tin đã gửi (hoặc sẽ gửi khi dry) nối bằng dòng trống, None nếu không gửi. Không bao giờ ném lỗi ra ngoài."""
     send = send or tg_send
     commit = commit or commit_state
     dry = (os.environ.get("DRY_RUN") == "1") if dry is None else dry
@@ -165,31 +237,25 @@ def run(features=None, macro=None, state_path=None, base_sha=None, send=None, dr
         if not feature_on(features):
             print("telegramMacroPost tắt – không gửi")
             return None
+        want = lang_setting(features)
+        langs = ["en", "vi"] if want == "both" else [want]
         current = (read_json(macro or ROOT / "data" / "macro-news.json", {}) or {}).get("items") or []
         base = base_items(base_sha if base_sha is not None else os.environ.get("BASE_SHA", ""))
         fresh = new_items(current, base, latest_only)
         state = load_state(state_path)
-        fresh = [i for i in fresh if item_id(i) not in set(state["ids"])]
-        chosen = pick_lines(fresh)
-        if not chosen:
-            print("Không có tin vĩ mô mới để gửi")
-            return None
-        h = board_hash(chosen)
-        if h in state["boards"]:
-            print("Bảng này đã gửi rồi – bỏ qua")
-            return None
-        text = build_message(chosen, fresh)
-        if dry:
-            print("[DRY_RUN] tin sẽ gửi:\n" + text)
-            return text
-        if not send(text):
-            return None
-        state["ids"] = (state["ids"] + [item_id(i) for i in fresh])[-KEEP * 5:]
-        state["boards"] = (state["boards"] + [h])[-KEEP:]
-        state["last_sent"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        commit(state_path)
-        return text
+        sent = []
+        for lang in langs:
+            try:
+                t = send_lang(lang, fresh, state, state_path, send, dry)
+            except Exception as ex:
+                print(f"[{lang}] lỗi (bỏ qua):", type(ex).__name__)
+                t = None
+            if t:
+                sent.append(t)
+        if sent and not dry:
+            state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            commit(state_path)
+        return "\n\n".join(sent) if sent else None
     except Exception as ex:
         print("macro telegram lỗi (bỏ qua, không ảnh hưởng publish):", type(ex).__name__)
         return None
