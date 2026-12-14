@@ -58,6 +58,62 @@
  "items": [
   {
    "date": "2026-12-15",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Ngân hàng Trung ương Hàn Quốc mua 350 kg vàng nội địa, tăng dự trữ lần đầu tiên kể từ năm 2013",
+   "summary": "Ngân hàng Trung ương Hàn Quốc thông báo đã mua 350 kg vàng sản xuất trong nước, nâng tổng dự trữ vàng chính thức của quốc gia này lên 104,75 tấn. Đây là lần đầu tiên cơ quan này tăng dự trữ vàng kể từ năm 2013.",
+   "reason": "Động thái mua vàng của các ngân hàng trung ương, trong đó có Hàn Quốc, phản ánh xu hướng dài hạn nhằm đa dạng hóa dự trữ ngoại hối và phòng ngừa rủi ro lạm phát, tạo nền tảng hỗ trợ vững chắc cho thị trường vàng.",
+   "source": {
+    "name": "Bank of Korea buys 350 kg of domestic gold, increases reserves for the first time since 2013 | Kitco News",
+    "name_en": "Bank of Korea buys 350 kg of domestic gold, increases reserves for the first time since 2013 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/bank-korea-buys-350-kg-domestic-gold-increases-reserves-first-time-2013"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 05:19 giờ VN",
+   "title_en": "Bank of Korea buys 350 kg of domestic gold, increases reserves for the first time since 2013",
+   "summary_en": "The Bank of Korea announced it bought 350 kilograms of domestically produced gold, increasing South Korea's official gold holdings to 104.75 tonnes, marking the first reserve increase since 2013.",
+   "reason_en": "Central bank gold purchases, including by South Korea, reflect a long-term trend to diversify foreign reserves and hedge against inflation risks, providing strong foundational support for the gold market.",
+   "time_en": "Monday, December 14, 2026, 17:19 EST",
+   "source2": {
+    "name": "Gold’s correction is a buying opportunity as debt and inflation head toward a collision in 2027 – Morton Wealth CEO | Kitco News",
+    "name_en": "Gold’s correction is a buying opportunity as debt and inflation head toward a collision in 2027 – Morton Wealth CEO | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/golds-correction-buying-opportunity-debt-and-inflation-head-toward"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-15 05:19",
+   "slug": "2026-12-15-ngan-hang-trung-uong-han-quoc-mua-350-kg-vang-noi-dia-tang",
+   "slug_en": "2026-12-15-bank-of-korea-buys-350-kg-of-domestic-gold-increases"
+  },
+  {
+   "date": "2026-12-15",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Heraeus: Giá vàng có thể phục hồi khi kỳ vọng lãi suất của Fed thay đổi và các quỹ ETF tiếp tục tích lũy",
+   "summary": "Các nhà phân tích tại Heraeus cho biết lượng nắm giữ tại các quỹ ETF vàng và bạc tiếp tục tăng đều đặn bất chấp đà giảm của giá, trong khi thị trường định giá có hơn 82% xác suất Fed tăng lãi suất 0,25 điểm phần trăm tại cuộc họp tháng 1.",
+   "reason": "Ngắn hạn, việc thị trường định giá khả năng Fed tiếp tục tăng lãi suất gây áp lực điều chỉnh. Dài hạn, sự kiên cường của dòng vốn ETF và triển vọng thay đổi kỳ vọng chính sách tiền tệ có thể tạo đà bật tăng cho vàng.",
+   "source": {
+    "name": "Gold could gain as Fed rate bets shift again, gold and silver ETFs increase despite price weakness – Heraeus | Kitco News",
+    "name_en": "Gold could gain as Fed rate bets shift again, gold and silver ETFs increase despite price weakness – Heraeus | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/gold-could-gain-fed-rate-bets-shift-again-gold-and-silver-etfs-increase"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 05:19 giờ VN",
+   "title_en": "Gold could gain as Fed rate bets shift again, gold and silver ETFs increase despite price weakness",
+   "summary_en": "Heraeus analysts noted that gold and silver ETF holdings continue to rise steadily despite price weakness, while markets price in an over 82% probability of a quarter-point rate hike at the Fed's January meeting.",
+   "reason_en": "In the short term, market pricing of potential Fed rate hikes exerts downward pressure. Long term, the resilience of ETF capital flows and prospective shifts in monetary policy expectations could drive gold recovery.",
+   "time_en": "Monday, December 14, 2026, 17:19 EST",
+   "source2": {
+    "name": "Gold’s correction is a buying opportunity as debt and inflation head toward a collision in 2027 – Morton Wealth CEO | Kitco News",
+    "name_en": "Gold’s correction is a buying opportunity as debt and inflation head toward a collision in 2027 – Morton Wealth CEO | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/golds-correction-buying-opportunity-debt-and-inflation-head-toward"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-15 05:19",
+   "slug": "2026-12-15-heraeus-gia-vang-co-the-phuc-hoi-khi-ky-vong-lai-suat-cua",
+   "slug_en": "2026-12-15-gold-could-gain-as-fed-rate-bets-shift-again-gold-and"
+  },
+  {
+   "date": "2026-12-15",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",

@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Xác suất lãi suất Fed theo CME FedWatch (suy ra từ giá hợp đồng tương lai Fed Funds 30 ngày). CME chặn truy cập tự động (403, điều khoản cấm scraping) nên số liệu được nhập TAY từ bài báo trích dẫn CME FedWatch – ghi rõ nguồn. Không tự bịa số. Để trống 'meetings' → web hiện trạng thái 'đang cập nhật'. Đơn vị: %, khoảng lãi suất theo điểm cơ bản (bps).",
- "updated_vn": "00:43 15/12/2026 (UTC+7)",
+ "updated_vn": "05:19 15/12/2026 (UTC+7)",
  "as_of_note": "Markets are pricing in an over 82% probability of another quarter-point interest rate increase at the Fed&#x27;s January meeting following last week&#x27;s hike.",
  "current_range": [
   375,
