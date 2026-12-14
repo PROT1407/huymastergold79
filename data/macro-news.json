@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,90 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-15",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng và bạc sụt giảm khi căng thẳng Trung Đông thúc đẩy giá dầu và lo ngại lạm phát",
+   "summary": "Giá vàng giao ngay (vàng giao ngay) sụt giảm, giao dịch quanh mức 3.703,70 USD/oz, giảm 26,10 USD tương đương 0,70%, trong bối cảnh các cuộc tấn công mới vào tàu thuyền thương mại tại Trung Đông đẩy giá dầu thô lên cao và làm trầm trọng thêm lo ngại lạm phát sau quyết định lãi suất mang tính diều hâu của Fed vào tuần trước. Theo Kitco (08:55 EST 14/12), xác suất CME FedWatch cho một lần tăng tháng 1 là 82%. Quỹ SPDR Gold Trust nắm 1.033,86 tấn vàng tính đến ngày 11/12/2026, giảm 0,57 tấn so với phiên trước (10/12/2026).",
+   "reason": "Trong ngắn hạn, rủi ro địa chính trị đẩy giá dầu tăng (WTI quanh 78 USD/thùng, Brent trên 85 USD/thùng) làm gia tăng lo ngại lạm phát, qua đó củng cố kỳ vọng Fed tiếp tục thắt chặt chính sách và gây áp lực đè nặng lên giá vàng. Về dài hạn, áp lực lạm phát dai dẳng cùng triển vọng lãi suất cao tiếp tục là vật cản đối với đà phục hồi của kim loại quý.",
+   "source": {
+    "name": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/gold-and-silver-slide-renewed-middle-east-attacks-boost-oil-fuel-inflation"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 00:43 giờ VN",
+   "title_en": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns",
+   "summary_en": "Spot gold was trading at $3,703.70 an ounce, down $26.10, or 0.70%, as renewed attacks on commercial shipping in the Middle East push crude oil prices higher and exacerbate inflation concerns following last week's hawkish Federal Reserve interest rate decision. SPDR Gold Trust (GLD) held 1,033.86 tonnes of gold as of 11/12/2026, down 0.57 tonnes from the previous session (10/12/2026).",
+   "reason_en": "In the short term, escalating geopolitical tensions push oil prices higher, fueling inflation concerns and reinforcing expectations for further Fed tightening, which weighs on gold. Long-term, persistent inflation and elevated interest rates continue to challenge the metal's recovery.",
+   "time_en": "Monday, December 14, 2026, 12:43 EST",
+   "source2": {
+    "name": "Gold SWOT: Gold ETF inflows in India surged to a 10-month high | Kitco News",
+    "name_en": "Gold SWOT: Gold ETF inflows in India surged to a 10-month high | Kitco News",
+    "url": "https://www.kitco.com/opinion/2026-12-14/gold-swot-gold-etf-inflows-india-surged-10-month-high"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-15 00:43",
+   "slug": "2026-12-15-vang-va-bac-sut-giam-khi-cang-thang-trung-dong-thuc-day-gia",
+   "slug_en": "2026-12-15-gold-and-silver-slide-as-renewed-middle-east-attacks-boost"
+  },
+  {
+   "date": "2026-12-15",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Kỳ vọng lãi suất Fed và phát biểu từ các quan chức ngân hàng trung ương",
+   "summary": "Thị trường đang định giá xác suất trên 82% khả năng Fed sẽ tiếp tục tăng lãi suất 25 điểm cơ bản tại cuộc họp tháng 1 tới, sau đợt tăng lãi suất đồng thuận 25 điểm cơ bản lên vùng 4,00% - 4,25% vào ngày 9 tháng 12 vừa qua. Các quan chức Fed tiếp tục bày tỏ lo ngại về lạm phát dai dẳng.",
+   "reason": "Trong ngắn hạn, kỳ vọng tăng lãi suất củng cố sức mạnh đồng USD (chỉ số DXY quanh 105,5) và lợi suất trái phiếu (10 năm quanh 4,88%), tạo áp lực giảm giá trực tiếp lên vàng. Dài hạn, chính sách tiền tệ thắt chặt làm tăng chi phí cơ hội nắm giữ tài sản không sinh lời như vàng.",
+   "source": {
+    "name": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/gold-and-silver-slide-renewed-middle-east-attacks-boost-oil-fuel-inflation"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 00:43 giờ VN",
+   "title_en": "Fed rate expectations and central bank commentary",
+   "summary_en": "Markets are pricing in an over 82% probability of another quarter-point interest rate increase at the Fed's January meeting following last week's hike, as officials express ongoing concerns about persistent inflation.",
+   "reason_en": "Short-term, rate hike expectations strengthen the U.S. dollar and Treasury yields, directly pressuring gold. Long-term, tight monetary policy increases the opportunity cost of holding non-yielding assets.",
+   "time_en": "Monday, December 14, 2026, 12:43 EST",
+   "source2": {
+    "name": "Gold SWOT: Gold ETF inflows in India surged to a 10-month high | Kitco News",
+    "name_en": "Gold SWOT: Gold ETF inflows in India surged to a 10-month high | Kitco News",
+    "url": "https://www.kitco.com/opinion/2026-12-14/gold-swot-gold-etf-inflows-india-surged-10-month-high"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-15 00:43",
+   "slug": "2026-12-15-ky-vong-lai-suat-fed-va-phat-bieu-tu-cac-quan-chuc-ngan",
+   "slug_en": "2026-12-15-fed-rate-expectations-and-central-bank-commentary"
+  },
+  {
+   "date": "2026-12-15",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Quỹ SPDR Gold Trust giảm nhẹ lượng nắm giữ vàng",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.033,86 tấn vàng tính đến ngày 11/12/2026, giảm 0,57 tấn so với phiên trước đó (10/12/2026).",
+   "reason": "Trong ngắn hạn, động thái xả bớt lượng nhỏ vàng từ các quỹ lớn phản ánh tâm lý thận trọng của nhà đầu tư trước áp lực từ định hướng chính sách diều hâu của Fed. Dài hạn, dòng vốn ETF biến động cho thấy sự giằng co giữa nhu cầu trú ẩn và chi phí nắm giữ lãi suất cao.",
+   "source": {
+    "name": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/gold-and-silver-slide-renewed-middle-east-attacks-boost-oil-fuel-inflation"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 00:43 giờ VN",
+   "title_en": "SPDR Gold Trust holdings decrease slightly",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,033.86 tonnes of gold as of 11/12/2026, down 0.57 tonnes from the previous session (10/12/2026).",
+   "reason_en": "Short-term, minor outflows reflect investor caution amid hawkish Fed pressures. Long-term, ETF flow fluctuations highlight the tug-of-war between safe-haven demand and high-rate holding costs.",
+   "time_en": "Monday, December 14, 2026, 12:43 EST",
+   "source2": {
+    "name": "Gold SWOT: Gold ETF inflows in India surged to a 10-month high | Kitco News",
+    "name_en": "Gold SWOT: Gold ETF inflows in India surged to a 10-month high | Kitco News",
+    "url": "https://www.kitco.com/opinion/2026-12-14/gold-swot-gold-etf-inflows-india-surged-10-month-high"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-15 00:43",
+   "slug": "2026-12-15-quy-spdr-gold-trust-giam-nhe-luong-nam-giu-vang",
+   "slug_en": "2026-12-15-spdr-gold-trust-holdings-decrease-slightly"
+  },
   {
    "date": "2026-12-14",
    "category": "Dầu mỏ",
