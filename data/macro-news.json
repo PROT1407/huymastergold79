@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-15",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng giảm giá và USD tăng trước thềm báo cáo PPI Mỹ",
+   "summary": "Giá vàng giao ngay giảm xuống dưới 3,7 USD/oz trong bối cảnh đồng USD mạnh lên, kỳ vọng Fed tiếp tục tăng lãi suất và thị trường chứng khoán toàn cầu chịu áp lực bán trước báo cáo chỉ số giá sản xuất tháng 11 của Mỹ. Theo Kitco (16:54 EST 14/12), xác suất CME FedWatch cho một lần tăng tháng 1 là 85%. Quỹ SPDR Gold Trust nắm 1.028,74 tấn vàng tính đến ngày 14/12/2026, giảm 5,12 tấn so với phiên trước (11/12/2026).",
+   "reason": "Trong ngắn hạn, áp lực từ đồng USD mạnh và kỳ vọng chính sách tiền tệ thắt chặt đè nặng lên giá vàng. Về dài hạn, rủi ro lạm phát và nhu cầu nắm giữ tài sản an toàn vẫn hỗ trợ nền tảng của kim loại quý.",
+   "source": {
+    "name": "Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/gold-and-silver-prices-slide-us-dollar-rallies-ahead-ppi-kitco-pm-report"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 12:44 giờ VN",
+   "title_en": "Gold and Silver Prices Slide as U.S. Dollar Rallies Ahead of PPI",
+   "summary_en": "Spot gold and silver prices are sharply lower in late-afternoon U.S. trading Monday, with a strengthening U.S. dollar, expectations for further Federal Reserve interest rate increases and renewed selling pressure in global equity markets weighing heavily on precious metals ahead of Tuesday's U.S. producer price index report. SPDR Gold Trust (GLD) held 1,028.74 tonnes of gold as of 14/12/2026, down 5.12 tonnes from the previous session (11/12/2026).",
+   "reason_en": "In the short term, a strengthening dollar and tightening monetary expectations weigh on gold. In the long term, inflation risks and safe-haven demand continue to support the metal's fundamentals.",
+   "time_en": "Tuesday, December 15, 2026, 00:44 EST",
+   "source2": {
+    "name": "Gold&#x27;s 2027 outlook hinges on a Fed that may be near &#x27;peak hawkishness&#x27; – Axel Merk | Kitco News",
+    "name_en": "Gold&#x27;s 2027 outlook hinges on a Fed that may be near &#x27;peak hawkishness&#x27; – Axel Merk | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-14/golds-2027-outlook-hinges-fed-may-be-near-peak-hawkishness-axel-merk"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-15 12:44",
+   "slug": "2026-12-15-vang-giam-gia-va-usd-tang-truoc-them-bao-cao-ppi-my",
+   "slug_en": "2026-12-15-gold-and-silver-prices-slide-as-u-s-dollar-rallies-ahead-of"
+  },
+  {
+   "date": "2026-12-15",
    "category": "Ngân hàng TW",
    "priority": 1,
    "impact": "tăng",

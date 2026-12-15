@@ -1,7 +1,7 @@
 {
  "_ghi_chu": "Xác suất lãi suất Fed theo CME FedWatch (suy ra từ giá hợp đồng tương lai Fed Funds 30 ngày). CME chặn truy cập tự động (403, điều khoản cấm scraping) nên số liệu được nhập TAY từ bài báo trích dẫn CME FedWatch – ghi rõ nguồn. Không tự bịa số. Để trống 'meetings' → web hiện trạng thái 'đang cập nhật'. Đơn vị: %, khoảng lãi suất theo điểm cơ bản (bps).",
- "updated_vn": "05:19 15/12/2026 (UTC+7)",
- "as_of_note": "Markets are pricing in an over 82% probability of another quarter-point interest rate increase at the Fed&#x27;s January meeting following last week&#x27;s hike.",
+ "updated_vn": "12:44 15/12/2026 (UTC+7)",
+ "as_of_note": "Traders are assigning an 85% probability to another quarter-point rate hike at the Fed&#x27;s January meeting, with expectations also building for a further increase in March. Markets are pricing in an over 82% probability of another quarter-point interest rate increase at the Fed&#x27;s January meeting following last week&#x27;s hike.",
  "current_range": [
   375,
   400
@@ -12,9 +12,9 @@
   "name_en": "Federal Reserve – FOMC statement, Sep 16, 2026 (hike to 3.75%–4.00%)"
  },
  "source": {
-  "name": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report | Kitco News",
-  "url": "https://www.kitco.com/news/article/2026-12-14/gold-and-silver-slide-renewed-middle-east-attacks-boost-oil-fuel-inflation",
-  "name_en": "Gold and silver slide as renewed Middle East attacks boost oil, fuel inflation concerns – Kitco AM Report | Kitco News"
+  "name": "Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report | Kitco News",
+  "url": "https://www.kitco.com/news/article/2026-12-14/gold-and-silver-prices-slide-us-dollar-rallies-ahead-ppi-kitco-pm-report",
+  "name_en": "Gold and silver prices slide as U.S. dollar rallies ahead of PPI – Kitco PM Report | Kitco News"
  },
  "source_alt": {
   "name": "CNBC – Vàng cao nhất hơn 2 tuần; CME FedWatch ~66% cửa tăng tháng 12 (trong phiên)",
