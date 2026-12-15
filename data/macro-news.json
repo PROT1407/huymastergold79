@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,118 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-16",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Giá vàng phục hồi bất chấp dữ liệu lạm phát sản xuất lõi nóng hơn dự kiến",
+   "summary": "Giá vàng giao ngay đứng ở mức 3.687,10 USD/oz, tăng 22,20 USD tương đương 0,61%, trong khi giá bạc giao dịch ở mức 42,53 USD/oz, tăng 0,7 USD tương đương 1,66%. Chỉ số giá sản xuất toàn phần của Mỹ giảm 0,1% theo tháng trong tháng 11, nhưng PPI lõi tăng 0,4%, gấp đôi kỳ vọng 0,2% của thị trường. Quỹ SPDR Gold Trust nắm 1.028,74 tấn vàng tính đến ngày 14/12/2026, giảm 5,12 tấn so với phiên trước (11/12/2026).",
+   "reason": "Dữ liệu lạm phát sản xuất lõi nóng hơn dự kiến đẩy lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm lên khoảng 4,875% và đồng USD duy trì ở mức cao, gây áp lực ngắn hạn nhưng vàng vẫn bật tăng nhẹ nhờ nhu cầu bắt đáy và sự suy yếu của giá dầu.",
+   "source": {
+    "name": "China’s gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council | Kitco News",
+    "name_en": "China’s gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/chinas-gold-etfs-snap-four-month-inflow-streak-jewelry-sales-and-imports"
+   },
+   "time_vn": "Thứ Tư 16/12/2026 04:52 giờ VN",
+   "title_en": "Gold and silver prices rebound despite hotter-than-expected core PPI",
+   "summary_en": "Spot gold was last trading at $3,687.10 an ounce, up $22.20, or 0.61%, while silver was trading at $42.530 an ounce, up $0.700, or 1.66%. The November U.S. producer price index declined 0.1% on a monthly basis, while core PPI increased 0.4%, double market expectations for a 0.2% increase. SPDR Gold Trust (GLD) held 1,028.74 tonnes of gold as of 14/12/2026, down 5.12 tonnes from the previous session (11/12/2026).",
+   "reason_en": "Hotter-than-expected core producer inflation pushed the 10-year U.S. Treasury yield to around 4.875% and kept the dollar strong, creating short-term headwinds, though gold managed a rebound supported by dip-buying and weaker oil prices.",
+   "time_en": "Tuesday, December 15, 2026, 16:52 EST",
+   "source2": {
+    "name": "Gold outlook 2027: Gold remains the ultimate diversifier, but investors need patience – Robert Gottlieb | Kitco News",
+    "name_en": "Gold outlook 2027: Gold remains the ultimate diversifier, but investors need patience – Robert Gottlieb | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-outlook-2027-gold-remains-ultimate-diversifier-investors-need-patience"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-16 04:52",
+   "slug": "2026-12-16-gia-vang-phuc-hoi-bat-chap-du-lieu-lam-phat-san-xuat-loi",
+   "slug_en": "2026-12-16-gold-and-silver-prices-rebound-despite-hotter-than-expected"
+  },
+  {
+   "date": "2026-12-16",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất trái phiếu và USD tăng sau báo cáo PPI, lạm phát lõi củng cố khả năng thắt chặt",
+   "summary": "Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm tăng lên khoảng 4,875% sau báo cáo lạm phát sản xuất. Chỉ số đồng USD giao dịch quanh mức 106, mức cao nhất trong vòng 21 tháng.",
+   "reason": "Lợi suất cao và USD mạnh làm tăng chi phí cơ hội nắm giữ tài sản không sinh lời như vàng trong ngắn hạn, nhưng về dài hạn, lạm phát dai dẳng tiếp tục củng cố vai trò phòng vệ của kim loại quý.",
+   "source": {
+    "name": "China’s gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council | Kitco News",
+    "name_en": "China’s gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/chinas-gold-etfs-snap-four-month-inflow-streak-jewelry-sales-and-imports"
+   },
+   "time_vn": "Thứ Tư 16/12/2026 04:52 giờ VN",
+   "title_en": "Treasury yields and U.S. dollar climb following PPI data as core inflation remains stubborn",
+   "summary_en": "The yield on the benchmark 10-year U.S. Treasury note climbed to around 4.875% following the release of the producer inflation data. The U.S. dollar index traded around 106, its highest level in 21 months.",
+   "reason_en": "Higher yields and a strong dollar increase the opportunity cost of holding non-yielding assets like gold in the short term, while persistent inflation underscores its long-term hedging appeal.",
+   "time_en": "Tuesday, December 15, 2026, 16:52 EST",
+   "source2": {
+    "name": "Gold outlook 2027: Gold remains the ultimate diversifier, but investors need patience – Robert Gottlieb | Kitco News",
+    "name_en": "Gold outlook 2027: Gold remains the ultimate diversifier, but investors need patience – Robert Gottlieb | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-outlook-2027-gold-remains-ultimate-diversifier-investors-need-patience"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-16 04:52",
+   "slug": "2026-12-16-loi-suat-trai-phieu-va-usd-tang-sau-bao-cao-ppi-lam-phat",
+   "slug_en": "2026-12-16-treasury-yields-and-u-s-dollar-climb-following-ppi-data-as"
+  },
+  {
+   "date": "2026-12-16",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Giá dầu giảm gia tăng áp lực hạ nhiệt lạm phát năng lượng",
+   "summary": "Hợp đồng tương lai dầu thô Nymex WTI yếu hơn và giao dịch quanh mức 77 USD/thùng, trong khi dầu Brent giao dịch quanh mức 84 USD/thùng. Việc giá năng lượng giảm, bao gồm mức giảm 15,6% của chỉ số giá xăng, đã bù đắp phần lớn cho lạm phát toàn phần.",
+   "reason": "",
+   "source": {
+    "name": "China’s gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council | Kitco News",
+    "name_en": "China’s gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/chinas-gold-etfs-snap-four-month-inflow-streak-jewelry-sales-and-imports"
+   },
+   "time_vn": "Thứ Tư 16/12/2026 04:52 giờ VN",
+   "title_en": "Crude oil futures weaken as supply surplus concerns outweigh Middle East risks",
+   "summary_en": "Nymex WTI crude oil futures are weaker and trading around $77 a barrel, while Brent crude is trading around $84 a barrel. Falling energy prices, including a 15.6% drop in gasoline prices, accounted for much of the weakness in headline producer inflation.",
+   "reason_en": "",
+   "time_en": "Tuesday, December 15, 2026, 16:52 EST",
+   "source2": {
+    "name": "Gold outlook 2027: Gold remains the ultimate diversifier, but investors need patience – Robert Gottlieb | Kitco News",
+    "name_en": "Gold outlook 2027: Gold remains the ultimate diversifier, but investors need patience – Robert Gottlieb | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-outlook-2027-gold-remains-ultimate-diversifier-investors-need-patience"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-16 04:52",
+   "slug": "2026-12-16-gia-dau-giam-gia-tang-ap-luc-ha-nhiet-lam-phat-nang-luong",
+   "slug_en": "2026-12-16-crude-oil-futures-weaken-as-supply-surplus-concerns"
+  },
+  {
+   "date": "2026-12-16",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Quỹ SPDR Gold Trust giảm lượng nắm giữ vàng trong phiên gần nhất",
+   "summary": "Quỹ SPDR Gold Trust nắm giữ 1.028,74 tấn vàng tính đến ngày 14/12/2026, giảm 5,12 tấn so với phiên trước đó ngày 11/12/2026.",
+   "reason": "Động thái rút bớt vốn của các quỹ lớn phản ánh tâm lý thận trọng ngắn hạn của nhà đầu tư trước áp lực từ lợi suất và đồng USD mạnh.",
+   "source": {
+    "name": "China’s gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council | Kitco News",
+    "name_en": "China’s gold ETFs snap four-month inflow streak, but jewelry sales and imports surge on price dip – World Gold Council | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/chinas-gold-etfs-snap-four-month-inflow-streak-jewelry-sales-and-imports"
+   },
+   "time_vn": "Thứ Tư 16/12/2026 04:52 giờ VN",
+   "title_en": "SPDR Gold Trust holdings decrease in the latest session",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,028.74 tonnes of gold as of 14/12/2026, down 5.12 tonnes from the previous session (11/12/2026).",
+   "reason_en": "The reduction in major ETF holdings reflects short-term investor caution amid pressures from higher yields and a strong dollar.",
+   "time_en": "Tuesday, December 15, 2026, 16:52 EST",
+   "source2": {
+    "name": "Gold outlook 2027: Gold remains the ultimate diversifier, but investors need patience – Robert Gottlieb | Kitco News",
+    "name_en": "Gold outlook 2027: Gold remains the ultimate diversifier, but investors need patience – Robert Gottlieb | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-outlook-2027-gold-remains-ultimate-diversifier-investors-need-patience"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-16 04:52",
+   "slug": "2026-12-16-quy-spdr-gold-trust-giam-luong-nam-giu-vang-trong-phien-gan",
+   "slug_en": "2026-12-16-spdr-gold-trust-holdings-decrease-in-the-latest-session"
+  },
   {
    "date": "2026-12-15",
    "category": "Vàng",
