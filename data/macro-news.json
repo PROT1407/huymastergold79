@@ -58,6 +58,62 @@
  "items": [
   {
    "date": "2026-12-15",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng trở lại dù lạm phát sản xuất lõi vượt kỳ vọng",
+   "summary": "Giá vàng giao ngay (vàng giao ngay) giao dịch ở mức 3.687,10 USD/oz, tăng 22,20 USD (tương đương 0,61%). Trong khi đó, chỉ số giá sản xuất tháng 11 giảm 0,1% theo tháng nhưng PPI lõi tăng 0,4%, gấp đôi dự báo 0,2% của thị trường. Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm tăng lên khoảng 4,875%. Quỹ SPDR Gold Trust nắm 1.028,74 tấn vàng tính đến ngày 14/12/2026, giảm 5,12 tấn so với phiên trước (11/12/2026).",
+   "reason": "Dữ liệu PPI lõi nóng hơn dự kiến và lợi suất trái phiếu tăng cao thúc đẩy áp lực từ chính sách thắt chặt của Fed trong ngắn hạn. Tuy nhiên, lực cầu bắt đáy và sự suy yếu của giá dầu đã giúp kim loại quý hồi phục, trong khi về dài hạn, rủi ro nợ công và lạm phát dai dẳng vẫn hỗ trợ vị thế trú ẩn của vàng.",
+   "source": {
+    "name": "Gold and silver prices rebound despite hotter-than-expected core PPI – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver prices rebound despite hotter-than-expected core PPI – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-and-silver-prices-rebound-despite-hotter-expected-core-ppi-kitco-am"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 21:45 giờ VN",
+   "title_en": "Gold and Silver Prices Rebound Despite Hotter-Than-Expected Core PPI",
+   "summary_en": "Spot gold last traded at $3,687.10 an ounce, up $22.20, or 0.61%. The November U.S. producer price index declined 0.1% on a monthly basis, while core PPI increased 0.4%, doubling market expectations for a 0.2% increase. The 10-year U.S. Treasury yield climbed to around 4.875%. SPDR Gold Trust (GLD) held 1,028.74 tonnes of gold as of 14/12/2026, down 5.12 tonnes from the previous session (11/12/2026).",
+   "reason_en": "Hotter-than-expected core PPI and rising Treasury yields exerted near-term pressure due to ongoing Fed tightening expectations. However, dip-buying and easing oil prices helped gold rebound, while long-term sovereign debt risks and sticky inflation continue to support the precious metal.",
+   "time_en": "Tuesday, December 15, 2026, 09:45 EST",
+   "source2": {
+    "name": "Gold price trying to hold support around $3,700 as PPI highlights stubborn inflation | Kitco News",
+    "name_en": "Gold price trying to hold support around $3,700 as PPI highlights stubborn inflation | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-price-trying-hold-support-around-3700-ppi-highlights-stubborn"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-15 21:45",
+   "slug": "2026-12-15-vang-bat-tang-tro-lai-du-lam-phat-san-xuat-loi-vuot-ky-vong",
+   "slug_en": "2026-12-15-gold-and-silver-prices-rebound-despite-hotter-than-expected"
+  },
+  {
+   "date": "2026-12-15",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Chỉ số sản xuất Empire State tăng mạnh lên 15,9 điểm",
+   "summary": "Khảo sát sản xuất Empire State của Ngân hàng Dự trữ Liên bang New York tăng lên 15,9 điểm trong tháng 12 từ mức 7,8 điểm trong tháng 11, vượt xa dự báo 9,5 điểm của thị trường. Chỉ số giá đầu vào tăng 12 điểm lên 58,0 và giá đầu ra tăng 8 điểm lên 35,5, mức cao nhất kể từ tháng 6/2022.",
+   "reason": "Sự phục hồi mạnh của hoạt động sản xuất khu vực New York cùng áp lực giá cả tăng tốc phản ánh lạm phát vẫn bám rễ trong nền kinh tế, củng cố quan điểm duy trì lãi suất cao của Fed và tạo áp lực kìm hãm đà bứt phá của vàng trong ngắn hạn.",
+   "source": {
+    "name": "Spot gold dips below $3,700/oz after New York manufacturing index rises to 15.9 | Kitco News",
+    "name_en": "Spot gold dips below $3,700/oz after New York manufacturing index rises to 15.9 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/spot-gold-dips-below-3700oz-after-new-york-manufacturing-index-rises-159"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 21:45 giờ VN",
+   "title_en": "Spot Gold Dips Below $3,700/oz After New York Manufacturing Index Rises to 15.9",
+   "summary_en": "The New York Fed's Empire State manufacturing survey improved to 15.9 in December from 7.8 in November, beating expectations of 9.5. The prices paid index rose twelve points to 58.0, and the prices received index increased eight points to 35.5, its highest level since June 2022.",
+   "reason_en": "Stronger New York manufacturing activity and accelerating price pressures reflect persistent inflation, reinforcing the Fed's higher-for-longer stance and capping gold's near-term upside.",
+   "time_en": "Tuesday, December 15, 2026, 09:45 EST",
+   "source2": {
+    "name": "Gold price trying to hold support around $3,700 as PPI highlights stubborn inflation | Kitco News",
+    "name_en": "Gold price trying to hold support around $3,700 as PPI highlights stubborn inflation | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-price-trying-hold-support-around-3700-ppi-highlights-stubborn"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-15 21:45",
+   "slug": "2026-12-15-chi-so-san-xuat-empire-state-tang-manh-len-15-9-diem",
+   "slug_en": "2026-12-15-spot-gold-dips-below-3-700-oz-after-new-york-manufacturing"
+  },
+  {
+   "date": "2026-12-15",
    "category": "Fed",
    "priority": 1,
    "impact": "giảm",
