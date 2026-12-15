@@ -2,6 +2,43 @@
   "_ghi_chu": "Bản tóm tắt sau tin số liệu Mỹ (CPI, Nonfarm, PPI...) chờ anh duyệt trong h79-admin. Máy ghi status=pending; anh bấm Đăng → approved → workflow macro-data-draft thêm tin lên đầu data/macro-news.json rồi ghi published. Công tắc: features.json dataSummaryReview.",
   "items": [
     {
+      "id": "data-20261215-1330",
+      "status": "pending",
+      "version": 1,
+      "kind": "data",
+      "event": {
+        "time_utc": "2026-12-15T13:30:00Z",
+        "time_vn": "20:30 15/12 giờ VN",
+        "time_et": "8:30 AM ET Dec 15, 2026",
+        "titles": [
+          "Core PPI m/m",
+          "PPI m/m"
+        ]
+      },
+      "item": {
+        "date": "2026-12-15",
+        "category": "Vàng",
+        "priority": 1,
+        "impact": "giảm",
+        "title": "Khảo sát sản xuất Empire State tháng 12 tăng lên 15,9 điểm, áp lực giá cả tăng tốc",
+        "summary": "Khảo sát sản xuất Empire State của Ngân hàng Dự trữ Liên bang New York công bố cho thấy chỉ số này đã cải thiện lên 15,9 điểm trong tháng 12, tăng từ mức 7,8 điểm trong tháng 11 và vượt dự báo của giới phân tích là 9,5 điểm.",
+        "reason": "Dữ liệu sản xuất mạnh hơn dự kiến cùng áp lực giá cả gia tăng tiếp tục củng cố lo ngại về lạm phát dai dẳng, hỗ trợ đồng USD phục hồi và gây sức ép khiến giá vàng giao ngay lùi xuống dưới mốc 3.700 USD/oz, giao dịch quanh 3.694,04 USD/oz.",
+        "source": {
+          "name": "Spot gold dips below $3,700/oz after New York manufacturing index rises to 15.9 | Kitco News",
+          "name_en": "Spot gold dips below $3,700/oz after New York manufacturing index rises to 15.9 | Kitco News",
+          "url": "https://www.kitco.com/news/article/2026-12-15/spot-gold-dips-below-3700oz-after-new-york-manufacturing-index-rises-159"
+        },
+        "time_vn": "Thứ Ba 15/12/2026 21:10 giờ VN",
+        "title_en": "Empire State Manufacturing Survey Rises to 15.9 in December, Price Pressures Accelerate",
+        "summary_en": "The New York Federal Reserve reported that its Empire State manufacturing survey improved to 15.9 in December from 7.8 in November, beating consensus forecasts of 9.5.",
+        "reason_en": "Stronger-than-expected manufacturing data and accelerating price pressures reinforced concerns over persistent inflation, supporting the U.S. dollar and pushing spot gold below the $3,700/oz mark to trade around $3,694.04.",
+        "time_en": "Tuesday, December 15, 2026, 09:10 EST"
+      },
+      "stage": "first",
+      "drafted_utc": "2026-12-15T14:10:13Z",
+      "drafted_vn": "2026-12-15 21:10"
+    },
+    {
       "id": "data-20261210-1330",
       "status": "published",
       "version": 1,
