@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-15",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Thị trường dự báo 85% khả năng Fed tăng lãi suất 25 điểm cơ bản vào tháng 1/2027",
+   "summary": "Sau quyết định chính sách tiền tệ mang định hướng thắt chặt của Fed vào tuần trước, thị trường tài chính đang định giá xác suất 85% Ngân hàng Trung ương Mỹ sẽ tiếp tục nâng lãi suất 0,25 điểm phần trăm trong cuộc họp tháng 1/2027, kèm theo kỳ vọng tăng tiếp vào tháng 3.",
+   "reason": "Kỳ vọng lãi suất cao hơn trong thời gian dài giúp củng cố đồng USD và gây áp lực giảm giá ngắn hạn lên vàng, do tài sản này không sinh lời. Về dài hạn, động thái này phản ánh cuộc chiến chống lạm phát chưa kết thúc.",
+   "source": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/15/china-economy-retail-sales-november.html"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 19:06 giờ VN",
+   "title_en": "Traders Price In 85% Probability of a January Rate Hike",
+   "summary_en": "Following last week's hawkish Fed decision, financial markets are assigning an 85% probability to another quarter-point rate hike at the Fed's January meeting, with expectations building for a further increase in March.",
+   "reason_en": "Higher rate expectations strengthen the U.S. dollar and pressure non-yielding gold in the near term, reflecting ongoing efforts by the central bank to tame inflation.",
+   "time_en": "Tuesday, December 15, 2026, 07:06 EST",
+   "source2": {
+    "name": "Introductory remarks by Vice Chair for Supervision Bowman at the Financial Stability Board virtual outreach event on the consultation report",
+    "name_en": "Introductory remarks by Vice Chair for Supervision Bowman at the Financial Stability Board virtual outreach event on the consultation report",
+    "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-15 19:06",
+   "slug": "2026-12-15-thi-truong-du-bao-85-kha-nang-fed-tang-lai-suat-25-diem-co",
+   "slug_en": "2026-12-15-traders-price-in-85-probability-of-a-january-rate-hike"
+  },
+  {
+   "date": "2026-12-15",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
