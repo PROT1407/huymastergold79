@@ -58,6 +58,62 @@
  "items": [
   {
    "date": "2026-12-16",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Phó Chủ tịch Fed Bowman: Lạm phát còn dai dẳng, quyết định tăng lãi suất quý trước là hợp lý",
+   "summary": "Phát biểu tại Hội nghị Thượng đỉnh CEO Yale ở New York, Phó Chủ tịch phụ trách giám sát của Fed Michelle Bowman nhắc lại quyết định tại kỳ họp FOMC tuần trước khi Ủy ban bỏ phiếu tăng biên độ mục tiêu lãi suất quỹ liên bang thêm 1/4 điểm phần trăm, đưa lên mức 4 đến 4-1/4 phần trăm. Bà cho biết thị trường lao động đã cải thiện so với năm ngoái nhưng lạm phát vẫn ở mức cao và dai dẳng hơn dự kiến, trong khi chi tiêu đầu tư liên quan đến trí tuệ nhân tạo (AI) và giá năng lượng cao tiếp tục duy trì áp lực giá cả. Quỹ SPDR Gold Trust nắm 1.028,74 tấn vàng tính đến ngày 15/12/2026, không đổi so với phiên trước (14/12/2026).",
+   "reason": "Ngắn hạn, lập trường mang tính thắt chặt và sự kiên quyết kiểm soát lạm phát của các quan chức Fed tiếp tục tạo áp lực điều chỉnh lên giá vàng giao ngay. Dài hạn, việc lãi suất duy trì ở vùng cao làm tăng chi phí cơ hội của việc nắm giữ tài sản không sinh lời như vàng, đồng thời phản ánh rủi ro chính sách thắt chặt kéo dài.",
+   "source": {
+    "name": "Speech by Vice Chair for Supervision Bowman on cross currents in the U.S. economy and outlook for monetary policy - Federal Reserve Board",
+    "name_en": "Speech by Vice Chair for Supervision Bowman on cross currents in the U.S. economy and outlook for monetary policy - Federal Reserve Board",
+    "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm"
+   },
+   "time_vn": "Thứ Tư 16/12/2026 22:35 giờ VN",
+   "title_en": "Fed Vice Chair Bowman: Inflation Remains Persistent, Supports Recent Rate Hike",
+   "summary_en": "Speaking at the Yale CEO Summit in New York, Federal Reserve Vice Chair for Supervision Michelle W. Bowman reviewed last week's FOMC decision to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent. She noted that while the labor market has improved since last year, inflation remains elevated and more persistent than expected, driven by AI investment spending and higher energy costs. SPDR Gold Trust (GLD) held 1,028.74 tonnes of gold as of 15/12/2026, unchanged from the previous session (14/12/2026).",
+   "reason_en": "In the short term, the Fed's firm anti-inflation stance and restrictive policy put downward pressure on spot gold prices. Over the long term, higher borrowing costs increase the opportunity cost of holding non-yielding assets like gold while signaling ongoing monetary tightening risks.",
+   "time_en": "Wednesday, December 16, 2026, 10:35 EST",
+   "source2": {
+    "name": "Spot gold trades at $3.646/oz as U.S. flash S&P Global composite PMI falls to 51.3 in December | Kitco News",
+    "name_en": "Spot gold trades at $3.646/oz as U.S. flash S&P Global composite PMI falls to 51.3 in December | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-16/spot-gold-trades-3646oz-us-flash-sp-global-composite-pmi-falls-513-december"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-16 22:35",
+   "slug": "2026-12-16-pho-chu-tich-fed-bowman-lam-phat-con-dai-dang-quyet-dinh",
+   "slug_en": "2026-12-16-fed-vice-chair-bowman-inflation-remains-persistent-supports"
+  },
+  {
+   "date": "2026-12-16",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Doanh số bán lẻ Mỹ tháng 12 đi ngang, cơ bản ổn định cho thấy sức mua tiêu dùng vững vàng",
+   "summary": "Bộ Thương mại Mỹ cho biết doanh số bán lẻ trong tháng 11 đi ngang ở mức 748,7 tỷ USD, khớp với dự báo của các nhà kinh tế. Doanh số tháng 10 được điều chỉnh tăng lên mức 0,3% từ mức 0,2% trước đó, trong khi tăng trưởng doanh số bán lẻ hàng năm chậm lại ở mức 6,2%. Tuy nhiên, doanh số trừ ô tô và xăng dầu tăng 0,7% trong tháng, cho thấy nhu cầu tiêu dùng cốt lõi thực tế vững chắc hơn con số tiêu đề.",
+   "reason": "Ngắn hạn, sức tiêu dùng dai dẳng củng cố lập trường giữ nguyên hoặc tăng tiếp lãi suất của Fed, gây bất lợi cho kim loại quý. Dài hạn, áp lực nợ công và chi phí vay cao tạo nền tảng cơ bản cho dòng tiền trú ẩn vào vàng.",
+   "source": {
+    "name": "Gold and silver prices slide as as markets digest mixed U.S. retail sales – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver prices slide as as markets digest mixed U.S. retail sales – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-16/gold-and-silver-prices-slide-markets-digest-mixed-us-retail-sales-kitco-am"
+   },
+   "time_vn": "Thứ Tư 16/12/2026 22:35 giờ VN",
+   "title_en": "U.S. Retail Sales Unchanged in November While Underlying Demand Holds Up",
+   "summary_en": "The U.S. Census Bureau reported that retail sales were virtually unchanged in November at $748.7 billion, matching economists' expectations. October's increase was revised higher to 0.3% from 0.2%, while annual retail sales growth slowed to 6.2%. However, retail sales excluding automobiles and gasoline increased 0.7% during the month, pointing to stronger underlying consumer demand.",
+   "reason_en": "In the short term, resilient consumer spending supports the Fed's tighter policy bias, acting as a headwind for precious metals. Long-term fiscal deficits and elevated borrowing costs preserve fundamental demand for gold.",
+   "time_en": "Wednesday, December 16, 2026, 10:35 EST",
+   "source2": {
+    "name": "Spot gold trades at $3.646/oz as U.S. flash S&P Global composite PMI falls to 51.3 in December | Kitco News",
+    "name_en": "Spot gold trades at $3.646/oz as U.S. flash S&P Global composite PMI falls to 51.3 in December | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-16/spot-gold-trades-3646oz-us-flash-sp-global-composite-pmi-falls-513-december"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-16 22:35",
+   "slug": "2026-12-16-doanh-so-ban-le-my-thang-12-di-ngang-co-ban-on-dinh-cho",
+   "slug_en": "2026-12-16-u-s-retail-sales-unchanged-in-november-while-underlying"
+  },
+  {
+   "date": "2026-12-16",
    "category": "Tương quan",
    "priority": 1,
    "impact": "trung lập",
