@@ -2,6 +2,48 @@
   "_ghi_chu": "Bản tóm tắt sau tin số liệu Mỹ (CPI, Nonfarm, PPI...) chờ anh duyệt trong h79-admin. Máy ghi status=pending; anh bấm Đăng → approved → workflow macro-data-draft thêm tin lên đầu data/macro-news.json rồi ghi published. Công tắc: features.json dataSummaryReview.",
   "items": [
     {
+      "id": "data-20261216-1330",
+      "status": "pending",
+      "version": 1,
+      "kind": "data",
+      "event": {
+        "time_utc": "2026-12-16T13:30:00Z",
+        "time_vn": "20:30 16/12 giờ VN",
+        "time_et": "8:30 AM ET Dec 16, 2026",
+        "titles": [
+          "Core Retail Sales m/m",
+          "Retail Sales m/m"
+        ]
+      },
+      "item": {
+        "date": "2026-12-16",
+        "category": "Vàng",
+        "priority": 1,
+        "impact": "giảm",
+        "title": "Doanh số bán lẻ Mỹ tháng 11 đi ngang, vàng chịu áp lực bán mạnh",
+        "summary": "Doanh số bán lẻ Mỹ trong tháng 11 không thay đổi so với tháng trước, sau khi tăng 0,3% đã điều chỉnh trong tháng 10, khớp với dự báo của thị trường. Tính theo năm, doanh số bán lẻ tăng 6,2%. Trong khi đó, doanh số bán lẻ lõi (loại trừ xe hơi) cũng đi ngang trong tháng trước nhưng tốt hơn dự báo của các chuyên gia vốn kỳ vọng giảm 0,1%. Giá vàng giao ngay giao dịch lần cuối ở mức 3.631 USD/oz, giảm gần 2% trong ngày.",
+        "reason": "Thị trường vàng không phản ứng quá nhiều với số liệu bán lẻ đi ngang nhưng chịu áp lực giảm mạnh do đồng USD duy trì đà tăng vững chắc và thiếu vắng lực cầu trú ẩn an toàn. Việc chi tiêu tiêu dùng chững lại trong khi sức mạnh của đồng bạc xanh đè nặng khiến kim loại quý tiếp tục vật lộn gần mức thấp nhất trong phiên.",
+        "source": {
+          "name": "Speech by Vice Chair for Supervision Bowman on cross currents in the U.S. economy and outlook for monetary policy - Federal Reserve Board",
+          "name_en": "Speech by Vice Chair for Supervision Bowman on cross currents in the U.S. economy and outlook for monetary policy - Federal Reserve Board",
+          "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm"
+        },
+        "time_vn": "Thứ Tư 16/12/2026 21:10 giờ VN",
+        "title_en": "US November Retail Sales Unchanged, Gold Sees Solid Selling Pressure",
+        "summary_en": "U.S. retail sales were unchanged in November following October’s revised increase of 0.3%, matching consensus forecasts. On an annual basis, retail sales increased 6.2%. Meanwhile, core retail sales were also unchanged last month, beating expectations of a 0.1% decline. Spot gold last traded at $3,631 an ounce, down nearly 2% on the day.",
+        "reason_en": "The gold market did not react much to muted retail sales numbers, struggling near session lows in the face of solid momentum in the U.S. dollar and a lack of safe-haven demand as consumer spending slowed.",
+        "time_en": "Wednesday, December 16, 2026, 09:10 EST",
+        "source2": {
+          "name": "Gold price sees solid selling pressure follow flat retail sales numbers | Kitco News",
+          "name_en": "Gold price sees solid selling pressure follow flat retail sales numbers | Kitco News",
+          "url": "https://www.kitco.com/news/article/2026-12-16/gold-price-sees-solid-selling-pressure-follow-flat-retail-sales-numbers"
+        }
+      },
+      "stage": "first",
+      "drafted_utc": "2026-12-16T14:10:11Z",
+      "drafted_vn": "2026-12-16 21:10"
+    },
+    {
       "id": "data-20261215-1330",
       "status": "pending",
       "version": 2,
