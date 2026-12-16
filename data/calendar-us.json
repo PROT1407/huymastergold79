@@ -5,9 +5,9 @@
   "url": "https://www.forexfactory.com/calendar",
   "feed": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
  },
- "updated_vn": "18:06 15/12/2026",
- "updated_utc": "2026-12-15T11:06:48Z",
- "has_actual": false,
+ "updated_vn": "13:52 16/12/2026",
+ "updated_utc": "2026-12-16T06:52:25Z",
+ "has_actual": true,
  "events": [
   {
    "title": "Core PPI m/m",
@@ -20,7 +20,8 @@
    "date_vn": "2026-12-15",
    "forecast": "0.2%",
    "previous": "0.3%",
-   "actual": ""
+   "actual": "0.4%",
+   "actual_src": "BLS"
   },
   {
    "title": "PPI m/m",
@@ -33,7 +34,8 @@
    "date_vn": "2026-12-15",
    "forecast": "-0.1%",
    "previous": "0.3%",
-   "actual": ""
+   "actual": "-0.1%",
+   "actual_src": "BLS"
   },
   {
    "title": "Core Retail Sales m/m",
