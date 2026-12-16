@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-16",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Thị trường chứng khoán Bắc Mỹ chìm trong sắc đỏ, cổ phiếu S&P 500 chạm đáy tháng 4",
+   "summary": "Chỉ số Dow Jones giảm 786,04 điểm tương đương 1,62% xuống 47.713,51 điểm, S&P 500 giảm 91,12 điểm tương đương 1,30% xuống 6.893,46 điểm (mức đóng cửa thấp nhất kể từ tháng 4). Nasdaq Composite mất 202,32 điểm tương đương 0,87% xuống 23.106,43 điểm.",
+   "reason": "Ngắn hạn, đợt bán tháo trên thị trường cổ phiếu buộc một số quỹ phải bán vàng để lấy thanh khoản, nhưng đồng thời làm gia tăng nhu cầu trú ẩn rủi ro. Dài hạn, bất ổn từ thị trường tài chính củng cố vai trò đa dạng hóa danh mục của kim loại quý.",
+   "source": {
+    "name": "Kitco Outlook 2027: Broken momentum, unbroken fundamentals | Kitco News",
+    "name_en": "Kitco Outlook 2027: Broken momentum, unbroken fundamentals | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/kitco-outlook-2027-broken-momentum-unbroken-fundamentals"
+   },
+   "time_vn": "Thứ Tư 16/12/2026 14:24 giờ VN",
+   "title_en": "North American equities slide, S&P 500 closes at lowest level since April",
+   "summary_en": "The Dow Jones Industrial Average fell 786.04 points, or 1.62%, to close at 47,713.51, while the S&P 500 declined 91.12 points, or 1.30%, to finish at 6,893.46, its lowest close since April.",
+   "reason_en": "Short term, equity sell-offs can force liquidity-driven sales of gold, while also highlighting safe-haven demand. Long term, market volatility reinforces gold's appeal as a portfolio diversifier.",
+   "time_en": "Wednesday, December 16, 2026, 02:24 EST",
+   "source2": {
+    "name": "Gold reclaims $3,700, silver gains nearly 2% as falling oil prices offset persistent inflation concerns – Kitco PM Report | Kitco News",
+    "name_en": "Gold reclaims $3,700, silver gains nearly 2% as falling oil prices offset persistent inflation concerns – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-reclaims-3700-silver-gains-nearly-2-falling-oil-prices-offset"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-16 14:24",
+   "slug": "2026-12-16-thi-truong-chung-khoan-bac-my-chim-trong-sac-do-co-phieu-s",
+   "slug_en": "2026-12-16-north-american-equities-slide-s-p-500-closes-at-lowest"
+  },
+  {
+   "date": "2026-12-16",
    "category": "Vàng",
    "priority": 1,
    "impact": "tăng",
