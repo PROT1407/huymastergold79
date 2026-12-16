@@ -4,7 +4,7 @@
     {
       "id": "data-20261216-1330",
       "status": "pending",
-      "version": 1,
+      "version": 2,
       "kind": "data",
       "event": {
         "time_utc": "2026-12-16T13:30:00Z",
@@ -20,28 +20,28 @@
         "category": "Vàng",
         "priority": 1,
         "impact": "giảm",
-        "title": "Doanh số bán lẻ Mỹ tháng 11 đi ngang, vàng chịu áp lực bán mạnh",
-        "summary": "Doanh số bán lẻ Mỹ trong tháng 11 không thay đổi so với tháng trước, sau khi tăng 0,3% đã điều chỉnh trong tháng 10, khớp với dự báo của thị trường. Tính theo năm, doanh số bán lẻ tăng 6,2%. Trong khi đó, doanh số bán lẻ lõi (loại trừ xe hơi) cũng đi ngang trong tháng trước nhưng tốt hơn dự báo của các chuyên gia vốn kỳ vọng giảm 0,1%. Giá vàng giao ngay giao dịch lần cuối ở mức 3.631 USD/oz, giảm gần 2% trong ngày.",
-        "reason": "Thị trường vàng không phản ứng quá nhiều với số liệu bán lẻ đi ngang nhưng chịu áp lực giảm mạnh do đồng USD duy trì đà tăng vững chắc và thiếu vắng lực cầu trú ẩn an toàn. Việc chi tiêu tiêu dùng chững lại trong khi sức mạnh của đồng bạc xanh đè nặng khiến kim loại quý tiếp tục vật lộn gần mức thấp nhất trong phiên.",
+        "title": "Doanh số bán lẻ Mỹ tháng 11 đi ngang ở 748,7 tỷ USD, vượt dự báo",
+        "summary": "Doanh số bán lẻ Mỹ trong tháng 11 đi ngang ở mức 748,7 tỷ USD, khớp với dự báo của giới kinh tế và tốt hơn kỳ vọng giảm 0,1%. Mức tăng của tháng 10 được điều chỉnh cao hơn lên 0,3% từ 0,2%, trong khi tăng trưởng doanh số bán lẻ theo năm chậm lại ở mức 6,2%. Tuy nhiên, doanh số bán lẻ không tính ô tô và xăng tăng 0,7% trong tháng, cho thấy nhu cầu tiêu dùng cơ bản vững chắc hơn nhiều so với con số tổng thể.",
+        "reason": "Sự kiên cường của tiêu dùng đi kèm lạm phát dai dẳng không làm thay đổi kỳ vọng Fed tiếp tục thắt chặt chính sách tiền tệ. Áp lực từ USD mạnh và kỳ vọng lãi suất cao đã đẩy giá vàng giao ngay giảm mạnh xuống vùng 3.643-3,646 USD/oz.",
         "source": {
-          "name": "Speech by Vice Chair for Supervision Bowman on cross currents in the U.S. economy and outlook for monetary policy - Federal Reserve Board",
-          "name_en": "Speech by Vice Chair for Supervision Bowman on cross currents in the U.S. economy and outlook for monetary policy - Federal Reserve Board",
-          "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm"
+          "name": "Gold and silver prices slide as as markets digest mixed U.S. retail sales – Kitco AM Report | Kitco News",
+          "name_en": "Gold and silver prices slide as as markets digest mixed U.S. retail sales – Kitco AM Report | Kitco News",
+          "url": "https://www.kitco.com/news/article/2026-12-16/gold-and-silver-prices-slide-markets-digest-mixed-us-retail-sales-kitco-am"
         },
-        "time_vn": "Thứ Tư 16/12/2026 21:10 giờ VN",
-        "title_en": "US November Retail Sales Unchanged, Gold Sees Solid Selling Pressure",
-        "summary_en": "U.S. retail sales were unchanged in November following October’s revised increase of 0.3%, matching consensus forecasts. On an annual basis, retail sales increased 6.2%. Meanwhile, core retail sales were also unchanged last month, beating expectations of a 0.1% decline. Spot gold last traded at $3,631 an ounce, down nearly 2% on the day.",
-        "reason_en": "The gold market did not react much to muted retail sales numbers, struggling near session lows in the face of solid momentum in the U.S. dollar and a lack of safe-haven demand as consumer spending slowed.",
-        "time_en": "Wednesday, December 16, 2026, 09:10 EST",
+        "time_vn": "Thứ Tư 16/12/2026 22:00 giờ VN",
+        "title_en": "U.S. Retail Sales Unchanged in November at $748.7 Billion",
+        "summary_en": "U.S. retail sales were virtually unchanged in November at $748.7 billion, in line with economists' expectations and beating forecasts of a 0.1% decline. October's increase was revised higher to 0.3% from 0.2%, while annual retail sales growth slowed to 6.2%. However, retail sales excluding automobiles and gasoline increased 0.7% during the month, pointing to considerably stronger underlying consumer demand.",
+        "reason_en": "The combination of resilient underlying consumer spending and persistent inflation pressures supports expectations for further monetary policy tightening. This dynamic, alongside a stronger U.S. dollar, weighed heavily on spot gold prices, pulling them lower toward $3,643-$3,646/oz.",
+        "time_en": "Wednesday, December 16, 2026, 10:00 EST",
         "source2": {
-          "name": "Gold price sees solid selling pressure follow flat retail sales numbers | Kitco News",
-          "name_en": "Gold price sees solid selling pressure follow flat retail sales numbers | Kitco News",
-          "url": "https://www.kitco.com/news/article/2026-12-16/gold-price-sees-solid-selling-pressure-follow-flat-retail-sales-numbers"
+          "name": "Spot gold trades at $3.646/oz as U.S. flash S&P Global composite PMI falls to 51.3 in December | Kitco News",
+          "name_en": "Spot gold trades at $3.646/oz as U.S. flash S&P Global composite PMI falls to 51.3 in December | Kitco News",
+          "url": "https://www.kitco.com/news/article/2026-12-16/spot-gold-trades-3646oz-us-flash-sp-global-composite-pmi-falls-513-december"
         }
       },
-      "stage": "first",
-      "drafted_utc": "2026-12-16T14:10:11Z",
-      "drafted_vn": "2026-12-16 21:10"
+      "stage": "refresh",
+      "drafted_utc": "2026-12-16T15:00:17Z",
+      "drafted_vn": "2026-12-16 22:00"
     },
     {
       "id": "data-20261215-1330",
