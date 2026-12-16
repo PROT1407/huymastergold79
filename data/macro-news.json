@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,29 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-15",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "PPI tháng 11: chỉ số chung giảm 0,1%, lạm phát lõi tăng 0,4%",
+   "summary": "Bộ Lao động Mỹ công bố chỉ số giá sản xuất tháng 11 giảm 0,1% theo tháng, khớp với kỳ vọng của thị trường và nối tiếp mức giảm 0,1% đã được điều chỉnh giảm trong tháng 10. Tính theo năm, lạm phát sản xuất đạt 5,7%. Sự sụt giảm của PPI chung chủ yếu đến từ việc giá năng lượng giảm 6,8%, trong đó chỉ số xăng lao dốc 15,6% và đóng góp hơn 80% vào mức giảm này; trong khi giá dịch vụ tiêu dùng cuối cùng tăng 0,5%. Tuy nhiên, chỉ số PPI lõi (loại bỏ thực phẩm và năng lượng) tăng 0,4% trong tháng, gấp đôi mức dự báo 0,2% của thị trường và đưa lạm phát PPI lõi hàng năm lên 4,9%.",
+   "reason": "Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm đã tăng lên quanh mức 4,875% sau khi số liệu lạm phát sản xuất được công bố. Dù lạm phát chung được hạ nhiệt nhờ giá năng lượng, áp lực từ lạm phát lõi nóng hơn dự kiến cho thấy sức ép giá cả vẫn bám rễ sâu, củng cố quan điểm duy trì chính sách thắt chặt tiền tệ của Cục Dự trữ Liên bang Mỹ (Fed).",
+   "source": {
+    "name": "Gold and silver prices rebound despite hotter-than-expected core PPI – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver prices rebound despite hotter-than-expected core PPI – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-15/gold-and-silver-prices-rebound-despite-hotter-expected-core-ppi-kitco-am"
+   },
+   "time_vn": "Thứ Ba 15/12/2026 23:19 giờ VN",
+   "title_en": "November PPI: Headline PPI Falls 0.1%, Core PPI Rises 0.4%",
+   "summary_en": "Labor Department reported that the headline Producer Price Index (PPI) fell 0.1% month-over-month in November, matching expectations following October's downwardly revised 0.1% decline. Annually, producer inflation eased to 5.7%. The headline drop was largely driven by a 6.8% decline in energy prices, including a 15.6% drop in gasoline prices accounting for over 80% of the decline, while final demand services rose 0.5%. However, core PPI, which excludes food and energy, increased 0.4% during the month, doubling consensus estimates for a 0.2% rise, bringing annual core producer inflation to 4.9%.",
+   "reason_en": "The yield on the benchmark 10-year U.S. Treasury note climbed to around 4.875% following the release. Although headline inflation cooled due to falling energy, hotter-than-expected core price pressures underscored persistent inflation, supporting the Federal Reserve's ongoing monetary policy tightening bias.",
+   "time_en": "Tuesday, December 15, 2026, 11:19 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-17 01:36",
+   "slug": "2026-12-15-ppi-thang-11-chi-so-chung-giam-0-1-lam-phat-loi-tang-0-4",
+   "slug_en": "2026-12-15-november-ppi-headline-ppi-falls-0-1-core-ppi-rises-0-4"
+  },
   {
    "date": "2026-12-16",
    "category": "Fed",

@@ -45,7 +45,7 @@
     },
     {
       "id": "data-20261215-1330",
-      "status": "approved",
+      "status": "published",
       "version": 2,
       "kind": "data",
       "event": {
@@ -79,7 +79,8 @@
       "stage": "refresh",
       "drafted_utc": "2026-12-15T16:19:28Z",
       "drafted_vn": "2026-12-15 23:19",
-      "edited": true
+      "edited": true,
+      "published_vn": "2026-12-17 01:36"
     },
     {
       "id": "data-20261210-1330",
