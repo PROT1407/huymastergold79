@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-18",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Thị trường dự báo Fed đạt đỉnh diều hâu; số liệu việc làm Mỹ khả quan",
+   "summary": "Số đơn xin trợ cấp thất nghiệp lần đầu của Mỹ giảm 14.000 xuống còn 181.000 trong tuần kết thúc ngày 12/12/2026, thấp hơn dự báo. Theo nhận định từ State Street, Cục Dự trữ Liên bang Mỹ (Fed) đã tiến tới đỉnh điểm của chu kỳ diều hâu trong mùa đông này, và thị trường tài chính bắt đầu kỳ vọng Fed có thể xem xét cắt giảm lãi suất vào giữa năm tới.",
+   "reason": "Ngắn hạn, dữ liệu việc làm mạnh hơn dự kiến có thể tạo áp lực điều chỉnh cho vàng. Dài hạn, kỳ vọng Fed hạ nhiệt lập trường thắt chặt sẽ mở đường cho vàng tiếp tục xu hướng đi lên trong các năm tới.",
+   "source": {
+    "name": "Gold can still push to $5,000 in 2027 after Fed hawkishness peaks – State Street | Kitco News",
+    "name_en": "Gold can still push to $5,000 in 2027 after Fed hawkishness peaks – State Street | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-17/gold-can-still-push-5000-2027-after-fed-hawkishness-peaks-state-street"
+   },
+   "time_vn": "Thứ Sáu 18/12/2026 02:49 giờ VN",
+   "title_en": "Markets price in peak Fed hawkishness as U.S. jobless claims fall",
+   "summary_en": "U.S. initial jobless claims fell by 14,000 to 181,000 for the week ending December 12, 2026, coming in below forecasts. According to State Street, the Federal Reserve is reaching peak hawkishness this winter, and financial markets are increasingly pricing in potential rate cuts by mid-next year.",
+   "reason_en": "In the short term, stronger employment data can pressure gold with minor pullbacks. Over the long term, expectations of a shifting Fed monetary stance support a bullish outlook for precious metals.",
+   "time_en": "Thursday, December 17, 2026, 14:49 EST",
+   "source2": {
+    "name": "Fed &#x27;loosened tremendously&#x27; the same week it raised rates, and inflation is &#x27;baked in the cake&#x27; – Steve Hanke | Kitco Ne",
+    "name_en": "Fed &#x27;loosened tremendously&#x27; the same week it raised rates, and inflation is &#x27;baked in the cake&#x27; – Steve Hanke | Kitco Ne",
+    "url": "https://www.kitco.com/news/article/2026-12-17/fed-loosened-tremendously-same-week-it-raised-rates-and-inflation-baked"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-18 02:49",
+   "slug": "2026-12-18-thi-truong-du-bao-fed-dat-dinh-dieu-hau-so-lieu-viec-lam-my",
+   "slug_en": "2026-12-18-markets-price-in-peak-fed-hawkishness-as-u-s-jobless-claims"
+  },
+  {
+   "date": "2026-12-18",
    "category": "Vàng",
    "priority": 1,
    "impact": "tăng",
