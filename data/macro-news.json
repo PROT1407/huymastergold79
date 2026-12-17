@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,136 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-18",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng trở lại nhờ lực mua bắt đáy và dữ liệu việc làm Mỹ tích cực",
+   "summary": "Giá vàng giao ngay (vàng giao ngay) giao dịch ở mức 3.667,40 USD/oz, tăng 10,50 USD tương ứng 0,29% khi lực mua bắt đáy quay lại sau nhịp giảm. Số liệu từ Bộ Lao động Mỹ cho thấy số đơn xin trợ cấp thất nghiệp lần đầu trong tuần kết thúc ngày 12/12 giảm xuống 181.000 đơn, thấp hơn dự báo. Quỹ SPDR Gold Trust nắm 1.028,74 tấn vàng tính đến ngày 16/12/2026, không đổi so với phiên trước (15/12/2026).",
+   "reason": "Việc số đơn xin trợ cấp thất nghiệp giảm mạnh cho thấy thị trường lao động Mỹ vẫn duy trì sự vững vàng, qua đó hỗ trợ tâm lý nhà đầu tư và đẩy giá vàng tiệm cận vùng 3.700 USD/oz trong ngắn hạn. Dài hạn, vàng tiếp tục được hỗ trợ bởi vai trò kênh trú ẩn trước các rủi ro vĩ mô.",
+   "source": {
+    "name": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-recover-bargain-hunters-return-crude-oil-and-equity-futures"
+   },
+   "time_vn": "Thứ Sáu 18/12/2026 00:56 giờ VN",
+   "title_en": "Gold and Silver Recover as Bargain Hunters Return and US Jobless Claims Decline",
+   "summary_en": "Spot gold last traded at $3,667.40 an ounce, up $10.50, or 0.29%, as bargain hunters returned following previous losses. Initial weekly jobless claims declined to 181,000 for the week ending December 12, coming in below economists' expectations. SPDR Gold Trust (GLD) held 1,028.74 tonnes of gold as of 16/12/2026, unchanged from the previous session (15/12/2026).",
+   "reason_en": "Strong labor market data provided initial support for gold prices as investors returned to buy the dip. Over the long term, gold remains supported by its safe-haven appeal amid ongoing macroeconomic uncertainties.",
+   "time_en": "Thursday, December 17, 2026, 12:56 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-18 00:56",
+   "slug": "2026-12-18-vang-bat-tang-tro-lai-nho-luc-mua-bat-day-va-du-lieu-viec",
+   "slug_en": "2026-12-18-gold-and-silver-recover-as-bargain-hunters-return-and-us"
+  },
+  {
+   "date": "2026-12-18",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Chính sách nới lỏng ngân hàng và rủi ro lạm phát theo chuyên gia Steve Hanke",
+   "summary": "Chuyên gia kinh tế Steve Hanke nhận định rằng các cơ quan quản lý ngân hàng Mỹ đã hạ yêu cầu vốn cấp 1 xuống 4,1% đối với các ngân hàng lớn và 7,9% đối với các ngân hàng nhỏ, khiến chính sách tiền tệ thực tế nới lỏng mạnh mẽ ngay trong tuần Fed tăng lãi suất.",
+   "reason": "Trong ngắn hạn, việc nới lỏng yêu cầu vốn ngân hàng thúc đẩy khả năng tạo tín dụng và dòng tiền. Dài hạn, lượng cung tiền gia tăng làm gia tăng rủi ro lạm phát, tạo động lực mạnh mẽ để nắm giữ vàng như một tài sản phòng thủ giá trị.",
+   "source": {
+    "name": "Fed &#x27;loosened tremendously&#x27; the same week it raised rates, and inflation is &#x27;baked in the cake&#x27; – Steve Hanke | Kitco Ne",
+    "name_en": "Fed &#x27;loosened tremendously&#x27; the same week it raised rates, and inflation is &#x27;baked in the cake&#x27; – Steve Hanke | Kitco Ne",
+    "url": "https://www.kitco.com/news/article/2026-12-17/fed-loosened-tremendously-same-week-it-raised-rates-and-inflation-baked"
+   },
+   "time_vn": "Thứ Sáu 18/12/2026 00:56 giờ VN",
+   "title_en": "Fed Loosened Tremendously Same Week It Raised Rates, Says Steve Hanke",
+   "summary_en": "Economist Steve Hanke noted that bank regulators finalized a rule lowering Tier 1 capital requirements by 4.1% for the largest banks and 7.9% for smaller ones, effectively loosening monetary policy the same week the Fed raised interest rates.",
+   "reason_en": "In the short term, lower capital requirements boost lending capacity and liquidity. Over the long term, increased money supply fuels inflation risks, reinforcing gold's appeal as a long-term inflation hedge.",
+   "time_en": "Thursday, December 17, 2026, 12:56 EST",
+   "source2": {
+    "name": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-recover-bargain-hunters-return-crude-oil-and-equity-futures"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-18 00:56",
+   "slug": "2026-12-18-chinh-sach-noi-long-ngan-hang-va-rui-ro-lam-phat-theo",
+   "slug_en": "2026-12-18-fed-loosened-tremendously-same-week-it-raised-rates-says"
+  },
+  {
+   "date": "2026-12-18",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "ECB tăng lãi suất thêm 25 điểm cơ bản trong bối cảnh lạm phát dai dẳng",
+   "summary": "Ngân hàng Trung ương Châu Âu đã quyết định nâng lãi suất cơ sở thêm 25 điểm cơ bản, đưa lãi suất cơ sở tiền gửi lên mức 2,75% nhằm kiềm chế áp lực lạm phát từ thị trường năng lượng.",
+   "reason": "Ngắn hạn, việc ECB tiếp tục thắt chặt chính sách gây áp lực lên giá vàng định bằng đồng Euro (Giá vàng giao ngay ở mức 3.441,34 EUR/oz, giảm 0,36%). Dài hạn, môi trường lãi suất cao toàn cầu phản ánh rủi ro lạm phát cấu trúc, hỗ trợ nhu cầu tích sản vàng.",
+   "source": {
+    "name": "Gold prices struggling against the euro after ECB raises interest rates | Kitco News",
+    "name_en": "Gold prices struggling against the euro after ECB raises interest rates | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-17/gold-prices-struggling-against-euro-after-ecb-raises-interest-rates"
+   },
+   "time_vn": "Thứ Sáu 18/12/2026 00:56 giờ VN",
+   "title_en": "ECB Raises Benchmark Deposit Facility Rate by 25 Basis Points to 2.75%",
+   "summary_en": "The European Central Bank raised its benchmark deposit facility rate by 25 basis points to 2.75% as policymakers continue to contend with persistent inflation pressures.",
+   "reason_en": "In the short term, ECB rate hikes create headwinds for gold priced in euros. Over the long term, persistent global inflation pressures sustain fundamental demand for precious metals.",
+   "time_en": "Thursday, December 17, 2026, 12:56 EST",
+   "source2": {
+    "name": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-recover-bargain-hunters-return-crude-oil-and-equity-futures"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-18 00:56",
+   "slug": "2026-12-18-ecb-tang-lai-suat-them-25-diem-co-ban-trong-boi-canh-lam",
+   "slug_en": "2026-12-18-ecb-raises-benchmark-deposit-facility-rate-by-25-basis"
+  },
+  {
+   "date": "2026-12-18",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Thị trường dầu mỏ biến động mạnh và lợi suất trái phiếu Mỹ duy trì ở mức cao",
+   "summary": "Dầu thô WTI giao dịch ở mức khoảng 81,15 USD/thùng và dầu Brent tiến sát mốc 90 USD/thùng do căng thẳng tại Trung Đông. Trong khi đó, lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm duy trì quanh mức 4,94%, còn chỉ số USD Index giao dịch quanh mốc 106,50.",
+   "reason": "Ngắn hạn, giá năng lượng tăng cao tạo áp lực lạm phát chi phí đẩy, trong khi lợi suất cao kìm hãm đà tăng của vàng. Dài hạn, rủi ro địa chính trị và lo ngại lạm phát năng lượng tiếp tục củng cố vai trò trú ẩn an toàn của kim loại quý.",
+   "source": {
+    "name": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-recover-bargain-hunters-return-crude-oil-and-equity-futures"
+   },
+   "time_vn": "Thứ Sáu 18/12/2026 00:56 giờ VN",
+   "title_en": "Nymex WTI Crude Oil Futures Trade Near $81.15 and 10-Year Treasury Yields Near 4.94%",
+   "summary_en": "Nymex WTI crude oil futures traded near $81.15 a barrel while Brent approached $90 amid Middle East tensions. The benchmark 10-year U.S. Treasury yield fetched around 4.94%, and the U.S. dollar index traded around 106.50.",
+   "reason_en": "Short-term energy price spikes and high yields create a tug-of-war for gold. Long-term geopolitical risks and energy inflation reinforce safe-haven demand.",
+   "time_en": "Thursday, December 17, 2026, 12:56 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-18 00:56",
+   "slug": "2026-12-18-thi-truong-dau-mo-bien-dong-manh-va-loi-suat-trai-phieu-my",
+   "slug_en": "2026-12-18-nymex-wti-crude-oil-futures-trade-near-81-15-and-10-year"
+  },
+  {
+   "date": "2026-12-18",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Quỹ SPDR Gold Trust giữ nguyên quy mô nắm giữ vàng",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.028,74 tấn vàng tính đến ngày 16/12/2026, không thay đổi so với phiên giao dịch trước đó ngày 15/12/2026.",
+   "reason": "Ngắn hạn, động thái đứng ngoài quan sát của quỹ lớn cho thấy dòng tiền lớn chưa có sự đột phá mạnh mẽ theo một chiều. Dài hạn, trạng thái nắm giữ ổn định ở mức cao trên 1.000 tấn khẳng định nền tảng neo đậu vững chắc của dòng vốn tổ chức đối với vàng.",
+   "source": {
+    "name": "Fed &#x27;loosened tremendously&#x27; the same week it raised rates, and inflation is &#x27;baked in the cake&#x27; – Steve Hanke | Kitco Ne",
+    "name_en": "Fed &#x27;loosened tremendously&#x27; the same week it raised rates, and inflation is &#x27;baked in the cake&#x27; – Steve Hanke | Kitco Ne",
+    "url": "https://www.kitco.com/news/article/2026-12-17/fed-loosened-tremendously-same-week-it-raised-rates-and-inflation-baked"
+   },
+   "time_vn": "Thứ Sáu 18/12/2026 00:56 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Unchanged at 1,028.74 Tonnes",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,028.74 tonnes of gold as of December 16, 2026, unchanged from the previous session on December 15, 2026.",
+   "reason_en": "In the short term, steady holdings indicate neutral positioning by major institutional funds. Over the long term, maintaining holdings above 1,000 tonnes underscores solid institutional backing for gold.",
+   "time_en": "Thursday, December 17, 2026, 12:56 EST",
+   "source2": {
+    "name": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver recover as bargain hunters return, crude oil and equity futures rally – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-17/gold-and-silver-recover-bargain-hunters-return-crude-oil-and-equity-futures"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-18 00:56",
+   "slug": "2026-12-18-quy-spdr-gold-trust-giu-nguyen-quy-mo-nam-giu-vang",
+   "slug_en": "2026-12-18-spdr-gold-trust-holdings-unchanged-at-1-028-74-tonnes"
+  },
   {
    "date": "2026-12-17",
    "category": "Vàng",
