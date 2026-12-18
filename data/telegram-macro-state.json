@@ -35,7 +35,12 @@
    "2026-12-18-ecb-tang-lai-suat-them-25-diem-co-ban-trong-boi-canh-lam",
    "2026-12-18-thi-truong-dau-mo-bien-dong-manh-va-loi-suat-trai-phieu-my",
    "2026-12-18-quy-spdr-gold-trust-giu-nguyen-quy-mo-nam-giu-vang",
-   "2026-12-18-thi-truong-du-bao-fed-dat-dinh-dieu-hau-so-lieu-viec-lam-my"
+   "2026-12-18-thi-truong-du-bao-fed-dat-dinh-dieu-hau-so-lieu-viec-lam-my",
+   "2026-12-19-vang-chiu-ap-luc-dieu-chinh-khi-dong-usd-bat-tang-va-ky",
+   "2026-12-19-quy-spdr-gold-trust-giam-luong-nam-giu-vang-trong-phien-gan",
+   "2026-12-19-loi-suat-trai-phieu-chinh-phu-my-ky-han-10-nam-duy-tri-on",
+   "2026-12-19-thi-truong-nang-luong-ghi-nhan-tuan-tang-gia-manh-bat-chap",
+   "2026-12-19-ngan-hang-nhat-ban-tang-lai-suat-co-ban-len-1-5"
   ],
   "boards": [
    "5890f28bd4371362",
@@ -50,8 +55,9 @@
    "2c96e93b113b642b",
    "1d099daeb58bcd81",
    "c383d06fcb08c6fb",
-   "23fb95ca5534f899"
+   "23fb95ca5534f899",
+   "0c6d9f596eb2ccbc"
   ],
-  "last_sent": "2026-12-17T19:49:46Z"
+  "last_sent": "2026-12-18T22:58:33Z"
  }
 }
