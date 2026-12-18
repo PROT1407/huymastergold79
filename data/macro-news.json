@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,146 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-19",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng chịu áp lực điều chỉnh khi đồng USD bật tăng và kỳ vọng lãi suất duy trì",
+   "summary": "Giá vàng giao ngay chốt phiên cuối tuần giao dịch quanh mức 3.656,90 USD/oz, ghi nhận mức giảm khoảng 2% trong tuần khi đồng USD chạm đỉnh 21 tháng và áp lực từ kỳ vọng Cục Dự trữ Liên bang Mỹ (Fed) tiếp tục tăng lãi suất đè nặng lên thị trường kim loại quý. Quỹ SPDR Gold Trust nắm 1.024,96 tấn vàng tính đến ngày 17/12/2026, giảm 3,78 tấn so với phiên trước (16/12/2026).",
+   "reason": "Ngắn hạn, sức mạnh của đồng USD và lập trường chính sách tiền tệ thắt chặt từ Fed tạo áp lực giảm giá, khiến vàng chưa thể giữ vững mốc hỗ trợ 3,700 USD/oz. Tuy nhiên, về dài hạn, nhu cầu trú ẩn an toàn trước những rủi ro địa chính trị và lực mua từ các ngân hàng trung ương vẫn đóng vai trò là bệ đỡ vững chắc cho kim loại quý.",
+   "source": {
+    "name": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+   },
+   "time_vn": "Thứ Bảy 19/12/2026 05:57 giờ VN",
+   "title_en": "Gold Slips Under USD Strength and Firm Rate Expectations",
+   "summary_en": "Spot gold traded around $3,656.90 an ounce, down about 2% for the week as the U.S. dollar hit a 21-month high and expectations for further Federal Reserve rate hikes weighed on the precious metal. SPDR Gold Trust (GLD) held 1,024.96 tonnes of gold as of 17/12/2026, down 3.78 tonnes from the previous session (16/12/2026).",
+   "reason_en": "In the short term, a firm U.S. dollar and a tightening Fed policy stance pressure gold, preventing it from holding above the $3,700 support. Long-term, safe-haven demand against geopolitical risks and central bank purchases continue to provide fundamental support.",
+   "time_en": "Friday, December 18, 2026, 17:57 EST",
+   "source2": {
+    "name": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "name_en": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-19 05:57",
+   "slug": "2026-12-19-vang-chiu-ap-luc-dieu-chinh-khi-dong-usd-bat-tang-va-ky",
+   "slug_en": "2026-12-19-gold-slips-under-usd-strength-and-firm-rate-expectations"
+  },
+  {
+   "date": "2026-12-19",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Quỹ SPDR Gold Trust giảm lượng nắm giữ vàng trong phiên gần nhất",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.024,96 tấn vàng tính đến ngày 17/12/2026, giảm 3,78 tấn so với phiên trước đó (16/12/2026).",
+   "reason": "Việc quỹ lớn giảm lượng nắm giữ phản ánh tâm lý thận trọng ngắn hạn của dòng vốn tổ chức trong bối cảnh đồng USD mạnh lên, gây áp lực điều chỉnh trực tiếp lên giá vàng.",
+   "source": {
+    "name": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+   },
+   "time_vn": "Thứ Bảy 19/12/2026 05:57 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Decrease in Latest Session",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,024.96 tonnes of gold as of December 17, 2026, down 3.78 tonnes from the previous session on December 16, 2026.",
+   "reason_en": "The reduction in holdings by the major ETF reflects short-term cautious sentiment among institutional capital amid a stronger U.S. dollar, adding downward pressure on gold prices.",
+   "time_en": "Friday, December 18, 2026, 17:57 EST",
+   "source2": {
+    "name": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "name_en": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-19 05:57",
+   "slug": "2026-12-19-quy-spdr-gold-trust-giam-luong-nam-giu-vang-trong-phien-gan",
+   "slug_en": "2026-12-19-spdr-gold-trust-holdings-decrease-in-latest-session"
+  },
+  {
+   "date": "2026-12-19",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm duy trì ổn định dưới mốc 4,987%",
+   "summary": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm dao động quanh ngưỡng 4,987% trong phiên giao dịch chiều, khép lại tuần thứ hai liên tiếp duy trì dưới mốc 5%.",
+   "reason": "Ngắn hạn, việc lợi suất trái phiếu được kìm hãm phần nào giúp hạn chế đà sụt giảm mạnh của vàng. Dài hạn, lợi suất neo ở mức cao tiếp tục làm tăng chi phí cơ hội khi nắm giữ tài sản không sinh lời như vàng.",
+   "source": {
+    "name": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+   },
+   "time_vn": "Thứ Bảy 19/12/2026 05:57 giờ VN",
+   "title_en": "U.S. 10-Year Treasury Yield Caps Below 5%",
+   "summary_en": "The yield on the benchmark 10-year U.S. Treasury note hovered around 4.987% in afternoon trading, capping its second consecutive week below 5%.",
+   "reason_en": "In the short term, capped bond yields help limit sharp losses for gold. Long-term, elevated yields continue to increase the opportunity cost of holding non-yielding assets.",
+   "time_en": "Friday, December 18, 2026, 17:57 EST",
+   "source2": {
+    "name": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "name_en": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-19 05:57",
+   "slug": "2026-12-19-loi-suat-trai-phieu-chinh-phu-my-ky-han-10-nam-duy-tri-on",
+   "slug_en": "2026-12-19-u-s-10-year-treasury-yield-caps-below-5"
+  },
+  {
+   "date": "2026-12-19",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Thị trường năng lượng ghi nhận tuần tăng giá mạnh bất chấp áp lực điều chỉnh cuối phiên",
+   "summary": "Dầu thô Nymex WTI chốt phiên ở mức 81,25 USD/thùng và dầu Brent ở mức 90,01 USD/thùng. Cả hai dầu chuẩn đều ghi nhận mức tăng hàng tuần vượt quá 5% sau khi chạm đáy 4 tháng vào đầu tuần.",
+   "reason": "Ngắn hạn, giá dầu hồi phục mạnh do rủi ro địa chính trị tại Trung Đông tạo ra rủi ro lạm phát. Dài hạn, rủi ro năng lượng có thể phức tạp hóa nỗ lực kiềm chế lạm phát của các ngân hàng trung ương, gián tiếp ảnh hưởng đến lộ trình lãi suất.",
+   "source": {
+    "name": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+   },
+   "time_vn": "Thứ Bảy 19/12/2026 05:57 giờ VN",
+   "title_en": "Crude Oil Registers Weekly Gains Despite Late-Session Pullback",
+   "summary_en": "Nymex WTI crude oil settled at $81.25 a barrel and Brent crude settled at $90.01 a barrel, with both major benchmarks registering weekly gains exceeding 5% after touching four-month lows earlier in the week.",
+   "reason_en": "In the short term, oil prices rebounded due to Middle East geopolitical risks threatening inflation. Long-term, energy risks complicate central bank inflation battles, indirectly impacting rate paths.",
+   "time_en": "Friday, December 18, 2026, 17:57 EST",
+   "source2": {
+    "name": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "name_en": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-19 05:57",
+   "slug": "2026-12-19-thi-truong-nang-luong-ghi-nhan-tuan-tang-gia-manh-bat-chap",
+   "slug_en": "2026-12-19-crude-oil-registers-weekly-gains-despite-late-session"
+  },
+  {
+   "date": "2026-12-19",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Ngân hàng Nhật Bản tăng lãi suất cơ bản lên 1,5%",
+   "summary": "Ngân hàng Trung ương Nhật Bản đã nâng lãi suất cơ bản thêm 25 điểm cơ bản lên 1,50% trong cuộc họp với tỷ lệ bỏ phiếu 7-2, đánh dấu mức cao nhất trong 31 năm qua.",
+   "reason": "Ngắn hạn, động thái thắt chặt từ BOJ tạo thêm biến động trên thị trường tiền tệ quốc tế và đồng yen. Dài hạn, xu hướng dịch chuyển chính sách toàn cầu làm gia tăng chi phí vốn, ảnh hưởng chung đến các tài sản trú ẩn.",
+   "source": {
+    "name": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+   },
+   "time_vn": "Thứ Bảy 19/12/2026 05:57 giờ VN",
+   "title_en": "Bank of Japan Hikes Benchmark Rate to 1.50%",
+   "summary_en": "The Bank of Japan raised its benchmark interest rate by 25 basis points to 1.50% in a 7-2 vote, marking its highest level in 31 years.",
+   "reason_en": "In the short term, BOJ tightening adds volatility to global currency markets. Long-term, shifting global monetary policies increase capital costs, affecting safe-haven assets.",
+   "time_en": "Friday, December 18, 2026, 17:57 EST",
+   "source2": {
+    "name": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "name_en": "Gold’s resilience faces another test as U.S. dollar hits 21-month high | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/golds-resilience-faces-another-test-us-dollar-hits-21-month-high"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-19 05:57",
+   "slug": "2026-12-19-ngan-hang-nhat-ban-tang-lai-suat-co-ban-len-1-5",
+   "slug_en": "2026-12-19-bank-of-japan-hikes-benchmark-rate-to-1-50"
+  },
   {
    "date": "2026-12-18",
    "category": "Vàng",
