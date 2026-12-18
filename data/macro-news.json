@@ -60,6 +60,34 @@
    "date": "2026-12-18",
    "category": "Vàng",
    "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng giảm xuống dưới 3.650 USD/oz khi tâm lý tiêu dùng Mỹ cải thiện và BOJ tăng lãi suất",
+   "summary": "Giá vàng giao ngay giảm xuống mức thấp trong phiên là 3.630,65 USD/oz, ghi nhận mức giảm 1,71% trong phiên sau khi dữ liệu khảo sát tâm lý tiêu dùng của Đại học Michigan trong tháng 12 đạt 56,4, cao hơn dự báo của các kinh tế gia ở mức 55,8. Kỳ vọng lạm phát trong 1 năm tới giảm từ 3,7% xuống 3,5%, trong khi kỳ vọng dài hạn giảm từ 3,3% xuống 3,2%. Bên cạnh đó, Ngân hàng Trung ương Nhật Bản đã tăng lãi suất thêm 25 điểm cơ bản lên 1,50%. Quỹ SPDR Gold Trust nắm giữ 1.024,96 tấn vàng tính đến ngày 17/12/2026, giảm 3,78 tấn so với phiên trước.",
+   "reason": "Trong ngắn hạn, dữ liệu tâm lý tiêu dùng tích cực hơn dự báo và việc Ngân hàng Trung ương Nhật Bản tăng lãi suất tạo áp lực điều chỉnh lên vàng, khiến giá giao ngay lùi về dưới mốc 3.650 USD/oz. Tuy nhiên, về dài hạn, việc kỳ vọng lạm phát neo ở mức cao và nhu cầu nắm giữ tài sản trú ẩn trước rủi ro địa chính trị vẫn duy trì nền hỗ trợ vững chắc cho kim loại quý.",
+   "source": {
+    "name": "Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop | Kitco News",
+    "name_en": "Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-price-slides-session-low-3630oz-after-final-consumer-sentiment-rises"
+   },
+   "time_vn": "Thứ Sáu 18/12/2026 22:25 giờ VN",
+   "title_en": "Gold Falls Below $3,650 as U.S. Consumer Sentiment Rises and BOJ Hikes Rates",
+   "summary_en": "Spot gold slid to a session low of $3,630.65 per ounce, down 1.71%, after the University of Michigan's final December consumer sentiment survey came in at 56.4, topping the 55.8 consensus forecast. Year-ahead inflation expectations edged down from 3.7% to 3.5%, while long-run expectations ticked down from 3.3% to 3.2%. Meanwhile, the Bank of Japan raised its benchmark interest rate by 25 basis points to 1.50%. SPDR Gold Trust (GLD) held 1,024.96 tonnes of gold as of December 17, 2026, down 3.78 tonnes from the previous session.",
+   "reason_en": "In the short term, better-than-expected consumer sentiment data and the Bank of Japan's rate hike exerted downward pressure on gold, pushing spot prices below the $3,650/oz threshold. Over the long term, however, lingering elevated inflation expectations and safe-haven demand against geopolitical risks continue to provide a solid structural floor for the precious metal.",
+   "time_en": "Friday, December 18, 2026, 10:25 EST",
+   "source2": {
+    "name": "Gold falls below $3,650, silver sheds 2.5% as Bank of Japan hikes rates, U.S. dollar firms – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,650, silver sheds 2.5% as Bank of Japan hikes rates, U.S. dollar firms – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-falls-below-3650-silver-sheds-25-bank-japan-hikes-rates-us-dollar"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-18 22:25",
+   "slug": "2026-12-18-vang-giam-xuong-duoi-3-650-usd-oz-khi-tam-ly-tieu-dung-my",
+   "slug_en": "2026-12-18-gold-falls-below-3-650-as-u-s-consumer-sentiment-rises-and"
+  },
+  {
+   "date": "2026-12-18",
+   "category": "Vàng",
+   "priority": 1,
    "impact": "tăng",
    "title": "Vàng bật tăng sát mốc 3.700 USD khi USD hạ nhiệt và lực bắt đáy quay lại",
    "summary": "Giá vàng giao ngay chốt phiên giao dịch ở mức 3.693,20 USD/oz, tăng 36,30 USD (tương đương 0,99%). Trong khi đó, quỹ SPDR Gold Trust nắm giữ 1.024,96 tấn vàng tính đến ngày 17/12/2026, giảm 3,78 tấn so với phiên trước. Theo Kitco (16:55 EST 17/12), xác suất CME FedWatch cho một lần tăng tháng 11 là 80%.",
