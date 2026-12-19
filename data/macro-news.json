@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,80 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-20",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng chịu áp lực khi đồng USD duy trì đà tăng và kỳ vọng lãi suất Fed đè nặng thị trường",
+   "summary": "Thị trường vàng ghi nhận tuần giao dịch nhiều biến động và đóng cửa với mức giảm khi giá dao động từ vùng 3.613 USD/oz lên đỉnh 3.747 USD/oz trước khi lùi về quanh mốc 3.656 USD/oz. Đồng USD duy trì sức mạnh và kỳ vọng Fed tiếp tục thắt chặt chính sách tiền tệ tiếp tục tạo áp lực lớn lên kim loại quý. Ngoài ra, quỹ SPDR Gold Trust nắm 1.024,96 tấn vàng tính đến ngày 17/12/2026, giảm 3,78 tấn so với phiên trước.",
+   "reason": "Ngắn hạn, đồng USD mạnh lên và kỳ vọng Fed giữ nguyên lập trường cứng rắn khiến vàng khó bứt phá qua vùng kháng cự quan trọng. Dài hạn, nhu cầu trú ẩn an toàn và lực mua từ các ngân hàng trung ương vẫn tạo nền hỗ trợ vững chắc cho kim loại quý.",
+   "source": {
+    "name": "Wall Street stampedes to the sidelines ahead of the holidays; Main Street perfectly balanced with PCE on deck | Kitco News",
+    "name_en": "Wall Street stampedes to the sidelines ahead of the holidays; Main Street perfectly balanced with PCE on deck | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/wall-street-stampedes-sidelines-ahead-holidays-main-street-perfectly"
+   },
+   "time_vn": "Chủ Nhật 20/12/2026 00:10 giờ VN",
+   "title_en": "Gold under pressure as the U.S. dollar maintains its rally and Fed rate expectations weigh on the market",
+   "summary_en": "Gold prices experienced a volatile week, retreating from a weekly high of $3,747.34 per ounce down to around $3,656.90 per ounce as persistent U.S. dollar strength and continued Federal Reserve tightening expectations weighed on the yellow metal. Meanwhile, SPDR Gold Trust held 1,024.96 tonnes of gold as of December 17, 2026, down 3.78 tonnes from the previous session.",
+   "reason_en": "In the short term, a firm U.S. dollar and hawkish Fed rate expectations cap gold's upside momentum. Over the long term, safe-haven demand and ongoing central bank purchases continue to provide solid fundamental support for the precious metal.",
+   "time_en": "Saturday, December 19, 2026, 12:10 EST",
+   "source2": {
+    "name": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-20 00:10",
+   "slug": "2026-12-20-vang-chiu-ap-luc-khi-dong-usd-duy-tri-da-tang-va-ky-vong",
+   "slug_en": "2026-12-20-gold-under-pressure-as-the-u-s-dollar-maintains-its-rally"
+  },
+  {
+   "date": "2026-12-20",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Ngân hàng Trung ương Nhật Bản tăng lãi suất 25 điểm cơ bản lên 1,5%",
+   "summary": "Ngân hàng Trung ương Nhật Bản đã quyết định nâng lãi suất chuẩn thêm 25 điểm cơ bản lên 1,50%, đánh dấu mức cao nhất trong 31 năm, với tỷ lệ bỏ phiếu đồng thuận 7-2.",
+   "reason": "Ngắn hạn, động thái thắt chặt của BOJ tác động đến các thị trường tiền tệ lớn và gián tiếp ảnh hưởng đến sức mạnh của đồng USD cũng như tâm lý giới đầu tư toàn cầu đối với tài sản không sinh lời như vàng.",
+   "source": {
+    "name": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+   },
+   "time_vn": "Chủ Nhật 20/12/2026 00:10 giờ VN",
+   "title_en": "Bank of Japan hikes interest rates by 25 basis points to 1.50%",
+   "summary_en": "The Bank of Japan raised its benchmark interest rate by 25 basis points to 1.50%, marking its highest level in 31 years, with policymakers voting 7-2 in favor of the increase.",
+   "reason_en": "In the short term, the BOJ's tightening move impacts major currency markets and indirectly influences the U.S. dollar's strength and broader market sentiment toward non-yielding assets like gold.",
+   "time_en": "Saturday, December 19, 2026, 12:10 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-20 00:10",
+   "slug": "2026-12-20-ngan-hang-trung-uong-nhat-ban-tang-lai-suat-25-diem-co-ban",
+   "slug_en": "2026-12-20-bank-of-japan-hikes-interest-rates-by-25-basis-points-to-1"
+  },
+  {
+   "date": "2026-12-20",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Tâm lý tiêu dùng Mỹ cải thiện trong tháng 12 trong khi kỳ vọng lạm phát hạ nhiệt",
+   "summary": "Báo cáo cuối cùng của Đại học Michigan cho thấy chỉ số tâm lý tiêu dùng Mỹ tháng 12 tăng lên mức 56,4. Kỳ vọng lạm phát trong một năm giảm xuống 3,5% từ mức 3,7% trong tháng 11, trong khi kỳ vọng lạm phát dài hạn giảm xuống 3,2%.",
+   "reason": "Ngắn hạn, dữ liệu tâm lý tiêu dùng tích cực thúc đẩy khẩu vị rủi ro trên thị trường chứng khoán, làm giảm nhu cầu nắm giữ tài sản an toàn và gây áp lực lên giá vàng.",
+   "source": {
+    "name": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver slide as U.S. dollar rebounds and Wall Street extends rally – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-18/gold-and-silver-slide-us-dollar-rebounds-and-wall-street-extends-rally"
+   },
+   "time_vn": "Chủ Nhật 20/12/2026 00:10 giờ VN",
+   "title_en": "U.S. consumer sentiment improves in December while inflation expectations decline",
+   "summary_en": "The University of Michigan's final Consumer Sentiment Index for December rose to 56.4. Consumers' one-year inflation expectations declined to 3.5% from 3.7% in November, while five-year inflation expectations eased to 3.2% from 3.3%.",
+   "reason_en": "In the short term, improving consumer sentiment boosts risk appetite in equity markets, reducing safe-haven demand and applying downward pressure on gold prices.",
+   "time_en": "Saturday, December 19, 2026, 12:10 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-20 00:10",
+   "slug": "2026-12-20-tam-ly-tieu-dung-my-cai-thien-trong-thang-12-trong-khi-ky",
+   "slug_en": "2026-12-20-u-s-consumer-sentiment-improves-in-december-while-inflation"
+  },
   {
    "date": "2026-12-19",
    "category": "Vàng",
