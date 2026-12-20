@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-20",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm biến động nhẹ, định hình dòng tiền đầu tư",
+   "summary": "",
+   "reason": "Lợi suất trái phiếu tăng nhẹ tạo thêm sức hút cho đồng USD và kênh thu nhập cố định, qua đó gây áp lực giảm nhẹ lên các tài sản không sinh lời như vàng trong ngắn hạn. Tuy nhiên, xu hướng dài hạn của lợi suất vẫn phụ thuộc lớn vào định hướng chính sách lãi suất tiếp theo của Cục Dự trữ Liên bang (Fed).",
+   "source": {
+    "name": "Why Is Roivant Sciences (ROIV) Joining The S&P 500 Such A Big Deal?",
+    "name_en": "Why Is Roivant Sciences (ROIV) Joining The S&P 500 Such A Big Deal?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-roivant-sciences-roiv-joining-010816895.html?.tsrc=rss"
+   },
+   "time_vn": "Chủ Nhật 20/12/2026 15:27 giờ VN",
+   "title_en": "10-Year U.S. Treasury Yield Edges Higher, Shaping Capital Flows",
+   "summary_en": "The 10-year U.S.",
+   "reason_en": "A slight rise in yields added appeal to the greenback and fixed-income channels, exerting mild short-term pressure on non-yielding assets like gold. However, the long-term trend of yields remains heavily dependent on the Fed's upcoming interest rate policy trajectory.",
+   "time_en": "Sunday, December 20, 2026, 03:27 EST",
+   "source2": {
+    "name": "A 55-year-old pulled his retirement fund from the market in 2022 — the cost of staying in cash is staggering",
+    "name_en": "A 55-year-old pulled his retirement fund from the market in 2022 — the cost of staying in cash is staggering",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/55-old-pulled-retirement-fund-193000021.html?.tsrc=rss"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-20 15:27",
+   "slug": "2026-12-20-loi-suat-trai-phieu-kho-bac-my-ky-han-10-nam-bien-dong-nhe",
+   "slug_en": "2026-12-20-10-year-u-s-treasury-yield-edges-higher-shaping-capital"
+  },
+  {
+   "date": "2026-12-20",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
