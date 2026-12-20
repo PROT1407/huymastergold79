@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-21",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Quỹ SPDR Gold Trust giảm nắm giữ vàng, phản ánh động thái chốt lời của dòng vốn lớn",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust báo cáo lượng vàng nắm giữ ở mức 1.024,96 tấn tính đến ngày 17/12/2026, ghi nhận mức giảm 3,78 tấn so với phiên trước đó ngày 16/12/2026.",
+   "reason": "Động thái rút bớt vốn của quỹ lớn trong ngắn hạn tạo thêm áp lực điều chỉnh cho giá vàng khi kim loại quý chịu sức ép từ lợi suất duy trì ở mức cao. Tuy nhiên, về dài hạn, quy mô nắm giữ trên 1.000 tấn cho thấy các quỹ lớn vẫn duy trì tỷ trọng phân bổ đáng kể để phòng ngừa rủi ro vĩ mô.",
+   "source": {
+    "name": "'Holiday lights after all': Wall Street eyes odds of a Santa Claus rally amid recent AI trade shakiness",
+    "name_en": "'Holiday lights after all': Wall Street eyes odds of a Santa Claus rally amid recent AI trade shakiness",
+    "url": "https://finance.yahoo.com/markets/article/holiday-lights-after-all-wall-street-eyes-odds-of-santa-claus-rally-amid-recent-ai-trade-shakiness-182942624.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 21/12/2026 02:25 giờ VN",
+   "title_en": "SPDR Gold Trust Reduces Holdings, Reflecting Profit-Taking by Big Capital",
+   "summary_en": "The world's largest gold ETF, SPDR Gold Trust (GLD), reported its gold holdings at 1,024.96 tonnes as of December 17, 2026, marking a decrease of 3.78 tonnes from the previous session on December 16, 2026.",
+   "reason_en": "Short-term capital outflows from major funds added corrective pressure on gold as it faced headwinds from elevated yields. Over the long term, holdings remaining above 1,000 tonnes indicate that large funds continue to maintain substantial allocations for macroeconomic hedging.",
+   "time_en": "Sunday, December 20, 2026, 14:25 EST",
+   "source2": {
+    "name": "5 Stocks Jim Cramer Changed His Mind About in 2026",
+    "name_en": "5 Stocks Jim Cramer Changed His Mind About in 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-jim-cramer-changed-164353832.html?.tsrc=rss"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-21 02:25",
+   "slug": "2026-12-21-quy-spdr-gold-trust-giam-nam-giu-vang-phan-anh-dong-thai",
+   "slug_en": "2026-12-21-spdr-gold-trust-reduces-holdings-reflecting-profit-taking"
+  },
+  {
+   "date": "2026-12-21",
    "category": "Lợi suất",
    "priority": 1,
    "impact": "giảm",
