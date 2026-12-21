@@ -58,6 +58,29 @@
  "items": [
   {
    "date": "2026-12-21",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Chứng khoán Mỹ ổn định, tâm lý thận trọng bao trùm trước dữ liệu lạm phát PCE",
+   "summary": "Hợp đồng tương lai chứng khoán Mỹ ít biến động vào tối Chủ nhật khi nhà đầu tư chờ đón chỉ số giá tiêu dùng cá nhân PCE tháng 11 - thước đo lạm phát ưa thích của Fed - được công bố vào thứ Tư.",
+   "reason": "Ngắn hạn, sự thận trọng này giúp duy trì dòng tiền trú ẩn an toàn vào vàng.",
+   "source": {
+    "name": "Wall St futures steady as investors weigh AI concerns, Fed outlook",
+    "name_en": "Wall St futures steady as investors weigh AI concerns, Fed outlook",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-futures-steady-investors-005812332.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 21/12/2026 08:36 giờ VN",
+   "title_en": "Wall Street futures steady as investors weigh AI concerns and upcoming PCE inflation data",
+   "summary_en": "U.S. stock futures were little changed on Sunday evening as investors awaited Wednesday's November personal consumption expenditures (PCE) price index, the Federal Reserve's preferred inflation gauge.",
+   "reason_en": "In the short term, this caution supports safe-haven flows into gold.",
+   "time_en": "Sunday, December 20, 2026, 20:36 EST",
+   "slot": "sang",
+   "published_vn": "2026-12-21 08:36",
+   "slug": "2026-12-21-chung-khoan-my-on-dinh-tam-ly-than-trong-bao-trum-truoc-du",
+   "slug_en": "2026-12-21-wall-street-futures-steady-as-investors-weigh-ai-concerns"
+  },
+  {
+   "date": "2026-12-21",
    "category": "Ngân hàng TW",
    "priority": 1,
    "impact": "giảm",
