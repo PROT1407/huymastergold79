@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-21",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng điều chỉnh nhẹ đầu tuần trong bối cảnh thị trường chờ đón đà tăng cuối năm",
+   "summary": "Cùng lúc, hợp đồng tương lai chỉ số chứng khoán Mỹ và thị trường châu Á có diễn biến tăng điểm khi giới đầu tư tìm kiếm tín hiệu cho đợt tăng giá truyền thống cuối năm. Quỹ SPDR Gold Trust nắm 1.039,20 tấn vàng tính đến ngày 18/12/2026, tăng 14,24 tấn so với phiên trước (17/12/2026).",
+   "reason": "Áp lực điều chỉnh ngắn hạn của vàng xuất hiện khi dòng tiền hướng đến thị trường chứng khoán trong kỳ nghỉ lễ Giáng sinh rút ngắn. Về dài hạn, vàng vẫn nhận được lực đỡ từ nhu cầu trú ẩn và các yếu tố vĩ mô toàn cầu.",
+   "source": {
+    "name": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
+    "name_en": "Stock market today: Dow, S&P 500, Nasdaq edge higher to kick off shortened Christmas trading week",
+    "url": "https://finance.yahoo.com/markets/article/stock-market-today-dow-sp-500-nasdaq-edge-higher-to-kick-off-shortened-christmas-trading-week-090000428.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 21/12/2026 16:14 giờ VN",
+   "title_en": "Gold edges lower to start the week amid year-end rally anticipation",
+   "summary_en": "Meanwhile, US stock futures and Asian markets ticked higher as investors looked for signs of a traditional year-end Santa Claus rally. SPDR Gold Trust (GLD) held 1,039.20 tonnes of gold as of 18/12/2026, up 14.24 tonnes from the previous session (17/12/2026).",
+   "reason_en": "Short-term downside pressure on gold emerged as capital rotated toward equities during the shortened Christmas trading week. Over the long term, gold continues to find support from safe-haven demand and global macroeconomic factors.",
+   "time_en": "Monday, December 21, 2026, 04:14 EST",
+   "source2": {
+    "name": "Asian stocks climb as Taiwan, South Korea lead gains; India slips",
+    "name_en": "Asian stocks climb as Taiwan, South Korea lead gains; India slips",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-21 16:14",
+   "slug": "2026-12-21-vang-dieu-chinh-nhe-dau-tuan-trong-boi-canh-thi-truong-cho",
+   "slug_en": "2026-12-21-gold-edges-lower-to-start-the-week-amid-year-end-rally"
+  },
+  {
+   "date": "2026-12-21",
    "category": "Fed",
    "priority": 1,
    "impact": "trung lập",
