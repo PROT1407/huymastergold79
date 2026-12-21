@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,85 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-22",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng điều chỉnh nhẹ khi lợi suất trái phiếu vượt 0,45% và thị trường chờ đợi dữ liệu PCE",
+   "summary": "Giá vàng giao ngay giao dịch quanh mức 3.640,30 USD/oz, giảm 16,60 USD (tương đương 0,45%), khi lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm vượt mốc 5% và thị trường chuẩn bị đón nhận dữ liệu lạm phát PCE vào thứ Tư. Quỹ SPDR Gold Trust nắm 1.039,20 tấn vàng tính đến ngày 18/12/2026, tăng 14,24 tấn so với phiên trước (17/12/2026).",
+   "reason": "Lợi suất vượt 5% và kỳ vọng chính sách tiền tệ thắt chặt từ Fed gây áp lực giảm ngắn hạn lên vàng. Về dài hạn, việc Fed hướng tới lộ trình tăng lãi suất thận trọng cùng nhu cầu từ ngân hàng trung ương vẫn tạo nền đỡ vững chắc.",
+   "source": {
+    "name": "Gold and silver prices ease as Treasury yields breach 5%, investors await PCE data – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver prices ease as Treasury yields breach 5%, investors await PCE data – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-21/gold-and-silver-prices-ease-treasury-yields-breach-5-investors-await-pce"
+   },
+   "time_vn": "Thứ Ba 22/12/2026 05:40 giờ VN",
+   "title_en": "Gold and silver prices ease as Treasury yields breach 5%, investors await PCE data",
+   "summary_en": "Spot gold traded at $3,640.30 an ounce, down $16.60 or 0.45%, as U.S. 10-year Treasury yields climbed back above 5% and investors prepared for Wednesday's PCE inflation release. SPDR Gold Trust (GLD) held 1,039.20 tonnes of gold as of 18/12/2026, up 14.24 tonnes from the previous session (17/12/2026).",
+   "reason_en": "Higher yields and tightening expectations pressure gold in the near term, while structural central bank demand and a measured Fed path support the metal over the long run.",
+   "time_en": "Monday, December 21, 2026, 17:40 EST",
+   "source2": {
+    "name": "Federal Reserve wants to wait, but markets and data could force January hike – Natixis’ Hodge | Kitco News",
+    "name_en": "Federal Reserve wants to wait, but markets and data could force January hike – Natixis’ Hodge | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-21/federal-reserve-wants-wait-markets-and-data-could-force-january-hike"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-22 05:40",
+   "slug": "2026-12-22-vang-dieu-chinh-nhe-khi-loi-suat-trai-phieu-vuot-0-45-va",
+   "slug_en": "2026-12-22-gold-and-silver-prices-ease-as-treasury-yields-breach-5"
+  },
+  {
+   "date": "2026-12-22",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Chủ tịch Fed Kevin Warsh tìm được tiếng nói chung trong kỳ họp tháng 12 nhưng rủi ro tăng lãi suất vẫn hiện hữu",
+   "summary": "Theo các chuyên gia kinh tế, Fed kỳ vọng đợt tăng lãi suất tháng 12 sẽ giúp họ có thêm thời gian trong quý đầu năm 2027, tuy nhiên dữ liệu lạm phát sắp tới có thể buộc ngân hàng trung ương phải hành động sớm vào tháng 1.",
+   "reason": "Kỳ vọng tăng lãi suất gây sức ép ngắn hạn lên các tài sản không sinh lời như vàng. Dài hạn, nếu Fed kết thúc sớm chu kỳ thắt chặt và chuyển sang nới lỏng, vàng sẽ phục hồi mạnh mẽ.",
+   "source": {
+    "name": "Federal Reserve wants to wait, but markets and data could force January hike – Natixis’ Hodge | Kitco News",
+    "name_en": "Federal Reserve wants to wait, but markets and data could force January hike – Natixis’ Hodge | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-21/federal-reserve-wants-wait-markets-and-data-could-force-january-hike"
+   },
+   "time_vn": "Thứ Ba 22/12/2026 05:40 giờ VN",
+   "title_en": "Federal Reserve wants to wait, but markets and data could force January hike – Natixis’ Hodge",
+   "summary_en": "According to economists, the Federal Reserve hopes December's hike buys time in early 2027, but upcoming inflation data and market pricing could force another rate increase in January.",
+   "reason_en": "Expectations of rate hikes pressure gold in the short term, whereas a future shift toward monetary easing will provide a supportive backdrop over the long term.",
+   "time_en": "Monday, December 21, 2026, 17:40 EST",
+   "slot": "sang",
+   "published_vn": "2026-12-22 05:40",
+   "slug": "2026-12-22-chu-tich-fed-kevin-warsh-tim-duoc-tieng-noi-chung-trong-ky",
+   "slug_en": "2026-12-22-federal-reserve-wants-to-wait-but-markets-and-data-could"
+  },
+  {
+   "date": "2026-12-22",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Quỹ SPDR Gold Trust báo cáo nắm giữ 1.039,20 tấn vàng",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.039,20 tấn vàng tính đến ngày 18/12/2026, ghi nhận mức tăng 14,24 tấn so với phiên trước đó ngày 17/12/2026.",
+   "reason": "Động thái gom hàng của quỹ lớn phản ánh dòng tiền tổ chức vẫn tìm đến vàng làm tài sản phòng thủ trong bối cảnh vĩ mô biến động ngắn hạn.",
+   "source": {
+    "name": "Gold will reach $4,500/oz, silver $54/oz by Q4 2027 as markets price in Fed easing – ING | Kitco News",
+    "name_en": "Gold will reach $4,500/oz, silver $54/oz by Q4 2027 as markets price in Fed easing – ING | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-21/gold-will-reach-4500oz-silver-54oz-q4-2027-markets-price-fed-easing-ing"
+   },
+   "time_vn": "Thứ Ba 22/12/2026 05:40 giờ VN",
+   "title_en": "SPDR Gold Trust holds 1,039.20 tonnes of gold",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,039.20 tonnes of gold as of December 18, 2026, an increase of 14.24 tonnes from the previous session on December 17, 2026.",
+   "reason_en": "Inflows into major gold ETFs reflect ongoing institutional demand for bullion as a defensive asset amid macroeconomic shifts.",
+   "time_en": "Monday, December 21, 2026, 17:40 EST",
+   "source2": {
+    "name": "Federal Reserve wants to wait, but markets and data could force January hike – Natixis’ Hodge | Kitco News",
+    "name_en": "Federal Reserve wants to wait, but markets and data could force January hike – Natixis’ Hodge | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-21/federal-reserve-wants-wait-markets-and-data-could-force-january-hike"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-22 05:40",
+   "slug": "2026-12-22-quy-spdr-gold-trust-bao-cao-nam-giu-1-039-20-tan-vang",
+   "slug_en": "2026-12-22-spdr-gold-trust-holds-1-039-20-tonnes-of-gold"
+  },
   {
    "date": "2026-12-21",
    "category": "Vàng",
