@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,108 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-23",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Chỉ số niềm tin tiêu dùng Mỹ tháng 12 sụt giảm mạnh, vàng giao ngay hồi phục nhẹ",
+   "summary": "Chỉ số Niềm tin Tiêu dùng do Conference Board công bố giảm xuống mức 92,2 trong tháng 12, thấp hơn nhiều so với dự báo đồng thuận của giới kinh tế ở mức 101,6 và mức điều chỉnh giảm 102,4 của tháng 11. Giá vàng giao ngay sau khi có dữ liệu đã thu hẹp đà giảm và lấy lại mốc 3.600 USD/oz, giao dịch quanh mức 3.610,14 USD/oz (giảm 0,20% trên biểu đồ ngày). Quỹ SPDR Gold Trust nắm 1.037,78 tấn vàng tính đến ngày 21/12/2026, giảm 1,42 tấn so với phiên trước (18/12/2026).",
+   "reason": "Dữ liệu niềm tin tiêu dùng suy yếu làm gia tăng lo ngại về động lực kinh tế Mỹ, giúp kim loại quý bật tăng ngắn hạn từ vùng đáy và thu hút lực mua bắt đáy. Tuy nhiên, về dài hạn, xu hướng chung vẫn chịu áp lực từ lợi suất trái phiếu cao.",
+   "source": {
+    "name": "Spot gold price reclaims $3,600/oz after Consumer Confidence falls to 92.2 | Kitco News",
+    "name_en": "Spot gold price reclaims $3,600/oz after Consumer Confidence falls to 92.2 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-22/spot-gold-price-reclaims-3600oz-after-consumer-confidence-falls-922"
+   },
+   "time_vn": "Thứ Tư 23/12/2026 02:24 giờ VN",
+   "title_en": "U.S. Consumer Confidence Drops in December as Spot Gold Reclaims $3,600",
+   "summary_en": "The Conference Board's Consumer Confidence Index fell to 92.2 in December, below the consensus forecast of 101.6 and November's downwardly revised 102.4 print. Spot gold pared earlier losses following the data release, reclaiming the $3,600 per ounce level and last trading at $3,610.14 per ounce for a 0.20% daily loss. SPDR Gold Trust (GLD) held 1,037.78 tonnes of gold as of 21/12/2026, down 1.42 tonnes from the previous session (18/12/2026).",
+   "reason_en": "Weaker consumer confidence data raised concerns over U.S. economic momentum, providing short-term relief and safe-haven support for precious metals. Over the longer term, however, elevated yields continue to weigh on the upside.",
+   "time_en": "Tuesday, December 22, 2026, 14:24 EST",
+   "source2": {
+    "name": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report | Kitco News",
+    "name_en": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-22/gold-breaks-below-3600-silver-sheds-25-treasury-yields-climb-fed-rate-hike"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-23 02:24",
+   "slug": "2026-12-23-chi-so-niem-tin-tieu-dung-my-thang-12-sut-giam-manh-vang",
+   "slug_en": "2026-12-23-u-s-consumer-confidence-drops-in-december-as-spot-gold"
+  },
+  {
+   "date": "2026-12-23",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất trái phiếu kho bạc Mỹ và kỳ vọng nâng lãi suất tiếp tục đè nặng lên kim loại quý",
+   "summary": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm duy trì ở mức quanh 5,03%, trong khi thị trường tiếp tục định giá khoảng 85% xác suất Cục Dự trữ Liên bang (Fed) sẽ tăng lãi suất thêm 0,25 điểm phần trăm tại cuộc họp tháng 1 trong bối cảnh lạm phát kỳ vọng 12 tháng vẫn neo ở mức 5,4%. Giá vàng giao ngay có lúc giảm xuống 3.580,10 USD/oz (giảm 37,60 USD, tương đương 1,04%).",
+   "reason": "Lợi suất trái phiếu cao làm tăng chi phí cơ hội khi nắm giữ tài sản không sinh lời như vàng, tạo áp lực giảm ngắn hạn. Về dài hạn, nếu áp lực lạm phát hạ nhiệt và Fed chuyển sang nới lỏng, vàng mới có dư địa bứt phá mạnh.",
+   "source": {
+    "name": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report | Kitco News",
+    "name_en": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-22/gold-breaks-below-3600-silver-sheds-25-treasury-yields-climb-fed-rate-hike"
+   },
+   "time_vn": "Thứ Tư 23/12/2026 02:24 giờ VN",
+   "title_en": "Treasury Yields and Rate Hike Expectations Weigh on Precious Metals",
+   "summary_en": "The yield on the benchmark 10-year U.S. Treasury note held near 5.03%, while markets continued to price in an approximately 85% probability of a quarter-point Fed rate hike in January as 12-month inflation expectations remained elevated at 5.4%. Spot gold traded down at $3,580.10 an ounce, a loss of $37.60 or 1.04%.",
+   "reason_en": "High Treasury yields increase the opportunity cost of holding non-yielding assets, creating near-term downward pressure. Long-term recovery depends on cooling inflation and eventual Fed easing.",
+   "time_en": "Tuesday, December 22, 2026, 14:24 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-23 02:24",
+   "slug": "2026-12-23-loi-suat-trai-phieu-kho-bac-my-va-ky-vong-nang-lai-suat",
+   "slug_en": "2026-12-23-treasury-yields-and-rate-hike-expectations-weigh-on"
+  },
+  {
+   "date": "2026-12-23",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Thị trường dầu mỏ giữ vững trước rủi ro địa chính trị Vùng Vịnh",
+   "summary": "Hợp đồng tương lai dầu thô Nymex WTI duy trì ổn định quanh mức 82,88 USD/thùng, trong khi dầu Brent tăng lên mức 92,04 USD/thùng do các rủi ro liên quan đến tuyến vận tải thương mại qua Vùng Vịnh.",
+   "reason": "Giá năng lượng neo cao duy trì rủi ro lạm phát chi phí đẩy, buộc Fed phải duy trì lập trường thắt chặt ngắn hạn, qua đó không hỗ trợ tích cực cho vàng. Về dài hạn, chi phí năng lượng cao thúc đẩy nhu cầu nắm giữ tài sản phòng ngừa lạm phát.",
+   "source": {
+    "name": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report | Kitco News",
+    "name_en": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-22/gold-breaks-below-3600-silver-sheds-25-treasury-yields-climb-fed-rate-hike"
+   },
+   "time_vn": "Thứ Tư 23/12/2026 02:24 giờ VN",
+   "title_en": "Crude Oil Prices Hold Firm Amid Persian Gulf Geopolitical Risks",
+   "summary_en": "Nymex WTI crude oil futures traded firmer around $82.88 a barrel, while Brent crude climbed to $92.04 a barrel amid ongoing commercial shipping risks in the Persian Gulf.",
+   "reason_en": "Sustained high energy prices reinforce cost-push inflation risks and keep the Fed hawkish in the short term, capping immediate gold gains, while providing long-term inflation-hedge appeal.",
+   "time_en": "Tuesday, December 22, 2026, 14:24 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-23 02:24",
+   "slug": "2026-12-23-thi-truong-dau-mo-giu-vung-truoc-rui-ro-dia-chinh-tri-vung",
+   "slug_en": "2026-12-23-crude-oil-prices-hold-firm-amid-persian-gulf-geopolitical"
+  },
+  {
+   "date": "2026-12-23",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Biến động quỹ SPDR Gold Trust: Cập nhật lượng vàng nắm giữ",
+   "summary": "Quỹ SPDR Gold Trust nắm giữ 1.037,78 tấn vàng tính đến ngày 21/12/2026, giảm 1,42 tấn so với phiên trước đó (18/12/2026).",
+   "reason": "Động thái rút bớt vốn nhẹ từ các quỹ tín thác lớn phản ánh tâm lý thận trọng ngắn hạn của nhà đầu tư trước thềm kỳ nghỉ lễ và các dữ liệu kinh tế quan trọng. Về dài hạn, nhu cầu từ ngân hàng trung ương và thị trường vật chất châu Á vẫn là bệ đỡ vững chắc cho vàng.",
+   "source": {
+    "name": "Spot gold price reclaims $3,600/oz after Consumer Confidence falls to 92.2 | Kitco News",
+    "name_en": "Spot gold price reclaims $3,600/oz after Consumer Confidence falls to 92.2 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-22/spot-gold-price-reclaims-3600oz-after-consumer-confidence-falls-922"
+   },
+   "time_vn": "Thứ Tư 23/12/2026 02:24 giờ VN",
+   "title_en": "SPDR Gold Trust (GLD) Holdings Update",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,037.78 tonnes of gold as of 21/12/2026, down 1.42 tonnes from the previous session (18/12/2026).",
+   "reason_en": "Slight outflows from major bullion ETFs reflect short-term investor caution ahead of holiday thin liquidity and key data releases, while structural central bank and physical demand provide underlying support.",
+   "time_en": "Tuesday, December 22, 2026, 14:24 EST",
+   "source2": {
+    "name": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report | Kitco News",
+    "name_en": "Gold breaks below $3,600, silver sheds 2.5% as Treasury yields climb, Fed rate hike bets persist – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-22/gold-breaks-below-3600-silver-sheds-25-treasury-yields-climb-fed-rate-hike"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-23 02:24",
+   "slug": "2026-12-23-bien-dong-quy-spdr-gold-trust-cap-nhat-luong-vang-nam-giu",
+   "slug_en": "2026-12-23-spdr-gold-trust-gld-holdings-update"
+  },
   {
    "date": "2026-12-22",
    "category": "Vàng",
