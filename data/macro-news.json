@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-23",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Dầu thô tăng mạnh hơn do lo ngại địa chính trị Trung Đông",
+   "summary": "Giá dầu WTI chốt phiên tăng 3,3% lên 84,34 USD/thùng và dầu Brent tăng 3,6% lên 93,90 USD/thùng sau các cuộc tấn công vào hoạt động vận tải biển tại khu vực Trung Đông.",
+   "reason": "Giá năng lượng tăng cao làm dấy lên lo ngại lạm phát bùng phát trở lại, tạo thêm lý do để Fed duy trì lập trường thắt chặt, qua đó gia tăng chi phí cơ hội khi nắm giữ tài sản không sinh lời như vàng.",
+   "source": {
+    "name": "Gold price breaks $3,635 support but holds key Fibonacci level | Kitco News",
+    "name_en": "Gold price breaks $3,635 support but holds key Fibonacci level | Kitco News",
+    "url": "https://www.kitco.com/opinion/2026-12-22/gold-price-breaks-3635-support-holds-key-fibonacci-level"
+   },
+   "time_vn": "Thứ Tư 23/12/2026 10:33 giờ VN",
+   "title_en": "Crude Oil Surges Over 3% Amid Middle East Geopolitical Concerns",
+   "summary_en": "WTI crude settled 3.3% higher at $84.34 a barrel, and Brent crude climbed 3.6% to $93.90 a barrel following attacks on shipping in the Middle East.",
+   "reason_en": "Surging energy prices heightened inflation concerns, giving the Fed further reason to maintain a tight stance and increasing the opportunity cost of holding non-yielding assets like gold.",
+   "time_en": "Tuesday, December 22, 2026, 22:33 EST",
+   "source2": {
+    "name": "Federal Reserve may hike 75 bps or hold steady in H1 2027 as conditions evolve while doves replace hawks on FOMC | Kitco News",
+    "name_en": "Federal Reserve may hike 75 bps or hold steady in H1 2027 as conditions evolve while doves replace hawks on FOMC | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-22/federal-reserve-may-hike-75-bps-or-hold-steady-h1-2027-conditions-evolve"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-23 10:33",
+   "slug": "2026-12-23-dau-tho-tang-manh-hon-do-lo-ngai-dia-chinh-tri-trung-dong",
+   "slug_en": "2026-12-23-crude-oil-surges-over-3-amid-middle-east-geopolitical"
+  },
+  {
+   "date": "2026-12-23",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
