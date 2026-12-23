@@ -61,6 +61,34 @@
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
+   "title": "Vàng rớt dưới 3.580 USD/oz khi dữ liệu GDP quý 3 và lạm phát PCE được công bố",
+   "summary": "Giá vàng giao ngay giao dịch ở mức 3.576,20 USD/oz, giảm 22,30 USD (tương đương 0,62%) khi thị trường tiêu hóa loạt dữ liệu kinh tế Mỹ cuối cùng trong năm. GDP quý 3 tăng trưởng ở mức 4,3%, trong khi chỉ số giá PCE cốt lõi tháng 11 tăng 0,2% trong tháng và tăng 3,4% so với cùng kỳ năm trước. Ngoài ra, đơn đặt hàng hàng hóa lâu bền tháng 11 giảm bất ngờ 1,6%, còn số đơn xin trợ cấp thất nghiệp ban đầu tuần kết thúc ngày 19/12 ở mức 181.000. Quỹ SPDR Gold Trust nắm 1.037,78 tấn vàng tính đến ngày 22/12/2026, không đổi so với phiên trước (21/12/2026).",
+   "reason": "Dữ liệu kinh tế vĩ mô cho thấy nền kinh tế Mỹ duy trì sự vững vàng và áp lực lạm phát cơ bản vẫn dai dẳng, qua đó củng cố kỳ vọng Cục Dự trữ Liên bang Mỹ (Fed) tiếp tục thắt chặt chính sách tiền tệ trong ngắn hạn, gây áp lực đè nặng lên giá vàng. Trong dài hạn, lạm phát cao và rủi ro từ nợ công vẫn giữ vai trò hỗ trợ nền giá của kim loại quý.",
+   "source": {
+    "name": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-falls-below-3580-silver-sheds-nearly-2-us-q3-gdp-holds-43-kitco-am"
+   },
+   "time_vn": "Thứ Tư 23/12/2026 22:05 giờ VN",
+   "title_en": "Gold falls below $3,580 as Q3 GDP and PCE inflation data released",
+   "summary_en": "Spot gold traded at $3,576.20 an ounce, down $22.30 or 0.62%, as markets digested the final major U.S. economic releases of the year. U.S. Q3 GDP expanded at an annualized rate of 4.3%, while core PCE inflation rose 0.2% in November and 3.4% year-over-year. Additionally, durable goods orders dropped 1.6% in November, and initial jobless claims held at 181,000 for the week ending December 19. SPDR Gold Trust (GLD) held 1,037.78 tonnes of gold as of 22/12/2026, unchanged from the previous session (21/12/2026).",
+   "reason_en": "Resilient economic data and persistent underlying inflation reinforce expectations for further Federal Reserve monetary policy tightening in the near term, weighing on gold prices. In the long term, elevated inflation and fiscal debt risks continue to support the precious metal's baseline value.",
+   "time_en": "Wednesday, December 23, 2026, 10:05 EST",
+   "source2": {
+    "name": "Gold price at $3,582/oz after U.S. durable goods surprise with -1.6% drop in November | Kitco News",
+    "name_en": "Gold price at $3,582/oz after U.S. durable goods surprise with -1.6% drop in November | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-3582oz-after-us-durable-goods-surprise-16-drop-november"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-23 22:05",
+   "slug": "2026-12-23-vang-rot-duoi-3-580-usd-oz-khi-du-lieu-gdp-quy-3-va-lam",
+   "slug_en": "2026-12-23-gold-falls-below-3-580-as-q3-gdp-and-pce-inflation-data"
+  },
+  {
+   "date": "2026-12-23",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
    "title": "Đơn hàng bền lâu tại Mỹ tháng 11 giảm 1,6%, giá vàng giao ngay lùi về vùng 3.582 USD/oz",
    "summary": "Bộ Thương mại Mỹ công bố đơn hàng bền lâu tháng 11 giảm 1,6%, kém hơn mức dự báo giảm 0,6% của các nhà kinh tế. Giá vàng giao ngay sụt giảm sau dữ liệu này, có lúc giao dịch ở mức 3.582,03 USD/oz. Quỹ SPDR Gold Trust nắm 1.037,78 tấn vàng tính đến ngày 22/12/2026, không đổi so với phiên trước (21/12/2026).",
    "reason": "Số liệu đơn hàng bền lâu sụt giảm mạnh hơn dự kiến phản ánh những rủi ro về kinh tế, tác động đa chiều tới vàng: ngắn hạn gây áp lực biến động do dòng tiền dịch chuyển, nhưng dài hạn vẫn duy trì nhu cầu trú ẩn trước bất ổn vĩ mô.",
