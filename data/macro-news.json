@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-23",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Đơn hàng bền lâu tại Mỹ tháng 11 giảm 1,6%, giá vàng giao ngay lùi về vùng 3.582 USD/oz",
+   "summary": "Bộ Thương mại Mỹ công bố đơn hàng bền lâu tháng 11 giảm 1,6%, kém hơn mức dự báo giảm 0,6% của các nhà kinh tế. Giá vàng giao ngay sụt giảm sau dữ liệu này, có lúc giao dịch ở mức 3.582,03 USD/oz. Quỹ SPDR Gold Trust nắm 1.037,78 tấn vàng tính đến ngày 22/12/2026, không đổi so với phiên trước (21/12/2026).",
+   "reason": "Số liệu đơn hàng bền lâu sụt giảm mạnh hơn dự kiến phản ánh những rủi ro về kinh tế, tác động đa chiều tới vàng: ngắn hạn gây áp lực biến động do dòng tiền dịch chuyển, nhưng dài hạn vẫn duy trì nhu cầu trú ẩn trước bất ổn vĩ mô.",
+   "source": {
+    "name": "Gold price at $3,582/oz after U.S. durable goods surprise with -1.6% drop in November | Kitco News",
+    "name_en": "Gold price at $3,582/oz after U.S. durable goods surprise with -1.6% drop in November | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-3582oz-after-us-durable-goods-surprise-16-drop-november"
+   },
+   "time_vn": "Thứ Tư 23/12/2026 21:20 giờ VN",
+   "title_en": "U.S. Durable Goods Orders Drop 1.6% in November, Spot Gold Slips to $3,582/oz",
+   "summary_en": "The U.S. Commerce Department announced that durable goods orders fell 1.6% in November, worse than the consensus forecast for a 0.6% decline. Spot gold dropped following the release, trading near $3,582.03 per ounce. SPDR Gold Trust (GLD) held 1,037.78 tonnes of gold as of 22/12/2026, unchanged from the previous session (21/12/2026).",
+   "reason_en": "Worse-than-expected durable goods data reflects economic headwinds, creating short-term volatility for gold while supporting its long-term safe-haven appeal against macroeconomic uncertainty.",
+   "time_en": "Wednesday, December 23, 2026, 09:20 EST",
+   "source2": {
+    "name": "Spot gold slips below $3,600/oz as U.S. Core PCE rises 0.2% in November, final GDP rises 4.3% in Q3 | Kitco News",
+    "name_en": "Spot gold slips below $3,600/oz as U.S. Core PCE rises 0.2% in November, final GDP rises 4.3% in Q3 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/spot-gold-slips-below-3600oz-us-core-pce-rises-02-november-final-gdp-rises"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-23 21:20",
+   "slug": "2026-12-23-don-hang-ben-lau-tai-my-thang-11-giam-1-6-gia-vang-giao",
+   "slug_en": "2026-12-23-u-s-durable-goods-orders-drop-1-6-in-november-spot-gold"
+  },
+  {
+   "date": "2026-12-23",
    "category": "Dầu mỏ",
    "priority": 1,
    "impact": "giảm",
