@@ -5,9 +5,9 @@
   "url": "https://www.forexfactory.com/calendar",
   "feed": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
  },
- "updated_vn": "12:50 21/12/2026",
- "updated_utc": "2026-12-21T05:50:35Z",
- "has_actual": false,
+ "updated_vn": "02:45 24/12/2026",
+ "updated_utc": "2026-12-23T19:45:38Z",
+ "has_actual": true,
  "events": [
   {
    "title": "Core PCE Price Index m/m",
@@ -20,7 +20,8 @@
    "date_vn": "2026-12-23",
    "forecast": "0.2%",
    "previous": "0.3%",
-   "actual": ""
+   "actual": "0.2%",
+   "actual_src": "BEA"
   },
   {
    "title": "Final GDP q/q",
