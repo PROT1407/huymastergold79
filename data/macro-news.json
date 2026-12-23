@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,131 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-24",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lạm phát PCE tháng 11 tăng cao hơn dự báo, lợi suất 10 năm vượt 5%",
+   "summary": "Bộ Thương mại Mỹ công bố chỉ số giá tiêu dùng cá nhân tháng 11 tăng 0,1% theo tháng và 3,8% so với cùng kỳ năm trước, vượt mức dự báo 3,7%. Trong khi đó, PCE lõi tăng 0,2% trong tháng và tăng 3,4% so với cùng kỳ, mức cao nhất trong 3 năm. Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm vượt mốc 5%, giao dịch quanh 5,021%. Quỹ SPDR Gold Trust nắm 1.037,78 tấn vàng tính đến ngày 22/12/2026, không đổi so với phiên trước (21/12/2026).",
+   "reason": "Lạm phát nóng hơn dự kiến và lợi suất trái phiếu duy trì ở mức cao gây áp lực đè nặng lên kim loại quý. Ngắn hạn, điều này làm suy yếu đà phục hồi của vàng khi chi phí cơ hội nắm giữ tài sản phi lợi tức tăng lên; dài hạn, áp lực lạm phát dai dẳng buộc Fed phải duy trì chính sách thắt chặt lâu hơn.",
+   "source": {
+    "name": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-falls-below-3580-silver-sheds-nearly-2-us-q3-gdp-holds-43-kitco-am"
+   },
+   "time_vn": "Thứ Năm 24/12/2026 02:04 giờ VN",
+   "title_en": "November PCE Inflation Tops Forecasts, 10-Year Yields Breach 5%",
+   "summary_en": "The U.S. Commerce Department reported that the personal consumption expenditures (PCE) price index increased 0.1% in November and 3.8% year-over-year, exceeding forecasts of 3.7%. Core PCE inflation rose 0.2% in November and 3.4% year-over-year, its highest annual rate in three years. Meanwhile, the 10-year U.S. Treasury yield breached 5%, trading around 5.021%. SPDR Gold Trust (GLD) held 1,037.78 tonnes of gold as of 22/12/2026, unchanged from the previous session (21/12/2026).",
+   "reason_en": "Hotter-than-expected inflation and elevated Treasury yields exert strong downward pressure on precious metals. In the short term, this dampens gold's recovery as the opportunity cost of holding non-yielding assets rises; in the long term, persistent price pressures force the Fed to maintain a tighter monetary stance.",
+   "time_en": "Wednesday, December 23, 2026, 14:04 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-24 02:04",
+   "slug": "2026-12-24-lam-phat-pce-thang-11-tang-cao-hon-du-bao-loi-suat-10-nam",
+   "slug_en": "2026-12-24-november-pce-inflation-tops-forecasts-10-year-yields-breach"
+  },
+  {
+   "date": "2026-12-24",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "GDP quý 3 của Mỹ giữ vững ở mức 4,3% và đơn đặt hàng bền vững giảm mạnh",
+   "summary": "Báo cáo lần ba của Bộ Thương mại cho thấy kinh tế Mỹ tăng trưởng ở mức 4,3% trong quý 3 theo tỷ lệ năm, đúng với dự báo và không đổi so với ước tính lần hai. Tuy nhiên, đơn đặt hàng hàng hóa bền vững trong tháng 11 bất ngờ giảm 1,6%, tồi tệ hơn nhiều so với mức giảm 0,6% theo dự báo của thị trường.",
+   "reason": "Sự tăng trưởng vững chắc của GDP củng cố quan điểm kinh tế còn khỏe mạnh để Fed tiếp tục thắt chặt, trong khi số liệu đơn đặt hàng bền vững suy yếu phản ánh những bất ổn tiềm ẩn trong sản xuất. Tác động ngắn hạn tạo biến động hai chiều, còn dài hạn củng cố lập trường điều hành lãi suất thận trọng của ngân hàng trung ương.",
+   "source": {
+    "name": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-falls-below-3580-silver-sheds-nearly-2-us-q3-gdp-holds-43-kitco-am"
+   },
+   "time_vn": "Thứ Năm 24/12/2026 02:04 giờ VN",
+   "title_en": "U.S. Q3 GDP Holds at 4.3% While Durable Goods Orders Drop Sharply",
+   "summary_en": "The Commerce Department's third estimate showed the U.S. economy expanded at an annualized rate of 4.3% in the third quarter, matching forecasts and unchanged from the second estimate. However, November durable goods orders unexpectedly fell 1.6%, much worse than the 0.6% decline anticipated by economists.",
+   "reason_en": "Solid GDP growth reinforces the view that the economy remains robust enough for continued Fed tightening, while weak durable goods orders reflect underlying manufacturing headwinds. In the short term, this creates mixed market reactions; in the long term, it supports a cautious central bank rate path.",
+   "time_en": "Wednesday, December 23, 2026, 14:04 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-24 02:04",
+   "slug": "2026-12-24-gdp-quy-3-cua-my-giu-vung-o-muc-4-3-va-don-dat-hang-ben",
+   "slug_en": "2026-12-24-u-s-q3-gdp-holds-at-4-3-while-durable-goods-orders-drop"
+  },
+  {
+   "date": "2026-12-24",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Doanh số bán nhà mới tháng 11 giảm 11,1% và số đơn xin trợ cấp thất nghiệp duy trì thấp",
+   "summary": "Doanh số bán nhà mới của Mỹ trong tháng 11 giảm 11,1%, gần gấp đôi mức giảm 5,8% được dự báo, đạt tốc độ chuẩn hóa hàng năm là 562.000 căn. Ở thị trường lao động, số đơn xin trợ cấp thất nghiệp lần đầu trong tuần kết thúc ngày 19/12 ở mức 181.000, thấp hơn mức dự báo 190.000.",
+   "reason": "Thị trường nhà ở chịu áp lực lớn từ mức lãi suất cao, trong khi thị trường lao động kiên cường tiếp tục củng cố khả năng chống chịu của nền kinh tế. Ngắn hạn, dữ liệu việc làm tốt hơn kỳ vọng gây sức ép giảm lên giá vàng; dài hạn, lĩnh vực nhà ở suy yếu có thể tạo rủi ro buộc Fed phải cân nhắc lại tốc độ tăng lãi suất.",
+   "source": {
+    "name": "Gold price dips to $3,574/oz as U.S. new home sales fall 11.1% in November | Kitco News",
+    "name_en": "Gold price dips to $3,574/oz as U.S. new home sales fall 11.1% in November | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-dips-3574oz-us-new-home-sales-fall-111-november"
+   },
+   "time_vn": "Thứ Năm 24/12/2026 02:04 giờ VN",
+   "title_en": "November New Home Sales Fall 11.1% While Jobless Claims Hold at 181k",
+   "summary_en": "U.S. new home sales fell 11.1% in November, nearly double the expected 5.8% decrease, reaching a seasonally adjusted annualized rate of 562,000 units. In the labor market, initial jobless claims for the week ending December 19 came in at 181,000, below the forecasted 190,000.",
+   "reason_en": "The housing sector faces heavy pressure from high interest rates, while a resilient labor market underscores ongoing economic endurance. In the short term, better-than-expected labor data puts downward pressure on gold; in the long term, a struggling housing market may pose risks that force the Fed to reconsider its rate pace.",
+   "time_en": "Wednesday, December 23, 2026, 14:04 EST",
+   "source2": {
+    "name": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-falls-below-3580-silver-sheds-nearly-2-us-q3-gdp-holds-43-kitco-am"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-24 02:04",
+   "slug": "2026-12-24-doanh-so-ban-nha-moi-thang-11-giam-11-1-va-so-don-xin-tro",
+   "slug_en": "2026-12-24-november-new-home-sales-fall-11-1-while-jobless-claims-hold"
+  },
+  {
+   "date": "2026-12-24",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Giá dầu giảm mạnh sau phát biểu của Tổng thống Trump về Iran",
+   "summary": "Giá dầu thô giảm mạnh hơn 3% trong phiên giao dịch sau khi Tổng thống Mỹ Donald Trump cho biết không có kế hoạch hành động quân sự ngay lập tức chống lại Iran, giúp xoa dịu phần nào lo ngại về nguồn cung năng lượng.",
+   "reason": "Giá dầu giảm giúp xoa dịu một phần tâm lý lo ngại về lạm phát chi phí đẩy trong ngắn hạn, làm giảm nhu cầu trú ẩn an toàn vào vàng. Dài hạn, rủi ro địa chính trị tại eo biển Hormuz vẫn tiềm ẩn có thể gây biến động bất ngờ cho thị trường năng lượng.",
+   "source": {
+    "name": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-falls-below-3580-silver-sheds-nearly-2-us-q3-gdp-holds-43-kitco-am"
+   },
+   "time_vn": "Thứ Năm 24/12/2026 02:04 giờ VN",
+   "title_en": "Crude Oil Prices Drop Sharply Following President Trump's Remarks on Iran",
+   "summary_en": "Crude oil prices tumbled more than 3% in early trading after U.S. President Donald Trump indicated there were no immediate plans for further military action against Iran, helping to ease energy supply concerns.",
+   "reason_en": "Falling oil prices help alleviate short-term cost-push inflation fears, reducing safe-haven demand for gold. In the long term, ongoing geopolitical risks in the Strait of Hormuz remain a potential source of volatility for energy markets.",
+   "time_en": "Wednesday, December 23, 2026, 14:04 EST",
+   "slot": "dem",
+   "published_vn": "2026-12-24 02:04",
+   "slug": "2026-12-24-gia-dau-giam-manh-sau-phat-bieu-cua-tong-thong-trump-ve-iran",
+   "slug_en": "2026-12-24-crude-oil-prices-drop-sharply-following-president-trump-s"
+  },
+  {
+   "date": "2026-12-24",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Quỹ SPDR Gold Trust giữ nguyên lượng nắm giữ vàng",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.037,78 tấn vàng tính đến ngày 22/12/2026, không đổi so với phiên trước ngày 21/12/2026.",
+   "reason": "Động thái đứng ngoài quan sát của dòng vốn lớn phản ánh sự thận trọng của nhà đầu tư trước các dữ liệu kinh tế vĩ mô quan trọng cuối năm. Ngắn hạn, việc không có dòng tiền rút ra hoặc bơm vào mạnh giúp giá vàng duy trì vùng nền hiện tại; dài hạn, xu hướng của các quỹ ETF tiếp tục là hàn lượng đo lường sức hút của tài sản này.",
+   "source": {
+    "name": "Gold price dips to $3,574/oz as U.S. new home sales fall 11.1% in November | Kitco News",
+    "name_en": "Gold price dips to $3,574/oz as U.S. new home sales fall 11.1% in November | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-dips-3574oz-us-new-home-sales-fall-111-november"
+   },
+   "time_vn": "Thứ Năm 24/12/2026 02:04 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Remain Unchanged",
+   "summary_en": "SPDR Gold Trust (GLD), the world's largest gold-backed ETF, held 1,037.78 tonnes of gold as of December 22, 2026, unchanged from the previous session on December 21, 2026.",
+   "reason_en": "The neutral stance of major institutional capital reflects investor caution ahead of key year-end macroeconomic data. In the short term, steady holdings help gold maintain its current base; in the long term, ETF flows remain a key gauge of asset appeal.",
+   "time_en": "Wednesday, December 23, 2026, 14:04 EST",
+   "source2": {
+    "name": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-falls-below-3580-silver-sheds-nearly-2-us-q3-gdp-holds-43-kitco-am"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-24 02:04",
+   "slug": "2026-12-24-quy-spdr-gold-trust-giu-nguyen-luong-nam-giu-vang",
+   "slug_en": "2026-12-24-spdr-gold-trust-holdings-remain-unchanged"
+  },
   {
    "date": "2026-12-23",
    "category": "Vàng",
