@@ -2,6 +2,43 @@
   "_ghi_chu": "Bản tóm tắt sau tin số liệu Mỹ (CPI, Nonfarm, PPI...) chờ anh duyệt trong h79-admin. Máy ghi status=pending; anh bấm Đăng → approved → workflow macro-data-draft thêm tin lên đầu data/macro-news.json rồi ghi published. Công tắc: features.json dataSummaryReview.",
   "items": [
     {
+      "id": "data-20261223-1330",
+      "status": "pending",
+      "version": 1,
+      "kind": "data",
+      "event": {
+        "time_utc": "2026-12-23T13:30:00Z",
+        "time_vn": "20:30 23/12 giờ VN",
+        "time_et": "8:30 AM ET Dec 23, 2026",
+        "titles": [
+          "Core PCE Price Index m/m",
+          "Final GDP q/q"
+        ]
+      },
+      "item": {
+        "date": "2026-12-23",
+        "category": "Vàng",
+        "priority": 1,
+        "impact": "giảm",
+        "title": "PCE tháng 11 tăng 0,2% và GDP quý 3 tăng 4,3%: Vàng giảm xuống dưới 3,6 USD/oz",
+        "summary": "Bộ Thương mại Mỹ công bố chỉ số giá PCE lõi tháng 11 tăng 0,2%, khớp với dự báo của giới phân tích và theo sau mức tăng 0,3% của tháng 10. Trong khi đó, lạm phát tiêu dùng tổng thể tăng 0,1% trong tháng, cũng đúng như kỳ vọng. Ở góc độ tăng trưởng kinh tế, báo cáo đọc lần cuối về GDP quý 3 cho thấy nền kinh tế Mỹ tăng trưởng 4,3% từ tháng 7 đến tháng 9, đúng với dự báo của các nhà kinh tế và tăng mạnh so với mức 2,2% của quý 2. Sau khi dữ liệu được công bố lúc 8:30 sáng ET ngày 23/12, giá vàng giao ngay đã rơi khỏi ngưỡng hỗ trợ và lùi xuống dưới mốc 3,6 USD/oz, giao dịch quanh mức 3.593,63 USD/oz.",
+        "reason": "Dữ liệu lạm phát PCE lõi đi đúng dự báo cùng đà tăng trưởng vững chắc của GDP quý 3 ở mức 4,3% đã duy trì áp lực từ kỳ vọng Cục Dự trữ Liên bang Mỹ (Fed) tiếp tục lộ trình thắt chặt tiền tệ. Phản ứng ngay sau tin, thị trường vàng rơi vào vùng tiêu cực, giá giao ngay thủng mốc 3,6 USD/oz và ghi nhận mức giảm phiên khoảng 0,14%, qua đó phản ánh chi phí cơ hội nắm giữ tài sản phi lợi suất như vàng vẫn ở mức cao.",
+        "source": {
+          "name": "Spot gold slips below $3,600/oz as U.S. Core PCE rises 0.2% in November, final GDP rises 4.3% in Q3 | Kitco News",
+          "name_en": "Spot gold slips below $3,600/oz as U.S. Core PCE rises 0.2% in November, final GDP rises 4.3% in Q3 | Kitco News",
+          "url": "https://www.kitco.com/news/article/2026-12-23/spot-gold-slips-below-3600oz-us-core-pce-rises-02-november-final-gdp-rises"
+        },
+        "time_vn": "Thứ Tư 23/12/2026 21:10 giờ VN",
+        "title_en": "November Core PCE Rises 0.2% and Q3 GDP Grows 4.3%: Spot Gold Slips Below $3,600/oz",
+        "summary_en": "The Bureau of Economic Analysis announced that November core PCE came in at 0.2% in line with the consensus forecast for a 0.2% increase, following October’s 0.3% print. Headline PCE rose 0.1% last month, matching expectations. Meanwhile, the final reading of Q3 GDP showed the economy grew 4.3%, in line with forecasts and up from 2.2% in Q2. ET release on December 23, spot gold slipped below the $3,600 support level, last trading at $3,593.63 per ounce.",
+        "reason_en": "In-line core PCE inflation and resilient Q3 GDP growth at 4.3% sustained pressure from expectations of Federal Reserve monetary tightening. Immediately following the release, the gold market slipped into negative territory, with spot prices dropping below $3,600 per ounce for a session loss of 0.14%, reflecting persistent opportunity costs for non-yielding assets.",
+        "time_en": "Wednesday, December 23, 2026, 09:10 EST"
+      },
+      "stage": "first",
+      "drafted_utc": "2026-12-23T14:10:14Z",
+      "drafted_vn": "2026-12-23 21:10"
+    },
+    {
       "id": "data-20261216-1330",
       "status": "pending",
       "version": 2,
