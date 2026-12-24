@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-25",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Giá dầu thô WTI và Brent giảm nhẹ trong phiên giao dịch cận Giáng sinh",
+   "summary": "Dầu thô WTI Nymex kết thúc ở mức 80,63 USD/thùng, giảm 0,81%, trong khi dầu Brent giao dịch ở mức khoảng 90,59 USD/thùng, giảm khoảng 0,1%.",
+   "reason": "Ngắn hạn: Việc giá dầu hạ nhiệt giúp giảm bớt phần nào áp lực lạm phát ngắn hạn và hỗ trợ tâm lý thị trường. Dài hạn: Cả hai loại dầu vẫn ghi nhận mức tăng hàng năm khoảng 40% trở lên, tiếp tục làm phức tạp thêm bài toán điều hành của các ngân hàng trung ương.",
+   "source": {
+    "name": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+   },
+   "time_vn": "Thứ Sáu 25/12/2026 06:40 giờ VN",
+   "title_en": "Crude Oil Prices Ease in Christmas Eve Trading",
+   "summary_en": "Nymex WTI crude oil futures finished at $80.63 a barrel, down 0.81%, while Brent crude traded near $90.59 a barrel, down approximately 0.1%.",
+   "reason_en": "Short-term: Cooling oil prices help alleviate short-term inflation pressures and support market sentiment. Long-term: Both benchmarks remain on track for yearly gains of 40% or more, complicating central bank policies.",
+   "time_en": "Thursday, December 24, 2026, 18:40 EST",
+   "source2": {
+    "name": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "name_en": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-25 06:40",
+   "slug": "2026-12-25-gia-dau-tho-wti-va-brent-giam-nhe-trong-phien-giao-dich-can",
+   "slug_en": "2026-12-25-crude-oil-prices-ease-in-christmas-eve-trading"
+  },
+  {
+   "date": "2026-12-25",
    "category": "Vàng",
    "priority": 1,
    "impact": "tăng",
