@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-24",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng khi đồng USD chững lại trước kỳ nghỉ lễ",
+   "summary": "Giá vàng giao ngay đứng ở mức 3.642,60 USD/oz, tăng 17,70 USD tương ứng 0,49%, trong khi bạc giao dịch ở mức 42,54 USD/oz, tăng 0,56 USD tương ứng 1,33% khi đồng USD chững lại đà tăng. Quỹ SPDR Gold Trust nắm 1.036,93 tấn vàng tính đến ngày 23/12/2026, giảm 0,85 tấn so với phiên trước (22/12/2026).",
+   "reason": "Ngắn hạn: Việc đồng USD suy yếu nhẹ và tâm lý tích cực trước kỳ nghỉ lễ Giáng sinh đã hỗ trợ lực mua kỹ thuật cho kim loại quý. Dài hạn: Áp lực từ kỳ vọng duy trì lãi suất cao vẫn hiện hữu, nhưng triển vọng lạm phát và nợ công tạo nền tảng cấu trúc cho vàng.",
+   "source": {
+    "name": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts"
+   },
+   "time_vn": "Thứ Năm 24/12/2026 22:57 giờ VN",
+   "title_en": "Gold and Silver Extend Gains as Dollar Eases Ahead of Christmas",
+   "summary_en": "Spot gold traded at $3,642.60 an ounce, up $17.70 or 0.49%, while silver traded at $42.540 an ounce, up $0.560 or 1.33% as the U.S. dollar rally stalled. SPDR Gold Trust (GLD) held 1,036.93 tonnes of gold as of 23/12/2026, down 0.85 tonnes from the previous session (22/12/2026).",
+   "reason_en": "Short-term: A softer dollar and holiday positioning provided immediate technical support for precious metals. Long-term: Persistent monetary pressures and structural debasement concerns continue to support gold.",
+   "time_en": "Thursday, December 24, 2026, 10:57 EST",
+   "source2": {
+    "name": "Stocks get Christmas lift from US-China trade truce, dollar firm | Kitco News",
+    "name_en": "Stocks get Christmas lift from US-China trade truce, dollar firm | Kitco News",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/stocks-get-christmas-lift-us-china-trade-truce-dollar-firm"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-24 22:57",
+   "slug": "2026-12-24-vang-bat-tang-khi-dong-usd-chung-lai-truoc-ky-nghi-le",
+   "slug_en": "2026-12-24-gold-and-silver-extend-gains-as-dollar-eases-ahead-of"
+  },
+  {
+   "date": "2026-12-24",
    "category": "Lợi suất",
    "priority": 1,
    "impact": "giảm",
