@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,118 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-25",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng phiên Giáng sinh nhờ đồng USD hạ nhiệt và thỏa thuận thương mại Mỹ - Trung",
+   "summary": "Giá vàng giao ngay đứng ở mức 3.642,60 USD/oz, tăng 17,70 USD tương ứng 0,49%. Trong tuần, giá vàng dao động từ vùng 3.574 USD đến đỉnh 3.593 USD trước khi phục hồi. Quỹ SPDR Gold Trust nắm giữ 1.036,93 tấn vàng tính đến ngày 23/12/2026, giảm 0,85 tấn so với phiên trước.",
+   "reason": "Đồng USD hạ nhiệt nhẹ và tâm lý thị trường được hỗ trợ bởi việc Mỹ - Trung gia hạn thỏa thuận thương mại giúp vàng nới đà tăng trong phiên giao dịch ngắn nghỉ lễ Giáng sinh. Ngắn hạn, vàng được hỗ trợ nhờ lực cầu bắt đáy; dài hạn vẫn chịu áp lực từ kỳ vọng Fed duy trì lãi suất cao.",
+   "source": {
+    "name": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts"
+   },
+   "time_vn": "Thứ Sáu 25/12/2026 01:51 giờ VN",
+   "title_en": "Gold Extends Gains on Easing Dollar and U.S.-China Trade Truce on Christmas Eve",
+   "summary_en": "Spot gold last traded at $3,642.60 an ounce, up $17.70, or 0.49%. SPDR Gold Trust held 1,036.93 tonnes of gold as of Dec 23, 2026, down 0.85 tonnes from the previous session.",
+   "reason_en": "Gold extended gains as the U.S. dollar eased and the U.S.-China trade truce extension lifted market sentiment. Short-term support came from bargain hunting, while medium-term upside faces headwinds from sticky Fed rate expectations.",
+   "time_en": "Thursday, December 24, 2026, 13:51 EST",
+   "source2": {
+    "name": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains | Kitco News",
+    "name_en": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains | Kitco News",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-25 01:51",
+   "slug": "2026-12-25-vang-bat-tang-phien-giang-sinh-nho-dong-usd-ha-nhiet-va",
+   "slug_en": "2026-12-25-gold-extends-gains-on-easing-dollar-and-u-s-china-trade"
+  },
+  {
+   "date": "2026-12-25",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất Trái phiếu Chính phủ Mỹ kỳ hạn 10 năm vượt mốc 5,04%",
+   "summary": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm đã leo lên mức 5,04%, ghi nhận mức cao nhất kể từ ngày 3/12.",
+   "reason": "Lợi suất trái phiếu cao làm tăng chi phí cơ hội của việc nắm giữ tài sản không sinh lời như vàng, tạo áp lực kìm hãm đà tăng trong ngắn hạn.",
+   "source": {
+    "name": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts"
+   },
+   "time_vn": "Thứ Sáu 25/12/2026 01:51 giờ VN",
+   "title_en": "U.S. 10-Year Treasury Yield Climbs Above 5%",
+   "summary_en": "The yield on the benchmark 10-year U.S. Treasury note has climbed to 5.04%, its highest level since December 3.",
+   "reason_en": "Higher Treasury yields increase the opportunity cost of holding non-yielding bullion, acting as a short-term headwind for gold prices.",
+   "time_en": "Thursday, December 24, 2026, 13:51 EST",
+   "source2": {
+    "name": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains | Kitco News",
+    "name_en": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains | Kitco News",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-25 01:51",
+   "slug": "2026-12-25-loi-suat-trai-phieu-chinh-phu-my-ky-han-10-nam-vuot-moc-5-04",
+   "slug_en": "2026-12-25-u-s-10-year-treasury-yield-climbs-above-5"
+  },
+  {
+   "date": "2026-12-25",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Chỉ số lạm phát PCE tháng 11 và GDP quý 3 củng cố kịch bản lãi suất của Fed",
+   "summary": "Chỉ số giá PCE tháng 11 tăng 0,1% theo tháng và 3,8% so với cùng kỳ, trong khi PCE lõi tăng 0,2% theo tháng và 3,4% so với cùng kỳ. GDP quý 3 tăng trưởng ở mức 4,3% theo năm. Đơn hàng bền vững giảm 1,6% trong tháng 11 và doanh số nhà mới giảm 11% xuống mức 562.000 căn.",
+   "reason": "Dữ liệu lạm phát và kinh tế mạnh mẽ củng cố dự báo Cục Dự trữ Liên bang Mỹ (Fed) có thể tiếp tục thận trọng hoặc thắt chặt, gây áp lực lên kim loại quý trong trung hạn.",
+   "source": {
+    "name": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts"
+   },
+   "time_vn": "Thứ Sáu 25/12/2026 01:51 giờ VN",
+   "title_en": "November PCE Inflation and Q3 GDP Reinforce Fed Rate Outlook",
+   "summary_en": "The November PCE price index increased 0.1% monthly and 3.8% year-over-year, while core PCE increased 0.2% monthly and 3.4% annually. Q3 GDP expanded at an annualized rate of 4.3%. Durable goods orders fell 1.6% in November, and new home sales dropped 11% to an annualized rate of 562,000 units.",
+   "reason_en": "Strong economic and inflation data support expectations that the Federal Reserve will maintain a restrictive policy stance, putting medium-term pressure on precious metals.",
+   "time_en": "Thursday, December 24, 2026, 13:51 EST",
+   "source2": {
+    "name": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains | Kitco News",
+    "name_en": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains | Kitco News",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-25 01:51",
+   "slug": "2026-12-25-chi-so-lam-phat-pce-thang-11-va-gdp-quy-3-cung-co-kich-ban",
+   "slug_en": "2026-12-25-november-pce-inflation-and-q3-gdp-reinforce-fed-rate-outlook"
+  },
+  {
+   "date": "2026-12-25",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Giá dầu ổn định khi rủi ro địa chính trị tại Trung Đông hạ nhiệt phần nào",
+   "summary": "Dầu thô WTI giao dịch quanh mức 81,12 USD/thùng, trong khi dầu Brent giao dịch gần mức 90,61 USD/thùng.",
+   "reason": "Giá dầu ổn định sau các tuyên bố ngoại giao giúp giảm bớt rủi ro nguồn cung tức thời, làm dịu áp lực lạm phát chi phí đẩy lên các ngân hàng trung ương.",
+   "source": {
+    "name": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts"
+   },
+   "time_vn": "Thứ Sáu 25/12/2026 01:51 giờ VN",
+   "title_en": "Crude Oil Prices Stabilize as Middle East Geopolitical Risks Ease",
+   "summary_en": "Nymex WTI crude oil futures traded around $81.12 a barrel, while Brent crude traded near $90.61 a barrel.",
+   "reason_en": "Stabilizing oil prices following easing geopolitical tensions help alleviate immediate cost-push inflation pressures on central banks.",
+   "time_en": "Thursday, December 24, 2026, 13:51 EST",
+   "source2": {
+    "name": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains | Kitco News",
+    "name_en": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains | Kitco News",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-25 01:51",
+   "slug": "2026-12-25-gia-dau-on-dinh-khi-rui-ro-dia-chinh-tri-tai-trung-dong-ha",
+   "slug_en": "2026-12-25-crude-oil-prices-stabilize-as-middle-east-geopolitical"
+  },
   {
    "date": "2026-12-24",
    "category": "Vàng",
