@@ -296,6 +296,9 @@ def run_draft(now=None, poster=None, waker=None, root=ROOT):
     if not feature_on(root):
         print(f'{FEATURE} is off: no draft')
         return 0
+    if not pub.render_auto_on(root):
+        print(pub.RENDER_PAUSE_MSG)
+        return 0
     calendar = read_json(root / 'data' / 'calendar-us.json', {})
     pend = read_json(root / PENDING, {'items': []})
     event, need = due_event(calendar, pend, now)
@@ -366,6 +369,9 @@ def kick(now=None, root=ROOT):
     and no draft run is active. Never calls Render itself."""
     now = now or utc_now()
     if not feature_on(root):
+        return 0
+    if not pub.render_auto_on(root):
+        print(pub.RENDER_PAUSE_MSG)
         return 0
     event, need = due_event(read_json(Path(root) / 'data' / 'calendar-us.json', {}), read_json(Path(root) / PENDING, {'items': []}), now)
     if not event:

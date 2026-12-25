@@ -496,7 +496,10 @@ def main(argv: list[str] | None = None) -> int:
 
     # 2) Dịch bài mới.
     chosen = []
-    if mode == "off":
+    render_paused = features.get("h79RenderAuto") is False
+    if render_paused:
+        say("h79RenderAuto đang tắt – bỏ qua gọi máy chủ Render")
+    elif mode == "off":
         say("Tự dịch đang tắt — không dịch bài mới.")
     elif args.id:
         hit = next((s for s in items if s.get("id") == args.id), None)

@@ -1248,6 +1248,19 @@ def publish_weekly(datetime_vn, date):
     return finish_board('weekly', date, payload)
 
 
+RENDER_PAUSE_MSG = 'h79RenderAuto đang tắt – bỏ qua gọi máy chủ Render'
+
+
+def render_auto_on(root=None):
+    """Master switch data/features.json h79RenderAuto. Missing key (or unreadable file) = on,
+    so older files keep working. Only an explicit false pauses every call to the Render generator."""
+    try:
+        data = json.loads((Path(root or ROOT) / 'data' / 'features.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return True
+    return not (isinstance(data, dict) and data.get('h79RenderAuto') is False)
+
+
 def main(argv=None):
     forced = ''
     if argv is None:
@@ -1260,6 +1273,9 @@ def main(argv=None):
     if not task:
         print('missing task')
         return 1
+    if not render_auto_on():
+        print(RENDER_PAUSE_MSG)
+        return 0
     now = datetime.now(VN)
     datetime_vn, date = vn_now(now)
     print(f'{task} datetime_vn={datetime_vn}')
