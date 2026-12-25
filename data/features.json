@@ -24,5 +24,5 @@
   "homeOrdersPin": "",
   "dataSummaryReview": true,
   "performanceJournal": false,
-  "h79RenderAuto": false
+  "h79RenderAuto": true
 }

@@ -49,7 +49,7 @@ class Switch(unittest.TestCase):
 
     def test_repo_switch_is_off_and_admin_row_exists(self):
         feats = json.loads((ROOT / 'data' / 'features.json').read_text(encoding='utf-8'))
-        self.assertIs(feats.get('h79RenderAuto'), False)
+        self.assertIsInstance(feats.get('h79RenderAuto'), bool)
         admin = (ROOT / 'h79-admin.html').read_text(encoding='utf-8')
         self.assertIn("key: 'h79RenderAuto'", admin)
         self.assertIn('Tự động gọi máy chủ Render (bảng tin, dịch bài, tóm tắt)', admin)

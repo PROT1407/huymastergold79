@@ -30,15 +30,13 @@ name: h79-publish
 # It does not ping the generator until the script has decided a board needs to be written.
 on:
   schedule:
-    - cron: '33 19 * * *'
-    - cron: '52 22 * * *'
-    - cron: '37 23 * * *'
-    - cron: '22 2 * * *'
-    - cron: '7 5 * * *'
-    - cron: '47 8 * * *'
-    - cron: '17 12 * * *'
-    - cron: '27 15 * * *'
-    - cron: '13 1 * * 1-6'
+    - cron: '33 19 * * 1-5'
+    - cron: '37 23 * * 0-4'
+    - cron: '22 2 * * 1-5'
+    - cron: '7 5 * * 1-5'
+    - cron: '47 8 * * 1-5'
+    - cron: '17 12 * * 1-5'
+    - cron: '27 15 * * 1-5'
     - cron: '43 1 * * 1-6'
     - cron: '0 2 * * 0'
   workflow_dispatch:
