@@ -20,7 +20,7 @@
         "category": "Vàng",
         "priority": 1,
         "impact": "giảm",
-        "title": "Lạm phát PCE tháng 11: Chỉ số chung tăng 0,1%, lạm phát tổng thể tăng 0,2%",
+        "title": "Lạm phát PCE tháng 11: Chỉ số chung tăng 0,1%, lạm phát lỏi tăng 0,2%",
         "summary": "Bộ Thương mại Mỹ công bố chỉ số giá tiêu dùng cá nhân tháng 11 tăng 0,1% theo tháng và 3,8% so với cùng kỳ năm trước, trong đó mức tăng theo tháng khớp kỳ vọng nhưng lạm phát chung theo năm vượt dự báo 3,7%. Chỉ số PCE lõi — loại trừ thực phẩm và năng lượng — tăng 0,2% trong tháng và tăng 3,4% so với cùng kỳ, nhấp nhô lên từ mức 3,3% trong tháng 10 và đạt mức cao nhất trong ba năm. Trong khi đó, GDP quý 3 được giữ nguyên ở mức tăng trưởng hàng năm 4,3%, và đơn hàng hóa bền tháng 11 giảm bất ngờ 1,6%.",
         "reason": "Áp lực lạm phát lõi duy trì ở mức cao và GDP vững chắc củng cố khả năng Cục Dự trữ Liên bang Mỹ (Fed) tiếp tục thắt chặt chính sách tiền tệ đầu năm 2027.",
         "source": {
@@ -41,7 +41,8 @@
       },
       "stage": "refresh",
       "drafted_utc": "2026-12-23T15:00:15Z",
-      "drafted_vn": "2026-12-23 22:00"
+      "drafted_vn": "2026-12-23 22:00",
+      "edited": true
     },
     {
       "id": "data-20261216-1330",
