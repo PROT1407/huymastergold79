@@ -22,5 +22,6 @@
   "xPostLang": "en",
   "homeOrdersSource": "auto",
   "homeOrdersPin": "",
-  "dataSummaryReview": true
+  "dataSummaryReview": true,
+  "performanceJournal": false
 }
