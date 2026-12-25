@@ -73,6 +73,15 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
 .b79 .ly ul{margin:2px 0 4px;padding-left:18px;font-size:.86rem}
 .b79 .ly li{margin:2px 0}
 .b79 .tools{color:var(--muted);font-size:.78rem;margin-top:6px}
+.b79 .flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+@media(max-width:760px){.b79 .flow-grid{grid-template-columns:1fr}}
+.b79 .flow-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.b79 .flow-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.b79 .flow-step{font-size:.74rem;font-weight:800;color:var(--gold);letter-spacing:.3px}
+.b79 .flow-title{font-weight:800;font-size:.9rem;margin:2px 0 4px}
+.b79 .flow-sum{color:var(--muted);font-size:.8rem;margin:0 0 6px}
+.b79 .flow-card ul{margin:0;padding-left:16px;font-size:.8rem}
+.b79 .flow-card li{margin:2px 0}
 </style>
 </head>
 <body>
@@ -97,7 +106,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
 <p class="note">Sau khi lưu, web cập nhật sau khoảng 1–2 phút (có khi lâu hơn một chút). “Xem thử” mở trang với chế độ xem thử: hiện tất cả mục, kể cả mục đang tắt.</p>
 
 <details class="box b79" id="bot79Arch">
-  <summary>Kiến trúc khung Bot 79 (7 lớp)</summary>
+  <summary>Kiến trúc Bot 79 (Đầu In → Tái định → Đầu Out &amp; 7 lớp)</summary>
   <div id="bot79ArchBody"><p class="meta">Đang tải sơ đồ…</p></div>
 </details>
 
@@ -672,6 +681,25 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       var rules = el('div', 'rules');
       d.principles.forEach(function (r, i) { rules.appendChild(el('div', 'rule', 'Nguyên tắc ' + (i + 1) + ': ' + r)); });
       body.appendChild(rules);
+    }
+    if (d.flow_stages && d.flow_stages.length) {
+      var fg = el('div', 'flow-grid');
+      d.flow_stages.forEach(function (st) {
+        var card = el('div', 'flow-card');
+        var top = el('div', 'flow-top');
+        top.appendChild(el('span', 'flow-step', st.step || ''));
+        top.appendChild(pill(st.status, st.status_label));
+        card.appendChild(top);
+        card.appendChild(el('div', 'flow-title', st.title || ''));
+        if (st.summary) card.appendChild(el('p', 'flow-sum', st.summary));
+        if (st.items && st.items.length) {
+          var ul = el('ul');
+          st.items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+          card.appendChild(ul);
+        }
+        fg.appendChild(card);
+      });
+      body.appendChild(fg);
     }
     if (d.status_legend) {
       var lg = el('div', 'legend');

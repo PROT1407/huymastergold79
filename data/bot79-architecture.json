@@ -1,9 +1,9 @@
 {
-  "updated_vn": "16:40 25/12/2026",
-  "title": "Kiến trúc khung Bot 79 (7 lớp)",
+  "updated_vn": "17:45 25/12/2026",
+  "title": "Kiến trúc Bot 79 (Đầu In → Tái định → Đầu Out & 7 lớp)",
   "mode": "Mô phỏng & Backtest (khóa tiền thật)",
   "principles": [
-    "Backtest nhiều năm trước; chạy mô phỏng đạt chuẩn mới xét đến tiền thật.",
+    "Backtest nhiều năm và tái định cuốn chiếu (zero look-ahead) trước; chạy mô phỏng đạt chuẩn mới xét đến tiền thật.",
     "AI điều phối, nhưng chương trình nền độc lập kiểm soát cứng vốn và dừng lỗ; tín hiệu hay AI không bao giờ được vượt qua lớp này."
   ],
   "status_legend": {
@@ -20,7 +20,8 @@
       "status_label": "Đã có lõi chạy thật",
       "built_items": [
         "Kho dữ liệu riêng đã có nến XAUUSD khung D1 từ 12/2016 đến 24/12/2026 (2.525 nến).",
-        "Đọc được file CSV xuất từ MT4, MT5, Dukascopy hoặc TradingView.",
+        "Cổng nạp chuẩn hóa đọc tự động CSV từ MT4, MT5, Dukascopy hoặc TradingView; tự lọc nến lỗi, loại trùng, báo khoảng trống và gắn nhãn phiên.",
+        "Cổng nạp sự kiện vĩ mô và sổ ghi nhật ký kiểm toán dữ liệu vào kho riêng.",
         "Đã chừa sẵn cổng nối nguồn giá trực tiếp (MT5 hoặc sàn) cho bước sau."
       ],
       "plug_in_next": [
@@ -69,9 +70,9 @@
       "status_label": "Đã có lõi chạy thật",
       "built_items": [
         "Bộ backtest nhiều năm đã chạy thật, có tính spread, phí, trượt giá và lãi kép.",
-        "Bộ lọc khung giờ và ngày giao dịch (cắm thêm được).",
-        "Bộ lọc spread tối đa.",
-        "Bộ lọc tránh giờ tin đỏ mạnh: đã chừa chỗ, chờ nối lịch tin."
+        "Động cơ tái định cuốn chiếu (Walk-Forward) kiểm chứng hành vi giá qua nhiều năm và chấm điểm độ lặp lại (0–100), tuyệt đối không nhìn trước tương lai.",
+        "Màn hình mô phỏng Replay từng cây nến trên TradingView Lightweight Charts kèm chế độ chiếu thử kịch bản nến kế tiếp.",
+        "Bộ lọc khung giờ, spread tối đa và gắn nhãn nến quanh giờ tin đỏ."
       ],
       "plug_in_next": [
         "Đặt khung giờ giao dịch thật và mức spread thật.",
@@ -183,6 +184,47 @@
       "stack_tools": [
         "Chỉ số kiểu QuantStats",
         "Python pandas"
+      ]
+    }
+  ],
+  "flow_stages": [
+    {
+      "id": "in",
+      "step": "1. ĐẦU IN",
+      "title": "Cổng nạp chuẩn hóa (3 cửa)",
+      "status": "ready",
+      "status_label": "Đã có lõi chạy thật",
+      "summary": "Tự động kiểm tra và làm sạch dữ liệu trước khi vào kho riêng, không cần sửa mã khi thêm dữ liệu mới.",
+      "items": [
+        "Cửa nến giá: nhận CSV từ MT4, MT5, TradingView, Dukascopy; tự chuẩn hóa UTC, loại trùng, lọc nến lỗi OHLC, phát hiện khoảng trống và gắn nhãn phiên (Á/Âu/Mỹ).",
+        "Cửa sự kiện vĩ mô: nạp lịch tin đỏ (Fed, CPI, Nonfarm...) và tự gắn nhãn trước/trong/sau tin cho từng cây nến.",
+        "Cửa bộ luật & rủi ro: nạp qua file cấu hình riêng, tự chặn các mức rủi ro vượt trần an toàn và khóa cứng lệnh tiền thật."
+      ]
+    },
+    {
+      "id": "middle",
+      "step": "2. KHỚP GIỮA",
+      "title": "Tái định cuốn chiếu & Sàng hành vi lặp lại",
+      "status": "ready",
+      "status_label": "Đã có lõi chạy thật",
+      "summary": "Tách chặt quá khứ để học và giai đoạn sau để kiểm chứng độc lập (chống học vẹt), giữ lại mẫu hành vi giá bền vững nhất.",
+      "items": [
+        "Trích xuất đặc trưng hành vi giá hoàn toàn nhân quả (tuyệt đối không nhìn trộm nến tương lai): thân/râu nến, quét thanh khoản, FVG, biến động ATR và trạng thái xu hướng.",
+        "Đã chạy kiểm thử cuốn chiếu 8 chặng trên 10 năm giá vàng XAUUSD D1 (2.525 nến), chấm điểm độ lặp lại (0–100) cho 74 trạng thái giá.",
+        "Lưu bộ nhớ mẫu hành vi đã kiểm chứng vào kho dữ liệu riêng để phục vụ chiếu kịch bản."
+      ]
+    },
+    {
+      "id": "out",
+      "step": "3. ĐẦU OUT",
+      "title": "Mô phỏng Replay quá khứ & Kịch bản tương lai",
+      "status": "ready",
+      "status_label": "Out 1 xong · Out 2 nền sẵn",
+      "summary": "Chạy từng cây nến một trên biểu đồ TradingView Lightweight Charts để kiểm chứng trực quan trước khi nối giá live.",
+      "items": [
+        "Out 1 (Replay quá khứ): nút Chạy/Tạm dừng/Đi từng nến/Tua tốc độ 1x–50x, hiện mũi tên lệnh, đường SL/TP, đường vốn và quyết định duyệt/chặn của Lớp 4.",
+        "Out 2 (Thử nghiệm chiếu kịch bản nến kế tiếp): tại cây nến đang dừng, chiếu Kịch bản A (chính + xác suất + vùng đích) và Kịch bản B (ngưỡng vô hiệu hóa) để bấm tiến từng nến đối chiếu thực tế.",
+        "Bước tiếp theo: nối nguồn nến live (Demo MT5) để chuyển Out 2 thành bản đồ kịch bản thời gian thực."
       ]
     }
   ]
