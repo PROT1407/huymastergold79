@@ -3,7 +3,7 @@
   "items": [
     {
       "id": "data-20261223-1330",
-      "status": "approved",
+      "status": "published",
       "version": 2,
       "kind": "data",
       "event": {
@@ -42,7 +42,8 @@
       "stage": "refresh",
       "drafted_utc": "2026-12-23T15:00:15Z",
       "drafted_vn": "2026-12-23 22:00",
-      "edited": true
+      "edited": true,
+      "published_vn": "2026-12-25 08:10"
     },
     {
       "id": "data-20261216-1330",

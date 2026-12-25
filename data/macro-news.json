@@ -57,6 +57,34 @@
  },
  "items": [
   {
+   "date": "2026-12-23",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lạm phát PCE tháng 11: Chỉ số chung tăng 0,1%, lạm phát lỏi tăng 0,2%",
+   "summary": "Bộ Thương mại Mỹ công bố chỉ số giá tiêu dùng cá nhân tháng 11 tăng 0,1% theo tháng và 3,8% so với cùng kỳ năm trước, trong đó mức tăng theo tháng khớp kỳ vọng nhưng lạm phát chung theo năm vượt dự báo 3,7%. Chỉ số PCE lõi — loại trừ thực phẩm và năng lượng — tăng 0,2% trong tháng và tăng 3,4% so với cùng kỳ, nhấp nhô lên từ mức 3,3% trong tháng 10 và đạt mức cao nhất trong ba năm. Trong khi đó, GDP quý 3 được giữ nguyên ở mức tăng trưởng hàng năm 4,3%, và đơn hàng hóa bền tháng 11 giảm bất ngờ 1,6%.",
+   "reason": "Áp lực lạm phát lõi duy trì ở mức cao và GDP vững chắc củng cố khả năng Cục Dự trữ Liên bang Mỹ (Fed) tiếp tục thắt chặt chính sách tiền tệ đầu năm 2027.",
+   "source": {
+    "name": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,580, silver sheds nearly 2% as U.S. Q3 GDP holds at 4.3% – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-falls-below-3580-silver-sheds-nearly-2-us-q3-gdp-holds-43-kitco-am"
+   },
+   "time_vn": "Thứ Tư 23/12/2026 22:00 giờ VN",
+   "title_en": "November PCE Inflation: Headline PCE Rose 0.1%, Core PCE Increased 0.2%",
+   "summary_en": "The Commerce Department reported that the personal consumption expenditures (PCE) price index increased 0.1% in November and 3.8% from a year earlier, with annual headline inflation exceeding economists' forecasts of 3.7%. Core PCE inflation increased 0.2% in November and 3.4% year-over-year, up from 3.3% in October and representing its highest annual rate in three years. Meanwhile, final Q3 GDP growth held at an annualized rate of 4.3%, and durable goods orders fell by a surprising 1.6% in November.",
+   "reason_en": "Persistent core inflation and resilient economic growth reinforce the case for further monetary policy tightening by the Federal Reserve in early 2027. Following the data release, spot gold prices dropped below $3,580 per ounce, while the U.S. dollar and Treasury yields reflected ongoing market adjustments.",
+   "time_en": "Wednesday, December 23, 2026, 10:00 EST",
+   "source2": {
+    "name": "Gold price at $3,582/oz after U.S. durable goods surprise with -1.6% drop in November | Kitco News",
+    "name_en": "Gold price at $3,582/oz after U.S. durable goods surprise with -1.6% drop in November | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-3582oz-after-us-durable-goods-surprise-16-drop-november"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-25 08:10",
+   "slug": "2026-12-23-lam-phat-pce-thang-11-chi-so-chung-tang-0-1-lam-phat-loi",
+   "slug_en": "2026-12-23-november-pce-inflation-headline-pce-rose-0-1-core-pce"
+  },
+  {
    "date": "2026-12-25",
    "category": "Dầu mỏ",
    "priority": 1,
