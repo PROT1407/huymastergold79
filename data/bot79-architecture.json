@@ -1,0 +1,189 @@
+{
+  "updated_vn": "16:40 25/12/2026",
+  "title": "Kiến trúc khung Bot 79 (7 lớp)",
+  "mode": "Mô phỏng & Backtest (khóa tiền thật)",
+  "principles": [
+    "Backtest nhiều năm trước; chạy mô phỏng đạt chuẩn mới xét đến tiền thật.",
+    "AI điều phối, nhưng chương trình nền độc lập kiểm soát cứng vốn và dừng lỗ; tín hiệu hay AI không bao giờ được vượt qua lớp này."
+  ],
+  "status_legend": {
+    "ready": "Xanh: Đã có lõi chạy thật",
+    "skeleton": "Vàng: Đã dựng khung, chờ lắp chi tiết",
+    "locked": "Xám/Đỏ: Khóa an toàn trước tiền thật"
+  },
+  "layers": [
+    {
+      "id": 1,
+      "title": "Lớp 1 · Nguồn dữ liệu giá",
+      "subtitle": "Lấy nến giá vàng lịch sử để kiểm thử, sau này nối thêm giá chạy trực tiếp.",
+      "status": "ready",
+      "status_label": "Đã có lõi chạy thật",
+      "built_items": [
+        "Kho dữ liệu riêng đã có nến XAUUSD khung D1 từ 12/2016 đến 24/12/2026 (2.525 nến).",
+        "Đọc được file CSV xuất từ MT4, MT5, Dukascopy hoặc TradingView.",
+        "Đã chừa sẵn cổng nối nguồn giá trực tiếp (MT5 hoặc sàn) cho bước sau."
+      ],
+      "plug_in_next": [
+        "Nạp thêm dữ liệu khung nhỏ M15, H1, H4.",
+        "Nối nguồn giá trực tiếp khi sang bước chạy mô phỏng trên tài khoản demo."
+      ],
+      "user_to_prepare": [
+        "Nếu muốn kiểm thử khung nhỏ hơn D1: file CSV giá vàng XAUUSD khung M15, H1, H4 (và D1 nếu có bản của sàn anh dùng), xuất từ MT5, TradingView hoặc Dukascopy.",
+        "Cho em biết anh muốn Bot 79 chạy chính ở khung nào."
+      ],
+      "stack_tools": [
+        "Kho dữ liệu DuckDB",
+        "Python pandas",
+        "CSV MT4/MT5/Dukascopy/TradingView"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Lớp 2 · Bộ tạo tín hiệu (riêng tư)",
+      "subtitle": "Nơi đặt bộ quy tắc vào lệnh, thoát lệnh của Bot 79. Chỉ nằm trên máy riêng.",
+      "status": "skeleton",
+      "status_label": "Đã dựng khung, chờ lắp chi tiết",
+      "built_items": [
+        "Khung tín hiệu chuẩn: thời điểm, mã, khung giờ, hướng MUA/BÁN, giá vào, dừng lỗ, chốt lời, độ tin cậy.",
+        "Cơ chế cắm thêm chiến lược: thả bộ quy tắc mới vào là chạy được, không phải sửa các lớp khác.",
+        "Đang dùng một chiến lược mẫu trung tính chỉ để kiểm tra máy chạy thông suốt."
+      ],
+      "plug_in_next": [
+        "Lắp bộ quy tắc thật của Bot 79 khi anh sẵn sàng.",
+        "So sánh kết quả bộ quy tắc thật với chiến lược mẫu."
+      ],
+      "user_to_prepare": [
+        "Bộ quy tắc vào lệnh, thoát lệnh và điều kiện lọc bí mật của Bot 79, khi anh sẵn sàng (gửi riêng cho em, không đưa lên web).",
+        "Có thể ghi thành file CSV hoặc văn bản: điều kiện MUA, điều kiện BÁN, cách đặt dừng lỗ, cách chốt lời."
+      ],
+      "stack_tools": [
+        "Python",
+        "TA-Lib"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Lớp 3 · Backtest và bộ lọc điều kiện",
+      "subtitle": "Kiểm thử nhiều năm, rồi lọc tín hiệu theo giờ giao dịch, spread và tin đỏ.",
+      "status": "ready",
+      "status_label": "Đã có lõi chạy thật",
+      "built_items": [
+        "Bộ backtest nhiều năm đã chạy thật, có tính spread, phí, trượt giá và lãi kép.",
+        "Bộ lọc khung giờ và ngày giao dịch (cắm thêm được).",
+        "Bộ lọc spread tối đa.",
+        "Bộ lọc tránh giờ tin đỏ mạnh: đã chừa chỗ, chờ nối lịch tin."
+      ],
+      "plug_in_next": [
+        "Đặt khung giờ giao dịch thật và mức spread thật.",
+        "Nối lịch tin đỏ để tự chặn lệnh quanh giờ tin."
+      ],
+      "user_to_prepare": [
+        "Khung giờ giao dịch anh ưa thích (ví dụ phiên Á, Âu, Mỹ) và những ngày không muốn vào lệnh.",
+        "Mức spread và phí thực tế của sàn anh dùng cho vàng.",
+        "Khoảng thời gian muốn tránh trước và sau tin đỏ (ví dụ 30 phút)."
+      ],
+      "stack_tools": [
+        "Bộ backtest riêng",
+        "VectorBT",
+        "Lịch kinh tế"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Lớp 4 · Quản trị rủi ro và vốn độc lập",
+      "subtitle": "Người gác cổng cuối cùng: tính khối lượng lệnh và chặn mọi lệnh vi phạm.",
+      "status": "ready",
+      "status_label": "Đã có lõi chạy thật",
+      "built_items": [
+        "Tính khối lượng lệnh theo % rủi ro mỗi lệnh, có hoặc không lãi kép.",
+        "Chặn khi chạm trần lỗ ngày, trần lỗ tuần.",
+        "Công tắc ngắt khi sụt giảm tổng chạm mức tối đa; chỉ mở lại khi xác nhận thủ công.",
+        "Chặn khi đã đủ số lệnh mở tối đa, hoặc dừng lỗ/chốt lời đặt sai.",
+        "Lệnh chỉ được khớp khi có phiếu duyệt của lớp này; lớp tín hiệu hay AI không vượt qua được."
+      ],
+      "plug_in_next": [
+        "Thay các mức mặc định bằng mức vốn và rủi ro thật của anh."
+      ],
+      "user_to_prepare": [
+        "Vốn khởi điểm dự kiến.",
+        "% rủi ro cho mỗi lệnh (mặc định đang để 1%).",
+        "Trần lỗ ngày (mặc định 3%), trần lỗ tuần (mặc định 6%), trần sụt giảm cả tài khoản (mặc định 12%).",
+        "Số lệnh mở cùng lúc tối đa (mặc định 2) và khối lượng tối đa mỗi lệnh.",
+        "Quy tắc lãi kép: có tăng khối lượng theo vốn hay giữ cố định."
+      ],
+      "stack_tools": [
+        "Chương trình kiểm soát riêng, độc lập với AI"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Lớp 5 · Bộ định tuyến khớp lệnh",
+      "subtitle": "Hiện chỉ khớp lệnh mô phỏng. Đường tiền thật đang khóa.",
+      "status": "locked",
+      "status_label": "Khóa an toàn trước tiền thật",
+      "built_items": [
+        "Khớp lệnh mô phỏng có tính spread, trượt giá và phí.",
+        "Chế độ mặc định là mô phỏng.",
+        "Đường tiền thật bị khóa bằng hai điều kiện cùng lúc; kể cả khi mở vẫn chỉ là chỗ chờ nối sàn, chưa gửi lệnh thật."
+      ],
+      "plug_in_next": [
+        "Nối tài khoản demo MT4/MT5 để chạy mô phỏng theo giá trực tiếp.",
+        "Chỉ xét tiền thật sau khi backtest và mô phỏng đạt chuẩn, và anh đồng ý."
+      ],
+      "user_to_prepare": [
+        "Khi sang bước chạy mô phỏng: một tài khoản Demo MT4/MT5 hoặc tài khoản test của sàn.",
+        "Tên sàn và loại tài khoản anh dự định dùng."
+      ],
+      "stack_tools": [
+        "Bộ khớp lệnh mô phỏng",
+        "MT5 (sau này)"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Lớp 6 · Sổ lưu lệnh",
+      "subtitle": "Ghi lại từng lượt chạy, từng lệnh và từng lần chặn lệnh để đối chiếu.",
+      "status": "ready",
+      "status_label": "Đã có lõi chạy thật",
+      "built_items": [
+        "Đã tự động lưu sổ lệnh mô phỏng.",
+        "Mỗi lệnh ghi chế độ, mã, hướng, giá vào/ra, lãi lỗ, phí, lý do vào/thoát và ảnh chụp trạng thái rủi ro lúc vào lệnh.",
+        "Ghi riêng các tín hiệu bị bộ lọc hoặc lớp rủi ro chặn, kèm lý do."
+      ],
+      "plug_in_next": [
+        "Lưu thêm lệnh mô phỏng từ tài khoản demo khi nối xong Lớp 5."
+      ],
+      "user_to_prepare": [
+        "Không cần chuẩn bị gì: sổ lệnh đã tự động lưu.",
+        "Nếu anh muốn xem thêm thông tin nào trên mỗi lệnh thì báo em."
+      ],
+      "stack_tools": [
+        "Kho dữ liệu DuckDB"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Lớp 7 · Phân tích hiệu suất và cải tiến",
+      "subtitle": "Tính chỉ số hiệu suất từ sổ lệnh, xuất báo cáo đã lọc sạch và gợi ý điểm cần xem lại.",
+      "status": "skeleton",
+      "status_label": "Đã dựng khung, chờ lắp chi tiết",
+      "built_items": [
+        "Tính các chỉ số: lợi nhuận, sụt giảm tối đa, tỷ lệ thắng, profit factor, Sharpe, Sortino, kỳ vọng mỗi lệnh, chuỗi thắng/thua.",
+        "Xuất báo cáo đã lọc sạch: không lộ chiến lược, tham số hay chỉ báo.",
+        "Bản tóm tắt chẩn đoán: kết quả theo hướng lệnh, theo năm, số tín hiệu bị chặn và nhận xét."
+      ],
+      "plug_in_next": [
+        "Đưa kết quả đạt chuẩn lên trang Hiệu suất khi anh duyệt.",
+        "Vòng xem lại định kỳ để đề xuất cải tiến."
+      ],
+      "user_to_prepare": [
+        "Mẫu báo cáo anh muốn công khai trên trang Hiệu suất và trong phòng live Zoom.",
+        "Mã truy cập cho phần dành riêng sau này, nếu anh muốn giới hạn người xem."
+      ],
+      "stack_tools": [
+        "Chỉ số kiểu QuantStats",
+        "Python pandas"
+      ]
+    }
+  ]
+}

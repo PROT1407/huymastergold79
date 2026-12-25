@@ -53,6 +53,26 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
 .zalo-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
 
 @media(max-width:520px){.row{flex-wrap:wrap}.row a{order:3;width:100%}}
+
+.b79>summary{cursor:pointer;font-weight:800;font-size:1rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.b79>summary::-webkit-details-marker{display:none}
+.b79>summary:after{content:"▾";color:var(--muted);font-weight:400}
+.b79[open]>summary:after{content:"▴"}
+.b79 .meta{color:var(--muted);font-size:.82rem;margin:8px 0}
+.b79 .rules{display:flex;flex-direction:column;gap:6px;margin:8px 0 10px}
+.b79 .rule{font-size:.84rem;padding:7px 10px;border-radius:10px;border:1px solid var(--gold);background:rgba(240,185,11,.08)}
+.b79 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.b79 .pill{display:inline-block;font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.b79 .pill.ready{color:var(--up);border-color:var(--up)}
+.b79 .pill.skeleton{color:var(--gold);border-color:var(--gold)}
+.b79 .pill.locked{color:var(--down);border-color:var(--down)}
+.b79 .ly{border-top:1px solid var(--line);padding:8px 0}
+.b79 .ly>summary{cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.b79 .ly .st{color:var(--muted);font-size:.82rem;margin:6px 0 2px}
+.b79 .ly h3{font-size:.84rem;margin:8px 0 2px;color:var(--gold)}
+.b79 .ly ul{margin:2px 0 4px;padding-left:18px;font-size:.86rem}
+.b79 .ly li{margin:2px 0}
+.b79 .tools{color:var(--muted);font-size:.78rem;margin-top:6px}
 </style>
 </head>
 <body>
@@ -75,6 +95,11 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
 <div id="dsBox"></div>
 <div id="zaloBox"></div>
 <p class="note">Sau khi lưu, web cập nhật sau khoảng 1–2 phút (có khi lâu hơn một chút). “Xem thử” mở trang với chế độ xem thử: hiện tất cả mục, kể cả mục đang tắt.</p>
+
+<details class="box b79" id="bot79Arch">
+  <summary>Kiến trúc khung Bot 79 (7 lớp)</summary>
+  <div id="bot79ArchBody"><p class="meta">Đang tải sơ đồ…</p></div>
+</details>
 
 <div class="foot">
   <button class="ghost" id="forget" type="button">Quên token</button>
@@ -615,6 +640,62 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
   }
   load().then(function () { pendLoad(); dsLoad(); });
   loadPins();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var body = document.getElementById('bot79ArchBody');
+  if (!body) return;
+  var STATUS = { ready: 'ready', skeleton: 'skeleton', locked: 'locked' };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = String(text);
+    return e;
+  }
+  function list(parent, title, items) {
+    if (!items || !items.length) return;
+    parent.appendChild(el('h3', '', title));
+    var ul = el('ul');
+    items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    parent.appendChild(ul);
+  }
+  function pill(status, label) {
+    return el('span', 'pill ' + (STATUS[status] || ''), label || status || '');
+  }
+  function render(d) {
+    body.textContent = '';
+    var meta = [d.mode, d.updated_vn ? 'Cập nhật ' + d.updated_vn : ''].filter(Boolean).join(' · ');
+    if (meta) body.appendChild(el('p', 'meta', meta));
+    if (d.principles && d.principles.length) {
+      var rules = el('div', 'rules');
+      d.principles.forEach(function (r, i) { rules.appendChild(el('div', 'rule', 'Nguyên tắc ' + (i + 1) + ': ' + r)); });
+      body.appendChild(rules);
+    }
+    if (d.status_legend) {
+      var lg = el('div', 'legend');
+      ['ready', 'skeleton', 'locked'].forEach(function (k) { if (d.status_legend[k]) lg.appendChild(pill(k, d.status_legend[k])); });
+      body.appendChild(lg);
+    }
+    (d.layers || []).slice().sort(function (a, b) { return (a.id || 0) - (b.id || 0); }).forEach(function (L) {
+      var det = el('details', 'ly');
+      var sum = el('summary');
+      sum.appendChild(el('span', '', L.title || ('Lớp ' + L.id)));
+      sum.appendChild(pill(L.status, L.status_label));
+      det.appendChild(sum);
+      if (L.subtitle) det.appendChild(el('p', 'st', L.subtitle));
+      list(det, 'Đã dựng sẵn', L.built_items);
+      list(det, 'Lắp tiếp sau này', L.plug_in_next);
+      list(det, 'Anh Huy cần chuẩn bị', L.user_to_prepare);
+      if (L.stack_tools && L.stack_tools.length) det.appendChild(el('p', 'tools', 'Công cụ: ' + L.stack_tools.join(', ')));
+      body.appendChild(det);
+    });
+  }
+  fetch('data/bot79-architecture.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(render)
+    .catch(function () { body.textContent = ''; body.appendChild(el('p', 'meta', 'Chưa tải được sơ đồ 7 lớp. Anh tải lại trang giúp em.')); });
 })();
 </script>
 </body>
