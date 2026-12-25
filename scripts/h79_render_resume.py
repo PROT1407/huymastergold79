@@ -4,7 +4,7 @@
 Anh Huy paused every automatic call to the Render AI server on 25/12/2026 to save the
 free Render hours of December, and asked for it to come back on at the start of next month.
 Run by .github/workflows/h79-render-resume.yml. It acts only inside the window
-2027-01-01 00:00 VN .. 2027-01-04 00:00 VN, and only while the switch is still false,
+2027-01-01 07:15 VN .. 2027-01-04 00:00 VN, and only while the switch is still false,
 and only once: after acting (or seeing the switch already on) it writes the marker
 data/h79-render-resumed.json, so a later manual "off" is never undone. It only edits data/features.json and never calls Render.
 """
@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 VN = ZoneInfo('Asia/Ho_Chi_Minh')
-RESUME_AT = datetime(2027, 1, 1, 0, 0, tzinfo=VN)
+RESUME_AT = datetime(2027, 1, 1, 7, 15, tzinfo=VN)
 RESUME_UNTIL = datetime(2027, 1, 4, 0, 0, tzinfo=VN)
 KEY = 'h79RenderAuto'
 MARKER = 'data/h79-render-resumed.json'

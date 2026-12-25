@@ -1,11 +1,11 @@
 name: h79-render-resume
-# Tự bật lại công tắc tổng h79RenderAuto (data/features.json) từ 00:00 ngày 01/01/2027 giờ VN,
-# sau khi Render cấp lại giờ miễn phí đầu tháng. Giờ lịch là UTC: 17:00 UTC 31/12 = 00:00 VN 01/01.
+# Tự bật lại công tắc tổng h79RenderAuto (data/features.json) từ 07:15 ngày 01/01/2027 giờ VN,
+# sau khi Render cấp lại 750 giờ miễn phí (00:00 UTC = 07:00 VN) và bật lại máy chủ (07:10 VN).
 # Script chỉ đổi features.json trong cửa sổ 01–03/01/2027 (giờ VN); ngoài cửa sổ hoặc khi đã bật thì không đổi gì.
 # Không gọi máy chủ Render.
 on:
   schedule:
-    - cron: '5 17 31 12 *'
+    - cron: '15 0 1 1 *'
     - cron: '5 1 1 1 *'
     - cron: '5 13 1 1 *'
     - cron: '5 1 2 1 *'

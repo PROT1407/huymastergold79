@@ -218,7 +218,7 @@ class Resume(unittest.TestCase):
     def test_jan1_turns_on_once_and_keeps_other_keys(self):
         (self.root / 'data' / 'features.json').write_text('{"h79RenderAuto": false, "botVang": true}')
         # 17:05 UTC Dec 31 = 00:05 VN Jan 1
-        self.assertEqual(self.run_at('2026-12-31T17:05:00+00:00'), 0)
+        self.assertEqual(self.run_at('2027-01-01T00:15:00+00:00'), 0)
         self.assertIs(self.feats()['h79RenderAuto'], True)
         self.assertIs(self.feats()['botVang'], True)
         (self.root / 'data' / 'features.json').write_text('{"h79RenderAuto": false, "botVang": true}')
