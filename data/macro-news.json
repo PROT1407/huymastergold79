@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,146 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-26",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng bật tăng nhờ đồng USD hạ nhiệt và chứng khoán tăng điểm",
+   "summary": "Giá vàng giao ngay đứng ở mức 3.635,80 USD/oz, tăng 10,90 USD tương đương 0,30%, trong bối cảnh đồng USD hạ nhiệt và giá dầu giảm nhẹ trong phiên giao dịch trước kỳ nghỉ Giáng sinh. Quỹ SPDR Gold Trust nắm 1.036,93 tấn vàng tính đến ngày 24/12/2026, không đổi so với phiên trước (23/12/2026).",
+   "reason": "Ngắn hạn, việc đồng USD suy yếu và thị trường chứng khoán khởi sắc giúp vàng có nhịp hồi phục tích cực. Dài hạn, áp lực từ lạm phát cao và kỳ vọng chính sách thắt chặt của Fed vẫn duy trì thử thách lớn đối với kim loại quý.",
+   "source": {
+    "name": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+   },
+   "time_vn": "Thứ Bảy 26/12/2026 01:46 giờ VN",
+   "title_en": "Gold Gains as U.S. Dollar Eases and Equities Rally",
+   "summary_en": "Spot gold was last trading at $3,635.80 an ounce, up $10.90, or 0.30%, as the U.S. dollar eased and crude oil prices declined ahead of Christmas. SPDR Gold Trust (GLD) held 1,036.93 tonnes of gold as of 24/12/2026, unchanged from the previous session (23/12/2026).",
+   "reason_en": "In the short term, a weaker U.S. dollar and rallying equities support gold recovery. In the long term, persistent inflation and expectations of restrictive Fed policy pose significant hurdles.",
+   "time_en": "Friday, December 25, 2026, 13:46 EST",
+   "source2": {
+    "name": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "name_en": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-26 01:46",
+   "slug": "2026-12-26-vang-bat-tang-nho-dong-usd-ha-nhiet-va-chung-khoan-tang-diem",
+   "slug_en": "2026-12-26-gold-gains-as-u-s-dollar-eases-and-equities-rally"
+  },
+  {
+   "date": "2026-12-26",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lạm phát lõi PCE tháng 11 tăng 3,4% so với cùng kỳ",
+   "summary": "Chỉ số giá tiêu dùng cá nhân lõi trong tháng 11 tăng 3,4% so với cùng kỳ năm trước, đạt mức cao nhất trong vòng ba năm qua.",
+   "reason": "Ngắn hạn, số liệu lạm phát cao củng cố lo ngại về áp lực giá cả dai dẳng. Dài hạn, điều này khiến Cục Dự trữ Liên bang Mỹ (Fed) duy trì lập trường thắt chặt, gây sức ép đè nặng lên giá vàng.",
+   "source": {
+    "name": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+   },
+   "time_vn": "Thứ Bảy 26/12/2026 01:46 giờ VN",
+   "title_en": "November Core PCE Inflation Reaches 3.4% Year-over-Year",
+   "summary_en": "November core PCE inflation reached 3.4% year-over-year, its highest level in three years, reinforcing underlying inflation concerns.",
+   "reason_en": "Short-term sticky inflation reinforces rate hike bets. Long-term, it keeps the Fed on a restrictive path, limiting sustained bullion gains.",
+   "time_en": "Friday, December 25, 2026, 13:46 EST",
+   "source2": {
+    "name": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "name_en": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-26 01:46",
+   "slug": "2026-12-26-lam-phat-loi-pce-thang-11-tang-3-4-so-voi-cung-ky",
+   "slug_en": "2026-12-26-november-core-pce-inflation-reaches-3-4-year-over-year"
+  },
+  {
+   "date": "2026-12-26",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm neo ở mức 5,03%",
+   "summary": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm đứng quanh mốc 5,03% khi thị trường bước vào kỳ nghỉ lễ Giáng sinh.",
+   "reason": "Ngắn hạn và dài hạn, lợi suất trái phiếu neo cao làm tăng chi phí cơ hội khi nắm giữ tài sản không sinh lời như vàng, tạo áp lực kìm hãm đà bứt phá của kim loại quý.",
+   "source": {
+    "name": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+   },
+   "time_vn": "Thứ Bảy 26/12/2026 01:46 giờ VN",
+   "title_en": "10-Year U.S. Treasury Yield Hovers Around 5.03%",
+   "summary_en": "The yield on the benchmark 10-year U.S. Treasury note was fetching around 5.03% heading into the Christmas holiday.",
+   "reason_en": "High Treasury yields increase the opportunity cost of holding non-yielding bullion, capping gold's upside potential in both short and long terms.",
+   "time_en": "Friday, December 25, 2026, 13:46 EST",
+   "source2": {
+    "name": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "name_en": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-26 01:46",
+   "slug": "2026-12-26-loi-suat-trai-phieu-chinh-phu-my-ky-han-10-nam-neo-o-muc-5",
+   "slug_en": "2026-12-26-10-year-u-s-treasury-yield-hovers-around-5-03"
+  },
+  {
+   "date": "2026-12-26",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Dầu WTI giảm về 80,63 USD/thùng trong phiên giao dịch ngắn ngày",
+   "summary": "Giá dầu thô tương lai Nymex WTI đóng cửa ở mức 80,63 USD/thùng, giảm 0,81%, trong khi dầu Brent giao dịch quanh mốc 90,59 USD/thùng, giảm khoảng 0,1%.",
+   "reason": "Ngắn hạn, việc giá dầu hạ nhiệt giúp giảm bớt một phần áp lực chi phí năng lượng lên lạm phát chung. Dài hạn, biến động của thị trường dầu mỏ tiếp tục ảnh hưởng đến kỳ vọng điều hành lãi suất của các ngân hàng trung ương.",
+   "source": {
+    "name": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+   },
+   "time_vn": "Thứ Bảy 26/12/2026 01:46 giờ VN",
+   "title_en": "Nymex WTI Crude Oil Finishes at $80.63 a Barrel",
+   "summary_en": "Nymex WTI crude oil futures finished at $80.63 a barrel, down 0.81%, while Brent crude traded near $90.59 a barrel, down approximately 0.1%.",
+   "reason_en": "Short-term crude price easing relieves some inflationary pressure. Long-term energy trends continue to influence central bank rate expectations.",
+   "time_en": "Friday, December 25, 2026, 13:46 EST",
+   "source2": {
+    "name": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "name_en": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-26 01:46",
+   "slug": "2026-12-26-dau-wti-giam-ve-80-63-usd-thung-trong-phien-giao-dich-ngan",
+   "slug_en": "2026-12-26-nymex-wti-crude-oil-finishes-at-80-63-a-barrel"
+  },
+  {
+   "date": "2026-12-26",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Quỹ SPDR Gold Trust giữ nguyên lượng nắm giữ ở mức 1.036,93 tấn",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.036,93 tấn vàng tính đến ngày 24/12/2026, không đổi so với phiên trước đó ngày 23/12/2026.",
+   "reason": "Ngắn hạn, động thái đứng ngoài quan sát của quỹ lớn cho thấy dòng tiền đầu tư lớn chưa có sự biến động mạnh trong tuần nghỉ lễ. Dài hạn, trạng thái nắm giữ của các quỹ ETF phản ánh tâm lý thận trọng của dòng tiền tổ chức đối với vàng.",
+   "source": {
+    "name": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "name_en": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+   },
+   "time_vn": "Thứ Bảy 26/12/2026 01:46 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Unchanged at 1,036.93 Tonnes",
+   "summary_en": "SPDR Gold Trust held 1,036.93 tonnes of gold as of Dec 24, 2026, unchanged from the previous session on Dec 23, 2026.",
+   "reason_en": "Steady holdings reflect neutral institutional sentiment during the holiday-shortened week, awaiting clearer monetary policy signals.",
+   "time_en": "Friday, December 25, 2026, 13:46 EST",
+   "source2": {
+    "name": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "name_en": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-26 01:46",
+   "slug": "2026-12-26-quy-spdr-gold-trust-giu-nguyen-luong-nam-giu-o-muc-1-036-93",
+   "slug_en": "2026-12-26-spdr-gold-trust-holdings-unchanged-at-1-036-93-tonnes"
+  },
   {
    "date": "2026-12-23",
    "category": "Vàng",
