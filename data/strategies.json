@@ -1,6 +1,123 @@
 {
  "strategies": [
   {
+   "id": "2026-12-27-tong-hop-tin-vang",
+   "date": "2026-12-27",
+   "news": true,
+   "session": "Tổng hợp tin vàng tuần qua",
+   "session_en": "Week in review",
+   "url": "bai/2026-12-27-tong-hop-tin-vang-tuan-qua.html",
+   "url_en": "en/posts/2026-12-27-gold-week-news-recap.html",
+   "title": "Tổng kết tin vàng tuần 21/12–27/12/2026: Biến động dưới áp lực lạm phát và dữ liệu kinh tế",
+   "title_en": "Gold Market Weekly Recap: Dec 21–27, 2026 – Navigating Inflation Pressures and Economic Data",
+   "headline": "Tổng kết tin vàng tuần 21/12–27/12/2026: Biến động dưới áp lực lạm phát và dữ liệu kinh tế",
+   "headline_en": "Gold Market Weekly Recap: Dec 21–27, 2026 – Navigating Inflation Pressures and Economic Data",
+   "article": {
+    "title": "Tổng kết tin vàng tuần 21/12–27/12/2026: Biến động dưới áp lực lạm phát và dữ liệu kinh tế",
+    "sections": [
+     {
+      "h": "Diễn biến giá vàng và quỹ ETF",
+      "p": "Trong tuần giao dịch từ 21/12 đến 27/12/2026, giá vàng thế giới dao động từ vùng đáy 3.574 USD/oz trước khi phục hồi lên trên mốc 3.640 USD/oz vào cuối tuần. Các mức giá ghi nhận trong tuần gồm 3.576 USD/oz, 3.580 USD/oz và 3.635 USD/oz. Quỹ SPDR Gold Trust nắm giữ 1.036,93 tấn vàng tính đến ngày 24/12/2026, không đổi so với phiên trước ngày 23/12/2026. Trong tuần, giá vàng đi từ khoảng 3.574 lên đỉnh 3.640. Nhịp giao dịch khác trong tuần: 3.580, 3.576."
+     },
+     {
+      "h": "Dữ liệu kinh tế Mỹ và lạm phát",
+      "p": "Chỉ số giá tiêu dùng cá nhân lõi tháng 11 tăng 3,4% so với cùng kỳ năm trước, đạt mức cao nhất trong ba năm. Doanh số bán nhà mới trong tháng 11 giảm 11,1%, xuống mức 562.000 căn theo cơ quan quản lý. Đơn đặt hàng hóa lâu bền trong tháng 11 giảm 1,6%, vượt qua mức dự báo giảm của thị trường."
+     },
+     {
+      "h": "Chính sách tiền tệ và thị trường tài chính",
+      "p": "Thị trường tài chính ghi nhận xác suất khoảng 85% Cục Dự trữ Liên bang Mỹ (Fed) sẽ tăng lãi suất 0,25 điểm phần trăm tại cuộc họp tháng 1 tới, theo dữ liệu từ CME FedWatch. Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm duy trì quanh ngưỡng 5,03% đến 5,04%. Biên bản cuộc họp tháng 12 của Fed dự kiến sẽ được công bố vào thứ Tư, ngày 30/12."
+     }
+    ],
+    "sources": [
+     {
+      "name": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+     },
+     {
+      "name": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+     },
+     {
+      "name": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts"
+     },
+     {
+      "name": "S&P 500 is bullish, gold is bearish unless they violate formations for 12/24/26 | Kitco News",
+      "url": "https://www.kitco.com/opinion/2026-12-24/sp-500-bullish-gold-bearish-unless-they-violate-formations-122426"
+     },
+     {
+      "name": "www.cnbc.com",
+      "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html"
+     },
+     {
+      "name": "Gold will rally on currency debasement, silver set to outperform, PGM prices could rebound on supply dip – Sprott’s McIntyre | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-23/gold-will-rally-currency-debasement-silver-set-outperform-pgm-prices-could"
+     },
+     {
+      "name": "Gold price dips to $3,574/oz as U.S. new home sales fall 11.1% in November | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-dips-3574oz-us-new-home-sales-fall-111-november"
+     },
+     {
+      "name": "Gold price at $3,582/oz after U.S. durable goods surprise with -1.6% drop in November | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-3582oz-after-us-durable-goods-surprise-16-drop-november"
+     }
+    ]
+   },
+   "article_en": {
+    "title": "Gold Market Weekly Recap: Dec 21–27, 2026 – Navigating Inflation Pressures and Economic Data",
+    "sections": [
+     {
+      "h": "Gold Price Movement and ETF Holdings",
+      "p": "During the trading week of Dec 21–27, 2026, spot gold traded from a low near $3,574 an ounce before recovering above $3,640 an ounce later in the week. Other notable price points included $3,576, $3,580, and $3,635. SPDR Gold Trust (GLD) held 1,036.93 tonnes of gold as of Dec 24, 2026, unchanged from the previous session on Dec 23, 2026."
+     },
+     {
+      "h": "U.S. Economic Data and Inflation",
+      "p": "November core PCE inflation reached 3.4% year-over-year, marking its highest level in three years. New home sales fell 11.1% in November to an annualized rate of 562,000 units. Durable goods orders declined 1.6% in November, exceeding economists' expectations for a sharper drop."
+     },
+     {
+      "h": "Monetary Policy and Financial Markets",
+      "p": "Financial markets priced in an approximately 85% probability of another quarter-point interest rate increase at the Federal Reserve's January meeting, according to CME FedWatch data. The yield on the benchmark 10-year U.S. Treasury note hovered around 5.03% to 5.04%. The minutes from the Fed's December monetary policy meeting are scheduled for release on Wednesday, Dec 30."
+     }
+    ],
+    "sources": [
+     {
+      "name": "Gold and silver gain as U.S. dollar eases, equities rally in Christmas Eve trading – Kitco PM Report | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+     },
+     {
+      "name": "Gold looks to Fed minutes, jobless claims for direction in holiday-shortened week | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+     },
+     {
+      "name": "Gold and silver extend gains as dollar eases, U.S.-China trade truce lifts Christmas Eve markets – Kitco AM Report | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-extend-gains-dollar-eases-us-china-trade-truce-lifts"
+     },
+     {
+      "name": "S&P 500 is bullish, gold is bearish unless they violate formations for 12/24/26 | Kitco News",
+      "url": "https://www.kitco.com/opinion/2026-12-24/sp-500-bullish-gold-bearish-unless-they-violate-formations-122426"
+     },
+     {
+      "name": "www.cnbc.com",
+      "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html"
+     },
+     {
+      "name": "Gold will rally on currency debasement, silver set to outperform, PGM prices could rebound on supply dip – Sprott’s McIntyre | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-23/gold-will-rally-currency-debasement-silver-set-outperform-pgm-prices-could"
+     },
+     {
+      "name": "Gold price dips to $3,574/oz as U.S. new home sales fall 11.1% in November | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-dips-3574oz-us-new-home-sales-fall-111-november"
+     },
+     {
+      "name": "Gold price at $3,582/oz after U.S. durable goods surprise with -1.6% drop in November | Kitco News",
+      "url": "https://www.kitco.com/news/article/2026-12-23/gold-price-3582oz-after-us-durable-goods-surprise-16-drop-november"
+     }
+    ]
+   },
+   "disclaimer": "Bản tin, không phải kế hoạch giao dịch.",
+   "disclaimer_en": "News digest, not a trade plan."
+  },
+  {
    "id": "2026-12-20-tong-hop-tin-vang",
    "date": "2026-12-20",
    "news": true,
