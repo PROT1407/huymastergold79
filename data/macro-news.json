@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-26",
+ "updated": "2026-12-28",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,52 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-28",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng điều chỉnh giảm khi thị trường tài chính toàn cầu bước vào nhịp thận trọng cuối năm",
+   "summary": "Trong khi đó, quỹ SPDR Gold Trust duy trì lượng nắm giữ ở mức 1.036,93 tấn tính đến ngày 24/12/2026, không thay đổi so với phiên trước.",
+   "reason": "Ngắn hạn, áp lực chốt lời và dòng tiền dịch chuyển sang các tài sản mang tính phòng thủ khác khiến vàng sụt giảm nhẹ. Dài hạn, nhu cầu nắm giữ kim loại quý vẫn được hỗ trợ bởi những bất định kinh tế vĩ mô và địa chính trị.",
+   "source": {
+    "name": "5 Smartest Consumer Stocks to Buy as Tech Stocks Stumble",
+    "name_en": "5 Smartest Consumer Stocks to Buy as Tech Stocks Stumble",
+    "url": "https://finance.yahoo.com/news/5-smartest-consumer-stocks-buy-191609991.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 28/12/2026 10:12 giờ VN",
+   "title_en": "Gold Pulls Back Amid Year-End Cautiousness Across Global Financial Markets",
+   "summary_en": "stock futures edged lower amid year-end market reassessments. Meanwhile, SPDR Gold Trust held 1,036.93 tonnes of gold as of December 24, 2026, unchanged from the previous session.",
+   "reason_en": "In the short term, profit-taking and sector rotation pressured gold slightly. Over the long term, bullion remains supported by broader macroeconomic and geopolitical uncertainties.",
+   "time_en": "Sunday, December 27, 2026, 22:12 EST",
+   "slot": "sang",
+   "published_vn": "2026-12-28 10:12",
+   "slug": "2026-12-28-vang-dieu-chinh-giam-khi-thi-truong-tai-chinh-toan-cau-buoc",
+   "slug_en": "2026-12-28-gold-pulls-back-amid-year-end-cautiousness-across-global"
+  },
+  {
+   "date": "2026-12-28",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Hợp đồng tương lai chứng khoán Mỹ giảm nhẹ trước thềm các chính sách mới",
+   "summary": "Diễn biến này diễn ra trong bối cảnh giới đầu tư đánh giá lại các quy định mới liên quan đến công nghệ và thương mại.",
+   "reason": "Ngắn hạn, đà giảm của thị trường cổ phiếu công nghệ thúc đẩy dòng tiền dịch chuyển sang các cổ phiếu tiêu dùng thiết yếu phòng thủ. Dài hạn, sự phân hóa dòng tiền tạo ra các nhịp biến động đan xen cho các tài sản trú ẩn như vàng.",
+   "source": {
+    "name": "5 Smartest Consumer Stocks to Buy as Tech Stocks Stumble",
+    "name_en": "5 Smartest Consumer Stocks to Buy as Tech Stocks Stumble",
+    "url": "https://finance.yahoo.com/news/5-smartest-consumer-stocks-buy-191609991.html?.tsrc=rss"
+   },
+   "time_vn": "Thứ Hai 28/12/2026 10:12 giờ VN",
+   "title_en": "U.S. Stock Futures Edge Lower as Investors Reassess Policy Outlooks",
+   "summary_en": "U.S.",
+   "reason_en": "In the short term, weakness in high-growth technology shares spurred a rotation into defensive consumer staples. Over the long term, such market shifts maintain underlying volatility favorable for safe-haven assets.",
+   "time_en": "Sunday, December 27, 2026, 22:12 EST",
+   "slot": "sang",
+   "published_vn": "2026-12-28 10:12",
+   "slug": "2026-12-28-hop-dong-tuong-lai-chung-khoan-my-giam-nhe-truoc-them-cac",
+   "slug_en": "2026-12-28-u-s-stock-futures-edge-lower-as-investors-reassess-policy"
+  },
   {
    "date": "2026-12-26",
    "category": "Vàng",
