@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-29",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Thâm hụt thương mại hàng hóa Mỹ tăng và lạm phát chi phí nguyên liệu tại Dallas",
+   "summary": "Bộ Thương mại Mỹ cho biết thâm hụt thương mại hàng hóa nâng lên mức kỷ lục 162,7 tỷ USD trong tháng 11, tăng 8,7% so với mức 149,7 tỷ USD trong tháng 10. Trong khi đó, khảo sát sản xuất của Dallas Fed cho thấy chỉ số giá nguyên liệu thô tăng lên 45,8 từ mức 41,7, vượt xa mức trung bình lịch sử 28,2.",
+   "reason": "Ngắn hạn: Dữ liệu kinh tế hỗn hợp cùng lạm phát chi phí nguyên liệu gia tăng củng cố khả năng Fed duy trì lập trường thắt chặt, gây bất lợi cho vàng. Dài hạn: Áp lực chi phí và thâm hụt thương mại phản ánh những rủi ro cấu trúc kinh tế, hỗ trợ nhu cầu nắm giữ tài sản phòng ngừa rủi ro dài hạn.",
+   "source": {
+    "name": "Gold hold below $3,600, silver loses nearly 2% as USD strengthens following strikes on Cuba – Kitco PM Report | Kitco News",
+    "name_en": "Gold hold below $3,600, silver loses nearly 2% as USD strengthens following strikes on Cuba – Kitco PM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-hold-below-3600-silver-loses-nearly-2-usd-strengthens-following"
+   },
+   "time_vn": "Thứ Ba 29/12/2026 05:34 giờ VN",
+   "title_en": "U.S. Goods Trade Deficit Widens as Dallas Fed Survey Shows Renewed Input Cost Inflation",
+   "summary_en": "The U.S. Census Bureau reported that the advance goods trade deficit increased 8.7% to a record $162.7 billion in November from $149.7 billion in October. Meanwhile, the Dallas Fed survey showed the raw materials prices index climbing to 45.8 from 41.7.",
+   "reason_en": "Short-term: Mixed economic data and rising input cost inflation reinforce expectations for Fed tightening, hurting gold. Long-term: Structural economic pressures highlight ongoing risks that underpin long-term safe-haven demand.",
+   "time_en": "Monday, December 28, 2026, 17:34 EST",
+   "source2": {
+    "name": "Cuba attack unlikely to roil markets, but could impact trade deals and spur Dem probes – Natixis | Kitco News",
+    "name_en": "Cuba attack unlikely to roil markets, but could impact trade deals and spur Dem probes – Natixis | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/cuba-attack-unlikely-roil-markets-could-impact-trade-deals-and-spur-dem"
+   },
+   "slot": "sang",
+   "published_vn": "2026-12-29 05:34",
+   "slug": "2026-12-29-tham-hut-thuong-mai-hang-hoa-my-tang-va-lam-phat-chi-phi",
+   "slug_en": "2026-12-29-u-s-goods-trade-deficit-widens-as-dallas-fed-survey-shows"
+  },
+  {
+   "date": "2026-12-29",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
