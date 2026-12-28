@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-28",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Hợp đồng tương lai chứng khoán Mỹ biến động và giá dầu tăng sau tin tức địa chính trị",
+   "summary": "Các hợp đồng tương lai chứng khoán Mỹ ghi nhận sắc đỏ trong phiên giao dịch đầu tuần, trong khi giá dầu nhích lên sau các diễn biến quân sự mới tại khu vực Trung Đông và Cuba.",
+   "reason": "Ngắn hạn, rủi ro địa chính trị thúc đẩy dòng tiền tìm đến các tài sản năng lượng và trú ẩn an toàn khác, làm gia tăng biến động trên thị trường chứng khoán. Dài hạn, tâm lý thận trọng của nhà đầu tư tiếp tục chi phối khẩu vị rủi ro toàn cầu.",
+   "source": {
+    "name": "www.cnbc.com",
+    "name_en": "www.cnbc.com",
+    "url": "https://www.cnbc.com/2026/12/28/trump-fed-rates-inflation-warsh.html"
+   },
+   "time_vn": "Thứ Hai 28/12/2026 16:56 giờ VN",
+   "title_en": "U.S. Stock Futures Slip and Oil Prices Climb Amid Geopolitical Developments",
+   "summary_en": "U.S. stock futures slipped in early trading while oil prices climbed following geopolitical headlines involving strikes and tensions.",
+   "reason_en": "Geopolitical risks drive short-term flows into energy and safe-haven assets, increasing volatility across stock markets. Long-term investor caution continues to shape global risk appetite.",
+   "time_en": "Monday, December 28, 2026, 04:56 EST",
+   "source2": {
+    "name": "Stock Market News for Dec 28, 2026",
+    "name_en": "Stock Market News for Dec 28, 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-28-065500909.html?.tsrc=rss"
+   },
+   "slot": "trua",
+   "published_vn": "2026-12-28 16:56",
+   "slug": "2026-12-28-hop-dong-tuong-lai-chung-khoan-my-bien-dong-va-gia-dau-tang",
+   "slug_en": "2026-12-28-u-s-stock-futures-slip-and-oil-prices-climb-amid"
+  },
+  {
+   "date": "2026-12-28",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
