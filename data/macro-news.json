@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-28",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng giảm sâu dưới mốc 3.590 USD/oz khi USD mạnh lên và áp lực lãi suất gia tăng",
+   "summary": "Giá vàng giao ngay (vàng giao ngay) sụt giảm mạnh xuống mức 3.586,40 USD/oz, giảm 49,40 USD tương đương 1,36% trong phiên giao dịch đầu tuần tại Mỹ. Sức ép đè nặng lên kim loại quý khi đồng USD duy trì đà tăng mạnh và kỳ vọng Cục Dự trữ Liên bang Mỹ (Fed) tiếp tục thắt chặt chính sách tiền tệ gia tăng. Quỹ SPDR Gold Trust nắm 1.036,93 tấn vàng tính đến ngày 24/12/2026, không đổi so với phiên trước (23/12/2026).",
+   "reason": "Ngắn hạn, việc đồng USD mạnh lên và lợi suất trái phiếu kho bạc duy trì ở mức cao (lợi suất kỳ hạn 10 năm ở mức khoảng 5,024%) tạo áp lực giảm trực tiếp lên vàng. Dù có thông tin về các cuộc không kích của Mỹ tại Cuba đẩy nhu cầu trú ẩn an toàn vào USD, vàng lại không được hưởng lợi từ yếu tố địa chính trị này. Về dài hạn, áp lực lạm phát cơ bản PCE năm đạt 3,4% trong tháng 11 củng cố khả năng Fed duy trì lập trường lãi suất cao, tiếp tục là yếu tố kìm hãm đà tăng trưởng của vàng.",
+   "source": {
+    "name": "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-falls-below-3590-silver-sheds-over-2-us-dollar-strengthens-following"
+   },
+   "time_vn": "Thứ Hai 28/12/2026 21:06 giờ VN",
+   "title_en": "Gold Falls Below $3,590 as U.S. Dollar Strengthens and Rate Hike Expectations Weigh",
+   "summary_en": "Spot gold dropped sharply to $3,586.40 an ounce, down $49.40 or 1.36%, in early U.S. trading as the U.S. dollar strengthened and expectations for further Federal Reserve tightening weighed on the market. SPDR Gold Trust (GLD) held 1,036.93 tonnes of gold as of 24/12/2026, unchanged from the previous session (23/12/2026).",
+   "reason_en": "In the short term, a stronger U.S. dollar and elevated Treasury yields (with the 10-year note around 5.024%) directly pressure gold prices. Although U.S. strikes on Cuba boosted safe-haven demand for the dollar, gold failed to benefit from this geopolitical tension. Long-term, persistently high core PCE inflation of 3.4% in November reinforces expectations of a restrictive Fed policy, capping gold's upside potential.",
+   "time_en": "Monday, December 28, 2026, 09:06 EST",
+   "source2": {
+    "name": "Wall St set for lower open as China AI chip bill, Cuba strikes rattle investors | Kitco News",
+    "name_en": "Wall St set for lower open as China AI chip bill, Cuba strikes rattle investors | Kitco News",
+    "url": "https://www.kitco.com/news/off-the-wire/2026-12-28/wall-st-set-lower-open-china-ai-chip-bill-cuba-strikes-rattle"
+   },
+   "slot": "toi",
+   "published_vn": "2026-12-28 21:06",
+   "slug": "2026-12-28-vang-giam-sau-duoi-moc-3-590-usd-oz-khi-usd-manh-len-va-ap",
+   "slug_en": "2026-12-28-gold-falls-below-3-590-as-u-s-dollar-strengthens-and-rate"
+  },
+  {
+   "date": "2026-12-28",
    "category": "Dầu mỏ",
    "priority": 1,
    "impact": "trung lập",
