@@ -5,35 +5,21 @@
   "url": "https://www.forexfactory.com/calendar",
   "feed": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
  },
- "updated_vn": "02:45 24/12/2026",
- "updated_utc": "2026-12-23T19:45:38Z",
- "has_actual": true,
+ "updated_vn": "13:51 28/12/2026",
+ "updated_utc": "2026-12-28T06:51:57Z",
+ "has_actual": false,
  "events": [
   {
-   "title": "Core PCE Price Index m/m",
-   "title_vi": "PCE lõi – thước đo lạm phát ưa thích của Fed",
-   "explain": "Cao hơn dự báo → Fed cứng rắn → bất lợi cho vàng.",
-   "explain_en": "The Fed's preferred inflation gauge. Above forecast → hawkish Fed → bearish gold.",
+   "title": "FOMC Meeting Minutes",
+   "title_vi": "FOMC – Ủy ban Thị trường Mở Liên bang",
+   "explain": "Tín hiệu về lộ trình lãi suất – biến động mạnh với vàng.",
+   "explain_en": "Signals on the rate path – expect sharp moves in gold.",
    "impact": "High",
-   "time_utc": "2026-12-23T13:30:00Z",
-   "time_vn": "20:30 23/12/2026",
-   "date_vn": "2026-12-23",
-   "forecast": "0.2%",
-   "previous": "0.3%",
-   "actual": "0.2%",
-   "actual_src": "BEA"
-  },
-  {
-   "title": "Final GDP q/q",
-   "title_vi": "GDP – tăng trưởng kinh tế",
-   "explain": "Tăng trưởng mạnh → Fed ít lý do nới lỏng → USD mạnh.",
-   "explain_en": "Strong growth gives the Fed less reason to ease → firmer dollar.",
-   "impact": "High",
-   "time_utc": "2026-12-23T13:30:00Z",
-   "time_vn": "20:30 23/12/2026",
-   "date_vn": "2026-12-23",
-   "forecast": "4.3%",
-   "previous": "4.3%",
+   "time_utc": "2026-12-30T19:00:00Z",
+   "time_vn": "02:00 31/12/2026",
+   "date_vn": "2026-12-31",
+   "forecast": "",
+   "previous": "",
    "actual": ""
   }
  ]
