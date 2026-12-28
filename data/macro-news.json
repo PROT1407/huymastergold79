@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,118 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-29",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng lùi dưới 3.590 USD/oz khi USD mạnh lên và thị trường chờ biên bản họp Fed",
+   "summary": "Giá vàng giao ngay giao dịch quanh mức 3.586,40 USD/oz, giảm 49,40 USD tương đương 1,36% trong bối cảnh chỉ số USD Index duy trì ở mức cao khoảng 106,37. Thị trường đang hướng sự chú ý về việc công bố biên bản cuộc họp chính sách tháng 12 của Cục Dự trữ Liên bang Mỹ (Fed) vào thứ Tư. Quỹ SPDR Gold Trust nắm 1.036,93 tấn vàng tính đến ngày 24/12/2026, không đổi so với phiên trước (23/12/2026).",
+   "reason": "Ngắn hạn: Sức ép từ đồng USD mạnh và kỳ vọng Fed tiếp tục duy trì chính sách thắt chặt tiền tệ đang đè nặng lên giá vàng, khiến kim loại quý này mất đi đà tăng từ kỳ nghỉ lễ Giáng Sinh. Dài hạn: Nền tảng cơ bản và nhu cầu từ các ngân hàng trung ương vẫn là bệ đỡ vững chắc cho xu hướng dài hạn của vàng.",
+   "source": {
+    "name": "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-falls-below-3590-silver-sheds-over-2-us-dollar-strengthens-following"
+   },
+   "time_vn": "Thứ Ba 29/12/2026 02:26 giờ VN",
+   "title_en": "Gold falls below $3,590 as U.S. dollar strengthens ahead of Fed minutes",
+   "summary_en": "Spot gold last traded at $3,586.40 an ounce, down $49.40 or 1.36%, as the U.S. dollar index hovered near 106.37. Markets are closely awaiting the publication of the Federal Reserve's December meeting minutes on Wednesday. SPDR Gold Trust (GLD) held 1,036.93 tonnes of gold as of 24/12/2026, unchanged from the previous session (23/12/2026).",
+   "reason_en": "Short-term: Pressure from a stronger greenback and persistent Fed tightening expectations continue to weigh on gold prices. Long-term: Structural fundamentals and central bank demand remain supportive.",
+   "time_en": "Monday, December 28, 2026, 14:26 EST",
+   "source2": {
+    "name": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027 | Kitco News",
+    "name_en": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-29 02:26",
+   "slug": "2026-12-29-vang-lui-duoi-3-590-usd-oz-khi-usd-manh-len-va-thi-truong",
+   "slug_en": "2026-12-29-gold-falls-below-3-590-as-u-s-dollar-strengthens-ahead-of"
+  },
+  {
+   "date": "2026-12-29",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Chỉ số USD Index duy trì gần đỉnh hai năm nhờ kỳ vọng lãi suất và căng thẳng địa chính trị",
+   "summary": "Đồng USD mạnh lên và giao dịch quanh mốc 106,37, nhận lực đẩy từ kỳ vọng Fed tiếp tục điều chỉnh lãi suất cùng với những diễn biến mới từ các cuộc không kích của Mỹ nhằm vào các mục tiêu quân sự tại Cuba.",
+   "reason": "Ngắn hạn: Đồng USD tiếp tục thu hút dòng tiền trú ẩn an toàn và lực mua kỹ thuật. Dài hạn: Triển vọng suy yếu của kinh tế Mỹ vào năm 2027 có thể lấy đi đà tăng của đồng bạc xanh.",
+   "source": {
+    "name": "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-falls-below-3590-silver-sheds-over-2-us-dollar-strengthens-following"
+   },
+   "time_vn": "Thứ Ba 29/12/2026 02:26 giờ VN",
+   "title_en": "U.S. dollar index holds near two-year highs amid rate expectations and geopolitical tensions",
+   "summary_en": "The U.S. dollar index traded around 106.37, near its highest levels in nearly two years, supported by rate hike expectations and safe-haven demand following U.S. military strikes on Cuba.",
+   "reason_en": "Short-term: Safe-haven flows and rate expectations boost the dollar. Long-term: Potential economic weakening in 2027 could curb the greenback's rally.",
+   "time_en": "Monday, December 28, 2026, 14:26 EST",
+   "source2": {
+    "name": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027 | Kitco News",
+    "name_en": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-29 02:26",
+   "slug": "2026-12-29-chi-so-usd-index-duy-tri-gan-dinh-hai-nam-nho-ky-vong-lai",
+   "slug_en": "2026-12-29-u-s-dollar-index-holds-near-two-year-highs-amid-rate"
+  },
+  {
+   "date": "2026-12-29",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm neo ở mức khoảng 5,024%",
+   "summary": "Lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm hiện đang duy trì ở mức khoảng 5,024%, phản ánh chi phí đi vay ở mức cao khi thị trường định giá các bước đi tiếp theo của chính sách tiền tệ.",
+   "reason": "Ngắn hạn: Lợi suất cao tạo ra chi phí cơ hội lớn hơn đối với việc nắm giữ tài sản không sinh lời như vàng. Dài hạn: Dòng vốn toàn cầu dịch chuyển vào trái phiếu có thể làm hạ nhiệt đà tăng của lợi suất trong tương lai.",
+   "source": {
+    "name": "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls below $3,590, silver sheds over 2% as U.S. dollar strengthens following strikes on Cuba – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-falls-below-3590-silver-sheds-over-2-us-dollar-strengthens-following"
+   },
+   "time_vn": "Thứ Ba 29/12/2026 02:26 giờ VN",
+   "title_en": "U.S. 10-year Treasury yield holds near 5.024%",
+   "summary_en": "The yield on the benchmark 10-year U.S. Treasury note fetched around 5.024%, reflecting elevated borrowing costs as markets price in monetary policy paths.",
+   "reason_en": "Short-term: High yields increase the opportunity cost of holding non-yielding gold. Long-term: Treasury inflows could eventually help bring yields down.",
+   "time_en": "Monday, December 28, 2026, 14:26 EST",
+   "source2": {
+    "name": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027 | Kitco News",
+    "name_en": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-29 02:26",
+   "slug": "2026-12-29-loi-suat-trai-phieu-kho-bac-my-ky-han-10-nam-neo-o-muc",
+   "slug_en": "2026-12-29-u-s-10-year-treasury-yield-holds-near-5-024"
+  },
+  {
+   "date": "2026-12-29",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Lượng vàng nắm giữ của quỹ SPDR Gold Trust không đổi ở mức 1.036,93 tấn",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.036,93 tấn vàng tính đến ngày 24/12/2026, không thay đổi so với phiên giao dịch trước đó vào ngày 23/12/2026.",
+   "reason": "Ngắn hạn: Động thái đứng ngoài quan sát của quỹ lớn cho thấy sự thận trọng trước kỳ nghỉ lễ và các dữ liệu vĩ mô sắp tới. Dài hạn: Biến động nắm giữ của các quỹ ETP là thước đo quan trọng về dòng tiền đầu tư tổ chức.",
+   "source": {
+    "name": "Money will flow to metals as US economy and dollar weaken, with silver poised for biggest gains in 2027 – Barchart’s Newsom | Kitco News",
+    "name_en": "Money will flow to metals as US economy and dollar weaken, with silver poised for biggest gains in 2027 – Barchart’s Newsom | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/money-will-flow-metals-us-economy-and-dollar-weaken-silver-poised-biggest"
+   },
+   "time_vn": "Thứ Ba 29/12/2026 02:26 giờ VN",
+   "title_en": "SPDR Gold Trust holdings unchanged at 1,036.93 tonnes",
+   "summary_en": "SPDR Gold Trust held 1,036.93 tonnes of gold as of 24/12/2026, unchanged from the previous session on 23/12/2026.",
+   "reason_en": "Short-term: Stable holdings reflect cautious investor stance ahead of holiday sessions. Long-term: ETP flows remain a key indicator for institutional sentiment.",
+   "time_en": "Monday, December 28, 2026, 14:26 EST",
+   "source2": {
+    "name": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027 | Kitco News",
+    "name_en": "Gold down but not out: Standard Chartered sees prices averaging $4,500 in Q1 2027 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-28/gold-down-not-out-standard-chartered-sees-prices-averaging-4500-q1-2027"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-29 02:26",
+   "slug": "2026-12-29-luong-vang-nam-giu-cua-quy-spdr-gold-trust-khong-doi-o-muc",
+   "slug_en": "2026-12-29-spdr-gold-trust-holdings-unchanged-at-1-036-93-tonnes"
+  },
   {
    "date": "2026-12-28",
    "category": "Vàng",
