@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,90 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-30",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Vàng phục hồi nhờ lực mua bắt đáy dù lợi suất 10 năm vượt mốc",
+   "summary": "Giá vàng giao ngay đứng quanh mức 3.598,30 USD/oz, tăng 5,40 USD (0,15%), trong khi bạc giao dịch ở mức 42,16 USD/oz, tăng 0,37 USD (0,89%). Sự hồi phục diễn ra khi lực mua bắt đáy xuất hiện sau nhịp giảm, dù lợi suất trái phiếu chính phủ Mỹ kỳ hạn 10 năm đã leo lên khoảng 5,10%, mức cao nhất trong gần 4 tuần. Quỹ SPDR Gold Trust nắm 1.036,36 tấn vàng tính đến ngày 28/12/2026, giảm 0,57 tấn so với phiên trước (24/12/2026).",
+   "reason": "Ngắn hạn, lực mua bắt đáy và nhu cầu vật chất từ châu Á giúp vàng được đỡ giá sau các nhịp rung lắc. Dài hạn, áp lực từ lợi suất trái phiếu cao và kỳ vọng Fed duy trì chính sách thắt chặt tiếp tục là thách thức lớn đè nặng lên xu hướng tăng của kim loại quý.",
+   "source": {
+    "name": "Gold and silver recover as bargain hunters return despite 10-year yield climbing above 5% – Kitco AM Report | Kitco News",
+    "name_en": "Gold and silver recover as bargain hunters return despite 10-year yield climbing above 5% – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-29/gold-and-silver-recover-bargain-hunters-return-despite-10-year-yield"
+   },
+   "time_vn": "Thứ Tư 30/12/2026 04:52 giờ VN",
+   "title_en": "Gold and Silver Recover as Bargain Hunters Return Despite 10-Year Yield Climbing Above 5%",
+   "summary_en": "Spot gold was last trading at $3,598.30 an ounce, up $5.40, or 0.15%, while silver was trading at $42.160 an ounce, up $0.370, or 0.89%. Prices recovered as bargain hunters returned following a selloff, despite the 10-year U.S. Treasury yield climbing to approximately 5.10%, its highest level in nearly four weeks. SPDR Gold Trust (GLD) held 1,036.36 tonnes of gold as of 28/12/2026, down 0.57 tonnes from the previous session (24/12/2026).",
+   "reason_en": "In the short term, bargain hunting and physical demand provided support. Over the long term, elevated Treasury yields and expectations of a restrictive Federal Reserve stance continue to pose key headwinds for precious metals.",
+   "time_en": "Tuesday, December 29, 2026, 16:52 EST",
+   "source2": {
+    "name": "2027 copper market outlook | Kitco News",
+    "name_en": "2027 copper market outlook | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-29/2027-copper-market-outlook"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-30 04:52",
+   "slug": "2026-12-30-vang-phuc-hoi-nho-luc-mua-bat-day-du-loi-suat-10-nam-vuot",
+   "slug_en": "2026-12-30-gold-and-silver-recover-as-bargain-hunters-return-despite"
+  },
+  {
+   "date": "2026-12-30",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Quỹ SPDR Gold Trust giảm lượng nắm giữ vàng xuống 1.036,36 tấn",
+   "summary": "Quỹ tín thác vàng lớn nhất thế giới SPDR Gold Trust nắm giữ 1.036,36 tấn vàng tính đến ngày 28/12/2026, ghi nhận mức giảm 0,57 tấn so với phiên giao dịch trước đó vào ngày 24/12/2026.",
+   "reason": "Ngắn hạn, việc quỹ lớn xả bớt lượng nắm giữ phản ánh sự thận trọng của dòng tiền lớn trước áp lực lợi suất cao. Dài hạn, động thái rút vốn từ các quỹ ETF chủ chốt tạo áp lực giảm giá đáng kể nếu không có thêm dòng tiền trú ẩn mạnh mẽ hỗ trợ.",
+   "source": {
+    "name": "Investors will return to gold and silver after late Fed pivot, PGMs will stabilize but won’t rally in 2027 – CPM Group’s Christian | Kitco N",
+    "name_en": "Investors will return to gold and silver after late Fed pivot, PGMs will stabilize but won’t rally in 2027 – CPM Group’s Christian | Kitco N",
+    "url": "https://www.kitco.com/news/article/2026-12-29/investors-will-return-gold-and-silver-after-late-fed-pivot-pgms-will"
+   },
+   "time_vn": "Thứ Tư 30/12/2026 04:52 giờ VN",
+   "title_en": "SPDR Gold Trust Holdings Decrease to 1,036.36 Tonnes",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,036.36 tonnes of gold as of 28/12/2026, down 0.57 tonnes from the previous session (24/12/2026).",
+   "reason_en": "In the short term, outflows from major ETFs reflect institutional caution amid high yields. Over the long term, persistent liquidation by major funds weighs on market momentum unless safe-haven demand accelerates.",
+   "time_en": "Tuesday, December 29, 2026, 16:52 EST",
+   "source2": {
+    "name": "2027 copper market outlook | Kitco News",
+    "name_en": "2027 copper market outlook | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-29/2027-copper-market-outlook"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-30 04:52",
+   "slug": "2026-12-30-quy-spdr-gold-trust-giam-luong-nam-giu-vang-xuong-1-036-36",
+   "slug_en": "2026-12-30-spdr-gold-trust-holdings-decrease-to-1-036-36-tonnes"
+  },
+  {
+   "date": "2026-12-30",
+   "category": "Ngân hàng TW",
+   "priority": 1,
+   "impact": "trung lập",
+   "title": "Nhập khẩu ròng vàng của Trung Quốc qua Hồng Kong giảm trong tháng 11",
+   "summary": "Dữ liệu từ Cơ quan Thống kê Hồng Kông cho thấy lượng nhập khẩu ròng vàng của Trung Quốc qua cửa ngõ này đã giảm 17,8% từ tháng 10 sang tháng 11, đạt 62,66 tấn. Tuy nhiên, lượng rút vàng tại Sàn giao dịch vàng Thượng Hải vẫn tăng 53% so với tháng trước lên 144 tấn nhờ lực mua bắt đáy.",
+   "reason": "Ngắn hạn, nhu cầu vật chất nội địa Trung Quốc vẫn duy trì mạnh mẽ giúp củng cố vùng hỗ trợ cho giá vàng thế giới. Dài hạn, việc ngân hàng trung ương duy trì chuỗi mua ròng vàng liên tục là trụ cột vững chắc hỗ trợ thị trường kim loại quý.",
+   "source": {
+    "name": "China’s net gold imports via Hong Kong fall 18% in November, but inventories remain strong | Kitco News",
+    "name_en": "China’s net gold imports via Hong Kong fall 18% in November, but inventories remain strong | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-29/chinas-net-gold-imports-hong-kong-fall-18-november-inventories-remain"
+   },
+   "time_vn": "Thứ Tư 30/12/2026 04:52 giờ VN",
+   "title_en": "China’s Net Gold Imports via Hong Kong Fall in November",
+   "summary_en": "China’s net gold imports via Hong Kong declined 17.8% from October to November to 62.66 tonnes, according to the Hong Kong Census and Statistics Department. However, Shanghai Gold Exchange withdrawals rose 53% month-on-month to 144 tonnes, supported by bargain buying.",
+   "reason_en": "In the short term, resilient domestic physical demand in China supports price floors. Over the long term, continuous central bank accumulation underpins structural support for gold.",
+   "time_en": "Tuesday, December 29, 2026, 16:52 EST",
+   "source2": {
+    "name": "2027 copper market outlook | Kitco News",
+    "name_en": "2027 copper market outlook | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-29/2027-copper-market-outlook"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-30 04:52",
+   "slug": "2026-12-30-nhap-khau-rong-vang-cua-trung-quoc-qua-hong-kong-giam-trong",
+   "slug_en": "2026-12-30-chinas-net-gold-imports-via-hong-kong-fall-in-november"
+  },
   {
    "date": "2026-12-29",
    "category": "Fed",
