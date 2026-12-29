@@ -58,6 +58,7 @@ jobs:
           if grep -q '"telegram_send": true' data/strategies.json; then echo "go=1" >> "$GITHUB_OUTPUT"
           elif grep -q '"telegramEnPost": true' data/features.json; then echo "go=1" >> "$GITHUB_OUTPUT"
           elif grep -q '"xEnPost": true' data/features.json; then echo "go=1" >> "$GITHUB_OUTPUT"
+          elif grep -q '"facebookAutoPost": true' data/features.json; then echo "go=1" >> "$GITHUB_OUTPUT"
           else echo "Không có bài cần gửi Telegram hoặc X"; fi
       - uses: actions/setup-python@v5
         if: steps.f.outputs.go == '1'
@@ -77,3 +78,10 @@ jobs:
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
         run: python3 scripts/post-x.py
+      - name: Đăng bài lên Facebook Fanpage (nếu công tắc bật)
+        if: steps.f.outputs.go == '1'
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+        run: python3 scripts/post-facebook.py

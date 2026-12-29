@@ -58,3 +58,10 @@ jobs:
           TELEGRAM_CHAT_ID: '-1001396622973'
           BASE_SHA: ${{ env.BASE_SHA }}
         run: python3 scripts/macro_telegram_post.py
+      - name: Facebook - new macro stories (only when facebookAutoPost is on)
+        continue-on-error: true
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          BASE_SHA: ${{ env.BASE_SHA }}
+        run: python3 scripts/post-facebook.py --macro
