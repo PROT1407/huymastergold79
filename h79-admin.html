@@ -620,3 +620,134 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     if (navigator.share) {
       navigator.share({ title: sn.title || 'H79', text: sn.text, url: sn.url }).catch(function () {});
       return;
+    }
+    if (sn.url) window.open('https://zalo.me/share?u=' + encodeURIComponent(sn.url), '_blank', 'noopener');
+  }
+  function zaloRender() {
+    var box = $('zaloBox'); if (!box) return;
+    box.textContent = '';
+    var wrap = document.createElement('div'); wrap.className = 'box';
+    var h = document.createElement('b'); h.textContent = 'Chia sẻ Zalo sau khi đăng bài'; wrap.appendChild(h);
+    var hint = document.createElement('small'); hint.style.cssText = 'display:block;color:var(--muted);margin-top:4px';
+    hint.textContent = 'Đoạn sẵn để dán vào nhóm Zalo (không tự đăng). Chữ và số lấy từ bài, không viết thêm. Nút Sao chép lấy cả đoạn; Chia sẻ Zalo mở Zalo (trên điện thoại có tờ chia sẻ của máy).';
+    wrap.appendChild(hint);
+    if (!zaloPosts.length) {
+      var e = document.createElement('small'); e.style.cssText = 'display:block;color:var(--muted);margin-top:8px'; e.textContent = 'Chưa tải được bài nhận định.'; wrap.appendChild(e);
+    }
+    zaloPosts.forEach(function (s) {
+      var sn = zaloSnippet(s);
+      if (!sn.text) return;
+      var r = document.createElement('div'); r.className = 'opts';
+      var day = (s.date || '').slice(8, 10) + '/' + (s.date || '').slice(5, 7);
+      var cap = document.createElement('div'); cap.style.fontWeight = '700'; cap.style.marginBottom = '4px';
+      cap.textContent = day + (s.time ? ' ' + s.time : '') + (s.session ? ' · ' + s.session : '');
+      var pre = document.createElement('pre'); pre.className = 'zalo-pre'; pre.textContent = sn.text;
+      var bar = document.createElement('div'); bar.className = 'zalo-bar';
+      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'ghost'; copy.textContent = 'Sao chép';
+      copy.addEventListener('click', function () {
+        copyText(sn.text).then(function () { copy.textContent = 'Đã chép'; setTimeout(function () { copy.textContent = 'Sao chép'; }, 1600); }).catch(function () {});
+      });
+      var za = document.createElement('button'); za.type = 'button'; za.className = 'ghost'; za.textContent = 'Chia sẻ Zalo';
+      za.addEventListener('click', function () { shareZalo(sn); });
+      bar.appendChild(copy); bar.appendChild(za);
+      r.appendChild(cap); r.appendChild(pre); r.appendChild(bar);
+      wrap.appendChild(r);
+    });
+    box.appendChild(wrap);
+  }
+  function loadPins() {
+    fetch('data/strategies.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { strategies: [] }; }).then(function (d) {
+      var list = (d.strategies || []).filter(function (s) { return s && !s.news && !s.example && s.session; });
+      list.sort(function (a, b) { return (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')); });
+      pinList = list.slice(0, 40).map(function (s) {
+        var day = (s.date || '').slice(8, 10) + '/' + (s.date || '').slice(5, 7);
+        var t = (s.headline || s.title || s.id || '').replace(/\s+/g, ' ').trim();
+        if (t.length > 70) t = t.slice(0, 68) + '…';
+        return { id: s.id || s.url, url: s.url || '', label: day + (s.time ? ' ' + s.time : '') + ' · ' + (s.session || '') + ' · ' + t };
+      });
+      zaloPosts = list.slice(0, 8);
+      render();
+      zaloRender();
+    }).catch(function () { zaloRender(); });
+  }
+  load().then(function () { pendLoad(); dsLoad(); });
+  loadPins();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var body = document.getElementById('bot79ArchBody');
+  if (!body) return;
+  var STATUS = { ready: 'ready', skeleton: 'skeleton', locked: 'locked' };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = String(text);
+    return e;
+  }
+  function list(parent, title, items) {
+    if (!items || !items.length) return;
+    parent.appendChild(el('h3', '', title));
+    var ul = el('ul');
+    items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    parent.appendChild(ul);
+  }
+  function pill(status, label) {
+    return el('span', 'pill ' + (STATUS[status] || ''), label || status || '');
+  }
+  function render(d) {
+    body.textContent = '';
+    var meta = [d.mode, d.updated_vn ? 'Cập nhật ' + d.updated_vn : ''].filter(Boolean).join(' · ');
+    if (meta) body.appendChild(el('p', 'meta', meta));
+    if (d.principles && d.principles.length) {
+      var rules = el('div', 'rules');
+      d.principles.forEach(function (r, i) { rules.appendChild(el('div', 'rule', 'Nguyên tắc ' + (i + 1) + ': ' + r)); });
+      body.appendChild(rules);
+    }
+    if (d.flow_stages && d.flow_stages.length) {
+      var fg = el('div', 'flow-grid');
+      d.flow_stages.forEach(function (st) {
+        var card = el('div', 'flow-card');
+        var top = el('div', 'flow-top');
+        top.appendChild(el('span', 'flow-step', st.step || ''));
+        top.appendChild(pill(st.status, st.status_label));
+        card.appendChild(top);
+        card.appendChild(el('div', 'flow-title', st.title || ''));
+        if (st.summary) card.appendChild(el('p', 'flow-sum', st.summary));
+        if (st.items && st.items.length) {
+          var ul = el('ul');
+          st.items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+          card.appendChild(ul);
+        }
+        fg.appendChild(card);
+      });
+      body.appendChild(fg);
+    }
+    if (d.status_legend) {
+      var lg = el('div', 'legend');
+      ['ready', 'skeleton', 'locked'].forEach(function (k) { if (d.status_legend[k]) lg.appendChild(pill(k, d.status_legend[k])); });
+      body.appendChild(lg);
+    }
+    (d.layers || []).slice().sort(function (a, b) { return (a.id || 0) - (b.id || 0); }).forEach(function (L) {
+      var det = el('details', 'ly');
+      var sum = el('summary');
+      sum.appendChild(el('span', '', L.title || ('Lớp ' + L.id)));
+      sum.appendChild(pill(L.status, L.status_label));
+      det.appendChild(sum);
+      if (L.subtitle) det.appendChild(el('p', 'st', L.subtitle));
+      list(det, 'Đã dựng sẵn', L.built_items);
+      list(det, 'Lắp tiếp sau này', L.plug_in_next);
+      list(det, 'Anh Huy cần chuẩn bị', L.user_to_prepare);
+      if (L.stack_tools && L.stack_tools.length) det.appendChild(el('p', 'tools', 'Công cụ: ' + L.stack_tools.join(', ')));
+      body.appendChild(det);
+    });
+  }
+  fetch('data/bot79-architecture.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(render)
+    .catch(function () { body.textContent = ''; body.appendChild(el('p', 'meta', 'Chưa tải được sơ đồ 7 lớp. Anh tải lại trang giúp em.')); });
+})();
+</script>
+</body>
+</html>

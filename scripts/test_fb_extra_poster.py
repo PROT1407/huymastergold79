@@ -246,6 +246,8 @@ class TestFbExtraPoster(unittest.TestCase):
             def fake_tg(method, payload=None, photo_bytes=None):
                 if method == "getUpdates":
                     return updates
+                if method == "getChatAdministrators":
+                    return {"ok": True, "result": [{"status": "creator", "user": {"id": 5551234}}]}
                 sent.append((method, payload))
                 return {"ok": True, "result": {}}
             with mock.patch.object(mod, "tg_call", side_effect=fake_tg):
@@ -253,6 +255,24 @@ class TestFbExtraPoster(unittest.TestCase):
             st = mod.load_state()
             self.assertEqual(st["admin_chat_id"], "5551234")
             self.assertTrue(any(m == "sendMessage" for m, _ in sent))
+
+    def test_stranger_start_cannot_replace_admin(self):
+        st = mod.default_state()
+        st["admin_chat_id"] = "5551234"
+        self._write(self.state, st)
+        updates = {"ok": True, "result": [{
+            "update_id": 701,
+            "message": {"text": "/start", "chat": {"id": 999, "type": "private"}, "from": {"id": 999}},
+        }]}
+        def fake_tg(method, payload=None, photo_bytes=None):
+            if method == "getUpdates":
+                return updates
+            if method == "getChatAdministrators":
+                return {"ok": True, "result": [{"status": "creator", "user": {"id": 5551234}}]}
+            self.fail("Không được gửi tin cho người lạ")
+        with mock.patch.dict(os.environ, {"TELEGRAM_ADMIN_CHAT_ID": ""}), mock.patch.object(mod, "tg_call", side_effect=fake_tg):
+            mod.run_poll(now=dt.datetime(2026, 12, 30, 12, 0, tzinfo=VN_TZ))
+        self.assertEqual(mod.load_state()["admin_chat_id"], "5551234")
 
     # 10. Anti-hallucination number verification
     def test_ungrounded_number_detection(self):
@@ -274,6 +294,118 @@ class TestFbExtraPoster(unittest.TestCase):
         self.assertTrue(png.startswith(b"\x89PNG"))
         im = Image.open(io.BytesIO(png))
         self.assertEqual(im.size, (1200, 630))
+
+
+class TestFbExtraContent(unittest.TestCase):
+    def setUp(self):
+        mod._RESOLVED_URLS.clear()
+        self.url = "https://www.reuters.com/markets/gold-falls-2026-12-30/"
+        self.candidate = {
+            "title": "Gold falls as dollar firms ahead of Fed minutes",
+            "summary": "Gold fell on Wednesday as the dollar strengthened. Investors are waiting for minutes from the Federal Reserve's latest meeting to assess the outlook for interest rates.",
+            "url": self.url,
+            "source_name": "Reuters",
+        }
+        self.good = {
+            "skip": False,
+            "picked_index": 0,
+            "category": "VÀNG & USD",
+            "card_headline": "Vàng giảm khi đồng USD mạnh lên",
+            "card_subtitle": "Thị trường chờ biên bản họp Fed",
+            "facts": "Vàng giảm hôm thứ Tư khi đồng USD mạnh lên. Nhà đầu tư đang chờ biên bản cuộc họp gần nhất của Fed.",
+            "gold_line": "Nhà đầu tư vàng chờ tín hiệu lãi suất từ biên bản Fed.",
+        }
+
+    def good_run(self, *responses):
+        values = [json.dumps(x, ensure_ascii=False) for x in responses]
+        with mock.patch.object(mod, "_call_gemini", side_effect=values) as call:
+            out = mod.draft_with_gemini([self.candidate], "fake-key")
+        return out, call
+
+    def test_banned_phrases_detected(self):
+        for phrase in (
+            "Mọi diễn biến mới nhất sẽ được cập nhật liên tục.",
+            "Nhà đầu tư đang NÍN THỞ chờ Fed.",
+            "Đây là diễn biến đáng chú ý.",
+            "Tin này tác động mạnh mẽ đến vàng.",
+            "Liệu vàng có phục hồi không?",
+            "Mời bạn theo dõi bảng tin sát sườn.",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertTrue(mod.banned_phrases(phrase))
+        self.assertEqual(mod.banned_phrases("Vàng giảm hôm thứ Tư khi USD mạnh lên."), [])
+
+    def test_banned_phrase_regenerates_and_formats_post(self):
+        bad = dict(self.good, card_subtitle="Diễn biến đáng chú ý của vàng")
+        out, call = self.good_run(bad, self.good, {"supported": True, "issues": ""})
+        self.assertEqual(call.call_count, 3)
+        self.assertIsNotNone(out)
+        parts = out["post_text"].split("\n\n")
+        self.assertEqual(parts[0], self.good["facts"])
+        self.assertEqual(parts[1], self.good["gold_line"])
+        self.assertEqual(parts[2], "Nguồn: Reuters – " + self.url)
+        self.assertEqual(parts[3], "Bảng tin và nhận định mỗi ngày: https://h79gold.com/")
+        self.assertTrue(parts[4].startswith("#"))
+
+    def test_repeated_banned_phrases_skip_post(self):
+        bad = dict(self.good, gold_line="Nhà đầu tư nín thở chờ vàng.")
+        out, call = self.good_run(bad, bad, bad, bad)
+        self.assertIsNone(out)
+        self.assertEqual(call.call_count, 4)
+
+    def test_unsupported_claim_rejected(self):
+        bad = dict(self.good, facts="Vàng giảm sau khi quốc tế lên án các cuộc tấn công ở Cuba. Nhà đầu tư chờ Fed.")
+        no = {"supported": False, "issues": "Nguồn không nói về Cuba."}
+        out, call = self.good_run(bad, no, bad, no, bad, no, bad, no)
+        self.assertIsNone(out)
+        self.assertEqual(call.call_count, 8)
+
+    def test_google_legacy_and_query_links(self):
+        import base64
+        payload = self.url.encode()
+        encoded = base64.urlsafe_b64encode(b"\x08\x13\x22" + bytes([len(payload)]) + payload).decode().rstrip("=")
+        with mock.patch.object(mod, "_fetch_page") as fetch:
+            self.assertEqual(mod.resolve_article_url("https://news.google.com/rss/articles/" + encoded + "?oc=5"), self.url)
+            self.assertEqual(
+                mod.resolve_article_url("https://news.google.com/url?url=" + __import__("urllib.parse", fromlist=["quote"]).quote(self.url, safe="")),
+                self.url,
+            )
+            self.assertEqual(mod.resolve_article_url(self.url), self.url)
+            fetch.assert_not_called()
+
+    def test_google_http_redirect(self):
+        with mock.patch.object(mod, "_fetch_page", return_value=(self.url + "?utm_source=rss", "")):
+            self.assertEqual(mod.resolve_article_url("https://news.google.com/rss/articles/redirect1"), self.url)
+
+    def test_google_encoded_link_resolved_with_signature(self):
+        page = '<div data-n-a-sg="signature" data-n-a-ts="1790000000"></div>'
+        original = "https://www.eia.gov/todayinenergy/detail.php?id=68684"
+        response = ")]}'\n\n" + json.dumps([["wrb.fr", "Fbv4je", json.dumps(["garturlres", original, 1])]])
+        with mock.patch.object(mod, "_fetch_page", side_effect=[
+            ("https://news.google.com/rss/articles/AU_yqLtest", page),
+            ("https://news.google.com/_/DotsSplashUi/data/batchexecute", response),
+        ]) as fetch:
+            self.assertEqual(mod.resolve_article_url("https://news.google.com/rss/articles/AU_yqLtest?oc=5"), original)
+            self.assertIn(b"signature", fetch.call_args.kwargs["data"])
+
+    def test_unresolved_google_links_are_skipped(self):
+        google = "https://news.google.com/rss/articles/unresolved?oc=5"
+        good = dict(self.candidate, title="China central bank reports additional bullion purchases during November")
+        bad = dict(self.candidate, url=google)
+        with mock.patch.object(mod, "RSS_FEEDS", [("Google News", "https://example.com/feed")]), \
+             mock.patch.object(mod, "_http_get_text", return_value=""), \
+             mock.patch.object(mod, "parse_rss_xml", return_value=[bad, good]), \
+             mock.patch.object(mod, "load_web_macro_seen", return_value=(set(), [])), \
+             mock.patch.object(mod, "_fetch_page", return_value=(google, "<html></html>")), \
+             mock.patch.object(mod, "enrich_candidate", side_effect=lambda c: c):
+            out = mod.fetch_candidates(mod.default_state())
+            self.assertEqual([c["url"] for c in out], [self.url])
+            with mock.patch.object(mod, "_call_gemini") as call:
+                self.assertIsNone(mod.draft_with_gemini([bad], "fake-key"))
+                call.assert_not_called()
+            with self.assertRaises(RuntimeError):
+                mod.post_to_facebook({"source_url": google, "post_text": google})
+
 
 
 if __name__ == "__main__":
