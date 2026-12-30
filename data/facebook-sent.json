@@ -1,6 +1,11 @@
 {
   "analyses": {},
   "macro": {
-    "ids": []
+    "ids": [
+      "2026-12-31-quy-spdr-gold-trust-giam-nhe-luong-nam-giu-vang",
+      "2026-12-31-thi-truong-dinh-gia-khoang-85-kha-nang-fed-tang-lai-suat-25",
+      "2026-12-31-vang-giam-xuong-day-5-tuan-bac-tiem-can-moc-40-usd-khi-thi"
+    ],
+    "last_sent": "2026-12-30T19:40:29Z"
   }
 }
