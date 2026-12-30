@@ -25,7 +25,7 @@
   "dataSummaryReview": true,
   "performanceJournal": false,
   "h79RenderAuto": true,
-  "facebookAutoPost": false,
-  "facebookExtraPosts": false,
+  "facebookAutoPost": true,
+  "facebookExtraPosts": true,
   "facebookExtraMaxPerDay": 4
 }
