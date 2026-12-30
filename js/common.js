@@ -274,17 +274,17 @@
     let P = null;
     H.feature = key => local() ? Promise.resolve(true)
       : (P || (P = H.getJSON(H.ROOT + 'data/features.json').catch(() => ({})))).then(j => !!j && j[key] === true);
-    /* Tên thương hiệu cạnh logo ở header: chỉ xem thử ?h79preview=1.
+    /* Header chỉ hiện logo: chỉ xem thử ?h79preview=1.
        Đổi HEADER_H79GOLD_PUBLIC thành true để công khai. */
     const HEADER_H79GOLD_PUBLIC = false;
     if (HEADER_H79GOLD_PUBLIC || local()) {
       const brand = document.querySelector('header.hdr a.brand');
       if (brand) {
-        for (const node of brand.childNodes) {
-          if (node.nodeType === 3 && node.nodeValue === 'Huymaster') node.nodeValue = 'H79';
+        for (const node of Array.from(brand.childNodes)) {
+          if (!(node.nodeType === 1 && node.nodeName === 'IMG')) node.remove();
         }
-        const gold = brand.querySelector('b');
-        if (gold) gold.textContent = 'gold';
+        brand.setAttribute('aria-label', 'H79gold');
+        brand.style.flexShrink = '0';
       }
     }
     const reveal = () => {
