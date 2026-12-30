@@ -276,7 +276,7 @@
       : (P || (P = H.getJSON(H.ROOT + 'data/features.json').catch(() => ({})))).then(j => !!j && j[key] === true);
     /* Header chỉ hiện logo: chỉ xem thử ?h79preview=1.
        Đổi HEADER_H79GOLD_PUBLIC thành true để công khai. */
-    const HEADER_H79GOLD_PUBLIC = false;
+    const HEADER_H79GOLD_PUBLIC = true;
     if (HEADER_H79GOLD_PUBLIC || local()) {
       const brand = document.querySelector('header.hdr a.brand');
       if (brand) {
