@@ -37,6 +37,7 @@ if str(_SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPT_DIR))
 
 import fb_card_image
+import fb_free_image
 
 VN_TZ = dt.timezone(dt.timedelta(hours=7))
 FEATURE_KEY = "facebookExtraPosts"
@@ -208,6 +209,8 @@ def load_state() -> dict:
     st["history"] = [x for x in (j.get("history") or []) if isinstance(x, dict)][-KEEP_HISTORY:]
     st["seen_urls"] = [str(x) for x in (j.get("seen_urls") or []) if x][-KEEP_SEEN:]
     st["seen_titles"] = [str(x) for x in (j.get("seen_titles") or []) if x][-KEEP_SEEN:]
+    if isinstance(j.get("recent_images"), list):
+        st["recent_images"] = [x for x in j["recent_images"] if isinstance(x, dict)][-100:]
     return st
 
 
@@ -1143,6 +1146,51 @@ def build_draft_card_bytes(draft: dict) -> bytes:
     )
 
 
+def image_mode() -> str:
+    f = read_json(features_path(), {})
+    return "card" if isinstance(f, dict) and f.get("facebookExtraImageMode") == "card" else "free"
+
+
+def select_draft_image(draft: dict, state: dict) -> None:
+    """Chọn ảnh trước khi gửi duyệt và lưu lại để Facebook đăng cùng ảnh."""
+    draft["image_mode"] = "card"
+    draft.pop("photo", None)
+    if image_mode() != "free":
+        return
+    try:
+        found = fb_free_image.find_photo(draft, state)
+    except Exception as ex:
+        log(f"Không tìm được ảnh tự do ({type(ex).__name__}) – dùng ảnh thẻ H79.")
+        found = None
+    if found:
+        photo, _, _ = found
+        draft["image_mode"] = "free"
+        draft["photo"] = photo
+        credit = fb_free_image.attribution(photo)
+        if credit:
+            draft["post_text"] = draft["post_text"].rstrip() + "\n\n" + credit
+
+
+def build_draft_image(draft: dict) -> tuple[bytes, str, bool]:
+    if draft.get("image_mode") == "free" and isinstance(draft.get("photo"), dict):
+        try:
+            data, mime = fb_free_image.redownload(draft["photo"])
+            return data, mime, True
+        except Exception as ex:
+            log(f"Không tải lại được ảnh tự do ({type(ex).__name__}) – dùng ảnh thẻ H79.")
+    return build_draft_card_bytes(draft), "image/png", False
+
+
+def without_photo_credit(draft: dict) -> str:
+    text = str(draft.get("post_text") or "")
+    photo = draft.get("photo")
+    if isinstance(photo, dict):
+        credit = fb_free_image.attribution(photo)
+        if credit and text.rstrip().endswith(credit):
+            text = text.rstrip()[:-len(credit)].rstrip()
+    return text
+
+
 def post_to_facebook(draft: dict) -> str:
     source = str(draft.get("source_url") or "")
     if not _publisher_url(source) or re.search(r"https?://(?:[\w-]+\.)*news\.google\.com", str(draft.get("post_text") or ""), re.I):
@@ -1153,13 +1201,15 @@ def post_to_facebook(draft: dict) -> str:
     if not (page_id and token):
         raise RuntimeError("Thiếu FB_PAGE_ID hoặc FB_PAGE_ACCESS_TOKEN")
 
-    img_bytes = build_draft_card_bytes(draft)
+    img_bytes, img_mime, used_photo = build_draft_image(draft)
+    caption = draft["post_text"] if used_photo else without_photo_credit(draft)
     url = GRAPH_PHOTOS.format(page=urllib.parse.quote(page_id))
     body, content_type = _multipart_form(
-        fields={"caption": draft["post_text"], "access_token": token},
+        fields={"caption": caption, "access_token": token},
         file_field="source",
-        filename=f"h79-{draft['id']}.png",
+        filename=f"h79-{draft['id']}." + ("jpg" if img_mime == "image/jpeg" else "png"),
         file_bytes=img_bytes,
+        mime=img_mime,
     )
     req = urllib.request.Request(url, data=body, headers={"Content-Type": content_type}, method="POST")
     try:
@@ -1216,7 +1266,11 @@ def tg_call(method: str, payload: dict | None = None, photo_bytes: bytes | None 
     url = TG_API.format(token=tok, method=method)
     if photo_bytes is not None:
         fields = {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else str(v)) for k, v in (payload or {}).items()}
-        body, ctype = _multipart_form(fields, "photo", "h79-card.png", photo_bytes)
+        jpeg = photo_bytes.startswith(b"\xff\xd8\xff")
+        body, ctype = _multipart_form(
+            fields, "photo", "h79-photo.jpg" if jpeg else "h79-card.png", photo_bytes,
+            mime="image/jpeg" if jpeg else "image/png",
+        )
         req = urllib.request.Request(url, data=body, headers={"Content-Type": ctype}, method="POST")
     else:
         body = json.dumps(payload or {}, ensure_ascii=False).encode("utf-8")
@@ -1236,7 +1290,11 @@ def tg_call(method: str, payload: dict | None = None, photo_bytes: bytes | None 
 def send_approval_request(draft: dict, chat_id: str) -> int:
     if is_dry_run():
         return 999999
-    img_bytes = build_draft_card_bytes(draft)
+    img_bytes, _, used_photo = build_draft_image(draft)
+    if draft.get("image_mode") == "free" and not used_photo:
+        draft["post_text"] = without_photo_credit(draft)
+        draft["image_mode"] = "card"
+        draft.pop("photo", None)
     t_min = timeout_minutes()
     header = f"📝 DUYỆT BÀI FANPAGE NGOÀI LỀ (#{draft['id']})\n"
     footer = f"\n\n⏳ Tự động đăng sau {t_min} phút nếu anh chưa bấm."
@@ -1268,6 +1326,8 @@ def _mark_seen(state: dict, draft: dict) -> None:
 
 def _archive_draft(state: dict, draft: dict, status: str, now: dt.datetime, fb_post_id: str = "") -> None:
     _mark_seen(state, draft)
+    if status in ("posted", "auto_posted") and isinstance(draft.get("photo"), dict):
+        fb_free_image.record_photo(state, draft, now)
     state["history"].append({
         "id": draft.get("id"),
         "status": status,
@@ -1321,7 +1381,9 @@ def run_draft(now: dt.datetime | None = None) -> int:
     draft["created_at"] = ref_now.isoformat()
     draft["vn_date"] = ref_now.strftime("%Y-%m-%d")
 
+    select_draft_image(draft, state)
     msg_id = send_approval_request(draft, chat_id)
+    fb_free_image.record_photo(state, draft, ref_now)
     draft["tg_chat_id"] = chat_id
     draft["tg_message_id"] = msg_id
     state["pending"].append(draft)

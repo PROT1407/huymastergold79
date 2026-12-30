@@ -179,11 +179,12 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
   function normMacroLang(v) { return v === 'vi' || v === 'both' ? v : 'en'; }
   var FB_EXTRA_CAPS = [2, 3, 4, 5, 6];
   function normFbExtraCap(v) { var n = parseInt(v, 10); return FB_EXTRA_CAPS.indexOf(n) !== -1 ? n : 4; }
+  function normFbExtraImageMode(v) { return v === 'card' ? 'card' : 'free'; }
   var SRC_DEFAULT = 'auto';
   var pinList = [];
   function normSrc(v) { if (v === 'chung-first') v = 'auto'; return SOURCES.some(function (s) { return s.v === v; }) ? v : SRC_DEFAULT; }
   function readExtras(j) {
-    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '', autoEnMode: normMode(j && j.autoEnMode, j && j.autoEnAnalysis), xPostLang: normXLang(j && j.xPostLang), telegramMacroLang: normMacroLang(j && j.telegramMacroLang), facebookExtraMaxPerDay: normFbExtraCap(j && j.facebookExtraMaxPerDay) };
+    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '', autoEnMode: normMode(j && j.autoEnMode, j && j.autoEnAnalysis), xPostLang: normXLang(j && j.xPostLang), telegramMacroLang: normMacroLang(j && j.telegramMacroLang), facebookExtraMaxPerDay: normFbExtraCap(j && j.facebookExtraMaxPerDay), facebookExtraImageMode: normFbExtraImageMode(j && j.facebookExtraImageMode) };
   }
 
   function getTok() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
@@ -323,6 +324,20 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
         fhint.textContent = 'Mặc định 4 bài/ngày, rải vào 08:00, 12:00, 17:00, 21:00 giờ VN (không tự đăng từ 23:30–06:30).';
         fopts.appendChild(fhint);
         box.appendChild(fopts);
+        var iopts = document.createElement('div'); iopts.className = 'opts';
+        var ilb = document.createElement('label'); ilb.textContent = 'Ảnh bài: ';
+        var isel = document.createElement('select'); isel.setAttribute('aria-label', 'Ảnh bài');
+        [{ v: 'free', t: 'Ảnh miễn phí bản quyền theo chủ đề' }, { v: 'card', t: 'Ảnh thẻ H79' }].forEach(function (o) {
+          var op = document.createElement('option'); op.value = o.v; op.textContent = o.t;
+          if (o.v === normFbExtraImageMode(state.facebookExtraImageMode)) op.selected = true;
+          isel.appendChild(op);
+        });
+        isel.addEventListener('change', function () { state.facebookExtraImageMode = normFbExtraImageMode(isel.value); render(); });
+        ilb.appendChild(isel); iopts.appendChild(ilb);
+        var ihint = document.createElement('span'); ihint.className = 'hint';
+        ihint.textContent = 'Ảnh từ Openverse hoặc Wikimedia Commons, có ghi tác giả khi cần. Không có ảnh phù hợp thì dùng ảnh thẻ H79.';
+        iopts.appendChild(ihint);
+        box.appendChild(iopts);
       }
       list.appendChild(box);
     });
@@ -378,7 +393,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       var out = {}, changes = [];
       Object.keys(latest).forEach(function (k) { out[k] = latest[k]; });
       Object.keys(state).forEach(function (k) {
-        if (k === 'homeOrdersSource' || k === 'homeOrdersPin' || k === 'autoEnMode' || k === 'xPostLang' || k === 'telegramMacroLang' || k === 'facebookExtraMaxPerDay') return;
+        if (k === 'homeOrdersSource' || k === 'homeOrdersPin' || k === 'autoEnMode' || k === 'xPostLang' || k === 'telegramMacroLang' || k === 'facebookExtraMaxPerDay' || k === 'facebookExtraImageMode') return;
         if (out[k] !== state[k]) changes.push(k + ': ' + (state[k] ? 'bật' : 'tắt'));
         out[k] = state[k];
       });
@@ -397,6 +412,8 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       out.telegramMacroLang = ex.telegramMacroLang;
       if (normFbExtraCap(latest.facebookExtraMaxPerDay) !== ex.facebookExtraMaxPerDay) changes.push('giới hạn bài ngoài lề FB: ' + ex.facebookExtraMaxPerDay + '/ngày');
       out.facebookExtraMaxPerDay = ex.facebookExtraMaxPerDay;
+      if (normFbExtraImageMode(latest.facebookExtraImageMode) !== ex.facebookExtraImageMode) changes.push('ảnh bài ngoài lề FB: ' + (ex.facebookExtraImageMode === 'free' ? 'ảnh miễn phí bản quyền theo chủ đề' : 'ảnh thẻ H79'));
+      out.facebookExtraImageMode = ex.facebookExtraImageMode;
       if (!changes.length) { msg('info', 'Không có thay đổi để lưu.'); btn.disabled = false; return; }
       var body = { message: 'Admin: cập nhật hiển thị (' + changes.join(', ') + ')', content: b64e(JSON.stringify(out, null, 2) + '\n'), sha: cur.sha, branch: BRANCH, committer: WHO, author: WHO };
       return api('', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {

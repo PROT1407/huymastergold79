@@ -408,5 +408,168 @@ class TestFbExtraContent(unittest.TestCase):
 
 
 
+class TestFbFreeImages(unittest.TestCase):
+    def setUp(self):
+        import random
+        from PIL import Image
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.features = self.dir / "features.json"
+        self.features.write_text(json.dumps({"facebookExtraPosts": True, "facebookExtraImageMode": "free"}))
+        self.state_path = self.dir / "state.json"
+        self.env = mock.patch.dict(os.environ, {
+            "FB_EXTRA_ROOT": str(self.dir),
+            "FB_EXTRA_FEATURES": str(self.features),
+            "FB_EXTRA_STATE": str(self.state_path),
+            "DRY_RUN": "0",
+            "FB_PAGE_ID": "123",
+            "FB_PAGE_ACCESS_TOKEN": "fake-fb-token",
+        })
+        self.env.start()
+        def make(size=(1200, 800), fmt="JPEG", seed=1):
+            rnd = random.Random(seed)
+            im = Image.new("RGB", size)
+            im.putdata([(rnd.randrange(256), rnd.randrange(256), rnd.randrange(256)) for _ in range(size[0] * size[1])])
+            b = io.BytesIO()
+            im.save(b, fmt)
+            return b.getvalue()
+        self.make = make
+        self.jpg = make()
+        self.photo = {
+            "id": "wikimedia:1", "url": "https://example.com/gold.jpg",
+            "page": "https://commons.wikimedia.org/wiki/File:Gold.jpg",
+            "title": "Gold bars", "author": "Jane Doe", "source": "Wikimedia Commons",
+            "license": "by", "license_label": "CC BY 4.0",
+        }
+        import hashlib
+        self.photo["sha256"] = hashlib.sha256(self.jpg).hexdigest()
+        self.draft = {
+            "id": "abc", "card_headline": "Vàng giảm", "card_subtitle": "",
+            "source_title": "Gold falls", "source_url": "https://www.bbc.com/news/test",
+            "source_name": "BBC", "post_text": "Vàng giảm.\n\nNguồn: BBC – https://www.bbc.com/news/test",
+        }
+
+    def tearDown(self):
+        self.env.stop()
+        self.tmp.cleanup()
+
+    def test_validate_real_landscape_images(self):
+        free = mod.fb_free_image
+        data, mime, size = free.validate_image(self.jpg, "image/jpeg")
+        self.assertEqual((data, mime, size), (self.jpg, "image/jpeg", (1200, 800)))
+        for data, ctype in (
+            (self.jpg, "text/html"),
+            (b"<html>" * 2000, "image/jpeg"),
+            (self.jpg, "image/png"),
+            (self.make((799, 500)), "image/jpeg"),
+            (self.make((800, 1200)), "image/jpeg"),
+        ):
+            with self.subTest(ctype=ctype, length=len(data)):
+                with self.assertRaises(Exception):
+                    free.validate_image(data, ctype)
+
+    def test_filter_licenses_logos_and_portraits(self):
+        free = mod.fb_free_image
+        good = dict(self.photo, description="Gold bars", width=1200, height=800)
+        items = [
+            good,
+            dict(good, id="2", license="by-nc"),
+            dict(good, id="3", license="by-nd"),
+            dict(good, id="4", title="Gold bars map"),
+            dict(good, id="5", title="Gold bars portrait of president"),
+            dict(good, id="6", author=""),
+            dict(good, id="7", title="Gold bar logo"),
+        ]
+        self.assertEqual([x["id"] for x in free.rank_candidates(items, "gold bars")], ["wikimedia:1"])
+        self.assertEqual(free.wikimedia_license({"LicenseShortName": {"value": "CC BY-SA 4.0"}}), ("by-sa", "CC BY-SA 4.0"))
+        self.assertEqual(free.wikimedia_license({"LicenseShortName": {"value": "CC BY-NC 4.0"}}), ("", ""))
+
+    def test_same_photo_for_telegram_and_facebook_with_attribution(self):
+        free = mod.fb_free_image
+        state = mod.default_state()
+        with mock.patch.object(free, "find_photo", return_value=(self.photo, self.jpg, "image/jpeg")), \
+             mock.patch.object(free, "redownload", return_value=(self.jpg, "image/jpeg")), \
+             mock.patch.object(mod, "tg_call", return_value={"result": {"message_id": 5}}) as tg:
+            mod.select_draft_image(self.draft, state)
+            mod.send_approval_request(self.draft, "123")
+            credit = "Ảnh: Jane Doe / Wikimedia Commons, CC BY 4.0"
+            self.assertTrue(self.draft["post_text"].endswith(credit))
+            self.assertEqual(tg.call_args.kwargs["photo_bytes"], self.jpg)
+
+            captured = {}
+            def fake_open(req, timeout=30):
+                captured["body"] = req.data
+                resp = mock.MagicMock()
+                resp.__enter__.return_value.read.return_value = b'{"post_id":"123_4"}'
+                return resp
+            with mock.patch.object(mod.urllib.request, "urlopen", side_effect=fake_open):
+                self.assertEqual(mod.post_to_facebook(self.draft), "123_4")
+            self.assertIn(self.jpg, captured["body"])
+            self.assertIn(b"Content-Type: image/jpeg", captured["body"])
+            self.assertIn(credit.encode(), captured["body"])
+
+    def test_no_photo_falls_back_to_card(self):
+        with mock.patch.object(mod.fb_free_image, "find_photo", return_value=None):
+            mod.select_draft_image(self.draft, mod.default_state())
+        self.assertEqual(self.draft["image_mode"], "card")
+        data, mime, used = mod.build_draft_image(self.draft)
+        self.assertEqual(mime, "image/png")
+        self.assertFalse(used)
+        self.assertNotIn("Ảnh:", self.draft["post_text"])
+
+    def test_card_mode_does_not_search(self):
+        self.features.write_text(json.dumps({"facebookExtraImageMode": "card"}))
+        with mock.patch.object(mod.fb_free_image, "find_photo") as find:
+            mod.select_draft_image(self.draft, mod.default_state())
+        find.assert_not_called()
+
+    def test_failed_redownload_falls_back_and_removes_credit(self):
+        with mock.patch.object(mod.fb_free_image, "find_photo", return_value=(self.photo, self.jpg, "image/jpeg")):
+            mod.select_draft_image(self.draft, mod.default_state())
+        captured = {}
+        def fake_open(req, timeout=30):
+            captured["body"] = req.data
+            resp = mock.MagicMock()
+            resp.__enter__.return_value.read.return_value = b'{"id":"9"}'
+            return resp
+        with mock.patch.object(mod.fb_free_image, "redownload", side_effect=OSError("offline")), \
+             mock.patch.object(mod.urllib.request, "urlopen", side_effect=fake_open):
+            mod.post_to_facebook(self.draft)
+        self.assertIn(b"Content-Type: image/png", captured["body"])
+        self.assertNotIn("Ảnh: Jane Doe".encode(), captured["body"])
+
+    def test_cc0_has_no_required_attribution(self):
+        self.assertEqual(mod.fb_free_image.attribution(dict(self.photo, license="cc0")), "")
+
+    def test_search_skips_recent_and_uses_wikimedia(self):
+        free = mod.fb_free_image
+        second = dict(self.photo, id="wikimedia:2", url="https://example.com/gold2.jpg",
+                      page="https://example.com/2", description="Gold bars", width=1200, height=800)
+        second["sha256"] = "different"
+        first = dict(self.photo, description="Gold bars", width=1200, height=800)
+        state = mod.default_state()
+        fb = dict(self.draft, photo=self.photo)
+        free.record_photo(state, fb)
+        mod.save_state(state)
+        loaded = mod.load_state()
+        self.assertEqual(len(loaded["recent_images"]), 1)
+
+        second_jpg = self.make(seed=2)
+        def download(url):
+            return (self.jpg if url == first["url"] else second_jpg), "image/jpeg", (1200, 800)
+        with mock.patch.object(free, "search_openverse", side_effect=OSError("offline")), \
+             mock.patch.object(free, "search_wikimedia", return_value=[first, second]), \
+             mock.patch.object(free, "download_image", side_effect=download), \
+             mock.patch.object(free, "visual_check", return_value=True):
+            found = free.find_photo(self.draft, loaded)
+        self.assertIsNotNone(found)
+        self.assertEqual(found[0]["id"], "wikimedia:2")
+
+        old = dt.datetime.now(VN_TZ) - dt.timedelta(days=8)
+        loaded["recent_images"][0]["used_at"] = old.isoformat()
+        self.assertEqual(free.recent_photos(loaded), [])
+
+
+
 if __name__ == "__main__":
     unittest.main()

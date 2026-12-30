@@ -27,5 +27,6 @@
   "h79RenderAuto": true,
   "facebookAutoPost": true,
   "facebookExtraPosts": true,
-  "facebookExtraMaxPerDay": 4
+  "facebookExtraMaxPerDay": 4,
+  "facebookExtraImageMode": "free"
 }
