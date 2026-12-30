@@ -362,7 +362,8 @@ function fedwatchSentences(text) {
     if (!/\d+(?:[.,]\d+)?\s*%/.test(part)) return false;
     const cue = /fed\s*watch|\bcme\b|probability|xác suất/i.test(part);
     const move = /hike|cut|december|tháng\s*12|25\s*bp|basis point|tăng lãi|giảm lãi/i.test(part);
-    return cue && move;
+    const rateIncrease = /fed\s*watch/i.test(part) && /\b(?:(?:interest[\s-]+)?rates?[\s-]+(?:increase[sd]?|raises?|rise[sd]?)|(?:increase[sd]?|increases in|raise[sd]?|raising)\s+(?:(?:interest|benchmark|policy)\s+)?rates?)\b/i.test(part);
+    return cue && (move || rateIncrease);
   }).slice(0, 4).map((part) => part.slice(0, 400));
 }
 
