@@ -285,6 +285,28 @@
         }
         brand.setAttribute('aria-label', 'H79gold');
         brand.style.flexShrink = '0';
+        const header = brand.closest('header.hdr');
+        const lang = header.querySelector('.lang-btn');
+        const theme = header.querySelector('#theme-btn');
+        const actions = document.createElement('div');
+        actions.className = 'hdr-actions';
+        lang.before(actions);
+        actions.append(lang, theme);
+        header.classList.add('hdr-logo-only');
+        const mobileStyle = document.createElement('style');
+        mobileStyle.textContent = `
+.hdr.hdr-logo-only .hdr-actions{display:contents}
+@media(max-width:767px){
+ .hdr.hdr-logo-only>.wrap{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:6px}
+ .hdr.hdr-logo-only .burger{grid-column:1;grid-row:1;justify-self:start}
+ .hdr.hdr-logo-only .brand{grid-column:2;grid-row:1;justify-self:center;justify-content:center;margin:0;width:44px;height:44px}
+ .hdr.hdr-logo-only .brand img{display:block;width:44px;height:44px;object-fit:contain}
+ .hdr.hdr-logo-only .hdr-actions{display:flex;grid-column:3;grid-row:1;justify-self:end;align-items:center;gap:6px}
+ .hdr.hdr-logo-only .icon-btn,.hdr.hdr-logo-only .lang-btn,.hdr.hdr-logo-only .burger{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--card);line-height:1}
+ .hdr.hdr-logo-only .live-badge:not([hidden]){grid-column:1;grid-row:1;justify-self:start;margin-left:44px;padding:4px 5px;font-size:.65rem;white-space:nowrap}
+}
+`;
+        document.head.appendChild(mobileStyle);
       }
     }
     const reveal = () => {
