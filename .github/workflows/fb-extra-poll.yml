@@ -1,0 +1,47 @@
+name: fb-extra-poll
+# Kiểm tra nút bấm duyệt Telegram (/start, ✅ Duyệt, ❌ Bỏ) và tự động đăng bài quá 45 phút.
+# Chạy mỗi 10 phút; thoát ngay trong ~1 giây nếu facebookExtraPosts đang tắt.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fb-extra-state
+  cancel-in-progress: false
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Kiểm tra công tắc facebookExtraPosts
+        id: gate
+        run: |
+          python3 -c 'import json; f=json.load(open("data/features.json")); print("on=true" if f.get("facebookExtraPosts") else "on=false")' >> "$GITHUB_OUTPUT"
+      - name: Cài Pillow
+        if: steps.gate.outputs.on == 'true'
+        run: |
+          python3 -m pip install --quiet Pillow
+      - name: Xử lý duyệt Telegram & tự đăng quá 45 phút
+        if: steps.gate.outputs.on == 'true'
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+        run: python3 scripts/fb_extra_poster.py --poll
+      - name: Lưu trạng thái duyệt bài
+        if: steps.gate.outputs.on == 'true'
+        run: |
+          git diff --quiet data/fb-extra-state.json && exit 0
+          git config user.name "H79 Bot"
+          git config user.email "bot@h79gold.com"
+          git add data/fb-extra-state.json
+          git commit -m "FB extra: cập nhật trạng thái duyệt/đăng [skip ci]"
+          git pull --rebase origin main
+          git push origin main

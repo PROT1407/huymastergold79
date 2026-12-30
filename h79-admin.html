@@ -144,6 +144,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     { key: 'telegramMacroPost', name: 'Gửi bảng tin vĩ mô lên Telegram', desc: 'Mỗi lần bảng tin vĩ mô có tin mới thật, máy gửi một tin ngắn vào nhóm Telegram @HTFXGROUP gồm vài dòng tiêu điểm và link bảng tin. Mặc định gửi bảng quốc tế (tiếng Anh, giờ New York ET, link en/news.html); chọn ngôn ngữ ở danh sách bên dưới. Tin trùng không gửi, không gửi lại bảng cũ. Không đổi cấu trúc bảng tin. Tắt = không gửi.', page: 'en/news.html' },
     { key: 'xEnPost', name: 'Tự đăng bài lên X', desc: 'Khi bài lên web, máy đăng một bài ngắn lên tài khoản X của anh (tiêu đề hoặc tóm tắt có sẵn, link bài, hashtag). Chọn ngôn ngữ ở danh sách bên dưới; mặc định là bản tiếng Anh (bảng quốc tế). Cần 4 mã X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET trong GitHub Secrets. Thiếu mã thì bỏ qua, không đánh dấu đã gửi. Đăng X hiện tính phí theo lượt (bài có link khoảng 0,20 USD/bài), không có gói miễn phí. Tắt = không đăng.', page: 'en/index.html' },
     { key: 'facebookAutoPost', name: 'Tự đăng bài lên Facebook (Fanpage)', desc: 'Khi bài nhận định phiên Á / Âu / Mỹ hoặc nhận định chung lên web, và khi bảng tin vĩ mô tiếng Việt có tin mới, máy tự đăng lên Fanpage HuymasterGold79 theo mẫu chia sẻ Facebook có sẵn (chữ của bài, link trần tới trang bài). Mỗi bài chỉ đăng một lần, không đăng bù bài cũ. Bản tóm tắt sau tin số liệu chỉ đăng sau khi anh duyệt. Cần FB_PAGE_ID và FB_PAGE_ACCESS_TOKEN trong GitHub Secrets. Thiếu mã thì bỏ qua. Tắt = không đăng.', page: 'index.html' },
+    { key: 'facebookExtraPosts', name: 'Tin ngoài lề Fanpage (duyệt Telegram, tự đăng sau 45 phút)', desc: 'Máy tự quét tin thế giới liên quan gần hoặc xa tới vàng (địa chính trị, chiến sự, NHTW, dầu mỏ, USD, nhu cầu Trung Quốc/Ấn Độ...), viết bài tiếng Việt + ảnh thẻ thương hiệu H79 rồi gửi riêng qua Telegram @H79TinDoBot để anh bấm Duyệt hoặc Bỏ. Nếu quá 45 phút anh chưa phản hồi thì máy tự đăng (trừ giờ yên lặng 23:30–06:30 VN). Lần đầu cần nhắn /start cho @H79TinDoBot. Tắt = không chạy.', page: 'index.html' },
     { key: 'performanceJournal', name: 'Bảng hiệu suất & nhật ký lệnh H79', desc: 'Hiển thị biểu đồ đường cong lợi nhuận (TradingView Lightweight Charts), các chỉ số hiệu suất (lợi nhuận, tỷ lệ thắng, mức sụt giảm tối đa, hệ số lợi nhuận) và bảng nhật ký lệnh đã đóng. Hiện đang dùng dữ liệu mẫu cho đến khi nạp file lịch sử lệnh thật từ MT4/MT5/Myfxbook. Tắt = ẩn với người đọc (vẫn xem thử được bằng ?h79preview=1).', page: 'tai-khoan-follow.html' },
     { key: 'mobileLayout', name: 'Thẻ phụ trên điện thoại (Tin tức)', desc: 'Thẻ lướt ngang ngay dưới hàng chip lọc chủ đề.', page: 'tin-tuc.html' }
   ];
@@ -176,11 +177,13 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
   function normMode(m, legacy) { if (EN_MODES.some(function (o) { return o.v === m; })) return m; return legacy === true ? 'publish' : 'off'; }
   function normXLang(v) { return v === 'vi' ? 'vi' : 'en'; }
   function normMacroLang(v) { return v === 'vi' || v === 'both' ? v : 'en'; }
+  var FB_EXTRA_CAPS = [2, 3, 4, 5, 6];
+  function normFbExtraCap(v) { var n = parseInt(v, 10); return FB_EXTRA_CAPS.indexOf(n) !== -1 ? n : 4; }
   var SRC_DEFAULT = 'auto';
   var pinList = [];
   function normSrc(v) { if (v === 'chung-first') v = 'auto'; return SOURCES.some(function (s) { return s.v === v; }) ? v : SRC_DEFAULT; }
   function readExtras(j) {
-    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '', autoEnMode: normMode(j && j.autoEnMode, j && j.autoEnAnalysis), xPostLang: normXLang(j && j.xPostLang), telegramMacroLang: normMacroLang(j && j.telegramMacroLang) };
+    return { homeOrdersSource: normSrc(j && j.homeOrdersSource), homeOrdersPin: (j && typeof j.homeOrdersPin === 'string') ? j.homeOrdersPin : '', autoEnMode: normMode(j && j.autoEnMode, j && j.autoEnAnalysis), xPostLang: normXLang(j && j.xPostLang), telegramMacroLang: normMacroLang(j && j.telegramMacroLang), facebookExtraMaxPerDay: normFbExtraCap(j && j.facebookExtraMaxPerDay) };
   }
 
   function getTok() { try { return localStorage.getItem(TK) || ''; } catch (e) { return ''; } }
@@ -305,6 +308,22 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
         lopts.appendChild(lhint);
         box.appendChild(lopts);
       }
+      if (k === 'facebookExtraPosts') {
+        var fopts = document.createElement('div'); fopts.className = 'opts';
+        var flb = document.createElement('label'); flb.textContent = 'Giới hạn bài ngoài lề mỗi ngày';
+        var fsel = document.createElement('select'); fsel.setAttribute('aria-label', 'Giới hạn bài ngoài lề mỗi ngày');
+        FB_EXTRA_CAPS.forEach(function (n) {
+          var op = document.createElement('option'); op.value = String(n); op.textContent = n + ' bài / ngày';
+          if (n === normFbExtraCap(state.facebookExtraMaxPerDay)) op.selected = true;
+          fsel.appendChild(op);
+        });
+        fsel.addEventListener('change', function () { state.facebookExtraMaxPerDay = normFbExtraCap(fsel.value); render(); });
+        flb.appendChild(fsel); fopts.appendChild(flb);
+        var fhint = document.createElement('span'); fhint.className = 'hint';
+        fhint.textContent = 'Mặc định 4 bài/ngày, rải vào 08:00, 12:00, 17:00, 21:00 giờ VN (không tự đăng từ 23:30–06:30).';
+        fopts.appendChild(fhint);
+        box.appendChild(fopts);
+      }
       list.appendChild(box);
     });
   }
@@ -328,6 +347,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       if (!state.homeOrdersSource) state.homeOrdersSource = SRC_DEFAULT;
       if (!state.xPostLang) state.xPostLang = 'en';
       if (!state.telegramMacroLang) state.telegramMacroLang = 'en';
+      if (!state.facebookExtraMaxPerDay) state.facebookExtraMaxPerDay = 4;
       render();
       msg('', ''); $('msg').className = '';
       if (!token) msg('info', 'Chưa có token: đang xem trạng thái hiện tại. Nhập token ở trên để lưu thay đổi.');
@@ -358,7 +378,7 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       var out = {}, changes = [];
       Object.keys(latest).forEach(function (k) { out[k] = latest[k]; });
       Object.keys(state).forEach(function (k) {
-        if (k === 'homeOrdersSource' || k === 'homeOrdersPin' || k === 'autoEnMode' || k === 'xPostLang' || k === 'telegramMacroLang') return;
+        if (k === 'homeOrdersSource' || k === 'homeOrdersPin' || k === 'autoEnMode' || k === 'xPostLang' || k === 'telegramMacroLang' || k === 'facebookExtraMaxPerDay') return;
         if (out[k] !== state[k]) changes.push(k + ': ' + (state[k] ? 'bật' : 'tắt'));
         out[k] = state[k];
       });
@@ -375,6 +395,8 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
       out.xPostLang = ex.xPostLang;
       if (normMacroLang(latest.telegramMacroLang) !== ex.telegramMacroLang) changes.push('ngôn ngữ bảng tin vĩ mô Telegram: ' + ex.telegramMacroLang);
       out.telegramMacroLang = ex.telegramMacroLang;
+      if (normFbExtraCap(latest.facebookExtraMaxPerDay) !== ex.facebookExtraMaxPerDay) changes.push('giới hạn bài ngoài lề FB: ' + ex.facebookExtraMaxPerDay + '/ngày');
+      out.facebookExtraMaxPerDay = ex.facebookExtraMaxPerDay;
       if (!changes.length) { msg('info', 'Không có thay đổi để lưu.'); btn.disabled = false; return; }
       var body = { message: 'Admin: cập nhật hiển thị (' + changes.join(', ') + ')', content: b64e(JSON.stringify(out, null, 2) + '\n'), sha: cur.sha, branch: BRANCH, committer: WHO, author: WHO };
       return api('', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
@@ -598,134 +620,3 @@ select,textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid 
     if (navigator.share) {
       navigator.share({ title: sn.title || 'H79', text: sn.text, url: sn.url }).catch(function () {});
       return;
-    }
-    if (sn.url) window.open('https://zalo.me/share?u=' + encodeURIComponent(sn.url), '_blank', 'noopener');
-  }
-  function zaloRender() {
-    var box = $('zaloBox'); if (!box) return;
-    box.textContent = '';
-    var wrap = document.createElement('div'); wrap.className = 'box';
-    var h = document.createElement('b'); h.textContent = 'Chia sẻ Zalo sau khi đăng bài'; wrap.appendChild(h);
-    var hint = document.createElement('small'); hint.style.cssText = 'display:block;color:var(--muted);margin-top:4px';
-    hint.textContent = 'Đoạn sẵn để dán vào nhóm Zalo (không tự đăng). Chữ và số lấy từ bài, không viết thêm. Nút Sao chép lấy cả đoạn; Chia sẻ Zalo mở Zalo (trên điện thoại có tờ chia sẻ của máy).';
-    wrap.appendChild(hint);
-    if (!zaloPosts.length) {
-      var e = document.createElement('small'); e.style.cssText = 'display:block;color:var(--muted);margin-top:8px'; e.textContent = 'Chưa tải được bài nhận định.'; wrap.appendChild(e);
-    }
-    zaloPosts.forEach(function (s) {
-      var sn = zaloSnippet(s);
-      if (!sn.text) return;
-      var r = document.createElement('div'); r.className = 'opts';
-      var day = (s.date || '').slice(8, 10) + '/' + (s.date || '').slice(5, 7);
-      var cap = document.createElement('div'); cap.style.fontWeight = '700'; cap.style.marginBottom = '4px';
-      cap.textContent = day + (s.time ? ' ' + s.time : '') + (s.session ? ' · ' + s.session : '');
-      var pre = document.createElement('pre'); pre.className = 'zalo-pre'; pre.textContent = sn.text;
-      var bar = document.createElement('div'); bar.className = 'zalo-bar';
-      var copy = document.createElement('button'); copy.type = 'button'; copy.className = 'ghost'; copy.textContent = 'Sao chép';
-      copy.addEventListener('click', function () {
-        copyText(sn.text).then(function () { copy.textContent = 'Đã chép'; setTimeout(function () { copy.textContent = 'Sao chép'; }, 1600); }).catch(function () {});
-      });
-      var za = document.createElement('button'); za.type = 'button'; za.className = 'ghost'; za.textContent = 'Chia sẻ Zalo';
-      za.addEventListener('click', function () { shareZalo(sn); });
-      bar.appendChild(copy); bar.appendChild(za);
-      r.appendChild(cap); r.appendChild(pre); r.appendChild(bar);
-      wrap.appendChild(r);
-    });
-    box.appendChild(wrap);
-  }
-  function loadPins() {
-    fetch('data/strategies.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { strategies: [] }; }).then(function (d) {
-      var list = (d.strategies || []).filter(function (s) { return s && !s.news && !s.example && s.session; });
-      list.sort(function (a, b) { return (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')); });
-      pinList = list.slice(0, 40).map(function (s) {
-        var day = (s.date || '').slice(8, 10) + '/' + (s.date || '').slice(5, 7);
-        var t = (s.headline || s.title || s.id || '').replace(/\s+/g, ' ').trim();
-        if (t.length > 70) t = t.slice(0, 68) + '…';
-        return { id: s.id || s.url, url: s.url || '', label: day + (s.time ? ' ' + s.time : '') + ' · ' + (s.session || '') + ' · ' + t };
-      });
-      zaloPosts = list.slice(0, 8);
-      render();
-      zaloRender();
-    }).catch(function () { zaloRender(); });
-  }
-  load().then(function () { pendLoad(); dsLoad(); });
-  loadPins();
-})();
-</script>
-<script>
-(function () {
-  'use strict';
-  var body = document.getElementById('bot79ArchBody');
-  if (!body) return;
-  var STATUS = { ready: 'ready', skeleton: 'skeleton', locked: 'locked' };
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = String(text);
-    return e;
-  }
-  function list(parent, title, items) {
-    if (!items || !items.length) return;
-    parent.appendChild(el('h3', '', title));
-    var ul = el('ul');
-    items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
-    parent.appendChild(ul);
-  }
-  function pill(status, label) {
-    return el('span', 'pill ' + (STATUS[status] || ''), label || status || '');
-  }
-  function render(d) {
-    body.textContent = '';
-    var meta = [d.mode, d.updated_vn ? 'Cập nhật ' + d.updated_vn : ''].filter(Boolean).join(' · ');
-    if (meta) body.appendChild(el('p', 'meta', meta));
-    if (d.principles && d.principles.length) {
-      var rules = el('div', 'rules');
-      d.principles.forEach(function (r, i) { rules.appendChild(el('div', 'rule', 'Nguyên tắc ' + (i + 1) + ': ' + r)); });
-      body.appendChild(rules);
-    }
-    if (d.flow_stages && d.flow_stages.length) {
-      var fg = el('div', 'flow-grid');
-      d.flow_stages.forEach(function (st) {
-        var card = el('div', 'flow-card');
-        var top = el('div', 'flow-top');
-        top.appendChild(el('span', 'flow-step', st.step || ''));
-        top.appendChild(pill(st.status, st.status_label));
-        card.appendChild(top);
-        card.appendChild(el('div', 'flow-title', st.title || ''));
-        if (st.summary) card.appendChild(el('p', 'flow-sum', st.summary));
-        if (st.items && st.items.length) {
-          var ul = el('ul');
-          st.items.forEach(function (t) { ul.appendChild(el('li', '', t)); });
-          card.appendChild(ul);
-        }
-        fg.appendChild(card);
-      });
-      body.appendChild(fg);
-    }
-    if (d.status_legend) {
-      var lg = el('div', 'legend');
-      ['ready', 'skeleton', 'locked'].forEach(function (k) { if (d.status_legend[k]) lg.appendChild(pill(k, d.status_legend[k])); });
-      body.appendChild(lg);
-    }
-    (d.layers || []).slice().sort(function (a, b) { return (a.id || 0) - (b.id || 0); }).forEach(function (L) {
-      var det = el('details', 'ly');
-      var sum = el('summary');
-      sum.appendChild(el('span', '', L.title || ('Lớp ' + L.id)));
-      sum.appendChild(pill(L.status, L.status_label));
-      det.appendChild(sum);
-      if (L.subtitle) det.appendChild(el('p', 'st', L.subtitle));
-      list(det, 'Đã dựng sẵn', L.built_items);
-      list(det, 'Lắp tiếp sau này', L.plug_in_next);
-      list(det, 'Anh Huy cần chuẩn bị', L.user_to_prepare);
-      if (L.stack_tools && L.stack_tools.length) det.appendChild(el('p', 'tools', 'Công cụ: ' + L.stack_tools.join(', ')));
-      body.appendChild(det);
-    });
-  }
-  fetch('data/bot79-architecture.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(render)
-    .catch(function () { body.textContent = ''; body.appendChild(el('p', 'meta', 'Chưa tải được sơ đồ 7 lớp. Anh tải lại trang giúp em.')); });
-})();
-</script>
-</body>
-</html>

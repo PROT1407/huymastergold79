@@ -1,0 +1,54 @@
+name: fb-extra-draft
+# Tạo bài tin thế giới ngoài lề (địa chính trị, chiến sự, NHTW, dầu mỏ, USD...) + ảnh thẻ H79
+# gửi Telegram riêng cho anh Huy duyệt (tự đăng sau 45 phút nếu chưa phản hồi).
+# Chạy 4 khung giờ VN: 08:00, 12:00, 17:00, 21:00 (01:00, 05:00, 10:00, 14:00 UTC).
+# Công tắc ẩn: data/features.json -> facebookExtraPosts (mặc định false = không làm gì).
+on:
+  schedule:
+    - cron: '0 1,5,10,14 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Chạy thử không gửi Telegram (1 = dry run)'
+        required: false
+        default: '0'
+permissions:
+  contents: write
+concurrency:
+  group: fb-extra-state
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Kiểm tra công tắc facebookExtraPosts
+        id: gate
+        run: |
+          python3 -c 'import json,sys; f=json.load(open("data/features.json")); print("on=true" if f.get("facebookExtraPosts") else "on=false")' >> "$GITHUB_OUTPUT"
+      - name: Cài Pillow & font tiếng Việt
+        if: steps.gate.outputs.on == 'true'
+        run: |
+          python3 -m pip install --quiet Pillow
+      - name: Tạo bài nháp & gửi Telegram duyệt
+        if: steps.gate.outputs.on == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+        run: python3 scripts/fb_extra_poster.py --draft
+      - name: Lưu trạng thái chờ duyệt
+        if: steps.gate.outputs.on == 'true'
+        run: |
+          git diff --quiet data/fb-extra-state.json && exit 0
+          git config user.name "H79 Bot"
+          git config user.email "bot@h79gold.com"
+          git add data/fb-extra-state.json
+          git commit -m "FB extra: lưu bản nháp chờ duyệt [skip ci]"
+          git pull --rebase origin main
+          git push origin main
