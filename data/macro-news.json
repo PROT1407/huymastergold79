@@ -58,6 +58,34 @@
  "items": [
   {
    "date": "2026-12-31",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Fed công bố biên bản họp FOMC tháng 12, hé lộ quan điểm thắt chặt",
+   "summary": "Cục Dự trữ Liên bang Mỹ (Fed) đã công bố biên bản cuộc họp Ủy ban Thị trường mở Liên bang diễn ra vào ngày 8–9/12/2026, trong đó ngân hàng trung ương đã nâng lãi suất chuẩn lên biên độ 4,00% đến 4,25% vào ngày 9/12. Quỹ SPDR Gold Trust nắm 1.035,50 tấn vàng tính đến ngày 29/12/2026, giảm 0,86 tấn so với phiên trước (28/12/2026).",
+   "reason": "Biên bản họp củng cố lập trường diều hâu của Fed trong việc kiềm chế lạm phát, tạo áp lực giảm ngắn hạn lên giá vàng nhưng tạo tiền đề dài hạn khi thị trường đánh giá rủi ro thắt chặt quá mức.",
+   "source": {
+    "name": "Federal Reserve Board - Minutes of the Federal Open Market Committee, December 8-9, 2026",
+    "name_en": "Federal Reserve Board - Minutes of the Federal Open Market Committee, December 8-9, 2026",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+   },
+   "time_vn": "Thứ Năm 31/12/2026 02:50 giờ VN",
+   "title_en": "Fed Releases December FOMC Meeting Minutes Highlighting Hawkish Stance",
+   "summary_en": "The Federal Reserve on Wednesday released the minutes of the Federal Open Market Committee meeting held on December 8–9, 2026, following the central bank's benchmark interest rate hike to a range of 4.00% to 4.25% on December 9. SPDR Gold Trust (GLD) held 1,035.50 tonnes of gold as of 29/12/2026, down 0.86 tonnes from the previous session (28/12/2026).",
+   "reason_en": "The minutes reinforce the Fed's hawkish stance to curb inflation, exerting short-term downward pressure on gold while shaping long-term risks regarding potential over-tightening.",
+   "time_en": "Wednesday, December 30, 2026, 14:50 EST",
+   "source2": {
+    "name": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Morrison | Kitco News",
+    "name_en": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Morrison | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-30/gold-and-silver-will-gain-2027-economic-weakness-softens-fed-hawks-and"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-31 02:50",
+   "slug": "2026-12-31-fed-cong-bo-bien-ban-hop-fomc-thang-12-he-lo-quan-diem-that",
+   "slug_en": "2026-12-31-fed-releases-december-fomc-meeting-minutes-highlighting"
+  },
+  {
+   "date": "2026-12-31",
    "category": "Vàng",
    "priority": 1,
    "impact": "giảm",
