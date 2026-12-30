@@ -106,7 +106,7 @@
   const hdr = `
   <div class="pricebar" aria-label="${EN ? 'Gold prices' : 'Giá vàng'}"><div class="track" id="pb-track"><span>${EN ? 'Loading gold prices…' : 'Đang tải giá vàng…'}</span></div></div>
   <header class="hdr"><div class="wrap">
-    <a class="brand" href="${EN ? 'en/index.html' : 'index.html'}"><img src="assets/favicon.svg" width="34" height="34" alt="">Huymaster<b>Gold79</b></a>
+    <a class="brand" href="${EN ? 'en/index.html' : 'index.html'}"><img src="assets/favicon.svg" width="34" height="34" alt="">H79<b>gold</b></a>
     <ul class="menu" id="menu">${menu}</ul>
     <a href="${EN ? 'en/live.html' : 'live.html'}" id="live-badge" class="live-badge" hidden>● LIVE</a>
     ${langBtn}
