@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,90 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2026-12-31",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Vàng giảm xuống đáy 5 tuần, bạc tiệm cận mốc 40 USD khi thị trường chờ biên bản cuộc họp Fed",
+   "summary": "Giá vàng giao ngay ở mức 3.528,40 USD/oz, giảm 13,80 USD tương đương 0,39%, trong khi bạc giao dịch ở mức 40,55 USD/oz, giảm 0,52 USD tương đương 1,28%. Chỉ số USD Index duy trì ở mức cao nhất trong gần 22 tháng, quanh 106,93, cùng với lợi suất trái phiếu Kho bạc Mỹ kỳ hạn 10 năm ở mức khoảng 5,085%, tạo áp lực đè nặng lên kim loại quý trước thềm công bố biên bản cuộc họp tháng 12 của Fed. Quỹ SPDR Gold Trust nắm 1.035,50 tấn vàng tính đến ngày 29/12/2026, giảm 0,86 tấn so với phiên trước (28/12/2026).",
+   "reason": "Ngắn hạn, sức mạnh của đồng USD và lợi suất cao tiếp tục gây áp lực giảm giá, đẩy vàng xuống mức thấp nhất trong 5 tuần. Dài hạn, nếu biên bản cuộc họp hoặc dữ liệu tới cho thấy Fed có thể lùi bước trước đà chậm lại của kinh tế, đây sẽ là động lực hỗ trợ vàng phục hồi trở lại.",
+   "source": {
+    "name": "Gold falls to five-week low, silver approaches $40 as investors await Fed minutes – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls to five-week low, silver approaches $40 as investors await Fed minutes – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes"
+   },
+   "time_vn": "Thứ Năm 31/12/2026 02:38 giờ VN",
+   "title_en": "Gold falls to five-week low, silver approaches $40 as investors await Fed minutes",
+   "summary_en": "Spot gold was last trading at $3,528.40 an ounce, down $13.80, or 0.39%, while silver was trading at $40.550 an ounce, down $0.520, or 1.28%. The U.S. dollar is testing its highest levels in nearly 22 months, while elevated Treasury yields and expectations for further interest rate increases continue to weigh on precious metals ahead of the Federal Reserve's December meeting minutes. SPDR Gold Trust (GLD) held 1,035.50 tonnes of gold as of 29/12/2026, down 0.86 tonnes from the previous session (28/12/2026).",
+   "reason_en": "In the short term, a surging dollar and elevated Treasury yields continue to exert downward pressure on precious metals, pushing gold to a five-week low. Over the long term, any indication that the Fed may dial back restrictive policies amid economic cooling could offer a supportive backdrop for a recovery.",
+   "time_en": "Wednesday, December 30, 2026, 14:38 EST",
+   "source2": {
+    "name": "Gold could reclaim $4,500 in 2027 even as silver’s recovery potential builds – Saxo Bank | Kitco News",
+    "name_en": "Gold could reclaim $4,500 in 2027 even as silver’s recovery potential builds – Saxo Bank | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-30/gold-could-reclaim-4500-2027-even-silvers-recovery-potential-builds-saxo"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-31 02:38",
+   "slug": "2026-12-31-vang-giam-xuong-day-5-tuan-bac-tiem-can-moc-40-usd-khi-thi",
+   "slug_en": "2026-12-31-gold-falls-to-five-week-low-silver-approaches-40-as"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Thị trường định giá khoảng 85% khả năng Fed tăng lãi suất 25 điểm cơ bản vào tháng 1",
+   "summary": "Theo dữ liệu từ CME FedWatch, thị trường tài chính đang định giá khoảng 85% xác suất Cục Dự trữ Liên bang Mỹ (Fed) sẽ tiếp tục tăng lãi suất thêm 0,25 điểm phần trăm tại cuộc họp tháng 1 tới.",
+   "reason": "Ngắn hạn, kỳ vọng thắt chặt tiền tệ tiếp tục là lực cản đối với vàng do chi phí cơ hội nắm giữ tài sản phi lợi suất tăng lên. Dài hạn, nếu lạm phát hạ nhiệt và Fed buộc phải dừng chu kỳ tăng lãi suất, áp lực này sẽ được giải tỏa.",
+   "source": {
+    "name": "Gold falls to five-week low, silver approaches $40 as investors await Fed minutes – Kitco AM Report | Kitco News",
+    "name_en": "Gold falls to five-week low, silver approaches $40 as investors await Fed minutes – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes"
+   },
+   "time_vn": "Thứ Năm 31/12/2026 02:38 giờ VN",
+   "title_en": "Financial markets price in ~85% probability of a quarter-point rate hike at January Fed meeting",
+   "summary_en": "Financial markets are pricing in an approximately 85% probability of another quarter-point interest rate increase at the Federal Reserve's January meeting, according to CME FedWatch data.",
+   "reason_en": "In the short term, hawkish rate expectations act as a headwind for gold by increasing the opportunity cost of holding non-yielding assets. In the long term, a potential pause in the tightening cycle once inflation cools would relieve this pressure.",
+   "time_en": "Wednesday, December 30, 2026, 14:38 EST",
+   "source2": {
+    "name": "Gold could reclaim $4,500 in 2027 even as silver’s recovery potential builds – Saxo Bank | Kitco News",
+    "name_en": "Gold could reclaim $4,500 in 2027 even as silver’s recovery potential builds – Saxo Bank | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-30/gold-could-reclaim-4500-2027-even-silvers-recovery-potential-builds-saxo"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-31 02:38",
+   "slug": "2026-12-31-thi-truong-dinh-gia-khoang-85-kha-nang-fed-tang-lai-suat-25",
+   "slug_en": "2026-12-31-financial-markets-price-in-85-probability-of-a-quarter"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Quỹ SPDR Gold Trust giảm nhẹ lượng nắm giữ vàng",
+   "summary": "Quỹ SPDR Gold Trust nắm 1.035,50 tấn vàng tính đến ngày 29/12/2026, giảm 0,86 tấn so với phiên trước đó ngày 28/12/2026.",
+   "reason": "Ngắn hạn, động thái xả nhẹ lượng nắm giữ của quỹ lớn phản ánh tâm lý thận trọng của giới đầu tư tổ chức trước thềm nghỉ lễ và các dữ liệu vĩ mô cuối năm. Dài hạn, nhu cầu nắm giữ từ các ngân hàng trung ương và nhà đầu tư dài hạn vẫn là bệ đỡ vững chắc cho thị trường vàng.",
+   "source": {
+    "name": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Morrison | Kitco News",
+    "name_en": "Gold and silver will gain in 2027 as economic weakness softens Fed hawks and the dollar – Trade Nation’s Morrison | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-30/gold-and-silver-will-gain-2027-economic-weakness-softens-fed-hawks-and"
+   },
+   "time_vn": "Thứ Năm 31/12/2026 02:38 giờ VN",
+   "title_en": "SPDR Gold Trust holdings decline slightly",
+   "summary_en": "SPDR Gold Trust (GLD) held 1,035.50 tonnes of gold as of 29/12/2026, down 0.86 tonnes from the previous session (28/12/2026).",
+   "reason_en": "In the short term, the modest reduction in holdings by the major ETF reflects institutional caution ahead of year-end holidays and macro releases. Over the long term, persistent demand from central banks and long-term investors remains a solid floor for the market.",
+   "time_en": "Wednesday, December 30, 2026, 14:38 EST",
+   "source2": {
+    "name": "Gold could reclaim $4,500 in 2027 even as silver’s recovery potential builds – Saxo Bank | Kitco News",
+    "name_en": "Gold could reclaim $4,500 in 2027 even as silver’s recovery potential builds – Saxo Bank | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-30/gold-could-reclaim-4500-2027-even-silvers-recovery-potential-builds-saxo"
+   },
+   "slot": "dem",
+   "published_vn": "2026-12-31 02:38",
+   "slug": "2026-12-31-quy-spdr-gold-trust-giam-nhe-luong-nam-giu-vang",
+   "slug_en": "2026-12-31-spdr-gold-trust-holdings-decline-slightly"
+  },
   {
    "date": "2026-12-30",
    "category": "Vàng",
