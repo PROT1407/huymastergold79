@@ -1,39 +1,18 @@
 {
   "admin_chat_id": "599485858",
   "tg_offset": 615513010,
-  "pending": [
+  "pending": [],
+  "history": [
     {
       "id": "d2b6c6fb84",
-      "status": "pending",
-      "created_at": "2026-12-31T14:34:22.418180+07:00",
+      "status": "auto_posted",
       "vn_date": "2026-12-31",
-      "category": "NGÂN HÀNG TW",
-      "card_headline": "Biên bản họp của Fed củng cố kỳ vọng tăng lãi suất",
-      "card_subtitle": "Biên bản tháng 12 củng cố kỳ vọng Fed tiếp tục tăng lãi suất trong năm 2027.",
-      "post_text": "Biên bản họp tháng 12 của Cục Dự trữ Liên bang cho thấy sự ủng hộ việc tăng lãi suất trong năm 2027. Tiến độ lạm phát về mục tiêu 2% bị chững lại.\n\nGiá vàng giảm gần mức thấp nhất năm tuần do biên bản họp của Fed củng cố kỳ vọng tăng lãi suất.\n\nNguồn: Kitco – https://www.kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude\n\nBảng tin và nhận định mỗi ngày: https://h79gold.com/\n\n#VangTheGioi #XAUUSD #H79Gold\n\nẢnh: w_lemay / Flickr, CC BY-SA 2.0",
-      "source_name": "Kitco",
+      "decided_at": "2026-12-31T17:19:17.151966+07:00",
       "source_url": "https://www.kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude",
-      "source_title": "Gold and silver extend losses as hawkish Fed minutes sink Wall Street, crude oil tumbles – Kitco PM Report",
-      "image_mode": "free",
-      "photo": {
-        "id": "openverse:7b5010bb-3697-4912-a3dd-921754085b9c",
-        "url": "https://live.staticflickr.com/65535/51763246865_4e64bd8cc3_b.jpg",
-        "page": "https://www.flickr.com/photos/59081381@N03/51763246865",
-        "title": "Federal Reserve Building, Hennepin Avenue and 1st Street, Warehouse District, Minneapolis, MN",
-        "author": "w_lemay",
-        "source": "Flickr",
-        "license": "by-sa",
-        "license_label": "CC BY-SA 2.0",
-        "query": "Federal Reserve building",
-        "sha256": "edc70f9eb3c429eb006637d50bf28788741eee854a21bce240943537a3df3c58",
-        "dhash": "bebeb3b0b0b0b093",
-        "used_at": "2026-12-31T14:34:37.911242+07:00"
-      },
-      "tg_chat_id": "599485858",
-      "tg_message_id": 4
+      "card_headline": "Biên bản họp của Fed củng cố kỳ vọng tăng lãi suất",
+      "fb_post_id": "1290574654149421_122131804713506917"
     }
   ],
-  "history": [],
   "seen_urls": [
     "https://kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude"
   ],
@@ -48,7 +27,7 @@
       "page": "https://www.flickr.com/photos/59081381@N03/51763246865",
       "sha256": "edc70f9eb3c429eb006637d50bf28788741eee854a21bce240943537a3df3c58",
       "dhash": "bebeb3b0b0b0b093",
-      "used_at": "2026-12-31T14:34:22.418180+07:00"
+      "used_at": "2026-12-31T17:19:17.151966+07:00"
     }
   ]
 }
