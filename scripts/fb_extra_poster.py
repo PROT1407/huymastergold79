@@ -119,6 +119,17 @@ def timeout_minutes() -> int:
         return DEFAULT_TIMEOUT_MIN
 
 
+def draft_timeout_minutes(draft: dict) -> int:
+    return 30 if draft.get("type") == "greeting" else timeout_minutes()
+
+
+def draft_switch_enabled(draft: dict) -> bool:
+    if draft.get("type") == "greeting":
+        f = read_json(features_path(), {})
+        return isinstance(f, dict) and f.get("facebookHolidayPosts") is True
+    return is_enabled()
+
+
 def is_dry_run() -> bool:
     return (os.environ.get("DRY_RUN") or "").strip() == "1"
 
@@ -1297,8 +1308,10 @@ def send_approval_request(draft: dict, chat_id: str) -> int:
         draft["post_text"] = without_photo_credit(draft)
         draft["image_mode"] = "card"
         draft.pop("photo", None)
-    t_min = timeout_minutes()
+    t_min = draft_timeout_minutes(draft)
     header = f"📝 DUYỆT BÀI FANPAGE NGOÀI LỀ (#{draft['id']})\n"
+    if draft.get("type") == "greeting":
+        header = f"📝 DUYỆT BÀI FANPAGE NGÀY LỄ (#{draft['id']})\n"
     footer = f"\n\n⏳ Tự động đăng sau {t_min} phút nếu anh chưa bấm."
     full_text = header + "\n" + draft["post_text"] + footer
     markup = {
@@ -1327,7 +1340,16 @@ def _mark_seen(state: dict, draft: dict) -> None:
 
 
 def _archive_draft(state: dict, draft: dict, status: str, now: dt.datetime, fb_post_id: str = "") -> None:
-    _mark_seen(state, draft)
+    greeting = draft.get("type") == "greeting"
+    if greeting:
+        day = str(draft.get("vn_date") or "")
+        record = state.get("holidays_posted", {}).get(day)
+        if isinstance(record, dict):
+            record["status"] = status
+            if fb_post_id:
+                record["fb_post_id"] = fb_post_id
+    else:
+        _mark_seen(state, draft)
     if status in ("posted", "auto_posted") and isinstance(draft.get("photo"), dict):
         fb_free_image.record_photo(state, draft, now)
     state["history"].append({
@@ -1339,9 +1361,11 @@ def _archive_draft(state: dict, draft: dict, status: str, now: dt.datetime, fb_p
         "card_headline": draft.get("card_headline") or "",
         "fb_post_id": fb_post_id,
     })
+    if greeting:
+        state["history"][-1]["type"] = "greeting"
 
 
-# ---------------- Bài ngày lễ: đăng trực tiếp theo lựa chọn của chủ trang ----------------
+# ---------------- Bài ngày lễ: gửi duyệt qua Telegram ----------------
 
 def run_holiday(now: dt.datetime | None = None) -> int:
     ref_now = (now or now_vn()).astimezone(VN_TZ)
@@ -1385,8 +1409,9 @@ def run_holiday(now: dt.datetime | None = None) -> int:
         "source_title": "",
         "image_queries": holiday.get("image_queries") or ["fireworks"],
     }
-    if not is_dry_run() and not all(fb_creds()):
-        log("Thiếu FB_PAGE_ID hoặc FB_PAGE_ACCESS_TOKEN – không đăng bài ngày lễ.")
+    chat_id = resolve_admin_chat_id(state)
+    if not chat_id and not is_dry_run():
+        log("Chưa có chat Telegram duyệt bài – không tạo bài ngày lễ.")
         return 1
 
     select_draft_image(draft, state)
@@ -1396,38 +1421,27 @@ def run_holiday(now: dt.datetime | None = None) -> int:
         return 0
     check_now = ref_now if now is not None else now_vn()
     if is_quiet_hours(check_now) or check_now.strftime("%Y-%m-%d") != day:
-        log("Đã sang giờ yên lặng hoặc ngày khác – chưa đăng bài ngày lễ.")
+        log("Đã sang giờ yên lặng hoặc ngày khác – chưa gửi duyệt bài ngày lễ.")
         return 0
 
-    # Ghi nhận trước khi gửi để tránh đăng trùng nếu kết quả không rõ ràng.
-    done[day] = {"id": draft["id"], "status": "posting", "name": draft["card_headline"]}
-    save_state(state)
     try:
-        fb_id = post_to_facebook(draft)
-        if not fb_id:
-            raise RuntimeError("Facebook không trả về ID bài đăng")
+        msg_id = send_approval_request(draft, chat_id)
+        if not msg_id:
+            raise RuntimeError("Telegram không trả về ID tin nhắn duyệt")
     except Exception as ex:
-        log(f"Lỗi đăng bài ngày lễ #{draft['id']}: {ex}. Kiểm tra Fanpage trước khi đăng lại.")
-        done[day]["status"] = "error"
-        save_state(state)
+        log(f"Lỗi gửi bài ngày lễ để duyệt #{draft['id']}: {ex}")
         return 1
 
-    done[day].update({"status": "posted", "fb_post_id": fb_id})
-    fb_free_image.record_photo(state, draft, check_now)
-    state["history"].append({
-        "id": draft["id"],
-        "type": "greeting",
-        "status": "posted",
-        "vn_date": check_now.strftime("%Y-%m-%d"),
-        "decided_at": check_now.isoformat(),
-        "source_url": draft["source_url"],
-        "card_headline": draft["card_headline"],
-        "fb_post_id": fb_id,
-    })
+    sent_at = ref_now if now is not None else now_vn()
+    draft["created_at"] = sent_at.isoformat()
+    draft["status"] = "pending"
+    draft["tg_chat_id"] = chat_id
+    draft["tg_message_id"] = msg_id
+    done[day] = {"id": draft["id"], "status": "pending", "name": draft["card_headline"]}
+    fb_free_image.record_photo(state, draft, sent_at)
+    state["pending"].append(draft)
     save_state(state)
-    photo = draft.get("photo")
-    log(f"Đã đăng bài ngày lễ #{draft['id']} ({draft['card_headline']}) lên Facebook id={fb_id}; ảnh={draft['image_mode']}"
-        + (f"; nguồn ảnh={photo.get('page')}" if isinstance(photo, dict) else ""))
+    log(f"Đã gửi bản nháp ngày lễ #{draft['id']} ({draft['card_headline']}) tới Telegram chờ duyệt; tự đăng sau 30 phút.")
     return 0
 
 
@@ -1445,7 +1459,7 @@ def run_draft(now: dt.datetime | None = None) -> int:
     state = load_state()
     cap = daily_cap()
     pub_today = count_published_today(state, ref_now)
-    pend_count = len(state["pending"])
+    pend_count = sum(1 for d in state["pending"] if d.get("type") != "greeting")
     if pub_today + pend_count >= cap:
         log(f"Đã đạt giới hạn {cap} bài ngoài lề/ngày (đã đăng={pub_today}, chờ duyệt={pend_count}) – bỏ qua.")
         return 0
@@ -1489,7 +1503,9 @@ def run_draft(now: dt.datetime | None = None) -> int:
 
 def run_poll(now: dt.datetime | None = None) -> int:
     ref_now = (now or now_vn()).astimezone(VN_TZ)
-    if not is_enabled():
+    f = read_json(features_path(), {})
+    holiday_on = isinstance(f, dict) and f.get("facebookHolidayPosts") is True
+    if not is_enabled() and not holiday_on:
         log("facebookExtraPosts đang tắt – bỏ qua poll.")
         return 0
 
@@ -1568,6 +1584,19 @@ def run_poll(now: dt.datetime | None = None) -> int:
 
                 draft = state["pending"].pop(idx)
                 changed = True
+                if draft.get("type") == "greeting" and action == "approve" and (
+                    is_quiet_hours(ref_now) or not draft_switch_enabled(draft)
+                ):
+                    state["pending"].append(draft)
+                    try:
+                        tg_call("answerCallbackQuery", {
+                            "callback_query_id": cb_id,
+                            "text": "Bài ngày lễ chưa thể đăng trong giờ yên lặng hoặc khi công tắc đang tắt. Bài vẫn giữ chờ đăng.",
+                            "show_alert": True,
+                        })
+                    except Exception:
+                        pass
+                    continue
                 if action == "approve":
                     try:
                         fb_id = post_to_facebook(draft)
@@ -1600,7 +1629,6 @@ def run_poll(now: dt.datetime | None = None) -> int:
                     except Exception:
                         pass
 
-    t_sec = timeout_minutes() * 60
     cap = daily_cap()
     pub_today = count_published_today(state, ref_now)
     remaining: list[dict] = []
@@ -1611,16 +1639,21 @@ def run_poll(now: dt.datetime | None = None) -> int:
         except ValueError:
             created = ref_now
         elapsed = (ref_now - created).total_seconds()
-        if elapsed < t_sec:
+        if elapsed < draft_timeout_minutes(draft) * 60:
             remaining.append(draft)
             continue
 
         if is_quiet_hours(ref_now):
-            log(f"Bài #{draft['id']} đã quá {timeout_minutes()} phút nhưng đang giờ yên lặng – giữ lại đến 06:30 VN.")
+            log(f"Bài #{draft['id']} đã quá {draft_timeout_minutes(draft)} phút nhưng đang giờ yên lặng – giữ lại đến 06:30 VN.")
             remaining.append(draft)
             continue
 
-        if pub_today >= cap:
+        if not draft_switch_enabled(draft):
+            remaining.append(draft)
+            continue
+
+        greeting = draft.get("type") == "greeting"
+        if not greeting and pub_today >= cap:
             log(f"Bài #{draft['id']} quá hạn nhưng đã đủ {cap} bài hôm nay – hủy bỏ.")
             _archive_draft(state, draft, "capped", ref_now)
             changed = True
@@ -1629,15 +1662,16 @@ def run_poll(now: dt.datetime | None = None) -> int:
         try:
             fb_id = post_to_facebook(draft)
             _archive_draft(state, draft, "auto_posted", ref_now, fb_post_id=fb_id)
-            pub_today += 1
+            if not greeting:
+                pub_today += 1
             changed = True
-            log(f"Hết {timeout_minutes()} phút chờ duyệt -> tự đăng #{draft['id']} lên Facebook id={fb_id}")
+            log(f"Hết {draft_timeout_minutes(draft)} phút chờ duyệt -> tự đăng #{draft['id']} lên Facebook id={fb_id}")
             cid = str(draft.get("tg_chat_id") or resolve_admin_chat_id(state))
             if cid and tg_token() and not is_dry_run():
                 try:
                     tg_call("sendMessage", {
                         "chat_id": cid,
-                        "text": f"⏰ Hết {timeout_minutes()} phút chưa phản hồi — máy đã tự đăng bài #{draft['id']} lên Fanpage H79.\nTiêu đề: {draft.get('card_headline', '')}",
+                        "text": f"⏰ Hết {draft_timeout_minutes(draft)} phút chưa phản hồi — máy đã tự đăng bài #{draft['id']} lên Fanpage H79.\nTiêu đề: {draft.get('card_headline', '')}",
                     })
                 except Exception:
                     pass
@@ -1693,7 +1727,7 @@ def run_dry_samples(out_dir: str, count: int = 2) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H79 Fanpage extra off-site auto-poster")
     parser.add_argument("--draft", action="store_true", help="Quét tin ngoài lề và gửi bản nháp duyệt qua Telegram")
-    parser.add_argument("--holiday", action="store_true", help="Đăng trực tiếp bài ngày lễ hôm nay lên Facebook")
+    parser.add_argument("--holiday", action="store_true", help="Gửi bài ngày lễ hôm nay qua Telegram để duyệt")
     parser.add_argument("--poll", action="store_true", help="Xử lý nút duyệt Telegram và tự đăng bài quá 45 phút")
     parser.add_argument("--dry-run-samples", metavar="DIR", help="Tạo bài mẫu + ảnh thẻ vào DIR, không gửi Telegram/Facebook")
     parser.add_argument("--count", type=int, default=2, help="Số bài mẫu khi dùng --dry-run-samples")

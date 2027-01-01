@@ -22,7 +22,7 @@ jobs:
       - name: Kiểm tra công tắc facebookExtraPosts
         id: gate
         run: |
-          python3 -c 'import json; f=json.load(open("data/features.json")); print("on=true" if f.get("facebookExtraPosts") else "on=false")' >> "$GITHUB_OUTPUT"
+          python3 -c 'import json; f=json.load(open("data/features.json")); print("on=true" if f.get("facebookExtraPosts") or f.get("facebookHolidayPosts") is True else "on=false")' >> "$GITHUB_OUTPUT"
       - name: Cài Pillow
         if: steps.gate.outputs.on == 'true'
         run: |

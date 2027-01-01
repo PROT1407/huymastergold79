@@ -13,7 +13,7 @@ on:
         required: false
         default: '0'
       mode:
-        description: 'news = tin ngoài lề; holiday = chỉ đăng bài ngày lễ hôm nay'
+        description: 'news = tin ngoài lề; holiday = chỉ gửi duyệt bài ngày lễ hôm nay'
         required: false
         default: 'news'
         type: choice
@@ -60,13 +60,13 @@ jobs:
         if: steps.gate.outputs.on == 'true'
         run: |
           python3 -m pip install --quiet Pillow
-      - name: Đăng bài ngày lễ trực tiếp lên Fanpage
+      - name: Gửi bài ngày lễ qua Telegram duyệt
         id: holiday
         if: steps.gate.outputs.holiday == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
-          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
         run: python3 scripts/fb_extra_poster.py --holiday
         continue-on-error: true
