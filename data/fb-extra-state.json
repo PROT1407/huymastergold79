@@ -20,6 +20,16 @@
       "source_url": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and",
       "card_headline": "Vàng tăng mạnh cuối năm 2026",
       "fb_post_id": "1290574654149421_122132053143506917"
+    },
+    {
+      "id": "abe4d9efb9",
+      "type": "greeting",
+      "status": "posted",
+      "vn_date": "2027-01-01",
+      "decided_at": "2027-01-01T19:33:52.520834+07:00",
+      "source_url": "https://h79gold.com/",
+      "card_headline": "Chúc mừng năm mới 2027",
+      "fb_post_id": "1290574654149421_122132056215506917"
     }
   ],
   "seen_urls": [
@@ -48,6 +58,22 @@
       "sha256": "fbcb8c2f75727d3e90336e7e0000abda30efdfbd0230b2bb048a09867c29f677",
       "dhash": "f2d2965e9e34f4eb",
       "used_at": "2027-01-01T19:14:35.471171+07:00"
+    },
+    {
+      "id": "openverse:af5add62-bf74-4412-95a8-89e21855a854",
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL3B4Njc2MjIyLWltYWdlLWt3dnY2NG1rLmpwZw.jpg",
+      "page": "https://www.rawpixel.com/image/5906615/photo-image-background-light-new-year",
+      "sha256": "f1cdf0a465b4703ccd9ca26347681106b392fac075ad2a989ea37953d6180dc4",
+      "dhash": "33b52d4f8e4e44d4",
+      "used_at": "2027-01-01T19:33:52.520834+07:00"
     }
-  ]
+  ],
+  "holidays_posted": {
+    "2027-01-01": {
+      "id": "abe4d9efb9",
+      "status": "posted",
+      "name": "Chúc mừng năm mới 2027",
+      "fb_post_id": "1290574654149421_122132056215506917"
+    }
+  }
 }
