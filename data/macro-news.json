@@ -1,6 +1,6 @@
 {
  "_ghi_chu": "Tin vĩ mô liên quan vàng. category: Lợi suất | Trái phiếu | Tương quan | Fed | FOMC | Chiến tranh | Ngân hàng TW. impact: tăng | giảm | trung lập. Chỉ đăng tin có nguồn uy tín, có link (Fed, Bộ Tài chính Mỹ, BLS, báo tài chính…); không đăng tin từ tài liệu nội bộ/cá nhân. Thêm tin mới lên đầu mảng. time_vn: thời điểm sự kiện theo giờ Việt Nam (UTC+7). priority: 1 = tác động trực tiếp tới vàng (hiện trước), 2, 3.",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "fomc": {
   "source": {
    "name": "Federal Reserve – FOMC calendars",
@@ -56,6 +56,146 @@
   "note_en": "Decision at 2:00 PM ET on day two of the meeting, press conference at 2:30 PM ET. * = with economic projections (dot plot)."
  },
  "items": [
+  {
+   "date": "2027-01-02",
+   "category": "Vàng",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Giá vàng giữ vững hỗ trợ quanh 3.550–3.560 USD/oz khi thị trường khép lại năm 2026 đầy biến động",
+   "summary": "Chốt phiên giao dịch cuối cùng của năm 2026, giá vàng giao ngay (vàng giao ngay) đứng ở mức 3.560,20 USD/oz, tăng gần 1% trong ngày nhờ lực mua bắt đáy sau chuỗi ba phiên giảm liên tiếp. Dù vậy, tính chung cả năm, vàng ghi nhận mức giảm hơn 17% — đợt sụt giảm mạnh nhất kể từ năm 2013 — và trải qua tháng giảm thứ tư liên tiếp. Theo Kitco (08:55 EST 31/12), xác suất CME FedWatch cho một lần tăng tháng 1 là 85%. Quỹ SPDR Gold Trust nắm 1.034,36 tấn vàng tính đến ngày 31/12/2026, không đổi so với phiên trước (30/12/2026).",
+   "reason": "Ngắn hạn, vàng nhận được lực đỡ từ nhu cầu trú ẩn trước rủi ro địa chính trị eo biển Hormuz và động lực mua bắt đáy. Tuy nhiên, dài hạn, áp lực từ biên bản họp Fed mang giọng điệu diều hâu, đồng USD neo cao gần đỉnh 22 tháng và lợi suất trái phiếu 10 năm đứng trên 5% tiếp tục là những trở ngại lớn hạn chế đà phục hồi bền vững của kim loại quý.",
+   "source": {
+    "name": "Gold attracts some bargain hunting as U.S. labor market remains robust | Kitco News",
+    "name_en": "Gold attracts some bargain hunting as U.S. labor market remains robust | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/gold-attracts-some-bargain-hunting-us-labor-market-remains-robust"
+   },
+   "time_vn": "Thứ Bảy 02/01/2027 02:56 giờ VN",
+   "title_en": "Gold Holds Support Near $3,550–$3,560/oz as 2026 Trading Concludes",
+   "summary_en": "Spot gold closed out 2026 at $3,560.20 an ounce, up nearly 1% on the day amid bargain hunting following three consecutive sessions of declines. For the full year, gold is down more than 17%—its worst selloff since 2013—and marked its fourth consecutive monthly loss. SPDR Gold Trust (GLD) held 1,034.36 tonnes of gold as of 31/12/2026, unchanged from the previous session (30/12/2026).",
+   "reason_en": "In the near term, gold found support from safe-haven demand amid Middle East tensions and bargain hunting. Over the longer term, however, a hawkish Fed meeting minutes tone, a firm U.S. dollar near 22-month highs, and 10-year Treasury yields holding above 5% continue to cap a sustained recovery.",
+   "time_en": "Friday, January 1, 2027, 14:56 EST",
+   "source2": {
+    "name": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "name_en": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/gold-could-return-record-highs-2027-once-fed-blinks-auag-funds-eric-strand"
+   },
+   "slot": "dem",
+   "published_vn": "2027-01-02 02:56",
+   "slug": "2027-01-02-gia-vang-giu-vung-ho-tro-quanh-3-5503-560-usd-oz-khi-thi",
+   "slug_en": "2027-01-02-gold-holds-support-near-3-550-3-560-oz-as-2026-trading"
+  },
+  {
+   "date": "2027-01-02",
+   "category": "Fed",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Biên bản cuộc họp tháng 12 của Fed hé lộ quan điểm diều hâu, thị trường định giá 85% khả năng tăng lãi suất tháng 1",
+   "summary": "Biên bản cuộc họp chính sách tháng 12 của Cục Dự trữ Liên bang Mỹ (Fed) cho thấy hầu như tất cả các quan chức đều kỳ vọng việc tiếp tục nâng lãi suất là phù hợp trong bối cảnh triển vọng cơ bản. Theo dữ liệu CME FedWatch, thị trường tài chính đang định giá khoảng 85% xác suất Fed sẽ tăng lãi suất thêm 0,25 điểm phần trăm tại cuộc họp ngày 27 tháng 1.",
+   "reason": "Ngắn hạn và dài hạn, kỳ vọng Fed tiếp tục thắt chặt chính sách tiền tệ để chống lạm phát kiên cố sẽ duy trì áp lực đè nặng lên các tài sản không sinh lời như vàng, trừ khi lạm phát giảm mạnh hơn dự kiến.",
+   "source": {
+    "name": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report | Kitco News",
+    "name_en": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-us-jobless-claims-rise-copper-surges-new-import"
+   },
+   "time_vn": "Thứ Bảy 02/01/2027 02:56 giờ VN",
+   "title_en": "Fed December Minutes Show Hawkish Tilt, Markets Price in 85% Probability of January Hike",
+   "summary_en": "The Federal Reserve's December monetary policy meeting minutes revealed that almost all participants anticipated further rate increases would be appropriate. According to CME FedWatch data, financial markets are pricing in an approximately 85% probability of a quarter-point rate hike at the Fed's January 27 meeting.",
+   "reason_en": "Both near- and long-term, expectations that the Fed will continue tightening monetary policy to combat persistent inflation maintain pressure on non-yielding assets like gold, barring a sharper-than-expected cooling in inflation.",
+   "time_en": "Friday, January 1, 2027, 14:56 EST",
+   "source2": {
+    "name": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "name_en": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/gold-could-return-record-highs-2027-once-fed-blinks-auag-funds-eric-strand"
+   },
+   "slot": "dem",
+   "published_vn": "2027-01-02 02:56",
+   "slug": "2027-01-02-bien-ban-cuoc-hop-thang-12-cua-fed-he-lo-quan-diem-dieu-hau",
+   "slug_en": "2027-01-02-fed-december-minutes-show-hawkish-tilt-markets-price-in-85"
+  },
+  {
+   "date": "2027-01-02",
+   "category": "Tương quan",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Mỹ áp thuế 15% nhập khẩu đồng từ năm 2027, châm ngòi lo ngại lạm phát mới",
+   "summary": "Tổng thống Mỹ ký sắc lệnh hành pháp áp thuế 15% đối với hàng nhập khẩu đồng tinh luyện bắt đầu từ ngày 1/1/2027 và sẽ tăng lên 30% vào năm 2028. Thông báo này đã kích hoạt đợt bùng nổ mạnh mẽ trên thị trường đồng, với hợp đồng tương lai tháng 3 trên sàn COMEX tăng vọt gần 17% lên 6,44 USD/pound và giá đồng 3 tháng trên sàn LME tăng tới 9% lên 12.962 USD/tấn.",
+   "reason": "Ngắn hạn, chi phí nhập khẩu và sản xuất tăng cao do thuế quan tạo ra rủi ro lạm phát chi phí đẩy. Điều này buộc Fed phải duy trì lập trường thắt chặt, tạo thêm gió ngược cho vàng; tuy nhiên, về dài hạn, lạm phát cao cũng có thể kích hoạt nhu cầu nắm giữ vàng làm tài sản phòng ngừa.",
+   "source": {
+    "name": "U.S. copper tariffs ignite fresh inflation fears, creating another headwind for gold in 2027 | Kitco News",
+    "name_en": "U.S. copper tariffs ignite fresh inflation fears, creating another headwind for gold in 2027 | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/us-copper-tariffs-ignite-fresh-inflation-fears-creating-another-headwind"
+   },
+   "time_vn": "Thứ Bảy 02/01/2027 02:56 giờ VN",
+   "title_en": "U.S. Imposes 15% Copper Import Tariff Starting 2027, Igniting Fresh Inflation Fears",
+   "summary_en": "President Donald Trump signed an executive order imposing a 15% tariff on refined copper imports starting Jan. 1, 2027, increasing to 30% in 2028. The announcement sparked a major rally, with March COMEX copper futures surging nearly 17% to $6.44 a pound and LME 3-month copper rallying up to 9% to $12,962 a tonne.",
+   "reason_en": "In the near term, higher import and production costs from tariffs create cost-push inflation risks, forcing the Fed to maintain a tight stance and creating headwinds for gold. Long-term, high inflation can also fuel demand for gold as an inflation hedge.",
+   "time_en": "Friday, January 1, 2027, 14:56 EST",
+   "source2": {
+    "name": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "name_en": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/gold-could-return-record-highs-2027-once-fed-blinks-auag-funds-eric-strand"
+   },
+   "slot": "dem",
+   "published_vn": "2027-01-02 02:56",
+   "slug": "2027-01-02-my-ap-thue-15-nhap-khau-dong-tu-nam-2027-cham-ngoi-lo-ngai",
+   "slug_en": "2027-01-02-u-s-imposes-15-copper-import-tariff-starting-2027-igniting"
+  },
+  {
+   "date": "2027-01-02",
+   "category": "Lợi suất",
+   "priority": 1,
+   "impact": "giảm",
+   "title": "Thị trường lao động Mỹ tiếp tục vững vàng với số đơn xin trợ cấp thất nghiệp lần đầu ở mức 188.000",
+   "summary": "Bộ Lao động Mỹ công bố số đơn xin trợ cấp thất nghiệp ban đầu trong tuần kết thúc ngày 26/12 tăng 6.000 lên mức đã điều chỉnh mùa vụ là 188.000 đơn, sát với kỳ vọng của thị trường. Trong khi đó, số đơn tiếp tục nhận trợ cấp giảm nhẹ xuống 1,637 triệu đơn trong tuần kết thúc ngày 19/12.",
+   "reason": "Ngắn hạn và dài hạn, thị trường lao động kiên cường cung cấp cho Fed dư địa để tiếp tục tăng hoặc duy trì lãi suất ở mức cao nhằm hạ nhiệt lạm phát, qua đó tiếp tục gây sức ép lên đà phục hồi của giá vàng.",
+   "source": {
+    "name": "Gold attracts some bargain hunting as U.S. labor market remains robust | Kitco News",
+    "name_en": "Gold attracts some bargain hunting as U.S. labor market remains robust | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/gold-attracts-some-bargain-hunting-us-labor-market-remains-robust"
+   },
+   "time_vn": "Thứ Bảy 02/01/2027 02:56 giờ VN",
+   "title_en": "U.S. Labor Market Remains Robust as Jobless Claims Rise by 6,000 to 188,000",
+   "summary_en": "The U.S. Labor Department announced that initial claims for state unemployment benefits increased by 6,000 to a seasonally adjusted 188,000 for the week ending December 26, in line with expectations. Continuing claims declined slightly to 1.637 million for the week ending December 19.",
+   "reason_en": "Both near- and long-term, a resilient labor market gives the Fed room to continue raising or maintaining high interest rates to cool inflation, exerting ongoing pressure on gold's recovery.",
+   "time_en": "Friday, January 1, 2027, 14:56 EST",
+   "source2": {
+    "name": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "name_en": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/gold-could-return-record-highs-2027-once-fed-blinks-auag-funds-eric-strand"
+   },
+   "slot": "dem",
+   "published_vn": "2027-01-02 02:56",
+   "slug": "2027-01-02-thi-truong-lao-dong-my-tiep-tuc-vung-vang-voi-so-don-xin",
+   "slug_en": "2027-01-02-u-s-labor-market-remains-robust-as-jobless-claims-rise-by-6"
+  },
+  {
+   "date": "2027-01-02",
+   "category": "Dầu mỏ",
+   "priority": 1,
+   "impact": "tăng",
+   "title": "Căng thẳng địa chính trị Trung Đông đẩy giá dầu thô bật tăng khoảng 6%",
+   "summary": "Cả hai mốc chuẩn dầu thô lớn đều vọt lên khoảng 6% khi các báo cáo cho thấy các cuộc tấn công mới nhằm vào cơ sở hạ tầng năng lượng của Ả Rập Xê-út và hoạt động vận chuyển thương mại gần eo biển Hormuz, trong bối cảnh rủi ro leo thang quân sự tại Trung Đông.",
+   "reason": "Ngắn hạn, rủi ro địa chính trị và giá dầu tăng mạnh kích hoạt nhu cầu trú ẩn an toàn, hỗ trợ trực tiếp cho vàng. Tuy nhiên, dài hạn, giá năng lượng cao làm gia tăng áp lực lạm phát thứ cấp, khiến Fed có thể duy trì chính sách tiền tệ thắt chặt lâu hơn và gây áp lực ngược lại cho kim loại quý.",
+   "source": {
+    "name": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report | Kitco News",
+    "name_en": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-us-jobless-claims-rise-copper-surges-new-import"
+   },
+   "time_vn": "Thứ Bảy 02/01/2027 02:56 giờ VN",
+   "title_en": "Middle East Geopolitical Tensions Surge, Driving Crude Oil Benchmarks Up About 6%",
+   "summary_en": "Both major crude oil benchmarks surged approximately 6% amid reports of renewed attacks on Saudi Arabian energy infrastructure and commercial shipping near the Strait of Hormuz, adding to global petroleum supply concerns.",
+   "reason_en": "In the near term, geopolitical risks and surging oil prices trigger safe-haven demand, supporting gold directly. Over the longer term, however, high energy prices fuel secondary inflationary pressures, prompting the Fed to keep monetary policy restrictive for longer, which weighs on the precious metal.",
+   "time_en": "Friday, January 1, 2027, 14:56 EST",
+   "source2": {
+    "name": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "name_en": "Gold could return to record highs in 2027 once the Fed blinks – AuAg Funds’ Eric Strand | Kitco News",
+    "url": "https://www.kitco.com/news/article/2026-12-31/gold-could-return-record-highs-2027-once-fed-blinks-auag-funds-eric-strand"
+   },
+   "slot": "dem",
+   "published_vn": "2027-01-02 02:56",
+   "slug": "2027-01-02-cang-thang-dia-chinh-tri-trung-dong-day-gia-dau-tho-bat",
+   "slug_en": "2027-01-02-middle-east-geopolitical-tensions-surge-driving-crude-oil"
+  },
   {
    "date": "2027-01-01",
    "category": "Vàng",
