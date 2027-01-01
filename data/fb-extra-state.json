@@ -1,7 +1,38 @@
 {
   "admin_chat_id": "599485858",
   "tg_offset": 615513010,
-  "pending": [],
+  "pending": [
+    {
+      "id": "8eaab9687e",
+      "status": "pending",
+      "created_at": "2027-01-01T14:47:38.326652+07:00",
+      "vn_date": "2027-01-01",
+      "category": "CHIẾN SỰ",
+      "card_headline": "Vàng tăng mạnh cuối năm 2026",
+      "card_subtitle": "Giá vàng giao ngay đạt 3.576,20 USD một ounce vào phiên giao dịch cuối năm",
+      "post_text": "Giá vàng giao ngay tăng 51,10 USD lên 3.576,20 USD một ounce. Căng thẳng tại Trung Đông thúc đẩy nhóm kim loại quý.\n\nRủi ro địa chính trị gia tăng ở Trung Đông hỗ trợ đà tăng của giá vàng.\n\nNguồn: Kitco – https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and\n\nBảng tin và nhận định mỗi ngày: https://h79gold.com/\n\n#VangTheGioi #XAUUSD #H79Gold",
+      "source_name": "Kitco",
+      "source_url": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and",
+      "source_title": "Precious metals rally on final trading day of 2026 as copper tariffs and geopolitical tensions roil markets – Kitco PM Report",
+      "image_mode": "free",
+      "photo": {
+        "id": "openverse:9d834ed4-b570-4c3c-bf80-76be67d96ae4",
+        "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzM5Nzk5MjAtaW1hZ2Uta3A2Y2luMnAuanBn.jpg",
+        "page": "https://www.rawpixel.com/image/3338321/free-photo-image-cc0-creative-commons",
+        "title": "Gold bars",
+        "author": "",
+        "source": "rawpixel",
+        "license": "cc0",
+        "license_label": "CC0",
+        "query": "gold bars",
+        "sha256": "fbcb8c2f75727d3e90336e7e0000abda30efdfbd0230b2bb048a09867c29f677",
+        "dhash": "f2d2965e9e34f4eb",
+        "used_at": "2027-01-01T14:47:50.539571+07:00"
+      },
+      "tg_chat_id": "599485858",
+      "tg_message_id": 6
+    }
+  ],
   "history": [
     {
       "id": "d2b6c6fb84",
@@ -14,11 +45,14 @@
     }
   ],
   "seen_urls": [
-    "https://kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude"
+    "https://kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude",
+    "https://kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and"
   ],
   "seen_titles": [
     "Gold and silver extend losses as hawkish Fed minutes sink Wall Street, crude oil tumbles – Kitco PM Report",
-    "Biên bản họp của Fed củng cố kỳ vọng tăng lãi suất"
+    "Biên bản họp của Fed củng cố kỳ vọng tăng lãi suất",
+    "Precious metals rally on final trading day of 2026 as copper tariffs and geopolitical tensions roil markets – Kitco PM Report",
+    "Vàng tăng mạnh cuối năm 2026"
   ],
   "recent_images": [
     {
@@ -28,6 +62,14 @@
       "sha256": "edc70f9eb3c429eb006637d50bf28788741eee854a21bce240943537a3df3c58",
       "dhash": "bebeb3b0b0b0b093",
       "used_at": "2026-12-31T17:19:17.151966+07:00"
+    },
+    {
+      "id": "openverse:9d834ed4-b570-4c3c-bf80-76be67d96ae4",
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3drMzM5Nzk5MjAtaW1hZ2Uta3A2Y2luMnAuanBn.jpg",
+      "page": "https://www.rawpixel.com/image/3338321/free-photo-image-cc0-creative-commons",
+      "sha256": "fbcb8c2f75727d3e90336e7e0000abda30efdfbd0230b2bb048a09867c29f677",
+      "dhash": "f2d2965e9e34f4eb",
+      "used_at": "2027-01-01T14:47:38.326652+07:00"
     }
   ]
 }
