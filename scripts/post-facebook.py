@@ -111,6 +111,13 @@ def analysis_url(s, tg):
     return BASE + path.lstrip("/")
 
 
+def _cta(text):
+    try:
+        return _load("hub_cta_fb", "hub_cta.py").add(text)
+    except Exception:
+        return text
+
+
 def analysis_message(s, url):
     title = one_line(s.get("headline") or s.get("title"))
     m = s.get("summary") if isinstance(s.get("summary"), dict) else {}
@@ -312,7 +319,7 @@ def run_analyses(post=None):
         if not wait_ok(url, tg):
             print(f"{sid}: trang chưa lên – để lần chạy sau")
             continue
-        msg = analysis_message(s, url)
+        msg = _cta(analysis_message(s, url))
         try:
             pid = post(msg, url)
             print(f"{sid}: đã đăng Facebook id={pid}")
@@ -369,7 +376,7 @@ def run_macro(post=None, base_sha=None):
             print(f"{it['slug']}: trang tin chưa lên – bỏ qua lượt này")
             continue
         try:
-            pid = post(story_message(it, url), url)
+            pid = post(_cta(story_message(it, url)), url)
             print(f"{it['slug']}: đã đăng Facebook id={pid}")
         except Exception as ex:
             print(f"{it['slug']}: LỖI đăng Facebook – {ex}")

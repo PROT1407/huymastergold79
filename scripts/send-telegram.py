@@ -180,6 +180,17 @@ def tg(method, fields, photo=None):
     return r["result"]["message_id"]
 
 
+def hub_cta(text, en, img=None):
+    """Dòng dẫn về hồ sơ giao dịch, chỉ bản tiếng Việt, chỉ khi hubCtaLine bật (scripts/hub_cta.py)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("hub_cta_tg", Path(__file__).resolve().parent / "hub_cta.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        return m.add(text, en=en, limit=CAP_MAX if img else None)
+    except Exception:
+        return text
+
+
 def send(text, img, chat=None, markup=None):
     chat = chat or CHAT
     use_photo = bool(img) and feature("telegramChartPhoto")
@@ -330,7 +341,7 @@ def main():
         try:
             for lang, url in targets:
                 img = image(s, lang == "en")
-                msgs[lang] = send(message(s, lang == "en", url), img, CHAT, keyboard(url, lang == "en"))
+                msgs[lang] = send(hub_cta(message(s, lang == "en", url), lang == "en", img if feature("telegramChartPhoto") else None), img, CHAT, keyboard(url, lang == "en"))
                 print(f"{sid}: đã gửi {lang.upper()} msg_id={msgs[lang]}")
         except Exception as ex:
             print(f"{sid}: LỖI gửi – {ex}"); failed += 1

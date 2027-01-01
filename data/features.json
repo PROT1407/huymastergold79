@@ -31,5 +31,9 @@
   "facebookExtraImageMode": "free",
   "facebookHolidayPosts": true,
   "trackRecordHub": false,
-  "fundRoutes": false
+  "fundRoutes": false,
+  "performanceRecaps": false,
+  "fbPerformanceRecap": false,
+  "telegramPerformanceRecap": false,
+  "hubCtaLine": false
 }

@@ -215,6 +215,14 @@ def send_lang(lang, fresh_all, state, state_path, send, dry):
         print(f"[{lang}] Bảng này đã gửi rồi – bỏ qua")
         return None
     text = build_message_en(chosen, fresh) if lang == "en" else build_message(chosen, fresh)
+    if lang != "en":
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("hub_cta_macro", Path(__file__).resolve().parent / "hub_cta.py")
+            m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+            text = m.add(text)
+        except Exception:
+            pass
     if dry:
         print(f"[DRY_RUN {lang}] tin sẽ gửi:\n" + text)
         return text

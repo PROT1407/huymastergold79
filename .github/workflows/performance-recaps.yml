@@ -1,0 +1,65 @@
+name: performance-recaps
+# Hub H79 – báo cáo tuần / tháng của tài khoản HUYGOLD79 từ CPT Ratings công khai → data/recaps/.
+# Luôn tạo báo cáo. Chỉ đăng khi công tắc bật (data/features.json):
+#   fbPerformanceRecap (Fanpage) · telegramPerformanceRecap (Telegram @HTFXGROUP). Mặc định cả hai tắt = không đăng gì.
+# Không dùng Render, không dùng API trả phí.
+#   7 13 * * 0  13:07 UTC Chủ nhật = 20:07 Chủ nhật giờ VN (báo cáo tuần)
+#   37 2 1 * *  02:37 UTC ngày 1  = 09:37 ngày 1 giờ VN (báo cáo tháng)
+on:
+  schedule:
+    - cron: '7 13 * * 0'
+    - cron: '37 2 1 * *'
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'Loại báo cáo'
+        type: choice
+        options: [auto, weekly, monthly]
+        default: auto
+permissions:
+  contents: write
+concurrency:
+  group: performance-recaps
+  cancel-in-progress: false
+jobs:
+  recaps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cài Pillow (ảnh thẻ)
+        run: pip install --quiet pillow
+      - name: Tạo báo cáo tuần / tháng
+        run: python3 scripts/build_recaps.py
+      - name: Commit báo cáo nếu có thay đổi
+        run: |
+          set -euo pipefail
+          git add -- data/recaps
+          if git diff --cached --quiet -- data/recaps; then echo "Báo cáo không đổi"; exit 0; fi
+          git config user.name "PROT1407"
+          git config user.email "201034500+PROT1407@users.noreply.github.com"
+          git commit -m "Hub: cập nhật báo cáo tuần/tháng (GitHub Actions)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Đăng Fanpage / Telegram (chỉ khi công tắc bật)
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          RECAP_KIND: ${{ github.event.inputs.kind || 'auto' }}
+        run: |
+          git pull --rebase origin main || true
+          python3 scripts/post_recaps.py
+          if [ -f data/recaps/posted.json ] && [ -n "$(git status --porcelain -- data/recaps/posted.json)" ]; then
+            git config user.name "PROT1407"
+            git config user.email "201034500+PROT1407@users.noreply.github.com"
+            git add -- data/recaps/posted.json
+            git commit -m "Hub: đánh dấu báo cáo đã đăng [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
