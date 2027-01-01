@@ -351,6 +351,19 @@
     }
   } catch (e) { }
 
+  /* ---- Hub hồ sơ giao dịch: 3 mục trong menu Forex, chỉ khi công tắc trackRecordHub bật (hoặc ?h79preview=1). Chỉ bản tiếng Việt. ---- */
+  if (!EN) {
+    const addHub = () => H.feature('trackRecordHub').then(on => {
+      if (!on) return;
+      const a = document.querySelector('#menu .dd a[href="tai-khoan-follow.html"]'); if (!a || !a.parentNode || document.querySelector('#menu .dd a[href="track-record.html"]')) return;
+      [['risk-policy.html', 'Nguyên tắc rủi ro H79', 'Quy tắc quản trị rủi ro'], ['follow.html', 'Chọn cách theo dõi', 'Copy trên CPT, theo dõi & học'], ['track-record.html', 'Hồ sơ giao dịch H79', 'Số liệu tài khoản thật, tự kiểm chứng']].forEach(([h, t, d]) => {
+        const n = document.createElement('a'); n.href = h; n.innerHTML = t + '<small>' + d + '</small>';
+        a.parentNode.insertBefore(n, a.nextSibling);
+      });
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addHub); else addHub();
+  }
+
   /* ---- Mục menu "Bot Vàng H79": chỉ thêm khi công tắc botVang bật (hoặc ?h79preview=1). Chỉ bản tiếng Việt. ---- */
   if (!EN) {
     const addBot = () => H.feature('botVang').then(on => {

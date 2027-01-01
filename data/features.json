@@ -29,5 +29,6 @@
   "facebookExtraPosts": true,
   "facebookExtraMaxPerDay": 4,
   "facebookExtraImageMode": "free",
-  "facebookHolidayPosts": true
+  "facebookHolidayPosts": true,
+  "trackRecordHub": false
 }

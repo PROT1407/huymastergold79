@@ -1,0 +1,36 @@
+name: track-record
+# Hub H79 – cập nhật số liệu hồ sơ giao dịch (data/track-record.json) từ CPT Ratings công khai
+# (và Myfxbook nếu không bị chặn). Không gửi Telegram/Facebook, không dùng secret, không gọi Render.
+#   17 1 * * *  01:17 UTC = 08:17 giờ VN mỗi ngày
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: track-record
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lấy số liệu CPT Ratings / Myfxbook
+        run: python3 scripts/update_track_record.py
+      - name: Commit nếu số liệu đổi
+        run: |
+          set -euo pipefail
+          git diff --quiet -- data/track-record.json && { echo "Số liệu không đổi"; exit 0; }
+          git config user.name "PROT1407"
+          git config user.email "201034500+PROT1407@users.noreply.github.com"
+          git add -- data/track-record.json
+          git commit -m "Hub: cập nhật số liệu hồ sơ giao dịch (GitHub Actions)"
+          git pull --rebase origin main
+          git push origin HEAD:main
