@@ -62,6 +62,9 @@
 .ph{display:inline-block;padding:1px 8px;border-radius:6px;border:1px dashed var(--gold);color:var(--gold);font-weight:700;font-size:.86rem}
 .hub-disc{border-left:3px solid var(--gold)}
 @media(max-width:520px){.tr-bar,.tr-head{grid-template-columns:44px 1fr 62px 62px;gap:6px;font-size:.8rem}.hub-tbl th{width:40%}}
+.tr-verify{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
+.tr-fx-slot{border:1px dashed var(--line);border-radius:12px;padding:16px;min-height:120px}
+.tr-fx-embed iframe{display:block;width:100%;height:620px;border:0;border-radius:10px;background:#fff}
 </style>
 </head>
 <body data-page="forex">
@@ -71,7 +74,7 @@
 <div id="hub-main" data-feature="trackRecordHub" hidden>
 
 <div class="page-head"><p class="crumb"><a href="index.html">Trang chủ</a> › Forex › Hồ sơ giao dịch</p><h1>Hồ sơ giao dịch <span style="color:var(--gold)">H79</span></h1></div>
-<nav class="hub-nav" aria-label="Các trang hồ sơ H79"><a href="track-record.html" class="on" aria-current="page">Hồ sơ giao dịch</a><a href="follow.html">Chọn cách theo dõi</a><a href="risk-policy.html">Nguyên tắc rủi ro</a></nav>
+<nav class="hub-nav" aria-label="Các trang hồ sơ H79"><a href="track-record.html" class="on" aria-current="page">Hồ sơ giao dịch</a><a href="follow.html">Chọn cách theo dõi</a><a href="risk-policy.html">Nguyên tắc rủi ro</a><a href="fund.html" data-feature="fundRoutes" hidden>Quỹ &amp; cấp vốn</a></nav>
 
 <section class="card sec">
   <p class="hub-quote">Đừng tin lời — <span>hãy tự soi tài khoản.</span></p>
@@ -108,6 +111,22 @@
   <p class="small muted">Myfxbook và CPT tính gain và drawdown theo cách khác nhau, nên hai con số không giống nhau. Trang này ghi đúng như từng nguồn hiển thị.</p>
 </section>
 
+<section class="card sec" id="xac-minh">
+  <h2 style="margin-top:0">Xác minh từ bên thứ ba</h2>
+  <div class="tr-verify">
+    <div>
+      <p class="small muted" style="margin:0 0 8px"><b>Myfxbook</b> · widget công khai, tự cập nhật</p>
+      <a href="https://www.myfxbook.com/portfolio/huymastergold/12141090" target="_blank" rel="noopener"><img src="https://widget.myfxbook.com/widget/widget.png?accountOid=12141090&amp;type=6" alt="Widget Myfxbook của huymastergold: gain, drawdown, biểu đồ gain/equity" width="430" height="215" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;background:#fff" onerror="this.closest('div').hidden=true"></a>
+    </div>
+    <div class="tr-fx" data-fxblue-user="">
+      <p class="small muted" style="margin:0 0 8px"><b>FX Blue</b> · nguồn xác minh thứ hai</p>
+      <div class="tr-fx-slot"><span class="hub-soon" style="border-color:var(--gold);color:var(--gold)">ĐANG CHUẨN BỊ</span><p class="small muted" style="margin:8px 0 0">Sẽ nhúng kết quả FX Blue tại đây sau khi tài khoản được kết nối và công khai.</p></div>
+      <!-- Khi đã có tài khoản FX Blue công khai: ghi tên vào data-fxblue-user ở trên, trang sẽ tự nhúng. -->
+      <div class="tr-fx-embed" hidden></div>
+    </div>
+  </div>
+</section>
+
 <section class="card sec">
   <h2 style="margin-top:0">Đường equity và balance</h2>
   <div id="tr-curve"></div>
@@ -137,6 +156,11 @@
 (function(){var H=window.HMG;if(!H||!H.feature)return;
  H.feature('trackRecordHub').then(function(on){if(!on)return;var o=document.getElementById('hub-off');if(o)o.hidden=true;
   var q=document.getElementById('hub-robots');try{if(localStorage.getItem('h79_preview')!=='1'&&q)q.content='index, follow';}catch(e){}});})();
+</script>
+<script>
+(function(){var box=document.querySelector('.tr-fx');if(!box)return;var u=(box.dataset.fxblueUser||'').trim();if(!u)return;
+ var e=box.querySelector('.tr-fx-embed');e.innerHTML='<iframe src="https://www.fxblue.com/users/'+encodeURIComponent(u)+'" title="Kết quả FX Blue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+ e.hidden=false;box.querySelector('.tr-fx-slot').hidden=true;})();
 </script>
 <script src="js/analytics.js?v=20261016g" defer></script>
 </body>

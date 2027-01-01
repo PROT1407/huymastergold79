@@ -1,0 +1,336 @@
+{
+ "_ghi_chu": "Danh sách các cửa kết nối của hub H79. follow.html và fund.html vẽ từ file này. status: 'Đang hoạt động' | 'Đang chuẩn bị' | 'Sắp có'. layer: 1 = xác minh bên thứ ba, 2 = nền tảng copy/quỹ, 3 = cộng đồng. Sửa nội dung ở đây, không cần sửa trang.",
+ "updated": "01/01/2027",
+ "channels": [
+  {
+   "id": "cpt-copy",
+   "layer": 2,
+   "name": "Copy trên CPT Markets",
+   "status": "Đang hoạt động",
+   "main": true,
+   "audience": "Dành cho người muốn lệnh của H79 được sao chép tự động sang tài khoản của mình tại CPT Markets.",
+   "cent": "Có – tài khoản gốc HUYGOLD79 là cent (USC) và đã là provider",
+   "rows": [
+    [
+     "Vốn tối thiểu đề xuất",
+     "<b>100 USD</b> (10.000 USC) trở lên, nên dùng tài khoản cent. Đầu 01/2027, tài khoản gốc có khoảng 184 USD equity và thường mở nhiều lệnh cùng lúc; vốn quá nhỏ sẽ làm khối lượng bị làm tròn nhiều hơn. Chỉ dùng số tiền mà bạn chấp nhận mất."
+    ],
+    [
+     "Phí",
+     "Phí hiệu suất <b>30%</b> theo cài đặt của tài khoản trên CPT Ratings"
+    ],
+    [
+     "Cách tính lot",
+     "Lot sao chép theo <b>tỷ lệ equity</b> giữa tài khoản của bạn và tài khoản H79. Người mới nên bắt đầu với hệ số <b>0,5</b> (nếu cài đặt copy cho phép), theo dõi vài tuần rồi mới cân nhắc tăng. Không nên đặt hệ số lớn hơn 1."
+    ],
+    [
+     "Khi nào nên dừng copy",
+     "Đặt mức dừng copy khi <b>tài khoản của bạn sụt giảm 30%</b>. Nếu tài khoản H79 chạm mức <b>25%</b>, nên tạm dừng copy và xem lại trước khi tiếp tục. Bạn có thể dừng copy sớm hơn bất cứ lúc nào, ngay trên tài khoản của mình tại CPT."
+    ],
+    [
+     "Rủi ro lệch giá",
+     "Lệnh copy có thể khớp khác giá, khác thời điểm so với tài khoản gốc; tài khoản nhỏ có thể bị làm tròn lot tối thiểu."
+    ]
+   ],
+   "links": [
+    [
+     "Xem / theo dõi trên CPT Ratings ↗",
+     "https://socialrating.cptmarkets.com/widgets/ratings/1896?widgetKey=Abc123456@&lang=en&preview=P3U9MTNiMDU3JmE9MjI1MSZwPTE4OTYmdz01",
+     "p"
+    ],
+    [
+     "Mở tài khoản CPT ↗",
+     "https://portal.cptmarkets.com/user/register?inviteid=CWo5B5Cs6-MT5&inviteType=1",
+     "s"
+    ]
+   ],
+   "huy_todo": "Sửa mô tả tài khoản trên CPT đang ghi \"PROFIT 50-150%/THÁNG\"."
+  },
+  {
+   "id": "learn",
+   "layer": 3,
+   "name": "Theo dõi & học",
+   "status": "Đang hoạt động",
+   "audience": "Dành cho người chỉ muốn xem hồ sơ, đọc nhận định và học cách quản trị rủi ro, chưa copy.",
+   "rows": [
+    [
+     "Chi phí",
+     "Miễn phí"
+    ],
+    [
+     "Nhận gì",
+     "Nhận định, tin thị trường và cập nhật hồ sơ giao dịch"
+    ]
+   ],
+   "links": [
+    [
+     "Telegram @HTFXGROUP ↗",
+     "https://t.me/HTFXGROUP",
+     "p"
+    ],
+    [
+     "Fanpage ↗",
+     "https://www.facebook.com/1290574654149421",
+     "s"
+    ],
+    [
+     "Tin tức trên web →",
+     "tin-tuc.html",
+     "s"
+    ]
+   ]
+  },
+  {
+   "id": "myfxbook",
+   "layer": 1,
+   "name": "Myfxbook (xác minh bên thứ ba)",
+   "status": "Đang hoạt động",
+   "audience": "Nơi kiểm chứng lịch sử tài khoản. Không phải nơi copy.",
+   "cent": "Có – Myfxbook ghi \"Real (USC Cent)\"",
+   "rows": [
+    [
+     "Chi phí",
+     "Miễn phí"
+    ],
+    [
+     "Cần làm",
+     "Kiểm tra đã bật đủ hai dấu \"Track Record verified\" và \"Trading Privileges verified\" chưa."
+    ],
+    [
+     "Hiển thị trên web",
+     "Widget ảnh công khai của Myfxbook trên trang hồ sơ giao dịch"
+    ]
+   ],
+   "links": [
+    [
+     "Mở Myfxbook ↗",
+     "https://www.myfxbook.com/portfolio/huymastergold/12141090",
+     "s"
+    ]
+   ]
+  },
+  {
+   "id": "fxblue",
+   "layer": 1,
+   "name": "FX Blue Live (xác minh bên thứ ba)",
+   "status": "Đang chuẩn bị",
+   "audience": "Nguồn xác minh thứ hai, miễn phí, có thể nhúng vào web.",
+   "cent": "Chưa kiểm tra; FX Blue nhận lịch sử MT4/MT5",
+   "rows": [
+    [
+     "Chi phí",
+     "Miễn phí"
+    ],
+    [
+     "Cần làm",
+     "Đăng ký FX Blue Live, kết nối tài khoản bằng đồng bộ tự động hoặc Publisher EA cho MT5, rồi bật công khai."
+    ]
+   ],
+   "links": [
+    [
+     "FX Blue Live ↗",
+     "https://www.fxblue.com/live/",
+     "s"
+    ]
+   ]
+  },
+  {
+   "id": "exness",
+   "layer": 2,
+   "name": "Exness Copy Trading",
+   "status": "Đang chuẩn bị",
+   "audience": "Dành cho người dùng Exness muốn copy chiến lược.",
+   "cent": "Không – tài khoản chiến lược chỉ chọn Standard hoặc Pro, nên cần mở tài khoản chiến lược mới trên Exness",
+   "rows": [
+    [
+     "Vốn tối thiểu đề xuất",
+     "Chiến lược cần giữ equity tối thiểu 100 USD để được hiển thị cho nhà đầu tư."
+    ],
+    [
+     "Phí",
+     "Phí hiệu suất do người cung cấp đặt, từ 0% đến 50%. Nếu nhà đầu tư đăng ký qua link đối tác thì người cung cấp có thể nhận thêm hoa hồng đối tác."
+    ],
+    [
+     "Cách tính lot",
+     "Theo hệ số sao chép dựa trên tỷ lệ vốn giữa nhà đầu tư và chiến lược."
+    ],
+    [
+     "Khi nào nên dừng copy",
+     "Đề xuất dừng khi tài khoản của bạn sụt giảm 30%."
+    ]
+   ],
+   "links": [
+    [
+     "Link đối tác Exness của H79 ↗",
+     "https://one.exnessonelink.com/a/dxa5yv2x16",
+     "s"
+    ]
+   ],
+   "huy_todo": "Mở tài khoản chiến lược Standard trên Exness và giao dịch cùng nguyên tắc rủi ro."
+  },
+  {
+   "id": "mql5",
+   "layer": 2,
+   "name": "MQL5 Signals / Signal Start",
+   "status": "Sắp có",
+   "audience": "Dành cho người dùng MT4/MT5 ở sàn khác.",
+   "cent": "MQL5: không – quy định ghi tín hiệu từ tài khoản cent bị tự động xóa. Signal Start: chưa thấy quy định về cent",
+   "rows": [
+    [
+     "Vốn tối thiểu đề xuất",
+     "Cần tài khoản standard riêng, đang chuẩn bị."
+    ],
+    [
+     "Phí",
+     "Sẽ công bố khi mở; trước khi đăng ký sẽ ghi rõ phí thuê bao."
+    ],
+    [
+     "Cách tính lot",
+     "Dự kiến theo tỷ lệ equity, người theo dõi tự hạ hệ số được."
+    ],
+    [
+     "Khi nào nên dừng copy",
+     "Đề xuất dừng khi tài khoản của bạn sụt giảm 30%."
+    ],
+    [
+     "Rủi ro lệch giá",
+     "Có thể lệch giá và lệch lot giữa hai sàn khác nhau."
+    ]
+   ],
+   "links": [],
+   "huy_todo": "Mở một tài khoản standard real chạy song song cùng nguyên tắc rủi ro."
+  },
+  {
+   "id": "zulutrade",
+   "layer": 2,
+   "name": "ZuluTrade",
+   "status": "Sắp có",
+   "audience": "Mạng lưới copy quốc tế; người copy giữ tiền ở sàn đối tác của ZuluTrade.",
+   "cent": "Chưa thấy quy định; cần kiểm tra sàn đối tác hỗ trợ",
+   "rows": [
+    [
+     "Vốn tối thiểu đề xuất",
+     "Chưa mở."
+    ],
+    [
+     "Phí",
+     "Leader nhận khoảng 0,5 pip mỗi lệnh đóng của người copy, hoặc 5 USD trên 100.000 USD khối lượng."
+    ],
+    [
+     "Cách tính lot",
+     "Người copy tự đặt mức rủi ro."
+    ],
+    [
+     "Khi nào nên dừng copy",
+     "Đề xuất dừng khi tài khoản của bạn sụt giảm 30%."
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "darwinex",
+   "layer": 2,
+   "name": "Darwinex / Darwinex Zero",
+   "status": "Sắp có",
+   "audience": "Hướng dành cho nhà đầu tư quốc tế, chỉ xem xét khi hồ sơ đủ điều kiện.",
+   "cent": "Không liên quan – Darwinex Zero dùng tài khoản ảo theo gói thuê bao",
+   "rows": [
+    [
+     "Vốn tối thiểu đề xuất",
+     "Chưa mở; sẽ công bố khi có đủ điều kiện."
+    ],
+    [
+     "Phí",
+     "Phía H79: gói CFD 50 USD/tháng ngoài châu Âu và Anh. Phía nhà đầu tư: Darwinex trả H79 15% phí hiệu suất trên vốn được cấp."
+    ],
+    [
+     "Cách tính lot",
+     "Darwinex tự điều chỉnh rủi ro của chiến lược (DARWIN); chi tiết sẽ cập nhật khi mở."
+    ],
+    [
+     "Khi nào nên dừng copy",
+     "Đề xuất dừng khi khoản đầu tư sụt giảm 30%."
+    ],
+    [
+     "Rủi ro lệch giá",
+     "Có thể lệch giá và lệch thời điểm; kết quả có thể khác tài khoản gốc."
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "duplitrade",
+   "layer": 2,
+   "name": "DupliTrade",
+   "status": "Sắp có",
+   "audience": "Nền tảng sao chép cho khách của các sàn đối tác.",
+   "cent": "Không phù hợp – yêu cầu tài khoản live ở sàn được quản lý top-tier, số dư tối thiểu 2.000 USD",
+   "rows": [
+    [
+     "Điều kiện",
+     "Lịch sử ít nhất 3 tháng, drawdown không quá 20% trong cả đời tài khoản, lãi ròng ít nhất 10%."
+    ],
+    [
+     "Phí",
+     "Provider nhận 5 USD mỗi lot chuẩn trên các lệnh có lãi của người theo dõi."
+    ],
+    [
+     "Hiện tại",
+     "Chưa đạt vì drawdown quá khứ cao hơn 20%."
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "myfxbook-autotrade",
+   "layer": 2,
+   "name": "Myfxbook AutoTrade",
+   "status": "Sắp có",
+   "audience": "Sao chép qua các sàn đối tác của Myfxbook.",
+   "cent": "Chưa rõ",
+   "rows": [
+    [
+     "Điều kiện",
+     "Chưa tìm thấy trang điều kiện chính thức; sẽ kiểm tra khi cân nhắc mở."
+    ]
+   ],
+   "links": []
+  },
+  {
+   "id": "cpt-mam",
+   "layer": 2,
+   "name": "CPT Markets MAM",
+   "status": "Sắp có",
+   "audience": "Dành cho quản lý nhiều tài khoản phụ từ một tài khoản master.",
+   "cent": "Chưa rõ",
+   "rows": [
+    [
+     "Lưu ý",
+     "MAM thường gắn với việc quản lý tài khoản của người khác. Chỉ xem xét khi đã rõ pháp lý; H79 không nhận tiền của khách."
+    ]
+   ],
+   "links": [
+    [
+     "Trang MAM của CPT ↗",
+     "https://www.cptmarkets.com/en/accounts/mam-accounts",
+     "s"
+    ]
+   ]
+  },
+  {
+   "id": "etoro",
+   "layer": 2,
+   "name": "eToro Popular Investor",
+   "status": "Sắp có",
+   "audience": "Chỉ chạy trên tài khoản eToro, lịch sử hiện tại không chuyển sang được.",
+   "cent": "Không liên quan",
+   "rows": [
+    [
+     "Hiện tại",
+     "Chưa ưu tiên: phải xây lịch sử mới trên eToro."
+    ]
+   ],
+   "links": []
+  }
+ ]
+}
