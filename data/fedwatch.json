@@ -1,7 +1,7 @@
 {
  "_ghi_chu": "Xác suất lãi suất Fed theo CME FedWatch (suy ra từ giá hợp đồng tương lai Fed Funds 30 ngày). CME chặn truy cập tự động (403, điều khoản cấm scraping) nên số liệu được nhập TAY từ bài báo trích dẫn CME FedWatch – ghi rõ nguồn. Không tự bịa số. Để trống 'meetings' → web hiện trạng thái 'đang cập nhật'. Đơn vị: %, khoảng lãi suất theo điểm cơ bản (bps).",
- "updated_vn": "02:38 31/12/2026 (UTC+7)",
- "as_of_note": "Advertisement Financial markets are pricing in an approximately 85% probability of another quarter-point interest rate increase at the Federal Reserve&#x27;s January meeting, according to CME FedWatch data.",
+ "updated_vn": "10:58 01/01/2027 (UTC+7)",
+ "as_of_note": "Financial markets are pricing in an approximately 85% probability of another quarter-point interest rate increase at the Fed&#x27;s January 27 meeting, according to CME FedWatch data.",
  "current_range": [
   375,
   400
@@ -12,9 +12,9 @@
   "name_en": "Federal Reserve – FOMC statement, Sep 16, 2026 (hike to 3.75%–4.00%)"
  },
  "source": {
-  "name": "Gold falls to five-week low, silver approaches $40 as investors await Fed minutes – Kitco AM Report | Kitco News",
-  "url": "https://www.kitco.com/news/article/2026-12-30/gold-falls-five-week-low-silver-approaches-40-investors-await-fed-minutes",
-  "name_en": "Gold falls to five-week low, silver approaches $40 as investors await Fed minutes – Kitco AM Report | Kitco News"
+  "name": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report | Kitco News",
+  "url": "https://www.kitco.com/news/article/2026-12-31/precious-metals-rally-us-jobless-claims-rise-copper-surges-new-import",
+  "name_en": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report | Kitco News"
  },
  "source_alt": {
   "name": "CNBC – Vàng cao nhất hơn 2 tuần; CME FedWatch ~66% cửa tăng tháng 12 (trong phiên)",
