@@ -62,6 +62,8 @@
 .ph{display:inline-block;padding:1px 8px;border-radius:6px;border:1px dashed var(--gold);color:var(--gold);font-weight:700;font-size:.86rem}
 .hub-disc{border-left:3px solid var(--gold)}
 @media(max-width:520px){.tr-bar,.tr-head{grid-template-columns:44px 1fr 62px 62px;gap:6px;font-size:.8rem}.hub-tbl th{width:40%}}
+.card{overflow-wrap:anywhere}
+@media(max-width:520px){.hub-tbl th{width:36%}}
 </style>
 </head>
 <body data-page="forex">
@@ -70,24 +72,32 @@
 <section class="hub-off" id="hub-off"><h1>Chuyên mục chưa mở</h1><p class="muted">Nội dung này hiện chưa công khai.</p><p><a class="btn" href="index.html">Về trang chủ</a></p></section>
 <div id="hub-main" data-feature="trackRecordHub" hidden>
 
-<div class="page-head"><p class="crumb"><a href="index.html">Trang chủ</a> › Forex › Nguyên tắc rủi ro</p><h1>Nguyên tắc <span style="color:var(--gold)">rủi ro</span></h1><p>Những quy tắc H79 tự đặt ra và tự giữ khi giao dịch. Mục nào chưa có nội dung sẽ được điền sau.</p></div>
+<div class="page-head"><p class="crumb"><a href="index.html">Trang chủ</a> › Forex › Nguyên tắc rủi ro</p><h1>Nguyên tắc <span style="color:var(--gold)">rủi ro</span></h1><p>Những quy tắc H79 đặt ra cho tài khoản của mình. <b style="color:var(--gold)">Áp dụng từ 01/2027.</b></p></div>
 <nav class="hub-nav" aria-label="Các trang hồ sơ H79"><a href="track-record.html">Hồ sơ giao dịch</a><a href="follow.html">Chọn cách theo dõi</a><a href="risk-policy.html" class="on" aria-current="page">Nguyên tắc rủi ro</a></nav>
+<section class="card sec" style="border-left:3px solid var(--gold)">
+  <p style="margin:0"><b>Áp dụng từ 01/2027.</b> Trước đây tài khoản đã có lúc sụt giảm lớn: tối đa 43,38% theo equity trên CPT Ratings và 54,93% trên Myfxbook. Các nguyên tắc dưới đây không mô tả cách giao dịch trong giai đoạn đó. Chúng được đặt ra để đưa mức sụt giảm về khoảng <b>dưới 25%</b>. Dừng lỗ vẫn có thể khớp lệch giá, nhất là khi có tin mạnh hoặc đầu tuần, nên không nguyên tắc nào bảo đảm được mức lỗ tối đa.</p>
+</section>
 <section class="card sec">
   <table class="hub-tbl"><tbody>
-    <tr><th>Rủi ro tối đa cho một lệnh<br><small class="muted" style="font-weight:500">Phần trăm tài khoản tối đa chấp nhận mất nếu lệnh chạm dừng lỗ.</small></th><td><span class="ph">[anh Huy điền]</span></td></tr>
-    <tr><th>Tổng rủi ro tối đa khi có nhiều lệnh mở<br><small class="muted" style="font-weight:500">Tổng mức rủi ro của tất cả lệnh đang mở.</small></th><td><span class="ph">[anh Huy điền]</span></td></tr>
-    <tr><th>Mức drawdown thì giảm khối lượng<br><small class="muted" style="font-weight:500">Khi tài khoản sụt giảm tới mức này thì giảm khối lượng lệnh.</small></th><td><span class="ph">[anh Huy điền]</span></td></tr>
-    <tr><th>Mức drawdown thì tạm dừng nhận người theo dõi mới<br><small class="muted" style="font-weight:500">Khi tài khoản sụt giảm tới mức này thì ngừng nhận người theo dõi mới.</small></th><td><span class="ph">[anh Huy điền]</span></td></tr>
-    <tr><th>Có giao dịch khi ra tin mạnh không<br><small class="muted" style="font-weight:500">Ví dụ CPI, Nonfarm, quyết định lãi suất Fed.</small></th><td><span class="ph">[anh Huy điền]</span></td></tr>
-    <tr><th>Có giữ lệnh qua cuối tuần không</th><td><span class="ph">[anh Huy điền]</span></td></tr>
-    <tr><th>Có dùng martingale hoặc nhồi lệnh (grid) không</th><td><span class="ph">[anh Huy điền]</span></td></tr>
-    <tr><th>Nạp tiền để cứu drawdown<br><small class="muted" style="font-weight:500">Có dùng tiền nạp thêm để bù sụt giảm hay không.</small></th><td><span class="ph">[anh Huy điền]</span></td></tr>
+    <tr><th>Rủi ro tối đa cho một lệnh<br><small class="muted" style="font-weight:500">Phần trăm tài khoản tối đa chấp nhận mất nếu lệnh chạm dừng lỗ.</small></th><td>Thường là <b>1% equity</b>, tối đa <b>1,5%</b>. Lệnh nào cũng đặt dừng lỗ ngay khi mở; tính khối lượng theo khoảng cách dừng lỗ trước khi vào lệnh.</td></tr>
+    <tr><th>Tổng rủi ro tối đa khi có nhiều lệnh mở<br><small class="muted" style="font-weight:500">Tổng mức rủi ro của tất cả lệnh đang mở.</small></th><td><b>6% equity</b> cho tất cả lệnh đang mở cộng lại, tính theo mức dừng lỗ. Đến mức này thì không mở thêm lệnh mới.</td></tr>
+    <tr><th>Mức drawdown thì giảm khối lượng<br><small class="muted" style="font-weight:500">Khi tài khoản sụt giảm tới mức này thì giảm khối lượng lệnh.</small></th><td>Drawdown theo equity đạt <b>15%</b>: giảm <b>một nửa</b> khối lượng của các lệnh mới. Chỉ trở lại khối lượng ban đầu khi drawdown xuống dưới <b>10%</b>.</td></tr>
+    <tr><th>Mức drawdown thì tạm dừng nhận người theo dõi mới<br><small class="muted" style="font-weight:500">Khi tài khoản sụt giảm tới mức này thì ngừng nhận người theo dõi mới.</small></th><td>Drawdown theo equity đạt <b>25%</b>: dừng mở lệnh mới, quản lý các lệnh còn lại theo dừng lỗ và <b>tạm dừng nhận người theo dõi mới</b>. Khi drawdown dưới <b>15%</b> thì giao dịch lại với một nửa khối lượng, sau đó mới xem xét nhận thêm người theo dõi.</td></tr>
+    <tr><th>Có giao dịch khi ra tin mạnh không<br><small class="muted" style="font-weight:500">Ví dụ CPI, Nonfarm, quyết định lãi suất Fed.</small></th><td>Không mở lệnh mới trong <b>15 phút trước và 15 phút sau</b> các tin lớn như CPI, Nonfarm (NFP) và quyết định lãi suất của FOMC. Lệnh đang có phải giữ nguyên dừng lỗ.</td></tr>
+    <tr><th>Có giữ lệnh qua cuối tuần không</th><td>Có, nhưng chỉ giữ lệnh đã có dừng lỗ và <b>giảm khối lượng</b>: tổng rủi ro của các lệnh giữ qua cuối tuần không quá <b>3% equity</b>, vì giá có thể nhảy khi mở cửa đầu tuần.</td></tr>
+    <tr><th>Có dùng martingale hoặc nhồi lệnh (grid) không</th><td><b>Không dùng martingale</b> và không dùng grid không giới hạn. Nếu chia lệnh để trung bình giá: tối đa <b>3 lệnh</b> cho cùng một ý tưởng, lệnh sau có khối lượng bằng hoặc nhỏ hơn lệnh trước, dùng chung một dừng lỗ cứng và tổng rủi ro không quá <b>3% equity</b>.</td></tr>
+    <tr><th>Nạp tiền để cứu drawdown<br><small class="muted" style="font-weight:500">Có dùng tiền nạp thêm để bù sụt giảm hay không.</small></th><td><b>Không nạp thêm tiền để cứu drawdown.</b> Mọi khoản nạp và rút đều được thể hiện trong <a href="track-record.html">hồ sơ giao dịch</a>; không coi tiền nạp thêm là cách bù đắp khoản lỗ.</td></tr>
   </tbody></table>
 </section>
 <section class="card sec">
   <div class="hub-links"><a class="s" href="track-record.html">Xem hồ sơ giao dịch →</a><a class="s" href="follow.html">Chọn cách theo dõi →</a></div>
 </section>
 <section class="card sec hub-disc"><p style="margin:0"><b>⚠ Cảnh báo rủi ro:</b> Đây là hồ sơ giao dịch và nội dung giáo dục, <b>không phải lời khuyên đầu tư</b> và <b>không cam kết lợi nhuận</b>. Người theo dõi tự quyết định, tự đứng tên và tự giữ tiền trong tài khoản của mình tại sàn. Giao dịch vàng, forex và CFD có đòn bẩy có rủi ro rất cao, có thể mất một phần hoặc toàn bộ vốn. Kết quả quá khứ không bảo đảm kết quả tương lai.</p></section>
+<section class="card sec" id="ghi-chu-anh-huy" style="max-width:560px;padding:14px 16px">
+  <h2 style="margin:0 0 6px;font-size:1rem;color:var(--gold)">Ghi chú của anh Huy</h2>
+  <!-- ANH HUY SỬA GHI CHÚ: thay nội dung thẻ p bên dưới -->
+  <p class="small muted" style="margin:0">Chỗ dành cho ghi chú bổ sung. Nếu nguyên tắc có thay đổi, H79 sẽ cập nhật tại đây kèm thời điểm áp dụng.</p>
+</section>
 </div>
 </main>
 <div id="site-footer"></div>
