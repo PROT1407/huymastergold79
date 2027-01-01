@@ -1,0 +1,173 @@
+{
+  "year": 2027,
+  "holidays": [
+    {
+      "date": "2027-01-01",
+      "name": "Chúc mừng năm mới 2027",
+      "type": "greeting",
+      "text": "H79Gold và Ngọc Huy xin chúc tất cả anh em một năm mới 2027 thật nhiều sức khỏe, may mắn và bình an! Cảm ơn anh em đã tin tưởng và đồng hành cùng H79 trong suốt năm qua. Chúc anh em năm mới giao dịch thuận lợi, giữ được kỷ luật và gặt hái nhiều thành công.",
+      "image_queries": [
+        "new year fireworks",
+        "gold fireworks",
+        "fireworks"
+      ],
+      "hashtags": "#ChucMungNamMoi #NamMoi2027 #H79Gold"
+    },
+    {
+      "date": "2027-01-18",
+      "name": "Martin Luther King Jr. Day",
+      "type": "market_notice",
+      "text": "Hôm nay (18/01) nước Mỹ nghỉ lễ Martin Luther King Jr. Day. Thị trường chứng khoán Mỹ đóng cửa hôm nay, còn vàng kỳ hạn có thể giao dịch rút ngắn. Anh em giao dịch vàng nhớ chú ý quản lý vốn vì thanh khoản trong ngày lễ có thể thấp hơn bình thường.",
+      "image_queries": [
+        "gold bars",
+        "Wall Street"
+      ],
+      "hashtags": "#H79Gold #XAUUSD #GiaVang"
+    },
+    {
+      "date": "2027-02-06",
+      "name": "Tết Nguyên đán Đinh Mùi 2027",
+      "type": "greeting",
+      "text": "Nhân dịp mùng 1 Tết Nguyên đán Đinh Mùi 2027, H79Gold và Ngọc Huy xin gửi lời chúc xuân ấm áp tới tất cả anh em. Chúc anh em và gia đình luôn mạnh khỏe, nhiều may mắn và thành công trong giao dịch.",
+      "image_queries": [
+        "peach blossoms",
+        "apricot blossoms",
+        "vietnamese lanterns"
+      ],
+      "hashtags": "#H79Gold #XAUUSD"
+    },
+    {
+      "date": "2027-02-15",
+      "name": "Presidents' Day",
+      "type": "market_notice",
+      "text": "Hôm nay (15/02) nước Mỹ nghỉ lễ Presidents' Day. Thị trường chứng khoán Mỹ đóng cửa hôm nay, còn vàng kỳ hạn có thể giao dịch rút ngắn. Anh em giao dịch vàng nhớ chú ý quản lý vốn vì thanh khoản trong ngày lễ có thể thấp hơn bình thường.",
+      "image_queries": [
+        "gold bars",
+        "Wall Street"
+      ],
+      "hashtags": "#H79Gold #XAUUSD #GiaVang"
+    },
+    {
+      "date": "2027-03-26",
+      "name": "Good Friday",
+      "type": "market_notice",
+      "text": "Hôm nay (26/03) nước Mỹ nghỉ lễ Good Friday. Thị trường chứng khoán Mỹ đóng cửa, và giao dịch vàng cũng thường tạm nghỉ hoặc bị ảnh hưởng. Anh em giao dịch vàng nhớ chú ý quản lý vốn vì thanh khoản trong ngày lễ có thể thấp hơn bình thường.",
+      "image_queries": [
+        "gold bars",
+        "Wall Street"
+      ],
+      "hashtags": "#H79Gold #XAUUSD #GiaVang"
+    },
+    {
+      "date": "2027-04-16",
+      "name": "Giỗ Tổ Hùng Vương",
+      "type": "greeting",
+      "text": "Ngày Giỗ Tổ Hùng Vương, H79Gold và Ngọc Huy cùng anh em hướng về cội nguồn dân tộc. Chúc anh em và gia đình luôn mạnh khỏe, nhiều may mắn và thành công trong giao dịch.",
+      "image_queries": [
+        "Hung Kings",
+        "incense temple",
+        "incense"
+      ],
+      "hashtags": "#H79Gold #XAUUSD"
+    },
+    {
+      "date": "2027-04-30",
+      "name": "30/4",
+      "type": "greeting",
+      "text": "Nhân ngày 30/4, H79Gold và Ngọc Huy xin gửi tới anh em lời chào thân thiết. Chúc anh em và gia đình luôn mạnh khỏe, nhiều may mắn và thành công trong giao dịch.",
+      "image_queries": [
+        "fireworks",
+        "red flags sky"
+      ],
+      "hashtags": "#H79Gold #XAUUSD"
+    },
+    {
+      "date": "2027-05-01",
+      "name": "1/5",
+      "type": "greeting",
+      "text": "Nhân ngày Quốc tế Lao động 1/5, H79Gold và Ngọc Huy xin cảm ơn những nỗ lực của anh em trong công việc mỗi ngày. Chúc anh em và gia đình luôn mạnh khỏe, nhiều may mắn và thành công trong giao dịch.",
+      "image_queries": [
+        "sunrise flowers",
+        "flowers garden"
+      ],
+      "hashtags": "#H79Gold #XAUUSD"
+    },
+    {
+      "date": "2027-05-31",
+      "name": "Memorial Day",
+      "type": "market_notice",
+      "text": "Hôm nay (31/05) nước Mỹ nghỉ lễ Memorial Day. Thị trường chứng khoán Mỹ đóng cửa hôm nay, còn vàng kỳ hạn có thể giao dịch rút ngắn. Anh em giao dịch vàng nhớ chú ý quản lý vốn vì thanh khoản trong ngày lễ có thể thấp hơn bình thường.",
+      "image_queries": [
+        "gold bars",
+        "Wall Street"
+      ],
+      "hashtags": "#H79Gold #XAUUSD #GiaVang"
+    },
+    {
+      "date": "2027-06-18",
+      "name": "Juneteenth (nghỉ bù)",
+      "type": "market_notice",
+      "text": "Hôm nay (18/06) nước Mỹ nghỉ lễ Juneteenth (nghỉ bù). Juneteenth năm nay rơi vào thứ Bảy 19/6 nên thị trường chứng khoán Mỹ nghỉ bù hôm nay. Anh em giao dịch vàng nhớ chú ý quản lý vốn vì thanh khoản trong ngày lễ có thể thấp hơn bình thường.",
+      "image_queries": [
+        "gold bars",
+        "Wall Street"
+      ],
+      "hashtags": "#H79Gold #XAUUSD #GiaVang"
+    },
+    {
+      "date": "2027-07-05",
+      "name": "Quốc khánh Mỹ (nghỉ bù)",
+      "type": "market_notice",
+      "text": "Hôm nay (05/07) nước Mỹ nghỉ lễ Quốc khánh Mỹ (nghỉ bù). Quốc khánh Mỹ năm nay rơi vào Chủ nhật 4/7 nên thị trường chứng khoán Mỹ nghỉ bù hôm nay. Anh em giao dịch vàng nhớ chú ý quản lý vốn vì thanh khoản trong ngày lễ có thể thấp hơn bình thường.",
+      "image_queries": [
+        "gold bars",
+        "Wall Street"
+      ],
+      "hashtags": "#H79Gold #XAUUSD #GiaVang"
+    },
+    {
+      "date": "2027-09-02",
+      "name": "Quốc khánh 2/9",
+      "type": "greeting",
+      "text": "Nhân ngày Quốc khánh 2/9, H79Gold và Ngọc Huy xin gửi tới anh em lời chào mừng ngày lễ. Chúc anh em và gia đình luôn mạnh khỏe, nhiều may mắn và thành công trong giao dịch.",
+      "image_queries": [
+        "fireworks",
+        "red flags sky"
+      ],
+      "hashtags": "#H79Gold #XAUUSD"
+    },
+    {
+      "date": "2027-09-06",
+      "name": "Labor Day",
+      "type": "market_notice",
+      "text": "Hôm nay (06/09) nước Mỹ nghỉ lễ Labor Day. Thị trường chứng khoán Mỹ đóng cửa hôm nay, còn vàng kỳ hạn có thể giao dịch rút ngắn. Anh em giao dịch vàng nhớ chú ý quản lý vốn vì thanh khoản trong ngày lễ có thể thấp hơn bình thường.",
+      "image_queries": [
+        "gold bars",
+        "Wall Street"
+      ],
+      "hashtags": "#H79Gold #XAUUSD #GiaVang"
+    },
+    {
+      "date": "2027-11-25",
+      "name": "Thanksgiving",
+      "type": "market_notice",
+      "text": "Hôm nay (25/11) nước Mỹ nghỉ lễ Thanksgiving. Thị trường chứng khoán Mỹ đóng cửa hôm nay, còn vàng kỳ hạn có thể giao dịch rút ngắn. Anh em giao dịch vàng nhớ chú ý quản lý vốn vì thanh khoản trong ngày lễ có thể thấp hơn bình thường.",
+      "image_queries": [
+        "gold bars",
+        "Wall Street"
+      ],
+      "hashtags": "#H79Gold #XAUUSD #GiaVang"
+    },
+    {
+      "date": "2027-12-25",
+      "name": "Giáng sinh 2027",
+      "type": "greeting",
+      "text": "H79Gold và Ngọc Huy xin chúc anh em và gia đình một mùa Giáng sinh thật ấm áp và bình yên. Chúc anh em và gia đình luôn mạnh khỏe, nhiều may mắn và thành công trong giao dịch.",
+      "image_queries": [
+        "christmas lights",
+        "christmas tree lights"
+      ],
+      "hashtags": "#GiangSinh #H79Gold #XAUUSD"
+    }
+  ]
+}

@@ -28,5 +28,6 @@
   "facebookAutoPost": true,
   "facebookExtraPosts": true,
   "facebookExtraMaxPerDay": 4,
-  "facebookExtraImageMode": "free"
+  "facebookExtraImageMode": "free",
+  "facebookHolidayPosts": true
 }

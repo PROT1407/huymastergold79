@@ -52,6 +52,9 @@ STOP = {"the", "of", "and", "us", "a", "an", "in", "at", "on"}
 
 
 def topic_queries(draft: dict) -> list[str]:
+    custom_list = draft.get("image_queries")
+    if isinstance(custom_list, list) and custom_list:
+        return [str(q) for q in custom_list if str(q).strip()][:4]
     title = str(draft.get("source_title") or "") + " " + str(draft.get("card_headline") or "")
     body = str(draft.get("post_text") or "").split("\n\nNguồn:")[0]
     ranked = []

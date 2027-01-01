@@ -211,6 +211,8 @@ def load_state() -> dict:
     st["seen_titles"] = [str(x) for x in (j.get("seen_titles") or []) if x][-KEEP_SEEN:]
     if isinstance(j.get("recent_images"), list):
         st["recent_images"] = [x for x in j["recent_images"] if isinstance(x, dict)][-100:]
+    if isinstance(j.get("holidays_posted"), dict):
+        st["holidays_posted"] = j["holidays_posted"]
     return st
 
 
@@ -313,7 +315,7 @@ def count_published_today(state: dict, now: dt.datetime | None = None) -> int:
     today = (now or now_vn()).astimezone(VN_TZ).strftime("%Y-%m-%d")
     n = 0
     for h in state.get("history") or []:
-        if h.get("status") in ("posted", "auto_posted") and h.get("vn_date") == today:
+        if h.get("status") in ("posted", "auto_posted") and h.get("vn_date") == today and h.get("type") != "greeting":
             n += 1
     return n
 
@@ -1339,6 +1341,96 @@ def _archive_draft(state: dict, draft: dict, status: str, now: dt.datetime, fb_p
     })
 
 
+# ---------------- Bài ngày lễ: đăng trực tiếp theo lựa chọn của chủ trang ----------------
+
+def run_holiday(now: dt.datetime | None = None) -> int:
+    ref_now = (now or now_vn()).astimezone(VN_TZ)
+    f = read_json(features_path(), {})
+    if not isinstance(f, dict) or f.get("facebookHolidayPosts") is not True:
+        log("facebookHolidayPosts đang tắt – bỏ qua bài ngày lễ.")
+        return 0
+    if is_quiet_hours(ref_now):
+        log("Đang trong giờ yên lặng – không đăng bài ngày lễ.")
+        return 0
+
+    day = ref_now.strftime("%Y-%m-%d")
+    data = read_json(root_dir() / "data" / "holidays.json", {})
+    entries = data.get("holidays", []) if isinstance(data, dict) else []
+    holiday = next((h for h in entries if isinstance(h, dict) and h.get("date") == day), None)
+    if not holiday:
+        log(f"Không có ngày lễ hôm nay ({day}).")
+        return 0
+
+    state = load_state()
+    done = state.setdefault("holidays_posted", {})
+    if day in done:
+        log(f"Bài ngày lễ {day} đã được xử lý – không đăng lại.")
+        return 0
+    body = str(holiday.get("text") or "").strip()
+    if not body:
+        log("Ngày lễ chưa có nội dung – bỏ qua.")
+        return 1
+    draft = {
+        "id": uuid.uuid4().hex[:10],
+        "type": "greeting",
+        "holiday_type": holiday.get("type") or "greeting",
+        "created_at": ref_now.isoformat(),
+        "vn_date": day,
+        "category": "LỊCH THỊ TRƯỜNG" if holiday.get("type") == "market_notice" else "LỜI CHÚC H79",
+        "card_headline": str(holiday.get("name") or "H79Gold"),
+        "card_subtitle": "H79Gold / Ngọc Huy",
+        "post_text": f"{body}\n\n{CTA_LINE}\n\n{holiday.get('hashtags') or '#H79Gold #XAUUSD'}",
+        "source_name": "H79Gold",
+        "source_url": "https://h79gold.com/",
+        "source_title": "",
+        "image_queries": holiday.get("image_queries") or ["fireworks"],
+    }
+    if not is_dry_run() and not all(fb_creds()):
+        log("Thiếu FB_PAGE_ID hoặc FB_PAGE_ACCESS_TOKEN – không đăng bài ngày lễ.")
+        return 1
+
+    select_draft_image(draft, state)
+    if is_dry_run():
+        log(f"DRY RUN bài ngày lễ: {draft['card_headline']} – ảnh {draft.get('image_mode')}")
+        log(draft["post_text"])
+        return 0
+    check_now = ref_now if now is not None else now_vn()
+    if is_quiet_hours(check_now) or check_now.strftime("%Y-%m-%d") != day:
+        log("Đã sang giờ yên lặng hoặc ngày khác – chưa đăng bài ngày lễ.")
+        return 0
+
+    # Ghi nhận trước khi gửi để tránh đăng trùng nếu kết quả không rõ ràng.
+    done[day] = {"id": draft["id"], "status": "posting", "name": draft["card_headline"]}
+    save_state(state)
+    try:
+        fb_id = post_to_facebook(draft)
+        if not fb_id:
+            raise RuntimeError("Facebook không trả về ID bài đăng")
+    except Exception as ex:
+        log(f"Lỗi đăng bài ngày lễ #{draft['id']}: {ex}. Kiểm tra Fanpage trước khi đăng lại.")
+        done[day]["status"] = "error"
+        save_state(state)
+        return 1
+
+    done[day].update({"status": "posted", "fb_post_id": fb_id})
+    fb_free_image.record_photo(state, draft, check_now)
+    state["history"].append({
+        "id": draft["id"],
+        "type": "greeting",
+        "status": "posted",
+        "vn_date": check_now.strftime("%Y-%m-%d"),
+        "decided_at": check_now.isoformat(),
+        "source_url": draft["source_url"],
+        "card_headline": draft["card_headline"],
+        "fb_post_id": fb_id,
+    })
+    save_state(state)
+    photo = draft.get("photo")
+    log(f"Đã đăng bài ngày lễ #{draft['id']} ({draft['card_headline']}) lên Facebook id={fb_id}; ảnh={draft['image_mode']}"
+        + (f"; nguồn ảnh={photo.get('page')}" if isinstance(photo, dict) else ""))
+    return 0
+
+
 # ---------------- Luồng chính: --draft ----------------
 
 def run_draft(now: dt.datetime | None = None) -> int:
@@ -1601,6 +1693,7 @@ def run_dry_samples(out_dir: str, count: int = 2) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="H79 Fanpage extra off-site auto-poster")
     parser.add_argument("--draft", action="store_true", help="Quét tin ngoài lề và gửi bản nháp duyệt qua Telegram")
+    parser.add_argument("--holiday", action="store_true", help="Đăng trực tiếp bài ngày lễ hôm nay lên Facebook")
     parser.add_argument("--poll", action="store_true", help="Xử lý nút duyệt Telegram và tự đăng bài quá 45 phút")
     parser.add_argument("--dry-run-samples", metavar="DIR", help="Tạo bài mẫu + ảnh thẻ vào DIR, không gửi Telegram/Facebook")
     parser.add_argument("--count", type=int, default=2, help="Số bài mẫu khi dùng --dry-run-samples")
@@ -1609,11 +1702,15 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.dry_run_samples:
             return run_dry_samples(args.dry_run_samples, count=args.count)
+        if args.holiday:
+            return run_holiday()
         if args.poll:
             return run_poll()
         return run_draft()
     except Exception as ex:
         log(f"fb_extra_poster lỗi (không làm hỏng job): {type(ex).__name__}: {ex}")
+        if args.holiday:
+            return 1
         return 0 if not args.dry_run_samples else 1
 
 

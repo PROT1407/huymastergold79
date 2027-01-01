@@ -12,6 +12,14 @@ on:
         description: 'Chạy thử không gửi Telegram (1 = dry run)'
         required: false
         default: '0'
+      mode:
+        description: 'news = tin ngoài lề; holiday = chỉ đăng bài ngày lễ hôm nay'
+        required: false
+        default: 'news'
+        type: choice
+        options:
+          - news
+          - holiday
 permissions:
   contents: write
 concurrency:
@@ -20,22 +28,50 @@ concurrency:
 jobs:
   draft:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 1
-      - name: Kiểm tra công tắc facebookExtraPosts
+      - name: Kiểm tra công tắc
         id: gate
+        env:
+          MODE: ${{ github.event.inputs.mode || 'news' }}
         run: |
-          python3 -c 'import json,sys; f=json.load(open("data/features.json")); print("on=true" if f.get("facebookExtraPosts") else "on=false")' >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import datetime as dt, json, os
+          f = json.load(open("data/features.json"))
+          mode = os.environ["MODE"]
+          news = bool(f.get("facebookExtraPosts")) and mode != "holiday"
+          holiday = False
+          if f.get("facebookHolidayPosts") is True and (mode == "holiday" or os.environ.get("GITHUB_EVENT_NAME") == "schedule"):
+              day = dt.datetime.now(dt.timezone(dt.timedelta(hours=7))).strftime("%Y-%m-%d")
+              try:
+                  hs = json.load(open("data/holidays.json", encoding="utf-8")).get("holidays", [])
+              except (OSError, ValueError):
+                  hs = []
+              st = json.load(open("data/fb-extra-state.json", encoding="utf-8"))
+              holiday = any(h.get("date") == day for h in hs) and day not in st.get("holidays_posted", {})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"news={str(news).lower()}\nholiday={str(holiday).lower()}\non={str(news or holiday).lower()}\n")
+          PY
       - name: Cài Pillow & font tiếng Việt
         if: steps.gate.outputs.on == 'true'
         run: |
           python3 -m pip install --quiet Pillow
+      - name: Đăng bài ngày lễ trực tiếp lên Fanpage
+        id: holiday
+        if: steps.gate.outputs.holiday == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
+        run: python3 scripts/fb_extra_poster.py --holiday
+        continue-on-error: true
       - name: Tạo bài nháp & gửi Telegram duyệt
-        if: steps.gate.outputs.on == 'true'
+        if: steps.gate.outputs.news == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -43,7 +79,7 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
         run: python3 scripts/fb_extra_poster.py --draft
       - name: Lưu trạng thái chờ duyệt
-        if: steps.gate.outputs.on == 'true'
+        if: always() && steps.gate.outputs.on == 'true'
         run: |
           git diff --quiet data/fb-extra-state.json && exit 0
           git config user.name "H79 Bot"
@@ -52,3 +88,6 @@ jobs:
           git commit -m "FB extra: lưu bản nháp chờ duyệt [skip ci]"
           git pull --rebase origin main
           git push origin main
+      - name: Báo lỗi bài ngày lễ
+        if: steps.holiday.outcome == 'failure'
+        run: exit 1
