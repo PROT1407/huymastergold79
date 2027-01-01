@@ -92,7 +92,12 @@
    "2027-01-01-thi-truong-dinh-gia-85-kha-nang-fed-tang-lai-suat-25-diem",
    "2027-01-01-bien-ban-cuoc-hop-thang-12-cua-fed-he-lo-quan-diem-thien-ve",
    "2027-01-01-my-ap-thue-nhap-khau-dong-15-lam-day-len-lo-ngai-lam-phat",
-   "2027-01-01-so-don-xin-tro-cap-that-nghiep-lan-dau-cua-my-tang-nhe-len"
+   "2027-01-01-so-don-xin-tro-cap-that-nghiep-lan-dau-cua-my-tang-nhe-len",
+   "2027-01-02-gia-vang-giu-vung-ho-tro-quanh-3-5503-560-usd-oz-khi-thi",
+   "2027-01-02-bien-ban-cuoc-hop-thang-12-cua-fed-he-lo-quan-diem-dieu-hau",
+   "2027-01-02-my-ap-thue-15-nhap-khau-dong-tu-nam-2027-cham-ngoi-lo-ngai",
+   "2027-01-02-thi-truong-lao-dong-my-tiep-tuc-vung-vang-voi-so-don-xin",
+   "2027-01-02-cang-thang-dia-chinh-tri-trung-dong-day-gia-dau-tho-bat"
   ],
   "boards": [
    "5890f28bd4371362",
@@ -128,8 +133,9 @@
    "d3c567ad3ffdcfba",
    "d71d3d3afec6666d",
    "be1c3835f56e8686",
-   "37a92f3dd1824373"
+   "37a92f3dd1824373",
+   "a19d4a53f7f24cd1"
   ],
-  "last_sent": "2027-01-01T03:59:10Z"
+  "last_sent": "2027-01-01T19:57:32Z"
  }
 }
