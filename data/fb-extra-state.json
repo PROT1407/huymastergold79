@@ -1,7 +1,38 @@
 {
   "admin_chat_id": "599485858",
   "tg_offset": 615513010,
-  "pending": [],
+  "pending": [
+    {
+      "id": "f784a952f3",
+      "status": "pending",
+      "created_at": "2027-01-02T14:23:24.108990+07:00",
+      "vn_date": "2027-01-02",
+      "category": "ĐỊA CHÍNH TRỊ",
+      "card_headline": "Mỹ không kích Iran",
+      "card_subtitle": "Trump cảnh báo Tehran nếu chế độ đáp trả bằng cách nhắm vào các tài sản năng lượng khu vực.",
+      "post_text": "Tổng thống Donald Trump thông báo Mỹ đã tiến hành các cuộc không kích mới nhắm vào Iran. Ông đưa ra cảnh báo nếu Tehran đáp trả bằng cách tấn công các tài sản năng lượng trong khu vực.\n\nRủi ro địa chính trị từ xung đột leo thang thường thúc đẩy nhà đầu tư tìm đến vàng như kênh trú ẩn an toàn.\n\nNguồn: CNBC World – https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html\n\nBảng tin và nhận định mỗi ngày: https://h79gold.com/\n\n#VangTheGioi #XAUUSD #H79Gold",
+      "source_name": "CNBC World",
+      "source_url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+      "source_title": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
+      "image_mode": "free",
+      "photo": {
+        "id": "openverse:1c2c57b3-cfa8-4a16-a58a-d276b5647d80",
+        "url": "https://live.staticflickr.com/65535/51547621355_846731a690_b.jpg",
+        "page": "https://www.flickr.com/photos/183146176@N07/51547621355",
+        "title": "Naval destroyer Bespokoynyy",
+        "author": "russian_bergentroll",
+        "source": "Flickr",
+        "license": "cc0",
+        "license_label": "CC0",
+        "query": "naval destroyer",
+        "sha256": "e5fcfa7e6eb939c8e5e4fac9518dd234fb8fd38fe0e6649cb72e647831aa8d23",
+        "dhash": "edfdffffdcccffcc",
+        "used_at": "2027-01-02T14:23:33.435360+07:00"
+      },
+      "tg_chat_id": "599485858",
+      "tg_message_id": 8
+    }
+  ],
   "history": [
     {
       "id": "d2b6c6fb84",
@@ -34,13 +65,16 @@
   ],
   "seen_urls": [
     "https://kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude",
-    "https://kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and"
+    "https://kitco.com/news/article/2026-12-31/precious-metals-rally-final-trading-day-2026-copper-tariffs-and",
+    "https://cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html"
   ],
   "seen_titles": [
     "Gold and silver extend losses as hawkish Fed minutes sink Wall Street, crude oil tumbles – Kitco PM Report",
     "Biên bản họp của Fed củng cố kỳ vọng tăng lãi suất",
     "Precious metals rally on final trading day of 2026 as copper tariffs and geopolitical tensions roil markets – Kitco PM Report",
-    "Vàng tăng mạnh cuối năm 2026"
+    "Vàng tăng mạnh cuối năm 2026",
+    "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
+    "Mỹ không kích Iran"
   ],
   "recent_images": [
     {
@@ -66,6 +100,14 @@
       "sha256": "f1cdf0a465b4703ccd9ca26347681106b392fac075ad2a989ea37953d6180dc4",
       "dhash": "33b52d4f8e4e44d4",
       "used_at": "2027-01-01T19:33:52.520834+07:00"
+    },
+    {
+      "id": "openverse:1c2c57b3-cfa8-4a16-a58a-d276b5647d80",
+      "url": "https://live.staticflickr.com/65535/51547621355_846731a690_b.jpg",
+      "page": "https://www.flickr.com/photos/183146176@N07/51547621355",
+      "sha256": "e5fcfa7e6eb939c8e5e4fac9518dd234fb8fd38fe0e6649cb72e647831aa8d23",
+      "dhash": "edfdffffdcccffcc",
+      "used_at": "2027-01-02T14:23:24.108990+07:00"
     }
   ],
   "holidays_posted": {
