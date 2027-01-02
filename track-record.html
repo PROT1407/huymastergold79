@@ -65,6 +65,24 @@
 .tr-verify{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;align-items:start}
 .tr-fx-slot{border:1px dashed var(--line);border-radius:12px;padding:16px;min-height:120px}
 .tr-fx-embed iframe{display:block;width:100%;height:620px;border:0;border-radius:10px;background:#fff}
+.tr-verify>*{min-width:0}
+.tr-cpt-frame{width:100%;max-width:100%;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tr-cpt-frame iframe{display:block;width:100%;max-width:100%;height:760px;border:0}
+.tr-cpt-frame[hidden]{display:none}
+.tr-cpt-link{overflow-wrap:anywhere}
+@media(min-width:900px){
+ #xac-minh .tr-verify{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;grid-template-areas:"mfx cpt" "fx cpt"}
+ #xac-minh .tr-mfx{grid-area:mfx}
+ #xac-minh .tr-cpt{grid-area:cpt}
+ #xac-minh .tr-fx{grid-area:fx}
+}
+@media(max-width:899px){
+ #xac-minh .tr-verify{grid-template-columns:minmax(0,1fr)}
+ .tr-cpt-frame iframe{height:680px}
+}
+@media(max-width:520px){
+ .tr-cpt-frame iframe{height:620px}
+}
 </style>
 </head>
 <body data-page="forex">
@@ -114,9 +132,14 @@
 <section class="card sec" id="xac-minh">
   <h2 style="margin-top:0">Xác minh từ bên thứ ba</h2>
   <div class="tr-verify">
-    <div>
+    <div class="tr-mfx">
       <p class="small muted" style="margin:0 0 8px"><b>Myfxbook</b> · widget công khai, tự cập nhật</p>
       <a href="https://www.myfxbook.com/portfolio/huymastergold/12141090" target="_blank" rel="noopener"><img src="https://widget.myfxbook.com/widget/widget.png?accountOid=12141090&amp;type=6" alt="Widget Myfxbook của huymastergold: gain, drawdown, biểu đồ gain/equity" width="430" height="215" loading="lazy" style="max-width:100%;height:auto;border-radius:10px;background:#fff" onerror="this.closest('div').hidden=true"></a>
+    </div>
+    <div class="tr-cpt" id="tr-cpt">
+      <p class="small muted" style="margin:0 0 8px"><b>CPT Ratings</b> · lịch sử tài khoản HUYGOLD79 trên CPT Markets</p>
+      <div class="tr-cpt-frame"><iframe src="https://socialrating.cptmarkets.com/widgets/ratings/1896?widgetKey=Abc123456@&amp;lang=en&amp;preview=P3U9MTNiMDU3JmE9MjI1MSZwPTE4OTYmdz01" title="Thống kê tài khoản HUYGOLD79 – CPT Ratings" loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="100%" height="760"></iframe></div>
+      <p class="small muted tr-cpt-link" style="margin:8px 0 0"><span class="tr-cpt-fail" hidden>Chưa tải được widget CPT Ratings. </span><span class="tr-cpt-hint">Nếu widget không hiển thị, bạn có thể </span><a href="https://socialrating.cptmarkets.com/widgets/ratings/1896?widgetKey=Abc123456@&amp;lang=en&amp;preview=P3U9MTNiMDU3JmE9MjI1MSZwPTE4OTYmdz01" target="_blank" rel="noopener">mở trực tiếp CPT Ratings ↗</a></p>
     </div>
     <div class="tr-fx" data-fxblue-user="">
       <p class="small muted" style="margin:0 0 8px"><b>FX Blue</b> · nguồn xác minh thứ hai</p>
@@ -161,6 +184,20 @@
 (function(){var box=document.querySelector('.tr-fx');if(!box)return;var u=(box.dataset.fxblueUser||'').trim();if(!u)return;
  var e=box.querySelector('.tr-fx-embed');e.innerHTML='<iframe src="https://www.fxblue.com/users/'+encodeURIComponent(u)+'" title="Kết quả FX Blue" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
  e.hidden=false;box.querySelector('.tr-fx-slot').hidden=true;})();
+</script>
+<script>
+(function(){
+ var box=document.getElementById('tr-cpt');if(!box)return;
+ var frame=box.querySelector('.tr-cpt-frame'),f=box.querySelector('iframe'),timer=null,loaded=false;
+ function fail(){if(loaded)return;clearTimeout(timer);frame.hidden=true;box.querySelector('.tr-cpt-fail').hidden=false;box.querySelector('.tr-cpt-hint').hidden=true;}
+ f.addEventListener('load',function(){loaded=true;clearTimeout(timer);});
+ f.addEventListener('error',function(){loaded=false;fail();});
+ function start(){if(!timer&&!loaded)timer=setTimeout(fail,20000);}
+ if('IntersectionObserver' in window){
+   var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();start();}});
+   io.observe(frame);
+ }
+})();
 </script>
 <script src="js/analytics.js?v=20261016g" defer></script>
 </body>
